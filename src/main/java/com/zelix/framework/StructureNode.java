@@ -72,7 +72,7 @@ public abstract class StructureNode extends AtomicNotifier implements ConstantPo
 	}
 
 	public final ClassNode getEquivalentClassNode(ClassNode classNode) {
-		return (ClassNode)this.getEquivalentClassNode(classNode);
+		return (ClassNode)this.getEquivalentClassNode((AbstractClassNode)classNode);
 	}
 
 	public String toCode() {
