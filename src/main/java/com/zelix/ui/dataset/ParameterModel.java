@@ -1098,10 +1098,10 @@ public class ParameterModel extends ChangeTrackingNotifier {
 		}
 
 		if (this.searchPaths.size() > 0) {
-			ruleBuilder.append(I18n.t(" search "));
+			ruleBuilder.append(" search ");
 
 			for (int searchPathIndex = 0; searchPathIndex < this.searchPaths.size(); searchPathIndex++) {
-				ruleBuilder.append(this.searchPaths.get(searchPathIndex));
+				ruleBuilder.append(this.searchPaths.get(searchPathIndex).replace('/', '.'));
 				if (searchPathIndex < this.searchPaths.size() - 1) {
 					ruleBuilder.append(", ");
 				}

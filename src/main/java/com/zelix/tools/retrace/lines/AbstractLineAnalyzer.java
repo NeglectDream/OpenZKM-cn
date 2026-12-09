@@ -23,6 +23,7 @@ import java.util.StringTokenizer;
 public abstract class AbstractLineAnalyzer {
 	public static final String[] EMPTY_PARAMETER_TYPES = new String[0];
 	public static String INDENT = StringUtils.repeat(4, 32);
+	private static final String JVM_CANNOT_INVOKE = "Cannot invoke \"";
 	public MethodCandidate[] methodCandidates;
 	public boolean resolved;
 	public String className;
@@ -89,7 +90,7 @@ public abstract class AbstractLineAnalyzer {
 			if (!this.stacktraceElement.hasError() && (!this.stacktraceElement.isValid() || this.classResolved)) {
 				if (changeLogInput == null) {
 					lineBuffer.append(lineText);
-				} else if (lineText.indexOf(I18n.t("Exception in ")) > -1 && lineText.indexOf("java.lang.NullPointerException") > -1 && lineText.indexOf(I18n.t("Cannot invoke \"")) > -1) {
+				} else if (lineText.contains("Exception in ") && lineText.contains("java.lang.NullPointerException") && lineText.contains(JVM_CANNOT_INVOKE)) {
 					this.deobfuscateNpeMessage(lineBuffer, lineText, changeLogInput, classResolver);
 				} else {
 					this.deobfuscateMessage(lineBuffer, lineText, changeLogInput);
@@ -314,11 +315,12 @@ public abstract class AbstractLineAnalyzer {
 		boolean invocationTranslated = false;
 
 		try {
-			int cannotInvokeStart = text.indexOf(I18n.t("Cannot invoke \""));
+			int cannotInvokeStart = text.indexOf(JVM_CANNOT_INVOKE);
 			if (cannotInvokeStart > 0) {
-				int invocationEndQuote = text.indexOf("\"", cannotInvokeStart + 15);
+				int invocationStart = cannotInvokeStart + JVM_CANNOT_INVOKE.length();
+				int invocationEndQuote = text.indexOf('"', invocationStart);
 				if (invocationEndQuote > -1) {
-					invocationText = text.substring(cannotInvokeStart + 15, invocationEndQuote);
+					invocationText = text.substring(invocationStart, invocationEndQuote);
 					int openParenIndex = invocationText.indexOf(40);
 					if (openParenIndex > 1) {
 						int closeParenIndex = invocationText.indexOf(41);
@@ -360,7 +362,7 @@ public abstract class AbstractLineAnalyzer {
 											if (methodNode.isWorkspaceNode()) {
 												String resolvedOldClassName = changeLogInput.getOldClassName(methodNode.getBinaryName());
 												String[] resolvedOldMethodNames = changeLogInput.getOldMethodNames(resolvedOldClassName, newMethodName, null, parameterBuffer.toString());
-												buffer.append(text, 0, cannotInvokeStart + 15);
+												buffer.append(text, 0, invocationStart);
 												buffer.append(oldClassName);
 												buffer.append(".");
 												buffer.append(resolvedOldMethodNames[0]);
@@ -375,7 +377,7 @@ public abstract class AbstractLineAnalyzer {
 								} else {
 									String[] oldMethodNames = changeLogInput.getOldMethodNames(oldClassName, newMethodName, null, parameterBuffer.toString());
 									if (oldMethodNames != null && oldMethodNames.length == 1) {
-										buffer.append(text, 0, cannotInvokeStart + 15);
+										buffer.append(text, 0, invocationStart);
 										buffer.append(oldClassName);
 										buffer.append(".");
 										buffer.append(oldMethodNames[0]);

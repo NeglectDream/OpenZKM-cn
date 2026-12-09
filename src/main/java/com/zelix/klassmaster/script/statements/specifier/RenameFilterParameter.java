@@ -726,7 +726,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		}
 
 		if (this.searchPaths.size() > 0) {
-			ruleStringBuffer.append(I18n.t(" search "));
+			ruleStringBuffer.append(" search ");
 
 			for (int searchPathIndex = 0; searchPathIndex < this.searchPaths.size(); searchPathIndex++) {
 				ruleStringBuffer.append(this.searchPaths.get(searchPathIndex).replace('/', '.'));

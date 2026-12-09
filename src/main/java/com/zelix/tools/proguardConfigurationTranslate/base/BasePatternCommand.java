@@ -212,7 +212,7 @@ public abstract class BasePatternCommand extends KeepCommand {
 			if (linkSubstituted) {
 				scriptTranslator.logWarning(I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + I18n.t("' at line ") + this.getLineNumber() + ". : '" + classSpec + I18n.t("'. (H)"));
 			} else {
-				specBuffer.append(I18n.t(" containing {"));
+				specBuffer.append(" containing {");
 				if (memberSpecCount > 1) {
 					specBuffer.append('(');
 				}
