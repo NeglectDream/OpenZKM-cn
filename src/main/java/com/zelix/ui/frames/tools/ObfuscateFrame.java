@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.config.FilterConfig;
 import com.zelix.klassmaster.script.ScriptContext;
@@ -50,11 +51,11 @@ public class ObfuscateFrame extends ExcludeFrame {
 
 	@Override
 	public void addFrameButtons(PowerLayout layout, Container container) {
-		super.okButton = new JButton("Next");
+		super.okButton = new JButton(I18n.t("Next"));
 		super.okButton.setToolTipText(HelpManager.getToolTip("OK_EXCLUDE"));
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		ObfuscateFrame.ButtonActionListener buttonActionListener = new ObfuscateFrame.ButtonActionListener(this);
 		super.okButton.addActionListener(buttonActionListener);

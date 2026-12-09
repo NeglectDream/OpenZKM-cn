@@ -1,5 +1,6 @@
 package com.zelix;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ChangeLogsParserException;
 import com.zelix.klassmaster.changelogs.parser.ChangeLogsParser;
 import com.zelix.klassmaster.changelogs.parser.base.ChangeLogsNodeBase;
@@ -75,11 +76,11 @@ public class ZKMChangeLog {
 
 			this.context.markParsed();
 		} catch (FileNotFoundException ignored) {
-			throw new Exception("File Error : Couldn't open file \"" + this.logFileName + "\"");
+			throw new Exception(I18n.t("File Error : Couldn't open file \"") + this.logFileName + "\"");
 		} catch (TokenMgrError tokenMgrError) {
-			throw new Exception("Lexical error while reading \"" + this.logFileName + "\" : \"" + tokenMgrError.getMessage() + "\"");
+			throw new Exception(I18n.t("Lexical error while reading \"") + this.logFileName + "\" : \"" + tokenMgrError.getMessage() + "\"");
 		} catch (ChangeLogsParserException parserException) {
-			throw new Exception("Parse error while reading \"" + this.logFileName + "\" : \"" + parserException.getMessage() + "\"");
+			throw new Exception(I18n.t("Parse error while reading \"") + this.logFileName + "\" : \"" + parserException.getMessage() + "\"");
 		} finally {
 			if (rootNode != null) {
 				rootNode.dispose();
@@ -130,7 +131,7 @@ public class ZKMChangeLog {
 
 	public String getNewClassName(String oldClassName) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			String newClassName = this.context.getNewClassName(oldClassName);
 			return newClassName == null ? oldClassName : GlobalUtils.internalToBinaryName(newClassName);
@@ -143,7 +144,7 @@ public class ZKMChangeLog {
 
 	public String getNewFieldName(String oldClassName, String oldFieldSignature) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			int spaceIndex = oldFieldSignature.indexOf(" ");
 			if (spaceIndex > 0 && spaceIndex < oldFieldSignature.length() - 1) {
@@ -151,14 +152,14 @@ public class ZKMChangeLog {
 				String fieldName = oldFieldSignature.substring(spaceIndex + 1);
 				return this.context.hasOldClass(oldClassName) ? this.getNewFieldName(oldClassName, fieldName, fieldType) : fieldName;
 			} else {
-				throw new IllegalArgumentException("'" + oldFieldSignature + "' is not a valid field signature");
+				throw new IllegalArgumentException("'" + oldFieldSignature + I18n.t("' is not a valid field signature"));
 			}
 		}
 	}
 
 	public String getNewFieldName(String oldClassName, String oldFieldName, String oldFieldDescriptor) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else if (this.context.hasOldClass(oldClassName)) {
 			if (this.context.hasFieldMapping(oldClassName, oldFieldName, oldFieldDescriptor)) {
 				this.captureInitialLogCounts();
@@ -175,7 +176,7 @@ public class ZKMChangeLog {
 
 	public String getNewMethodName(String oldClassName, String oldMethodSignature) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			SignatureEntry signatureEntry = this.parseHumanReadableSignature(oldMethodSignature);
 			return this.context.hasOldClass(oldClassName) ? this.getNewMethodName(oldClassName, signatureEntry.methodName, signatureEntry.parameterTypes, signatureEntry.returnType) : signatureEntry.methodName;
@@ -184,7 +185,7 @@ public class ZKMChangeLog {
 
 	public String getNewMethodName(String oldClassName, String oldMethodName, String[] parameterTypes, String returnType) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else if (this.context.hasOldClass(oldClassName)) {
 			if (this.context.hasMethodMapping(oldClassName, oldMethodName, parameterTypes, returnType)) {
 				this.captureInitialLogCounts();
@@ -201,7 +202,7 @@ public class ZKMChangeLog {
 
 	public String getNewMethodSignature(String oldClassName, String oldMethodSignature) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			SignatureEntry signatureEntry = this.parseHumanReadableSignature(oldMethodSignature);
 			return this.context.hasOldClass(oldClassName) ? this.getNewMethodSignature(oldClassName, signatureEntry.methodName, signatureEntry.parameterTypes, signatureEntry.returnType) : oldMethodSignature;
@@ -210,11 +211,11 @@ public class ZKMChangeLog {
 
 	public String getNewMethodSignature(String oldClassName, String oldMethodName, String[] parameterTypes, String returnType) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else if (oldMethodName == null) {
-			throw new IllegalArgumentException("Old method name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old method name must not be null."));
 		} else if (returnType == null) {
-			throw new IllegalArgumentException("Old method return type must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old method return type must not be null."));
 		} else {
 			SignatureEntry signatureEntry = new SignatureEntry(this, returnType, oldMethodName, parameterTypes);
 			if (this.context.hasOldClass(oldClassName)) {
@@ -234,7 +235,7 @@ public class ZKMChangeLog {
 
 	public String getNewPackageName(String oldPackageName) {
 		if (oldPackageName == null) {
-			throw new IllegalArgumentException("New class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New class name must not be null."));
 		} else {
 			String newPackageName = this.context.getNewPackageName(oldPackageName);
 			return newPackageName == null ? oldPackageName : GlobalUtils.internalToBinaryName(newPackageName);
@@ -247,7 +248,7 @@ public class ZKMChangeLog {
 
 	public String getOldClassName(String newClassName) {
 		if (newClassName == null) {
-			throw new IllegalArgumentException("New class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New class name must not be null."));
 		} else {
 			String oldClassName = this.context.getOldClassName(newClassName);
 			return oldClassName == null ? newClassName : GlobalUtils.internalToBinaryName(oldClassName);
@@ -260,7 +261,7 @@ public class ZKMChangeLog {
 
 	public String getOldFieldName(String newClassName, String newFieldName, String newFieldDescriptor) {
 		if (newClassName == null) {
-			throw new IllegalArgumentException("New class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New class name must not be null."));
 		} else {
 			return this.context.getOldFieldName(newClassName, newFieldName, newFieldDescriptor);
 		}
@@ -268,7 +269,7 @@ public class ZKMChangeLog {
 
 	public List<String> getOldFieldSignaturesForClass(String oldClassName) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			return this.context.getClassOldFieldSignatures(oldClassName);
 		}
@@ -276,7 +277,7 @@ public class ZKMChangeLog {
 
 	public String getOldMethodName(String newClassName, String newMethodSignature) {
 		if (newClassName == null) {
-			throw new IllegalArgumentException("New class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New class name must not be null."));
 		} else {
 			SignatureEntry signatureEntry = this.parseHumanReadableSignature(newMethodSignature);
 			return this.context.hasNewClass(newClassName) ? this.getOldMethodName(newClassName, signatureEntry.methodName, signatureEntry.parameterTypes, signatureEntry.returnType) : signatureEntry.methodName;
@@ -285,7 +286,7 @@ public class ZKMChangeLog {
 
 	public String getOldMethodName(String newClassName, String newMethodName, String[] parameterTypes, String returnType) {
 		if (newClassName == null) {
-			throw new IllegalArgumentException("New class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New class name must not be null."));
 		} else if (this.context.hasNewClass(newClassName)) {
 			if (this.context.hasOldMethodName(newClassName, newMethodName, parameterTypes, returnType)) {
 				this.captureInitialLogCounts();
@@ -302,7 +303,7 @@ public class ZKMChangeLog {
 
 	public List<String> getOldMethodSignatures(String newClassName, String newMethodName) {
 		if (newClassName == null) {
-			throw new IllegalArgumentException("New class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New class name must not be null."));
 		} else {
 			return this.context.getOldMethodSignatures(newClassName, newMethodName);
 		}
@@ -310,7 +311,7 @@ public class ZKMChangeLog {
 
 	public List<String> getOldMethodSignaturesForClass(String oldClassName) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			return this.context.getClassOldMethodSignatures(oldClassName);
 		}
@@ -322,7 +323,7 @@ public class ZKMChangeLog {
 
 	public String getOldTypeName(String newTypeName) {
 		if (newTypeName == null) {
-			throw new IllegalArgumentException("New type name must not be null.");
+			throw new IllegalArgumentException(I18n.t("New type name must not be null."));
 		} else {
 			String oldTypeName = this.context.getOldTypeName(newTypeName);
 			return oldTypeName == null ? newTypeName : GlobalUtils.internalToBinaryName(oldTypeName);
@@ -331,7 +332,7 @@ public class ZKMChangeLog {
 
 	public boolean isOldClassPresent(String oldClassName) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			return this.context.hasOldClass(oldClassName);
 		}
@@ -339,7 +340,7 @@ public class ZKMChangeLog {
 
 	public boolean isOldFieldPresent(String oldClassName, String oldFieldName, String oldFieldDescriptor) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			return this.context.hasOldClass(oldClassName) ? this.context.hasFieldMapping(oldClassName, oldFieldName, oldFieldDescriptor) : false;
 		}
@@ -347,7 +348,7 @@ public class ZKMChangeLog {
 
 	public boolean isOldFieldPresent(String oldClassName, String oldFieldSignature) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else if (this.context.hasOldClass(oldClassName)) {
 			int spaceIndex = oldFieldSignature.indexOf(" ");
 			if (spaceIndex > 0 && spaceIndex < oldFieldSignature.length() - 1) {
@@ -355,7 +356,7 @@ public class ZKMChangeLog {
 				String fieldName = oldFieldSignature.substring(spaceIndex + 1);
 				return this.isOldFieldPresent(oldClassName, fieldName, fieldType);
 			} else {
-				throw new IllegalArgumentException("'" + oldFieldSignature + "' is not a valid field signature");
+				throw new IllegalArgumentException("'" + oldFieldSignature + I18n.t("' is not a valid field signature"));
 			}
 		} else {
 			return false;
@@ -364,7 +365,7 @@ public class ZKMChangeLog {
 
 	public boolean isOldMethodPresent(String oldClassName, String oldMethodSignature) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else if (this.context.hasOldClass(oldClassName)) {
 			SignatureEntry signatureEntry = this.parseHumanReadableSignature(oldMethodSignature);
 			return this.isOldMethodPresent(oldClassName, signatureEntry.methodName, signatureEntry.parameterTypes, signatureEntry.returnType);
@@ -375,7 +376,7 @@ public class ZKMChangeLog {
 
 	public boolean isOldMethodPresent(String oldClassName, String oldMethodName, String[] parameterTypes, String returnType) {
 		if (oldClassName == null) {
-			throw new IllegalArgumentException("Old class name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old class name must not be null."));
 		} else {
 			return this.context.hasOldClass(oldClassName) ? this.context.hasMethodMapping(oldClassName, oldMethodName, parameterTypes, returnType) : false;
 		}
@@ -383,7 +384,7 @@ public class ZKMChangeLog {
 
 	public boolean isOldPackagePresent(String oldPackageName) {
 		if (oldPackageName == null) {
-			throw new IllegalArgumentException("Old package name must not be null.");
+			throw new IllegalArgumentException(I18n.t("Old package name must not be null."));
 		} else {
 			return this.context.hasOldPackageName(oldPackageName);
 		}
@@ -393,18 +394,18 @@ public class ZKMChangeLog {
 		signature = signature.trim();
 		int spaceIndex = signature.indexOf(" ");
 		if (spaceIndex <= -1) {
-			throw new IllegalArgumentException("'" + signature + "' is not a valid method signature (1)");
+			throw new IllegalArgumentException("'" + signature + I18n.t("' is not a valid method signature (1)"));
 		} else {
 			String returnType = signature.substring(0, spaceIndex);
 			String signatureBody = signature.substring(spaceIndex + 1).trim();
 			int openParenIndex = signatureBody.indexOf("(");
 			if (openParenIndex <= 0) {
-				throw new IllegalArgumentException("'" + signature + "' is not a valid method signature (2)");
+				throw new IllegalArgumentException("'" + signature + I18n.t("' is not a valid method signature (2)"));
 			} else {
 				String methodName = signatureBody.substring(0, openParenIndex);
 				int closeParenIndex = signatureBody.indexOf(")", openParenIndex);
 				if (closeParenIndex <= -1) {
-					throw new IllegalArgumentException("'" + signature + "' is not a valid method signature (3)");
+					throw new IllegalArgumentException("'" + signature + I18n.t("' is not a valid method signature (3)"));
 				} else {
 					signatureBody = signatureBody.substring(openParenIndex + 1, closeParenIndex);
 					ArrayList<String> parameterTypes = new ArrayList<>();

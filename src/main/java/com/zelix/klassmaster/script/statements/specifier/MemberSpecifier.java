@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.specifier;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -107,14 +108,14 @@ public class MemberSpecifier extends AbstractScriptNode implements FieldSpecifie
 			} else if (!this.visibilityModifier.equals(accessFlag)) {
 				this.scriptContext
 					.logWarningInternal(
-						"\"" + accessFlag + "\" appears after \"" + this.visibilityModifier + "\" in \"" + commandName + "\" statement at line " + lineNumber + ". \"" + accessFlag + "\" ignored.", true
+						"\"" + accessFlag + "\" appears after \"" + this.visibilityModifier + "\" in \"" + commandName + I18n.t("\" statement at line ") + lineNumber + ". \"" + accessFlag + "\" ignored.", true
 					);
 				return;
 			}
 		}
 
 		if (this.accessFlagsMap.put(accessFlag, accessFlag) != null) {
-			this.scriptContext.logWarningInternal("\"" + accessFlag + "\" appears more than once in \"" + commandName + "\" statement at line " + lineNumber + ".", true);
+			this.scriptContext.logWarningInternal("\"" + accessFlag + I18n.t("\" appears more than once in \"") + commandName + I18n.t("\" statement at line ") + lineNumber + ".", true);
 		}
 	}
 

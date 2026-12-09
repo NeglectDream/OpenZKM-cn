@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
@@ -37,7 +38,7 @@ public class PackageConstantWriter extends TypeWriter implements Writer {
 				return new PackageNameWriter(this, (UTFStringWriter)utf8Entry, utf8References);
 			} else {
 				String invalidIndexMessage = this.constantPool.getOwnerRawSourcePath()
-					+ " : Invalid Constant Pool string index : "
+					+ I18n.t(" : Invalid Constant Pool string index : ")
 					+ this.moduleNameIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -46,7 +47,7 @@ public class PackageConstantWriter extends TypeWriter implements Writer {
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
 			String outOfRangeMessage = this.constantPool.getOwnerRawSourcePath()
-				+ " : Constant Pool index out of range : "
+				+ I18n.t(" : Constant Pool index out of range : ")
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

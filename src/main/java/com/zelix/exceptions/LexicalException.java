@@ -1,5 +1,6 @@
 package com.zelix.exceptions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.klassmaster.constant.CopyrightConstants;
 import com.zelix.klassmaster.script.ZKMScriptTokenList;
@@ -31,11 +32,11 @@ public class LexicalException extends Error implements ZKMScriptTokenList {
 			case 4:
 				lexStateDescription = "string literal";
 				if (curChar == 10 || curChar == 13) {
-					detailMessage = "String not terminated at the end of the line.";
+					detailMessage = I18n.t("String not terminated at the end of the line.");
 				}
 				break;
 			default:
-				lexStateDescription = "unknown lexical state";
+				lexStateDescription = I18n.t("unknown lexical state");
 		}
 
 		return CopyrightConstants.NAME + " encountered "
@@ -47,7 +48,7 @@ public class LexicalException extends Error implements ZKMScriptTokenList {
 			+ errorColumn
 			+ (eofSeen ? "" : lineSeparator + "\tafter : \"" + escapeString(errorAfter) + "\"")
 			+ lineSeparator
-			+ "LEXICAL ERROR "
+			+ I18n.t("LEXICAL ERROR ")
 			+ (lexStateDescription == null ? "" : "while inside a " + lexStateDescription + ".")
 			+ (detailMessage == null ? "" : " " + detailMessage);
 	}
@@ -103,7 +104,7 @@ public class LexicalException extends Error implements ZKMScriptTokenList {
 			case 1:
 			case 2:
 			case 3:
-				return CopyrightConstants.NAME + " internal parser error (" + this.errorCode + ")";
+				return CopyrightConstants.NAME + I18n.t(" internal parser error (") + this.errorCode + ")";
 			default:
 				return super.getMessage();
 		}

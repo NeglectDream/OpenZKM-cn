@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.parser;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardNode;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.javaccInterface.NegationConsumer;
@@ -26,7 +27,7 @@ public class ClassTypeNode extends StringValueNode implements NegationConsumer {
 		} else if (typeName.equals("@interface")) {
 			classSpecification.addModifier((this.negated ? "!" : "") + "annotation");
 		} else if (this.negated) {
-			scriptTranslator.logWarning("'!" + this.getValue() + "' is not directly supported");
+			scriptTranslator.logWarning("'!" + this.getValue() + I18n.t("' is not directly supported"));
 		}
 	}
 }

@@ -1,5 +1,6 @@
 package com.zelix.utils;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.tools.proguardConfigurationTranslate.Stripper;
@@ -287,7 +288,7 @@ public class FileUtils {
 						int wildcardIndex = directoryPath.indexOf("*");
 						int directorySeparatorIndex = directoryPath.lastIndexOf(FILE_SEPARATOR);
 						if (wildcardIndex < directorySeparatorIndex) {
-							errMessageRef.set("Wildcard not in final directory qualifier : '" + directoryPath + "'");
+							errMessageRef.set(I18n.t("Wildcard not in final directory qualifier : '") + directoryPath + "'");
 							return matchedPaths;
 						}
 
@@ -323,10 +324,10 @@ public class FileUtils {
 							}
 						}
 					} else {
-						errMessageRef.set("' File error trying to access " + searchDirectory.getAbsolutePath() + "' : '" + resolvedPath + "'");
+						errMessageRef.set(I18n.t("' File error trying to access ") + searchDirectory.getAbsolutePath() + "' : '" + resolvedPath + "'");
 					}
 				} else {
-					errMessageRef.set("'" + searchDirectory.getAbsolutePath() + "' is not a directory or does not exist : '" + resolvedPath + "'");
+					errMessageRef.set("'" + searchDirectory.getAbsolutePath() + I18n.t("' is not a directory or does not exist : '") + resolvedPath + "'");
 				}
 			} else {
 				File resolvedFile = new File(resolvedPath);
@@ -335,7 +336,7 @@ public class FileUtils {
 
 			return matchedPaths;
 		} else {
-			errMessageRef.set("No file path specified");
+			errMessageRef.set(I18n.t("No file path specified"));
 			return matchedPaths;
 		}
 	}
@@ -419,7 +420,7 @@ public class FileUtils {
 		if (path == null) {
 			return null;
 		} else if (baseDirectory == null) {
-			throw new IllegalArgumentException("Must specify a base directory. Cannot translate '" + path + "'.");
+			throw new IllegalArgumentException(I18n.t("Must specify a base directory. Cannot translate '") + path + "'.");
 		} else {
 			path = path.trim();
 			StringBuilder resolvedPathBuilder = new StringBuilder();
@@ -430,7 +431,7 @@ public class FileUtils {
 				while (remainingPath.startsWith("..")) {
 					String parentDirectory = getParentDirectory(currentBaseDirectory);
 					if (parentDirectory == null) {
-						throw new IllegalArgumentException("Base directory '" + baseDirectory + "' has inadequate parent. Cannot translate '" + path + "'.");
+						throw new IllegalArgumentException(I18n.t("Base directory '") + baseDirectory + I18n.t("' has inadequate parent. Cannot translate '") + path + "'.");
 					}
 
 					currentBaseDirectory = parentDirectory;
@@ -718,7 +719,7 @@ public class FileUtils {
 
 	public static void copyFile(String sourcePath, String destinationPath, Integer inputBufferSize, Integer outputBufferSize) throws IOException {
 		if (new File(sourcePath).getAbsolutePath().equals(new File(destinationPath).getAbsolutePath())) {
-			throw new IllegalArgumentException("Source and destination files are the same : '" + new File(sourcePath).getAbsolutePath() + "'");
+			throw new IllegalArgumentException(I18n.t("Source and destination files are the same : '") + new File(sourcePath).getAbsolutePath() + "'");
 		} else {
 			BufferedOutputStream outputStream = null;
 			BufferedInputStream inputStream = null;
@@ -885,15 +886,15 @@ public class FileUtils {
 
 		Vector<String> resultPaths = new Vector<>();
 		if (!searchDirectory.exists()) {
-			errMessageRef.set("Directory '" + searchDirectory.getAbsolutePath() + "' does not exist.");
+			errMessageRef.set("Directory '" + searchDirectory.getAbsolutePath() + I18n.t("' does not exist."));
 			return resultPaths;
 		} else if (!searchDirectory.isDirectory()) {
-			errMessageRef.set("Path '" + searchDirectory.getAbsolutePath() + "' is not a directory.");
+			errMessageRef.set("Path '" + searchDirectory.getAbsolutePath() + I18n.t("' is not a directory."));
 			return resultPaths;
 		} else {
 			File[] files = searchDirectory.listFiles();
 			if (files == null) {
-				errMessageRef.set("Unknown error reading '" + searchDirectory.getAbsolutePath() + "'.");
+				errMessageRef.set(I18n.t("Unknown error reading '") + searchDirectory.getAbsolutePath() + "'.");
 				return resultPaths;
 			} else {
 				for (File file : files) {
@@ -979,7 +980,7 @@ public class FileUtils {
 		if (bomBytes == null) {
 			return null;
 		} else if (bomBytes.length != BOM_BUFFER_SIZE) {
-			throw new IllegalArgumentException("Byte Order Mark byte array length not" + BOM_BUFFER_SIZE + " : " + bomBytes.length);
+			throw new IllegalArgumentException(I18n.t("Byte Order Mark byte array length not") + BOM_BUFFER_SIZE + " : " + bomBytes.length);
 		} else {
 			int firstByte = bomBytes[0] & 255;
 			int secondByte = bomBytes[1] & 255;

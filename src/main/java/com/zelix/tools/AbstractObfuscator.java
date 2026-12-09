@@ -1,5 +1,6 @@
 package com.zelix.tools;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ChangeLogsParserException;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
@@ -133,7 +134,7 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 					&& superClassNode.isWorkspaceClass()
 					&& !excludes.isClassExcluded(superClassNode.getClassNodeIfWorkspace())
 					&& (changeLogContext == null || !changeLogContext.hasOldClass(superClassNode.getInternalName()))) {
-					String superClassExclusionReason = "Inner class format retained and inner class '" + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + "' is excluded. (1)";
+					String superClassExclusionReason = I18n.t("Inner class format retained and inner class '") + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + "' is excluded. (1)";
 					excludes.excludeClassWithReason(superClassNode.getClassNodeIfWorkspace(), superClassExclusionReason, true);
 					classQueue.push(superClassNode);
 				}
@@ -144,7 +145,7 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 					&& superClassLink != superClassNode
 					&& !excludes.isClassExcluded(superClassLink.getClassNodeIfWorkspace())
 					&& (changeLogContext == null || !changeLogContext.hasOldClass(superClassLink.getInternalName()))) {
-					String superClassLinkExclusionReason = "Inner class format retained and inner class '" + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + "' is excluded. (2)";
+					String superClassLinkExclusionReason = I18n.t("Inner class format retained and inner class '") + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + "' is excluded. (2)";
 					excludes.excludeClassWithReason(superClassLink.getClassNodeIfWorkspace(), superClassLinkExclusionReason, true);
 					classQueue.push(superClassLink);
 				}
@@ -198,17 +199,17 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 		try {
 			AtomicReference<String> errorDetails = new AtomicReference<>();
 			if (!this.classTreeManager.validateOpenedHierarchy(errorDetails, this.classProvider)) {
-				logger.errorWithDetails("SERIOUS ERROR:", "Gap in inheritance or implementation hierarchy.", errorDetails.get());
+				logger.errorWithDetails(I18n.t("SERIOUS ERROR:"), I18n.t("Gap in inheritance or implementation hierarchy."), errorDetails.get());
 			}
 		} catch (ClasspathException classpathException) {
 			logger.info(
-				"WARNING:",
+				I18n.t("WARNING:"),
 				"'"
 					+ classpathException.getClassName()
-					+ "' not found. Class validation incomplete because classpath is incomplete or it has not been set BEFORE opening classes. You should correct the classpath and reopen classes."
+					+ I18n.t("' not found. Class validation incomplete because classpath is incomplete or it has not been set BEFORE opening classes. You should correct the classpath and reopen classes.")
 			);
 		} catch (FileException fileException) {
-			logger.fatal("FATAL ERROR:", fileException.getMessage());
+			logger.fatal(I18n.t("FATAL ERROR:"), fileException.getMessage());
 		}
 	}
 
@@ -227,7 +228,7 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 			changeLogRootNode = ChangeLogsParser.parseInput();
 			changeLogRootNode.interpret(null, changeLogContext);
 			if (changeLogRootNode.getChildCount() == 0) {
-				logger.error("INPUT CHANGE LOG ERROR:", "\"" + changeLogFileName + "\" appears to contain no change data");
+				logger.error(I18n.t("INPUT CHANGE LOG ERROR:"), "\"" + changeLogFileName + I18n.t("\" appears to contain no change data"));
 				changeLogContext = null;
 			} else {
 				changeLogContext.checkNameClashes();
@@ -237,11 +238,11 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 			}
 		} catch (TokenMgrError tokenManagerError) {
 			String lexicalErrorLocationHint = ChangeLogContext.buildFileLocationHint(changeLogFileName, scriptContext);
-			logger.errorWithDetails("INPUT CHANGE LOG ERROR:", "Lexical error while reading \"" + changeLogFileName + "\"" + lexicalErrorLocationHint, tokenManagerError.getMessage());
+			logger.errorWithDetails(I18n.t("INPUT CHANGE LOG ERROR:"), I18n.t("Lexical error while reading \"") + changeLogFileName + "\"" + lexicalErrorLocationHint, tokenManagerError.getMessage());
 			changeLogContext = null;
 		} catch (ChangeLogsParserException parserException) {
 			String parseErrorLocationHint = ChangeLogContext.buildFileLocationHint(changeLogFileName, scriptContext);
-			logger.errorWithDetails("INPUT CHANGE LOG ERROR:", "Parse error while reading \"" + changeLogFileName + "\"" + parseErrorLocationHint, parserException.getMessage());
+			logger.errorWithDetails(I18n.t("INPUT CHANGE LOG ERROR:"), I18n.t("Parse error while reading \"") + changeLogFileName + "\"" + parseErrorLocationHint, parserException.getMessage());
 			changeLogContext = null;
 		} finally {
 			if (changeLogRootNode != null) {
@@ -265,13 +266,13 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 
 		for (int i = 0; i < oldClassNames.size(); i++) {
 			String oldClassName = oldClassNames.get(i);
-			AbstractClassNode classNode = this.classProvider.getClassNode(oldClassName, "looking for input change log classes");
+			AbstractClassNode classNode = this.classProvider.getClassNode(oldClassName, I18n.t("looking for input change log classes"));
 			if (!classNode.isWorkspaceNode()) {
 				if (this.enableVerbose) {
 					changeLogContext.logMessage(
-						"Class '"
+						I18n.t("Class '")
 							+ classNode.getBinaryName()
-							+ "' no longer appears in the opened classes but its name mappings will be honored since the class was found in the classpath at '"
+							+ I18n.t("' no longer appears in the opened classes but its name mappings will be honored since the class was found in the classpath at '")
 							+ classNode.getRawSourcePath()
 							+ "'."
 					);
@@ -324,13 +325,13 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 			File changeLogFile = new File(changeLogPath);
 			boolean aggressiveOverloading = ChangeLogContext.hasAggressiveOverloading(changeLogFile);
 			if (aggressiveOverloading != aggressiveMethodRenaming) {
-				String warningMessage = "Aggressive method overloading "
+				String warningMessage = I18n.t("Aggressive method overloading ")
 					+ (aggressiveMethodRenaming ? "is" : "is not")
-					+ " set but change log '"
+					+ I18n.t(" set but change log '")
 					+ changeLogFile.getAbsolutePath()
 					+ "' was created "
 					+ (aggressiveOverloading ? "with" : "without")
-					+ " aggressive method overloading. This can result in name clashes.";
+					+ I18n.t(" aggressive method overloading. This can result in name clashes.");
 				scriptContext.logWarning(warningMessage);
 			}
 
@@ -427,7 +428,7 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 						if (fixedClassManager != null && fixedClassManager.isInFixedClasses(workspaceClassNode) && classesToPrune.contains(workspaceClassNode)) {
 							classesToPrune.remove(workspaceClassNode);
 							String binaryClassName = GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(classInternalName, newToOldClassNameMap));
-							scriptContext.logWarning("Inner class information will not be removed from class '" + binaryClassName + "' because it is a fixed class.");
+							scriptContext.logWarning(I18n.t("Inner class information will not be removed from class '") + binaryClassName + I18n.t("' because it is a fixed class."));
 						}
 					}
 				}

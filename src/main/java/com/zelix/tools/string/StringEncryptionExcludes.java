@@ -1,5 +1,6 @@
 package com.zelix.tools.string;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.FieldNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -41,11 +42,11 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 			if (super.excludedClasses.containsKey(ownerClass)) {
 				super.scriptContext
 					.logWarning(
-						"Cannot UNexclude initialization String of field \""
+						I18n.t("Cannot UNexclude initialization String of field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(ownerClass)
-							+ "\" because class is excluded from all String encryption."
+							+ I18n.t("\" because class is excluded from all String encryption.")
 					);
 			} else {
 				ClassNode removedOwnerClass = super.excludedFields.remove(fieldNode);
@@ -55,11 +56,11 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 					if (super.scriptContext.isVerbose() && super.logWriter != null) {
 						super.logWriter
 							.println(
-								"\tUNEXCLUDING initialization String of field \""
+								I18n.t("\tUNEXCLUDING initialization String of field \"")
 									+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 									+ "\" in class \""
 									+ this.formatClassForDisplay(ownerClass)
-									+ "\" from String Encryption because of \""
+									+ I18n.t("\" from String Encryption because of \"")
 									+ reason
 									+ "\""
 							);
@@ -107,7 +108,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tExcluding from String Encryption class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from String Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 
@@ -139,7 +140,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		Object removedClass = super.excludedClasses.remove(classNode);
 		if (removedClass != null) {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tUNEXCLUDING from String Encryption class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from String Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 
 			super.processableClasses.put(classNode, classNode);
@@ -149,7 +150,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass == null && removedExcludedFields != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					"\tUNEXCLUDING from String Encryption initialization Strings of all fields of class \""
+					I18n.t("\tUNEXCLUDING from String Encryption initialization Strings of all fields of class \"")
 						+ this.formatClassForDisplay(classNode)
 						+ "\" because of \""
 						+ reason
@@ -170,7 +171,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass == null && removedExcludedMethods != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					"\tUNEXCLUDING from String Encryption all Strings referenced by methods of class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\""
+					I18n.t("\tUNEXCLUDING from String Encryption all Strings referenced by methods of class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\""
 				);
 		}
 
@@ -202,11 +203,11 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 				ClassNode ownerClass = methodNode.getMethodOwner();
 				super.logWriter
 					.println(
-						"\tExcluding all String constants in method \""
+						I18n.t("\tExcluding all String constants in method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(ownerClass)
-							+ "\" from String Encryption because of \""
+							+ I18n.t("\" from String Encryption because of \"")
 							+ reason
 							+ "\""
 					);
@@ -243,7 +244,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 
 		Collections.sort(distinctExclusionParams, new ExcludeSorter());
 		if (super.scriptContext.isVerbose() && distinctExclusionParams.size() > 0) {
-			super.logWriter.println("\tString Encryption Exclusion parameters:");
+			super.logWriter.println(I18n.t("\tString Encryption Exclusion parameters:"));
 
 			for (RenameFilterParameter loggedExclusionParam : distinctExclusionParams) {
 				super.logWriter.println("\t\t\"" + loggedExclusionParam + "\"");
@@ -254,17 +255,17 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 			if (!exclusionParam.isClassTarget() && !exclusionParam.isFieldTarget() && !exclusionParam.isMethodTarget()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Parameter '" + exclusionParam + "' in 'stringEncryptionExclude' statement is not a class, field or method exclusion parameter. It will be ignored.", true
+						I18n.t("Parameter '") + exclusionParam + I18n.t("' in 'stringEncryptionExclude' statement is not a class, field or method exclusion parameter. It will be ignored."), true
 					);
 			} else if (exclusionParam.isClassTarget() && exclusionParam.isLinkClass()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParam + "' in 'stringEncryptionExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParam + I18n.t("' in 'stringEncryptionExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			} else if (exclusionParam.isFieldTarget() && exclusionParam.isClassSpecifierRecursive()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParam + "' in 'stringEncryptionExclude' statement cannot use the '^' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParam + I18n.t("' in 'stringEncryptionExclude' statement cannot use the '^' syntax. It will be ignored."), true);
 			} else {
 				if (exclusionParam.isClassTarget() && exclusionParam.isClassWildcard()) {
-					super.scriptContext.logWarningInternal("Parameter '" + exclusionParam + "' in 'stringEncryptionExclude' cannot use the '+' tag. The tag will be ignored.", true);
+					super.scriptContext.logWarningInternal(I18n.t("Parameter '") + exclusionParam + I18n.t("' in 'stringEncryptionExclude' cannot use the '+' tag. The tag will be ignored."), true);
 				}
 
 				exclusionParam.excludeStringEncryption(this);
@@ -296,13 +297,13 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (distinctInclusionParams.size() > 0 && distinctExclusionParams.size() == 0) {
 			super.scriptContext
 				.logWarningInternal(
-					"A 'stringEncryptionUnexclude' statement can only operate on the results of a 'stringEncryptionExclude' statement. No 'stringEncryptionExclude' statement is in effect so the 'stringEncryptionUnexclude' statement will be ignored.",
+					I18n.t("A 'stringEncryptionUnexclude' statement can only operate on the results of a 'stringEncryptionExclude' statement. No 'stringEncryptionExclude' statement is in effect so the 'stringEncryptionUnexclude' statement will be ignored."),
 					true
 				);
 		} else {
 			Collections.sort(distinctInclusionParams, new ExcludeSorter());
 			if (super.scriptContext.isVerbose() && distinctInclusionParams.size() > 0) {
-				super.logWriter.println("\tString Encryption Unexclusion parameters:");
+				super.logWriter.println(I18n.t("\tString Encryption Unexclusion parameters:"));
 
 				for (RenameFilterParameter loggedInclusionParam : distinctInclusionParams) {
 					super.logWriter.println("\t\t\"" + loggedInclusionParam + "\"");
@@ -313,17 +314,17 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 				if (!inclusionParam.isClassTarget() && !inclusionParam.isFieldTarget() && !inclusionParam.isMethodTarget()) {
 					super.scriptContext
 						.logWarningInternal(
-							"Parameter '" + inclusionParam + "' in 'stringEncryptionUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.", true
+							I18n.t("Parameter '") + inclusionParam + I18n.t("' in 'stringEncryptionUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored."), true
 						);
 				} else if (inclusionParam.isClassTarget() && inclusionParam.isLinkClass()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + inclusionParam + "' in 'stringEncryptionUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + inclusionParam + I18n.t("' in 'stringEncryptionUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else if (inclusionParam.isFieldTarget() && inclusionParam.isClassSpecifierRecursive()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + inclusionParam + "' in 'stringEncryptionUnexclude' statement cannot use the '^' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + inclusionParam + I18n.t("' in 'stringEncryptionUnexclude' statement cannot use the '^' syntax. It will be ignored."), true);
 				} else {
 					if (inclusionParam.isClassTarget() && inclusionParam.isClassWildcard()) {
-						super.scriptContext.logWarningInternal("Parameter '" + inclusionParam + "' in 'stringEncryptionUnexclude' cannot use the '+' tag. The tag will be ignored.", true);
+						super.scriptContext.logWarningInternal(I18n.t("Parameter '") + inclusionParam + I18n.t("' in 'stringEncryptionUnexclude' cannot use the '+' tag. The tag will be ignored."), true);
 					}
 
 					inclusionParam.includeStringEncryption(this);
@@ -342,11 +343,11 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 					ClassNode ownerClass = fieldNode.getOwnerClass();
 					super.logWriter
 						.println(
-							"\tExcluding initialization String of field \""
+							I18n.t("\tExcluding initialization String of field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(ownerClass)
-								+ "\" from String Encryption because of \""
+								+ I18n.t("\" from String Encryption because of \"")
 								+ reason
 								+ "\""
 						);
@@ -360,11 +361,11 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (super.excludedClasses.containsKey(ownerClass)) {
 			super.scriptContext
 				.logWarning(
-					"Cannot UNexclude String constants in method \""
+					I18n.t("Cannot UNexclude String constants in method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 						+ "\" in class \""
 						+ this.formatClassForDisplay(ownerClass)
-						+ "\" because class is excluded from all String encryption."
+						+ I18n.t("\" because class is excluded from all String encryption.")
 				);
 		} else {
 			ClassNode removedOwnerClass = this.excludedMethods.remove(methodNode);
@@ -374,11 +375,11 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 				if (super.scriptContext.isVerbose() && super.logWriter != null) {
 					super.logWriter
 						.println(
-							"\tUNEXCLUDING all String constants in method \""
+							I18n.t("\tUNEXCLUDING all String constants in method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(ownerClass)
-								+ "\" from String Encryption because of \""
+								+ I18n.t("\" from String Encryption because of \"")
 								+ reason
 								+ "\""
 						);

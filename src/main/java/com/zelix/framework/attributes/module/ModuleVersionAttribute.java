@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -30,14 +31,14 @@ public class ModuleVersionAttribute extends AbstractAttributeNode implements Sim
 			if (moduleVersionWriter == null) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleVersionIndex + " : File is probably corrupt (AT)"
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleVersionIndex + I18n.t(" : File is probably corrupt (AT)")
 				);
 			}
 
 			if (!(moduleVersionWriter instanceof UTFStringWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionWriter.getClass().getName() + "' : File is probably corrupt (AU)"
+					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AU)")
 				);
 			}
 

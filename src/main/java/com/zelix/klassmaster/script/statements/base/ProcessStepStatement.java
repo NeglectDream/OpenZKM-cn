@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.ScriptNode;
 import com.zelix.utils.collections.MultiMap;
@@ -29,11 +30,11 @@ public abstract class ProcessStepStatement extends ScriptCommand {
 					scriptContext.logWarning(
 						"\""
 							+ parameterName
-							+ "\" appears more than once in \""
+							+ I18n.t("\" appears more than once in \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ ".  First occurrence will be used."
+							+ I18n.t(".  First occurrence will be used.")
 					);
 				} else if (this.validateParameter(actionParameter, scriptContext)) {
 					int valueCount = actionParameter.getValueCount();

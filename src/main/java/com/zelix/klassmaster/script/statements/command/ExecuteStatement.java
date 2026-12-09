@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.constant.SystemConstants;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
@@ -41,7 +42,7 @@ public class ExecuteStatement extends ScriptCommand {
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		PrintWriter writer = scriptContext.getWriter();
 		String timestampPrefix = AbstractScriptNode.getTimestampPrefix();
-		String logMessage = timestampPrefix + " Executing command...";
+		String logMessage = timestampPrefix + I18n.t(" Executing command...");
 		writer.println(logMessage + " [" + this.commandLine + "]");
 		System.out.println(logMessage);
 		Runtime runtime = Runtime.getRuntime();
@@ -96,7 +97,7 @@ public class ExecuteStatement extends ScriptCommand {
 			this.inputStream = inputStream;
 			this.writer = writer;
 			if (isErrorStream) {
-				this.linePrefix = StringUtils.justificateString("ERROR: ", 82, prefixWidth, 32);
+				this.linePrefix = StringUtils.justificateString(I18n.t("ERROR: "), 82, prefixWidth, 32);
 			} else {
 				this.linePrefix = StringUtils.justificateString("", 76, prefixWidth, 32);
 			}
@@ -122,7 +123,7 @@ public class ExecuteStatement extends ScriptCommand {
 			}
 
 			if (anyLineRead) {
-				System.out.println(this.linePrefix + "Output generated and written to log.");
+				System.out.println(this.linePrefix + I18n.t("Output generated and written to log."));
 			}
 		}
 	}

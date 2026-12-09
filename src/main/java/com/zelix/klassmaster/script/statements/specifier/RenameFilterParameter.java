@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.specifier;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
 import com.zelix.framework.AbstractClassNode;
@@ -352,18 +353,18 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 										? !classHierarchy.isSuperclassOf(throwsExceptionName, "java/lang/Throwable")
 										: !classHierarchy.isClassInstanceOf(throwsExceptionName, "java/lang/Throwable")
 								)) {
-								errorMessage.set("Method exclude parameter '<0>' in \"<1>\" statement at line <2> has a non-Throwable class in it's throws clause");
+								errorMessage.set(I18n.t("Method exclude parameter '<0>' in \"<1>\" statement at line <2> has a non-Throwable class in it's throws clause"));
 							}
 						} catch (ClasspathException throwsClasspathException) {
 							String className = throwsClasspathException.getClassName();
 							if (!className.startsWith("java.rmi")) {
 								errorMessage.set(
-									"Error while executing \"<1>\" statement at line <2> while analysing '<0>' : class '" + GlobalUtils.internalToBinaryName(className) + "' not found. (A)"
+									I18n.t("Error while executing \"<1>\" statement at line <2> while analysing '<0>' : class '") + GlobalUtils.internalToBinaryName(className) + "' not found. (A)"
 								);
 							}
 						} catch (FileException throwsFileException) {
 							errorMessage.set(
-								"Error while executing \"<1>\" statement at line <2> while analysing '<0>' : \""
+								I18n.t("Error while executing \"<1>\" statement at line <2> while analysing '<0>' : \"")
 									+ GlobalUtils.internalToBinaryName(throwsExceptionName)
 									+ "\" not found. : \""
 									+ throwsFileException.getMessage()
@@ -388,12 +389,12 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 							}
 						} catch (ClasspathException declaredClasspathException) {
 							errorMessage.set(
-								"Error while executing \"<1>\" statement at line <2> while analysing '<1>' : class '"
+								I18n.t("Error while executing \"<1>\" statement at line <2> while analysing '<1>' : class '")
 									+ GlobalUtils.internalToBinaryName(declaredClasspathException.getClassName())
 									+ "' not found. (B)"
 							);
 						} catch (FileException declaredFileException) {
-							errorMessage.set("Error while executing \"<1>\" statement at line <2> while analysing '<0>' : \"" + declaredFileException.getMessage() + "\" (B)");
+							errorMessage.set(I18n.t("Error while executing \"<1>\" statement at line <2> while analysing '<0>' : \"") + declaredFileException.getMessage() + "\" (B)");
 						}
 					}
 
@@ -1031,13 +1032,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				.logWarningInternal(
 					"\""
 						+ this.getCommandName()
-						+ "\" parameters cannot specify a package exclusion. Package exclusion in \""
+						+ I18n.t("\" parameters cannot specify a package exclusion. Package exclusion in \"")
 						+ this.ruleString
 						+ "\" in \""
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ " will be ignored.",
+						+ I18n.t(" will be ignored."),
 					true
 				);
 		}
@@ -1571,9 +1572,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			} catch (ClasspathException classpathException) {
 				this.scriptContext
 					.logWarning(
-						"Error while executing \""
+						I18n.t("Error while executing \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " while analysing '"
 							+ this.ruleString
@@ -1585,9 +1586,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			} catch (FileException fileException) {
 				this.scriptContext
 					.logWarning(
-						"Error while executing \""
+						I18n.t("Error while executing \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " while analysing '"
 							+ this.ruleString
@@ -1633,7 +1634,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 							+ this.primaryVisibilityModifier
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ ". \""
 							+ modifier
@@ -1646,7 +1647,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 
 		if (accessFlagStrings.put(modifier, modifier) != null) {
 			this.scriptContext
-				.logWarningInternal("\"" + modifier + "\" appears more than once in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + ".", true);
+				.logWarningInternal("\"" + modifier + I18n.t("\" appears more than once in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".", true);
 		}
 	}
 
@@ -2702,9 +2703,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		} catch (ClasspathException classpathException) {
 			this.scriptContext
 				.logWarning(
-					"Error while executing \""
+					I18n.t("Error while executing \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " while analysing '"
 						+ this.ruleString
@@ -2715,9 +2716,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		} catch (FileException fileException) {
 			this.scriptContext
 				.logWarning(
-					"Error while executing \""
+					I18n.t("Error while executing \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " while analysing '"
 						+ this.ruleString
@@ -3281,9 +3282,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			} catch (ClasspathException classpathException) {
 				this.scriptContext
 					.logWarning(
-						"Error while executing \""
+						I18n.t("Error while executing \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " while analysing '"
 							+ this.ruleString
@@ -3294,9 +3295,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			} catch (FileException fileException) {
 				this.scriptContext
 					.logWarning(
-						"Error while executing \""
+						I18n.t("Error while executing \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " while analysing '"
 							+ this.ruleString
@@ -3510,15 +3511,15 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						inheritedAnnotation = true;
 					}
 				} catch (FileException fileException) {
-					String errorMessage = "Error while executing \""
+					String errorMessage = I18n.t("Error while executing \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " while analysing '"
 						+ this.ruleString
 						+ "' : '"
 						+ fileException.getMessage()
-						+ "' : While looking for class '"
+						+ I18n.t("' : While looking for class '")
 						+ annotationInternalName
 						+ "'. (F)";
 					this.scriptContext.logError(errorMessage);
@@ -3543,15 +3544,15 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				}
 				return this.classAnnotationSpecifier.matchesAnnotationTypes(annotationTypes);
 			} catch (ClasspathException classpathException) {
-				String errorMessage = "Error while executing \""
+				String errorMessage = I18n.t("Error while executing \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " while analysing '"
 						+ this.ruleString
 						+ "' : class '"
 						+ GlobalUtils.internalToBinaryName(classpathException.getClassName())
-						+ "' not found while examining class '"
+						+ I18n.t("' not found while examining class '")
 						+ classNode.getBinaryName()
 						+ "'. (G)";
 				if (!Options.useLogErrorForRenameFilter) {
@@ -3561,15 +3562,15 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				}
 				return false;
 			} catch (FileException fileException) {
-				String errorMessage = "Error while executing \""
+				String errorMessage = I18n.t("Error while executing \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " while analysing '"
 						+ this.ruleString
 						+ "' : '"
 						+ fileException.getMessage()
-						+ "' : While examining class '"
+						+ I18n.t("' : While examining class '")
 						+ classNode.getBinaryName()
 						+ "'. (H)";
 				if (!Options.useLogErrorForRenameFilter) {
@@ -3604,11 +3605,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 							+ this.sourceFilePattern.toLowerCase()
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ " because file system \""
+							+ I18n.t(" because file system \"")
 							+ FileUtils.OS_NAME
-							+ "\" is case insensitive.",
+							+ I18n.t("\" is case insensitive."),
 						true
 					);
 				this.sourceFilePattern = this.sourceFilePattern.toLowerCase();
@@ -3623,13 +3624,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 	private void logClassAndMembersWarning(String memberType) {
 		this.scriptContext
 			.logErrorInternal(
-				"Class exclude parameter \""
+				I18n.t("Class exclude parameter \"")
 					+ this.ruleString
 					+ "\" in \""
 					+ this.getCommandName()
-					+ "\" statement at line "
+					+ I18n.t("\" statement at line ")
 					+ this.getLineNumber()
-					+ "\" has a \"+\" followed by a "
+					+ I18n.t("\" has a \"+\" followed by a ")
 					+ memberType
 					+ " specification. \"+\" ignored.",
 				true
@@ -3844,13 +3845,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				this.setEnabled(false);
 				this.scriptContext
 					.logWarningInternal(
-						"Class exclude parameter \""
+						I18n.t("Class exclude parameter \"")
 							+ this.ruleString
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ "\" has the invalid combination of modifiers : interface and final. The parameter will be ignored.",
+							+ I18n.t("\" has the invalid combination of modifiers : interface and final. The parameter will be ignored."),
 						true
 					);
 			}
@@ -3859,13 +3860,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				this.setEnabled(false);
 				this.scriptContext
 					.logWarningInternal(
-						"Class exclude parameter \""
+						I18n.t("Class exclude parameter \"")
 							+ this.ruleString
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ "\" has the invalid combination of modifiers : abstract and final. The parameter will be ignored.",
+							+ I18n.t("\" has the invalid combination of modifiers : abstract and final. The parameter will be ignored."),
 						true
 					);
 			}
@@ -3874,13 +3875,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				this.setEnabled(false);
 				this.scriptContext
 					.logWarningInternal(
-						"Class exclude parameter \""
+						I18n.t("Class exclude parameter \"")
 							+ this.ruleString
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ "\" has a contradictory combination of modifiers. The parameter will be ignored.",
+							+ I18n.t("\" has a contradictory combination of modifiers. The parameter will be ignored."),
 						true
 					);
 			}
@@ -3906,15 +3907,15 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Field exclude parameter \""
+								I18n.t("Field exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has modifiers that are invalid for fields : "
+									+ I18n.t("\" has modifiers that are invalid for fields : ")
 									+ this.joinWithAnd(invalidModifierNames)
-									+ ". They will be ignored.",
+									+ I18n.t(". They will be ignored."),
 								true
 							);
 					}
@@ -3923,13 +3924,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Field exclude parameter \""
+								I18n.t("Field exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has the invalid combination of modifiers : final and volatile. The parameter will be ignored.",
+									+ I18n.t("\" has the invalid combination of modifiers : final and volatile. The parameter will be ignored."),
 								true
 							);
 					}
@@ -3947,15 +3948,15 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Method exclude parameter \""
+								I18n.t("Method exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has modifiers that are invalid for methods : "
+									+ I18n.t("\" has modifiers that are invalid for methods : ")
 									+ this.joinWithAnd(invalidModifierNames)
-									+ ". They will be ignored.",
+									+ I18n.t(". They will be ignored."),
 								true
 							);
 					}
@@ -3964,13 +3965,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Method exclude parameter \""
+								I18n.t("Method exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has the invalid combination of modifiers : abstract and private. The parameter will be ignored.",
+									+ I18n.t("\" has the invalid combination of modifiers : abstract and private. The parameter will be ignored."),
 								true
 							);
 					}
@@ -3979,13 +3980,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Method exclude parameter \""
+								I18n.t("Method exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has the invalid combination of modifiers : abstract and static. The parameter will be ignored.",
+									+ I18n.t("\" has the invalid combination of modifiers : abstract and static. The parameter will be ignored."),
 								true
 							);
 					}
@@ -3994,13 +3995,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Method exclude parameter \""
+								I18n.t("Method exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has the invalid combination of modifiers : abstract and final. The parameter will be ignored.",
+									+ I18n.t("\" has the invalid combination of modifiers : abstract and final. The parameter will be ignored."),
 								true
 							);
 					}
@@ -4009,13 +4010,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Method exclude parameter \""
+								I18n.t("Method exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has the invalid combination of modifiers : abstract and native. The parameter will be ignored.",
+									+ I18n.t("\" has the invalid combination of modifiers : abstract and native. The parameter will be ignored."),
 								true
 							);
 					}
@@ -4024,13 +4025,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 						this.setEnabled(false);
 						this.scriptContext
 							.logWarningInternal(
-								"Method exclude parameter \""
+								I18n.t("Method exclude parameter \"")
 									+ this.ruleString
 									+ "\" in \""
 									+ this.getCommandName()
-									+ "\" statement at line "
+									+ I18n.t("\" statement at line ")
 									+ this.getLineNumber()
-									+ "\" has the invalid combination of modifiers : abstract and synchronized. The parameter will be ignored.",
+									+ I18n.t("\" has the invalid combination of modifiers : abstract and synchronized. The parameter will be ignored."),
 								true
 							);
 					}
@@ -4040,13 +4041,13 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				this.setEnabled(false);
 				this.scriptContext
 					.logWarningInternal(
-						"Member exclude parameter \""
+						I18n.t("Member exclude parameter \"")
 							+ this.ruleString
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ "\" has a contradictory combination of modifiers. The parameter will be ignored.",
+							+ I18n.t("\" has a contradictory combination of modifiers. The parameter will be ignored."),
 						true
 					);
 			}
@@ -4082,9 +4083,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			} catch (ClasspathException classpathException) {
 				this.scriptContext
 					.logWarning(
-						"Error while executing \""
+						I18n.t("Error while executing \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " while analysing '"
 							+ this.ruleString
@@ -4095,9 +4096,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			} catch (FileException fileException) {
 				this.scriptContext
 					.logWarning(
-						"Error while executing \""
+						I18n.t("Error while executing \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " while analysing '"
 							+ this.ruleString

@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.PlatformType;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.wrappers.ClassNode;
@@ -60,11 +61,11 @@ public class SpringBeanImportXmlHandler extends ImportCapableXmlHandler {
 					Map<String, String> importedBeanParentNames = importHandler.getBeanParentNames();
 					super.beanParentNames.putAll(importedBeanParentNames);
 				} catch (ZKMException zkmException) {
-					super.logger.error("FILE ERROR:", "Invalid XML file '" + resourceInfo.path + "' (B) : " + zkmException.getMessage());
+					super.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid XML file '") + resourceInfo.path + "' (B) : " + zkmException.getMessage());
 				} catch (IOException ioException) {
-					super.logger.error("FILE ERROR:", "Error reading XML file '" + resourceInfo.path + "' (B) : " + ioException.getMessage());
+					super.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading XML file '") + resourceInfo.path + "' (B) : " + ioException.getMessage());
 				} catch (Exception unexpectedException) {
-					super.logger.error("FILE ERROR:", "Unexpected error analyzing XML file '" + super.fullResourcePath + "' (B) : " + unexpectedException.getMessage());
+					super.logger.error(I18n.t("FILE ERROR:"), I18n.t("Unexpected error analyzing XML file '") + super.fullResourcePath + "' (B) : " + unexpectedException.getMessage());
 				}
 			}
 		}

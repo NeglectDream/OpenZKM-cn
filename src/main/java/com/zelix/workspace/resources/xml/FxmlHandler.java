@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
 import com.zelix.framework.signature.MethodSignature;
@@ -232,7 +233,7 @@ public class FxmlHandler extends BeanPropertyXmlHandler {
 					}
 				}
 			} else if (localTagName.equals("script")) {
-				this.renameCallback.logWarning("WARNING:", "FXML file '" + super.fullResourcePath + "' contains the '" + tagName + "' tag. Its contents will not be changed.");
+				this.renameCallback.logWarning(I18n.t("WARNING:"), I18n.t("FXML file '") + super.fullResourcePath + "' contains the '" + tagName + I18n.t("' tag. Its contents will not be changed."));
 			} else if (localTagName.equals("include")) {
 			}
 		} else if (firstDotIndex > 0 && lastDotIndex < tagName.length() - 1) {

@@ -1,5 +1,6 @@
 package com.zelix.workspace.index;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.reference.ReferenceGraph;
 import com.zelix.framework.tree.ArchiveNode;
@@ -36,11 +37,11 @@ public class IndexListProcessor {
 			reader = FileUtils.createReaderWithBomDetection(inputStream, "UTF-8", null);
 			this.versionHeader = reader.readLine();
 			if (this.versionHeader == null) {
-				throw new ZKMException("Invalid INDEX.LIST (1)");
+				throw new ZKMException(I18n.t("Invalid INDEX.LIST (1)"));
 			}
 
 			if (!this.versionHeader.startsWith("JarIndex-Version: ")) {
-				throw new ZKMException("Invalid INDEX.LIST (2)");
+				throw new ZKMException(I18n.t("Invalid INDEX.LIST (2)"));
 			}
 
 			boolean endOfFile = false;

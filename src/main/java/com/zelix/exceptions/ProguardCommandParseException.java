@@ -1,5 +1,6 @@
 package com.zelix.exceptions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardToken;
 
 public class ProguardCommandParseException extends RuntimeException {
@@ -39,7 +40,7 @@ public class ProguardCommandParseException extends RuntimeException {
 			expectedBuffer.append(lineSeparator).append("    ");
 		}
 
-		String messageBuffer = "Encountered \"";
+		String messageBuffer = I18n.t("Encountered \"");
 		ProguardToken tokenCursor = currentToken.next;
 
 		for (int i = 0; i < maxSequenceLength; i++) {
@@ -62,9 +63,9 @@ public class ProguardCommandParseException extends RuntimeException {
 		messageBuffer = messageBuffer + "\" at line " + currentToken.next.beginLine + ", column " + currentToken.next.beginColumn;
 		messageBuffer = messageBuffer + "." + lineSeparator;
 		if (expectedTokenSequences.length == 1) {
-			messageBuffer = messageBuffer + "Was expecting:" + lineSeparator + "    ";
+			messageBuffer = messageBuffer + I18n.t("Was expecting:") + lineSeparator + "    ";
 		} else {
-			messageBuffer = messageBuffer + "Was expecting one of:" + lineSeparator + "    ";
+			messageBuffer = messageBuffer + I18n.t("Was expecting one of:") + lineSeparator + "    ";
 		}
 
 		return messageBuffer + expectedBuffer.toString();

@@ -1,4 +1,6 @@
 package com.zelix.exceptions;
+import com.zelix.i18n.I18n;
+
 
 public class ProguardLexicalError extends Error {
 	public int errorCode;
@@ -58,7 +60,7 @@ public class ProguardLexicalError extends Error {
 	}
 
 	protected static String formatLexicalErrorMessage(boolean eofSeen, int lexState, int errorLine, int errorColumn, String errorAfter, int curChar) {
-		return "Lexical error at line "
+		return I18n.t("Lexical error at line ")
 			+ errorLine
 			+ ", column "
 			+ errorColumn

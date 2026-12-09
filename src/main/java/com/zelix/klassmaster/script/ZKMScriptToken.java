@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.DebugUtils;
 
 public class ZKMScriptToken {
@@ -36,12 +37,12 @@ public class ZKMScriptToken {
 
 	static {
 		parameterDescriptions[0] = "";
-		parameterDescriptions[2] = " \"package name\" parameter";
-		parameterDescriptions[3] = " \"class name\" parameter";
-		parameterDescriptions[4] = " \"field name\" parameter";
-		parameterDescriptions[5] = " \"method name\" parameter";
-		parameterDescriptions[6] = " \"link class name\" parameter";
-		parameterDescriptions[7] = " \"link search path\" parameter";
-		parameterDescriptions[8] = " \"link method name\" parameter";
+		parameterDescriptions[2] = I18n.t(" \"package name\" parameter");
+		parameterDescriptions[3] = I18n.t(" \"class name\" parameter");
+		parameterDescriptions[4] = I18n.t(" \"field name\" parameter");
+		parameterDescriptions[5] = I18n.t(" \"method name\" parameter");
+		parameterDescriptions[6] = I18n.t(" \"link class name\" parameter");
+		parameterDescriptions[7] = I18n.t(" \"link search path\" parameter");
+		parameterDescriptions[8] = I18n.t(" \"link method name\" parameter");
 	}
 }

@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -45,17 +46,17 @@ public class SaveAllDialog extends SavingDialog implements ActionListener, KeyLi
 
 	@Override
 	protected void createButtons(String okButtonText, String okButtonToolTip, PowerLayout layout, Container container) {
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
 		container.add(this.previousButton, "previousBtn");
 		super.okButton = new JButton(okButtonText);
 		super.okButton.setToolTipText(okButtonToolTip);
 		container.add(super.okButton, "okBtn");
 		super.okButton.setEnabled(false);
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		container.add(super.cancelButton, "cancelBtn");
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		container.add(super.helpButton, "helpBtn");
 		this.previousButton.addActionListener(this);
@@ -121,7 +122,7 @@ public class SaveAllDialog extends SavingDialog implements ActionListener, KeyLi
 	@SneakyThrows
 	public void onOk() {
 		File selectedFile = super.fileSelectPanel.getFile();
-		if (this.confirmOverwrite(selectedFile, "The script will save some files to the same folder from which they were opened. Continue?")) {
+		if (this.confirmOverwrite(selectedFile, I18n.t("The script will save some files to the same folder from which they were opened. Continue?"))) {
 			super.confirmed = true;
 			this.close();
 			super.resultConsumer.accept(selectedFile, 1);

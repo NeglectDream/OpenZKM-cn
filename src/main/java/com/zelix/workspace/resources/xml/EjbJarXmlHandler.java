@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
@@ -48,7 +49,7 @@ public class EjbJarXmlHandler extends AbstractFrameworkXmlHandler {
 	@Override
 	public void handleCharacterData(String characterData, String tagName, List<Object> outputFragments) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (4)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (4)");
 		} else {
 			if (tagName.equals("ejb-class")
 				|| tagName.equals("home")
@@ -84,7 +85,7 @@ public class EjbJarXmlHandler extends AbstractFrameworkXmlHandler {
 		String characterData, String tagName, Map<ClassNode, String> classReferences, Map<FieldNode, String> fieldReferences, Map<MethodNode, String> methodReferences, DualKeyMap<MethodNode, String, Object> methodAccessorReferences
 	) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (4a)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (4a)");
 		} else {
 			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
 			if (tagName.equals("ejb-class")

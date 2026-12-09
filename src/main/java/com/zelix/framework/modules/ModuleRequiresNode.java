@@ -1,5 +1,6 @@
 package com.zelix.framework.modules;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AccessNode;
 import com.zelix.framework.StructureNode;
@@ -25,11 +26,11 @@ public class ModuleRequiresNode extends StructureNode implements SimpleReference
 		TypeWriter moduleNameEntry = parent.getConstantPoolEntry(moduleNameIndex);
 		if (moduleNameEntry == null) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleNameIndex + " : File is probably corrupt (AJ)"
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleNameIndex + I18n.t(" : File is probably corrupt (AJ)")
 			);
 		} else if (!(moduleNameEntry instanceof ModuleNameWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + "' : File is probably corrupt (AK)"
+				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AK)")
 			);
 		} else {
 			this.moduleName = (ModuleNameWriter)moduleNameEntry;
@@ -39,13 +40,13 @@ public class ModuleRequiresNode extends StructureNode implements SimpleReference
 				TypeWriter moduleVersionEntry = parent.getConstantPoolEntry(moduleVersionIndex);
 				if (moduleVersionEntry == null) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleVersionIndex + " : File is probably corrupt (AL)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleVersionIndex + I18n.t(" : File is probably corrupt (AL)")
 					);
 				}
 
 				if (!(moduleVersionEntry instanceof UTFStringWriter)) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + "' : File is probably corrupt (AM)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AM)")
 					);
 				}
 

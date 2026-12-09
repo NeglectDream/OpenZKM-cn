@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.exceptions.LexicalException;
@@ -253,9 +254,9 @@ public abstract class StatementListFrame extends BaseFrame {
 			parsedNode = scriptParser.parseSingleRenameFilterParameter();
 			parsedNode.parseArguments(null, this.scriptContext);
 		} catch (ParsingException ignoredParsing) {
-			throw new LookupException("Bad parameter '" + ruleString + "' (A)");
+			throw new LookupException(I18n.t("Bad parameter '") + ruleString + "' (A)");
 		} catch (LexicalException ignoredLexical) {
-			throw new LookupException("Bad parameter '" + ruleString + "' (B)");
+			throw new LookupException(I18n.t("Bad parameter '") + ruleString + "' (B)");
 		}
 
 		RenameFilterParameter filterParameter = ((SingleRenameFilterParameter)parsedNode).getFilterParameter();
@@ -280,9 +281,9 @@ public abstract class StatementListFrame extends BaseFrame {
 	public final void createComponents() {
 		PowerLayout layout = new PowerLayout(this.mainPanel);
 		this.mainPanel.setLayout(layout);
-		this.addButton = new JButton("Add");
-		this.modifyButton = new JButton("Modify");
-		this.deleteButton = new JButton("Delete");
+		this.addButton = new JButton(I18n.t("Add"));
+		this.modifyButton = new JButton(I18n.t("Modify"));
+		this.deleteButton = new JButton(I18n.t("Delete"));
 		this.paramListModel = new DefaultListModel<>();
 		this.paramList = new ClassList<>(this.paramListModel);
 		this.paramList.setSelectionMode(0);

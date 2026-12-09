@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.klassmaster.changelogs.AbstractChangeLogContext;
@@ -32,8 +33,8 @@ import java.io.*;
 public abstract class BaseChangeLogInputFrame extends BaseFrame {
 	public Font font = KlassMaster.getFont();
 	public BorderedPanel mainPanel = new BorderedPanel(true);
-	public JCheckBox useChangeLogFileCheckBox = new JCheckBox("use input change log file:");
-	public JCheckBox produceChangeLogFileCheckBox = new JCheckBox("produce a change log file:");
+	public JCheckBox useChangeLogFileCheckBox = new JCheckBox(I18n.t("use input change log file:"));
+	public JCheckBox produceChangeLogFileCheckBox = new JCheckBox(I18n.t("produce a change log file:"));
 	public JTextField changeLogFileInField = new JTextField();
 	public JButton changeLogInBrowseButton = new JButton(". . .");
 	public JTextField changeLogFileOutField = new JTextField();
@@ -71,13 +72,13 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 	}
 
 	public void createButtons(String okButtonToolTip) {
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		this.okButton.setToolTipText(okButtonToolTip);
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 	}
 
@@ -146,7 +147,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 			this.changeLogReader = new StringReader(contentBuffer.toString());
 			return true;
 		} catch (IOException ignored) {
-			new CopyablePrompt(this, "File Error", "Error opening " + fileName);
+			new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Error opening ") + fileName);
 			this.changeLogFileInField.selectAll();
 			GuiUtils.requestFocusInWindow(this.changeLogFileInField);
 			return false;
@@ -164,7 +165,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 	}
 
 	private void browseChangeLogInFile() {
-		this.browseFile("Select Input Change Log File", this.changeLogFileInField);
+		this.browseFile(I18n.t("Select Input Change Log File"), this.changeLogFileInField);
 	}
 
 	protected boolean openChangeLogOut(String fileName, File file) {
@@ -181,7 +182,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 
 			return true;
 		} catch (IOException ignored) {
-			new CopyablePrompt(this, "File Error", "Error opening " + fileName);
+			new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Error opening ") + fileName);
 			this.changeLogFileOutField.selectAll();
 			GuiUtils.requestFocusInWindow(this.changeLogFileOutField);
 			return false;
@@ -197,7 +198,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 
 	private boolean checkFileNameClash(String fileName, String otherFileName, String otherFileLabel, JTextField field) {
 		if (fileName.equals(otherFileName) || !FileUtils.IS_UNIX && fileName.equalsIgnoreCase(otherFileName)) {
-			new CopyablePrompt(this, "Error", "Output change log file \"" + fileName + "\" clashes with " + otherFileLabel + " file name.");
+			new CopyablePrompt(this, I18n.t("Error"), I18n.t("Output change log file \"") + fileName + I18n.t("\" clashes with ") + otherFileLabel + " file name.");
 			field.selectAll();
 			GuiUtils.requestFocusInWindow(field);
 			return true;
@@ -364,7 +365,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 		if (this.useChangeLogFileCheckBox.isSelected()) {
 			if (this.changeLogFileInField.getText().trim().equals("")) {
 				this.changeLogFileInField.selectAll();
-				new CopyablePrompt(this, "Error", "A file name for the input change log must be entered");
+				new CopyablePrompt(this, I18n.t("Error"), I18n.t("A file name for the input change log must be entered"));
 				GuiUtils.requestFocusInWindow(this.changeLogFileInField);
 				return false;
 			}
@@ -372,13 +373,13 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 			String changeLogInFileName = this.changeLogFileInField.getText().trim();
 			File changeLogInFile = new File(changeLogInFileName);
 			if (changeLogInFile.exists() && !changeLogInFile.canRead()) {
-				new CopyablePrompt(this, "File Error", "Can't read from " + changeLogInFileName);
+				new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Can't read from ") + changeLogInFileName);
 				this.changeLogFileInField.selectAll();
 				GuiUtils.requestFocusInWindow(this.changeLogFileInField);
 				return false;
 			}
 
-			if (this.checkFileNameClash(changeLogInFile.getAbsolutePath(), this.scriptContext.getLogFilePath(), "ZKM log", this.changeLogFileInField)) {
+			if (this.checkFileNameClash(changeLogInFile.getAbsolutePath(), this.scriptContext.getLogFilePath(), I18n.t("ZKM log"), this.changeLogFileInField)) {
 				return false;
 			}
 
@@ -396,18 +397,18 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 		if (this.produceChangeLogFileCheckBox.isSelected()) {
 			if (this.changeLogFileOutField.getText().trim().equals("")) {
 				this.changeLogFileOutField.selectAll();
-				new CopyablePrompt(this, "Error", "A file name for the change log must be entered");
+				new CopyablePrompt(this, I18n.t("Error"), I18n.t("A file name for the change log must be entered"));
 				GuiUtils.requestFocusInWindow(this.changeLogFileOutField);
 				return false;
 			} else {
 				String changeLogOutFileName = this.changeLogFileOutField.getText().trim();
 				File changeLogOutFile = new File(changeLogOutFileName);
 				if (changeLogOutFile.exists() && !changeLogOutFile.canWrite()) {
-					new CopyablePrompt(this, "File Error", "Can't write to " + changeLogOutFileName);
+					new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Can't write to ") + changeLogOutFileName);
 					this.changeLogFileOutField.selectAll();
 					GuiUtils.requestFocusInWindow(this.changeLogFileOutField);
 					return false;
-				} else if (this.checkFileNameClash(changeLogOutFile.getAbsolutePath(), this.scriptContext.getLogFilePath(), "ZKM log", this.changeLogFileOutField)) {
+				} else if (this.checkFileNameClash(changeLogOutFile.getAbsolutePath(), this.scriptContext.getLogFilePath(), I18n.t("ZKM log"), this.changeLogFileOutField)) {
 					return false;
 				} else {
 					return this.checkFileNameClash(changeLogOutFile.getAbsolutePath(), this.scriptContext.getTrimLogFilePath(), "trim log", this.changeLogFileOutField) ? false : this.openChangeLogOut(changeLogOutFileName, changeLogOutFile);
@@ -427,7 +428,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 	}
 
 	private void browseChangeLogOutFile() {
-		this.browseFile("Select Output Change Log File", this.changeLogFileOutField);
+		this.browseFile(I18n.t("Select Output Change Log File"), this.changeLogFileOutField);
 	}
 
 	public static void onSelectChangeLogInFile(BaseChangeLogInputFrame frame) {

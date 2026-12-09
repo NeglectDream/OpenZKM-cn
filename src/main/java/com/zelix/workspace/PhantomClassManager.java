@@ -1,5 +1,6 @@
 package com.zelix.workspace;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.hierarchy.ClassHierarchy;
 import com.zelix.framework.reference.ReferenceGraphMap;
@@ -84,38 +85,38 @@ public class PhantomClassManager implements ClassHierarchy {
 		while (filterIterator.hasNext()) {
 			RenameFilterParameter filter = filterIterator.next();
 			if (filter.isPackageTarget()) {
-				this.scriptContext.logMessageInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' statement is a 'package' level parameter. It will be ignored.", true);
+				this.scriptContext.logMessageInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement is a 'package' level parameter. It will be ignored."), true);
 				filterIterator.remove();
 			} else if (filter.isClassTarget() && filter.isLinkClass()) {
-				this.scriptContext.logWarningInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' statement cannot use the '<link>' syntax. It will be ignored.", true);
+				this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				filterIterator.remove();
 			} else if (filter.isMethodTarget() && filter.hasLinkMethodNamePattern()) {
-				this.scriptContext.logWarningInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' statement cannot use the '<link>' syntax. It will be ignored.", true);
+				this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				filterIterator.remove();
 			} else if (filter.isClassTarget() && filter.hasContainingClause()) {
 				this.scriptContext
-					.logWarningInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' statement cannot use the 'containing{...}' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement cannot use the 'containing{...}' syntax. It will be ignored."), true);
 			} else if (filter.isClassTarget() && filter.hasExtendsClause()) {
-				this.scriptContext.logWarningInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' statement cannot use the 'extends' syntax. It will be ignored.", true);
+				this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement cannot use the 'extends' syntax. It will be ignored."), true);
 			} else if (filter.isClassTarget() && filter.isAnnotationType()) {
 				this.scriptContext
 					.logWarningInternal(
-						"Parameter '" + filter + "' in 'ignoreMissingReferences' statement cannot use the standalone annotation syntax. It will be ignored.", true
+						I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement cannot use the standalone annotation syntax. It will be ignored."), true
 					);
 			} else if (filter.isClassTarget() && filter.hasImplementsClause()) {
-				this.scriptContext.logWarningInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' statement cannot use the 'implements' syntax. It will be ignored.", true);
+				this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' statement cannot use the 'implements' syntax. It will be ignored."), true);
 			} else if (filter.isMethodTarget() && filter.hasIncludeSignatureClasses()) {
-				this.scriptContext.logWarningInternal("Parameter '" + filter + "' in 'ignoreMissingReferences' cannot use the '+signatureClasses' keyword. It will be ignored.", true);
+				this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' cannot use the '+signatureClasses' keyword. It will be ignored."), true);
 			} else if (filter.isFieldTarget() && filter.isClassSpecifierRecursive()) {
 				this.scriptContext
 					.logWarningInternal(
-						"Parameter '" + filter + "' in 'ignoreMissingReferences' specification of containing class will ignored. However, field specification will be effective.",
+						I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' specification of containing class will ignored. However, field specification will be effective."),
 						true
 					);
 			} else if (filter.isMethodTarget() && filter.isClassSpecifierRecursive()) {
 				this.scriptContext
 					.logWarningInternal(
-						"Parameter '" + filter + "' in 'ignoreMissingReferences' specification of containing class will ignored. However, method specification will be effective.",
+						I18n.t("Parameter '") + filter + I18n.t("' in 'ignoreMissingReferences' specification of containing class will ignored. However, method specification will be effective."),
 						true
 					);
 			}
@@ -160,7 +161,7 @@ public class PhantomClassManager implements ClassHierarchy {
 	public boolean isFieldIgnored(AbstractClassNode classNode, String fieldName, String fieldDescriptor, AtomicReference<String> matchedRule) {
 		matchedRule.setNull();
 		if (this.referenceFilterParams.isEmpty()) {
-			matchedRule.set("No explicit specifications so ALL ignored by default");
+			matchedRule.set(I18n.t("No explicit specifications so ALL ignored by default"));
 			this.ignoredReferences.addReference(classNode.getInternalName(), fieldName, fieldDescriptor);
 			return true;
 		} else {
@@ -205,7 +206,7 @@ public class PhantomClassManager implements ClassHierarchy {
 	public boolean isClassIgnored(String internalName, AtomicReference<String> matchedRule) {
 		matchedRule.setNull();
 		if (this.referenceFilterParams.isEmpty()) {
-			matchedRule.set("No explicit specifications so ALL ignored by default");
+			matchedRule.set(I18n.t("No explicit specifications so ALL ignored by default"));
 			this.ignoredClassNames.add(internalName);
 			return true;
 		} else {
@@ -230,7 +231,7 @@ public class PhantomClassManager implements ClassHierarchy {
 	public boolean isMethodIgnored(AbstractClassNode classNode, String methodName, String methodDescriptor, AtomicReference<String> matchedRule) {
 		matchedRule.setNull();
 		if (this.referenceFilterParams.isEmpty()) {
-			matchedRule.set("No explicit specifications so ALL ignored by default");
+			matchedRule.set(I18n.t("No explicit specifications so ALL ignored by default"));
 			this.ignoredReferences.addReference(classNode.getInternalName(), methodName, methodDescriptor);
 			return true;
 		} else {

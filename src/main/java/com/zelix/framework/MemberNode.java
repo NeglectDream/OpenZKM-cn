@@ -1,5 +1,6 @@
 package com.zelix.framework;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.annotation.AnnotationContainer;
 import com.zelix.framework.annotation.AnnotationNode;
@@ -335,7 +336,7 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 				if (trimConfig.deleteUnknownAttributes) {
 					UnknownAttribute unknownAttribute = (UnknownAttribute)this.attributes[i];
 					printWriter.println(
-						"\tDeleting unknown attribute '"
+						I18n.t("\tDeleting unknown attribute '")
 							+ unknownAttribute.getAttributeName()
 							+ "' in '"
 							+ this.getDisplayName()
@@ -345,7 +346,7 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 					if (scriptContext.isVerbose()) {
 						scriptContext.getWriter()
 							.println(
-								"\tDeleting unknown attribute '"
+								I18n.t("\tDeleting unknown attribute '")
 									+ unknownAttribute.getAttributeName()
 									+ "' in '"
 									+ this.getDisplayName()
@@ -406,7 +407,7 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 			this.descriptorWriter = (UTFStringWriter)descriptorWriter;
 		} else {
 			this.setValid(false);
-			throw new ClassParseFailedException(this.getRawSourcePath() + " : Invalid Method or Field Descriptor (A)");
+			throw new ClassParseFailedException(this.getRawSourcePath() + I18n.t(" : Invalid Method or Field Descriptor (A)"));
 		}
 	}
 
@@ -465,17 +466,17 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 				UnknownAttribute unknownAttribute = (UnknownAttribute)this.attributes[i];
 				if (unknownAttribute.isSharedByManyClasses()) {
 					scriptContext.logWarning(
-						"Class members contain unknown attribute '" + unknownAttribute.getAttributeName() + "'. The integrity of this attribute may be affected by obfuscation."
+						I18n.t("Class members contain unknown attribute '") + unknownAttribute.getAttributeName() + I18n.t("'. The integrity of this attribute may be affected by obfuscation.")
 					);
 				} else {
 					scriptContext.logWarning(
-						"Member '"
+						I18n.t("Member '")
 							+ this.getNameDisplay()
 							+ "' in class '"
 							+ this.getBinaryName()
-							+ "' contains unknown attribute '"
+							+ I18n.t("' contains unknown attribute '")
 							+ unknownAttribute.getAttributeName()
-							+ "'. The integrity of this attribute may be affected by obfuscation. Consider using the Trim function to delete it."
+							+ I18n.t("'. The integrity of this attribute may be affected by obfuscation. Consider using the Trim function to delete it.")
 					);
 				}
 			}

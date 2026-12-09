@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.base.BasePrompt;
 import com.zelix.ui.layouts.PowerLayout;
 import java.io.BufferedReader;
@@ -9,7 +10,7 @@ import javax.swing.JLabel;
 import javax.swing.JTextArea;
 
 public abstract class BaseLongContentPrompt extends BasePrompt {
-	public static final String truncationNotice = BasePrompt.separator + BasePrompt.separator + "Only the first " + 512000 + " bytes shown";
+	public static final String truncationNotice = BasePrompt.separator + BasePrompt.separator + I18n.t("Only the first ") + 512000 + " bytes shown";
 	protected BufferedReader contentReader;
 	protected PowerLayout layout;
 	protected JTextArea contentArea;

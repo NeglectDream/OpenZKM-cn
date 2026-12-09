@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.ui.components.panels.filter.ContainingClassSuffixPanel;
 import com.zelix.ui.components.panels.filter.ContainingPackagePanel;
@@ -25,8 +26,8 @@ public class AddClassSuffixFilterDialog extends BaseAddFilterDialog {
 	public void initTabs() {
 		this.packagePanel = new ContainingPackagePanel(this, super.parameterModel, false, super.targetType);
 		this.superClassPanel = new ContainingClassSuffixPanel(this, super.parameterModel, super.targetType);
-		super.tabbedPane.addTab("Containing package", null, this.packagePanel, HelpManager.getToolTip("CONTAINING_PACKAGE_PART_OF_PARAM"));
-		super.tabbedPane.addTab("Class", null, this.superClassPanel, HelpManager.getToolTip("CLASS_SUFFIX_PART_OF_PARAM"));
+		super.tabbedPane.addTab(I18n.t("Containing package"), null, this.packagePanel, HelpManager.getToolTip("CONTAINING_PACKAGE_PART_OF_PARAM"));
+		super.tabbedPane.addTab(I18n.t("Class"), null, this.superClassPanel, HelpManager.getToolTip("CLASS_SUFFIX_PART_OF_PARAM"));
 		super.tabbedPane.setSelectedComponent(this.superClassPanel);
 	}
 }

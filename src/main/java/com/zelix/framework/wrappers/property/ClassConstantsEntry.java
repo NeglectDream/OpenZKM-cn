@@ -1,5 +1,6 @@
 package com.zelix.framework.wrappers.property;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantNode;
 import com.zelix.framework.constant.StringNode;
@@ -52,7 +53,7 @@ public class ClassConstantsEntry extends ClassComponentEntry<ConstantWriter> {
 		if (index != null) {
 			return (Integer)index;
 		} else {
-			throw new IllegalArgumentException("Entry not found in " + this.getClass().getName());
+			throw new IllegalArgumentException(I18n.t("Entry not found in ") + this.getClass().getName());
 		}
 	}
 

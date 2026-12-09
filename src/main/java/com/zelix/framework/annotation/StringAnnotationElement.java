@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.StructureNode;
@@ -38,7 +39,7 @@ public class StringAnnotationElement extends AnnotationElementNode {
 			utf8References.put(this.valueUtf, this);
 		} else {
 			this.setValid(false);
-			this.setErrorMessage("Invalid component string constant index : " + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component string constant index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
 		}
 	}
 

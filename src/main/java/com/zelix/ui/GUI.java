@@ -1,5 +1,6 @@
 package com.zelix.ui;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.enums.MixCaseType;
@@ -256,104 +257,104 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 
 		this.codeViewPanel = new PlatformAdaptiveScrollPanel(this.codeView);
 		this.codeViewWrapperPanel.add(this.codeViewPanel, "Center");
-		this.statusLabel = new JLabel("Status");
+		this.statusLabel = new JLabel(I18n.t("Status"));
 		this.statusPanel.add(this.statusLabel, "Center");
 		ActionListener menuListener = this::handleMenuAction;
 		int menuShortcutKeyMask = Toolkit.getDefaultToolkit().getMenuShortcutKeyMask();
-		JMenu fileMenu = new JMenu("File");
+		JMenu fileMenu = new JMenu(I18n.t("File"));
 		fileMenu.setMnemonic('f');
 		this.applyMenuIcon(fileMenu, "file");
-		this.open = new JMenuItem("Open...");
+		this.open = new JMenuItem(I18n.t("Open..."));
 		this.open.setMnemonic('o');
 		this.open.setAccelerator(KeyStroke.getKeyStroke(79, menuShortcutKeyMask));
 		this.open.addActionListener(menuListener);
 		this.applyMenuIcon(this.open, "open");
 		fileMenu.add(this.open);
-		this.saveAll = new JMenuItem("Save all...");
+		this.saveAll = new JMenuItem(I18n.t("Save all..."));
 		this.saveAll.setMnemonic('s');
 		this.saveAll.setAccelerator(KeyStroke.getKeyStroke(83, menuShortcutKeyMask));
 		this.saveAll.addActionListener(menuListener);
 		this.applyMenuIcon(this.saveAll, "save");
 		fileMenu.add(this.saveAll);
-		this.exit = new JMenuItem("Exit");
+		this.exit = new JMenuItem(I18n.t("Exit"));
 		this.exit.setMnemonic('e');
 		this.exit.setAccelerator(KeyStroke.getKeyStroke(69, menuShortcutKeyMask));
 		this.exit.addActionListener(menuListener);
 		this.applyMenuIcon(this.exit, "exit");
 		fileMenu.add(this.exit);
 		this.menu.add(fileMenu);
-		JMenu toolsMenu = new JMenu("Tools");
+		JMenu toolsMenu = new JMenu(I18n.t("Tools"));
 		toolsMenu.setMnemonic('t');
 		this.applyMenuIcon(toolsMenu, "tools");
-		this.trim = new JMenuItem("Trim...");
+		this.trim = new JMenuItem(I18n.t("Trim..."));
 		this.trim.setMnemonic('t');
 		this.trim.setAccelerator(KeyStroke.getKeyStroke(84, menuShortcutKeyMask));
 		this.trim.addActionListener(menuListener);
 		this.applyMenuIcon(this.trim, "trim");
 		toolsMenu.add(this.trim);
-		this.obfuscate = new JMenuItem("Obfuscate...");
+		this.obfuscate = new JMenuItem(I18n.t("Obfuscate..."));
 		this.obfuscate.setMnemonic('b');
 		this.obfuscate.setAccelerator(KeyStroke.getKeyStroke(66, menuShortcutKeyMask));
 		this.obfuscate.addActionListener(menuListener);
 		this.applyMenuIcon(this.obfuscate, "obfuscate");
 		toolsMenu.add(this.obfuscate);
-		this.buildHelper = new JMenuItem("Build Helper...");
+		this.buildHelper = new JMenuItem(I18n.t("Build Helper..."));
 		this.buildHelper.setMnemonic('u');
 		this.buildHelper.setAccelerator(KeyStroke.getKeyStroke(85, menuShortcutKeyMask));
 		this.buildHelper.addActionListener(menuListener);
 		this.applyMenuIcon(this.buildHelper, "buildHelper");
 		toolsMenu.add(this.buildHelper);
-		this.scriptHelper = new JMenuItem("ZKM Script Helper...");
+		this.scriptHelper = new JMenuItem(I18n.t("ZKM Script Helper..."));
 		this.scriptHelper.setMnemonic('z');
 		this.scriptHelper.setAccelerator(KeyStroke.getKeyStroke(90, menuShortcutKeyMask));
 		this.scriptHelper.addActionListener(menuListener);
 		this.applyMenuIcon(this.scriptHelper, "scriptHelper");
 		toolsMenu.add(this.scriptHelper);
-		this.stacktraceTranslate = new JMenuItem("Stack Trace translate...");
+		this.stacktraceTranslate = new JMenuItem(I18n.t("Stack Trace translate..."));
 		this.stacktraceTranslate.setMnemonic('c');
 		this.stacktraceTranslate.setAccelerator(KeyStroke.getKeyStroke(67, menuShortcutKeyMask));
 		this.stacktraceTranslate.addActionListener(menuListener);
 		this.applyMenuIcon(this.stacktraceTranslate, "stacktrace");
 		toolsMenu.add(this.stacktraceTranslate);
-		this.configTranslate = new JMenuItem("ProGuard configuration translate...");
+		this.configTranslate = new JMenuItem(I18n.t("ProGuard configuration translate..."));
 		this.configTranslate.setMnemonic('d');
 		this.configTranslate.setAccelerator(KeyStroke.getKeyStroke(68, menuShortcutKeyMask));
 		this.configTranslate.addActionListener(menuListener);
 		this.applyMenuIcon(this.configTranslate, "configTranslate");
 		toolsMenu.add(this.configTranslate);
 		this.menu.add(toolsMenu);
-		JMenu optionsMenu = new JMenu("Options");
+		JMenu optionsMenu = new JMenu(I18n.t("Options"));
 		optionsMenu.setMnemonic('o');
 		this.applyMenuIcon(optionsMenu, "options");
-		this.classpath = new JMenuItem("Classpath...");
+		this.classpath = new JMenuItem(I18n.t("Classpath..."));
 		this.classpath.setMnemonic('p');
 		this.classpath.setAccelerator(KeyStroke.getKeyStroke(80, menuShortcutKeyMask));
 		this.classpath.addActionListener(menuListener);
 		this.applyMenuIcon(this.classpath, "classpath");
 		optionsMenu.add(this.classpath);
-		this.garbageCollect = new JMenuItem("Garbage Collect");
+		this.garbageCollect = new JMenuItem(I18n.t("Garbage Collect"));
 		this.garbageCollect.setMnemonic('g');
 		this.garbageCollect.setAccelerator(KeyStroke.getKeyStroke(71, menuShortcutKeyMask));
 		this.garbageCollect.addActionListener(menuListener);
 		this.applyMenuIcon(this.garbageCollect, "gc");
 		optionsMenu.add(this.garbageCollect);
 		this.menu.add(optionsMenu);
-		JMenu helpMenu = new JMenu("Help");
+		JMenu helpMenu = new JMenu(I18n.t("Help"));
 		helpMenu.setMnemonic('h');
 		this.applyMenuIcon(helpMenu, "help");
-		this.browserHelp = new JMenuItem("Browser help");
+		this.browserHelp = new JMenuItem(I18n.t("Browser help"));
 		this.browserHelp.setMnemonic('r');
 		this.browserHelp.setAccelerator(KeyStroke.getKeyStroke(82, menuShortcutKeyMask));
 		this.browserHelp.addActionListener(menuListener);
 		this.applyMenuIcon(this.browserHelp, "browserHelp");
 		helpMenu.add(this.browserHelp);
-		this.zkmOverview = new JMenuItem("ZKM Overview");
+		this.zkmOverview = new JMenuItem(I18n.t("ZKM Overview"));
 		this.zkmOverview.setMnemonic('k');
 		this.zkmOverview.setAccelerator(KeyStroke.getKeyStroke(75, menuShortcutKeyMask));
 		this.zkmOverview.addActionListener(menuListener);
 		this.applyMenuIcon(this.zkmOverview, "overview");
 		helpMenu.add(this.zkmOverview);
-		this.about = new JMenuItem("About");
+		this.about = new JMenuItem(I18n.t("About"));
 		this.about.setMnemonic('a');
 		this.about.setAccelerator(KeyStroke.getKeyStroke(65, menuShortcutKeyMask));
 		this.about.addActionListener(menuListener);
@@ -377,10 +378,10 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 		this.setDisable(true);
 		new ClasspathFileListDialog(
 			this,
-			"Classpath",
+			I18n.t("Classpath"),
 			this.classpathManager,
 			HelpManager.getToolTip("CLASSPATH_MSG"),
-			"OK",
+			I18n.t("OK"),
 			HelpManager.getToolTip("SET_CLASSPATH"),
 			this.config,
 			classpathChangeListener
@@ -435,7 +436,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 	public void init() {
 		if (!this.classpathManager.isBootClasspathInitialized()) {
 			String bootClassPath = SelectBootstrapRuntimePrompt.selectBootstrapClassPath(
-				this, CopyrightConstants.NAME + " - Select Java Bootstrap classes path", this.classpathManager.getRawClasspath()
+				this, CopyrightConstants.NAME + I18n.t(" - Select Java Bootstrap classes path"), this.classpathManager.getRawClasspath()
 			);
 			if (bootClassPath != null && ClasspathManager.archiveContainsObject(bootClassPath)) {
 				this.config.setLastClassPath(bootClassPath);
@@ -447,7 +448,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 		InitialMethodListener initialMethodListener = new InitialMethodListener(this);
 		this.setupWaitCursorSafety();
 		this.setDisable(true);
-		new InitialHelperDialog(this, "Initial Helper Dialog", this.config, initialMethodListener);
+		new InitialHelperDialog(this, I18n.t("Initial Helper Dialog"), this.config, initialMethodListener);
 	}
 
 	public void openEditConstantPanel(ConstantWriter constantWriter, ReferenceGraph<StringNode, StringNode> referenceGraph) {
@@ -487,14 +488,14 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 		this.config.setLastSavingPath(outputFile.getAbsolutePath());
 		this.config.saveConfig();
 		if (this.workspace.isEmpty()) {
-			new CopyablePrompt(this, "No classes opened", "There are no classes to save. Use the \"File | Open\" menu to open your classes.");
+			new CopyablePrompt(this, I18n.t("No classes opened"), I18n.t("There are no classes to save. Use the \"File | Open\" menu to open your classes."));
 			this.setDisable(false);
 		} else if (!this.workspace.isErrorEmpty()) {
 			new ErrorPrompt(
 				this,
-				"Opened classes not useable",
-				"Opened classes not useable for the reason shown below.",
-				this.workspace.getError() + " : Please adjust your " + CopyrightConstants.NAME + " classpath or class file selections."
+				I18n.t("Opened classes not useable"),
+				I18n.t("Opened classes not useable for the reason shown below."),
+				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
 			);
 			this.setDisable(false);
 		} else {
@@ -555,11 +556,11 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				SaveCallbackListener saveCallbackListener = new SaveCallbackListener(this);
 				this.setDisable(true);
 				new SavingDialog(
-					this, CopyrightConstants.NAME + " - Select a Folder", "OK", HelpManager.getToolTip("SAVE_CLASSES"), this.config.getLastSavingPath(), saveCallbackListener
+					this, CopyrightConstants.NAME + I18n.t(" - Select a Folder"), I18n.t("OK"), HelpManager.getToolTip("SAVE_CLASSES"), this.config.getLastSavingPath(), saveCallbackListener
 				);
 			} else if (menuItem == this.trim) {
 				if (this.workspace.isClasspathChanged()) {
-					new CopyablePrompt(this, "Classpath changed", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (D)");
+					new CopyablePrompt(this, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (D)"));
 					return;
 				}
 
@@ -567,7 +568,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				new Trim(this, this.workspace, scriptContext);
 			} else if (menuItem == this.obfuscate) {
 				if (this.workspace.isClasspathChanged()) {
-					new CopyablePrompt(this, "Classpath changed", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (E)");
+					new CopyablePrompt(this, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (E)"));
 					return;
 				}
 
@@ -587,14 +588,14 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				new ZKMScriptHelper(this, scriptHelperScript, this.config);
 			} else if (menuItem == this.stacktraceTranslate) {
 				this.setDisable(true);
-				new StacktraceTranslatorDialog(this, CopyrightConstants.NAME + " - Stack Trace Translate", this.config);
+				new StacktraceTranslatorDialog(this, CopyrightConstants.NAME + I18n.t(" - Stack Trace Translate"), this.config);
 			} else if (menuItem == this.configTranslate) {
 				this.setDisable(true);
-				new ProguardTranslatorDialog(this, CopyrightConstants.NAME + " - ProGuard Configuration Translate", this.config);
+				new ProguardTranslatorDialog(this, CopyrightConstants.NAME + I18n.t(" - ProGuard Configuration Translate"), this.config);
 			} else if (menuItem == this.classpath) {
 				this.openClasspathDialog();
 			} else if (menuItem == this.about) {
-				new AboutPrompt(this, "About " + CopyrightConstants.NAME + KlassMaster.SUFFIX, this.workspace.getKlassMaster());
+				new AboutPrompt(this, I18n.t("About ") + CopyrightConstants.NAME + KlassMaster.SUFFIX, this.workspace.getKlassMaster());
 			} else if (menuItem == this.browserHelp) {
 				HelpManager.showHelp("016");
 			} else if (menuItem == this.zkmOverview) {
@@ -602,7 +603,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 			} else if (menuItem == this.garbageCollect) {
 				Runtime runtime = Runtime.getRuntime();
 				int kBytes = (int)((runtime.totalMemory() - runtime.freeMemory()) / 1024L);
-				this.workspaceStatus.set(kBytes + "K in use before garbage collection");
+				this.workspaceStatus.set(kBytes + I18n.t("K in use before garbage collection"));
 				runtime.gc();
 			}
 		}
@@ -739,20 +740,20 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 
 	public void trim(List<String> excludeParams, TrimConfig trimConfig, ScriptContext scriptContext, ClassLoadingStatus classLoadingStatus) throws IOException {
 		if (this.workspace.isEmpty()) {
-			new CopyablePrompt(this, "No classes opened", "There are no classes to trim. Use the \"File | Open\" menu to open your classes.");
+			new CopyablePrompt(this, I18n.t("No classes opened"), I18n.t("There are no classes to trim. Use the \"File | Open\" menu to open your classes."));
 		} else if (!this.workspace.hasClasses()) {
 			new CopyablePrompt(
-				this, "Only module-info.class files opened", "The are no classes other than module-info to trim. Use the \"File | Open\" menu to open your classes."
+				this, I18n.t("Only module-info.class files opened"), I18n.t("The are no classes other than module-info to trim. Use the \"File | Open\" menu to open your classes.")
 			);
 		} else if (!this.workspace.isErrorEmpty()) {
 			new ErrorPrompt(
 				this,
-				"Opened classes not useable",
-				"Opened classes not useable for the reason shown below.",
-				this.workspace.getError() + " : Please adjust your " + CopyrightConstants.NAME + " classpath or class file selections."
+				I18n.t("Opened classes not useable"),
+				I18n.t("Opened classes not useable for the reason shown below."),
+				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
 			);
 		} else if (this.workspace.isClasspathChanged()) {
-			new CopyablePrompt(this, "Classpath changed", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)");
+			new CopyablePrompt(this, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)"));
 		} else {
 			Vector<ExclusionInclusionStatement> excludeStatements = new Vector<>(1);
 			String excludeStatementText = TrimExcludeStatement.buildStatementText(excludeParams, 12);
@@ -766,7 +767,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 					}
 
 					scriptContext.logWarning(excludeParseException.getMessage());
-					new CopyablePrompt(this, "Error", "Unexpected error in exclude parameters. (3) See the log for more detail.");
+					new CopyablePrompt(this, I18n.t("Error"), I18n.t("Unexpected error in exclude parameters. (3) See the log for more detail."));
 					if (classLoadingStatus != null) {
 						classLoadingStatus.accept();
 					}
@@ -858,26 +859,26 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 		UpdateClassesListener updateClassesListener = new UpdateClassesListener(this);
 		this.setDisable(true);
 		this.setEnabled(false);
-		new OpenClassesFrame(this, CopyrightConstants.NAME + " - Open Classes", "OK", true, this.config.getLastRunningPath(), this.config.getOpenNestedArchives(), null, updateClassesListener);
+		new OpenClassesFrame(this, CopyrightConstants.NAME + I18n.t(" - Open Classes"), I18n.t("OK"), true, this.config.getLastRunningPath(), this.config.getOpenNestedArchives(), null, updateClassesListener);
 	}
 
 	public void obfuscate(List<String> excludeParams, List<String> obfuscateRefsIncludeParams, ObfuscateConfig obfuscateConfig, ScriptContext scriptContext, ClassLoadingStatus classLoadingStatus) throws IOException {
 		this.toFront();
 		if (this.workspace.isEmpty()) {
-			new CopyablePrompt(this, "No classes opened", "There are no classes to obfuscate. Use the \"File | Open\" menu to open your classes.");
+			new CopyablePrompt(this, I18n.t("No classes opened"), I18n.t("There are no classes to obfuscate. Use the \"File | Open\" menu to open your classes."));
 		} else if (!this.workspace.hasClasses()) {
 			new CopyablePrompt(
-				this, "Only module-info.class files opened", "The are no classes other than module-info to obfuscate. Use the \"File | Open\" menu to open your classes."
+				this, I18n.t("Only module-info.class files opened"), I18n.t("The are no classes other than module-info to obfuscate. Use the \"File | Open\" menu to open your classes.")
 			);
 		} else if (!this.workspace.isErrorEmpty()) {
 			new ErrorPrompt(
 				this,
-				"Opened classes not useable",
-				"Opened classes not useable for the reason shown below.",
-				this.workspace.getError() + " : Please adjust your " + CopyrightConstants.NAME + " classpath or class file selections."
+				I18n.t("Opened classes not useable"),
+				I18n.t("Opened classes not useable for the reason shown below."),
+				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
 			);
 		} else if (this.workspace.isClasspathChanged()) {
-			new CopyablePrompt(this, "Classpath changed", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (H)");
+			new CopyablePrompt(this, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (H)"));
 		} else {
 			Vector<ExclusionInclusionStatement> excludeStatements = new Vector<>(1);
 			String excludeStatementText = ExcludeStatement.buildStatementText(excludeParams, 8);
@@ -887,7 +888,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 					excludeStatement = ExcludeStatement.parseExcludeStatement(excludeStatementText, scriptContext);
 				} catch (ProcessingException excludeParseException) {
 					scriptContext.logWarning(excludeParseException.getMessage());
-					new CopyablePrompt(this, "Error", "Unexpected error in exclude parameters. (1) See the log for more detail.");
+					new CopyablePrompt(this, I18n.t("Error"), I18n.t("Unexpected error in exclude parameters. (1) See the log for more detail."));
 					if (classLoadingStatus != null) {
 						classLoadingStatus.setStatus(false, null);
 						classLoadingStatus.accept();
@@ -908,7 +909,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 						obfuscateRefsStatement = ObfuscateReferencesIncludeStatement.parseIncludeStatement(obfuscateRefsStatementText, scriptContext);
 					} catch (ProcessingException obfuscateRefsParseException) {
 						scriptContext.logWarning(obfuscateRefsParseException.getMessage());
-						new CopyablePrompt(this, "Error", "Unexpected error in obfuscateReferencesInclude parameters. (1) See the log for more detail.");
+						new CopyablePrompt(this, I18n.t("Error"), I18n.t("Unexpected error in obfuscateReferencesInclude parameters. (1) See the log for more detail."));
 						if (classLoadingStatus != null) {
 							classLoadingStatus.setStatus(false, null);
 							classLoadingStatus.accept();
@@ -1109,7 +1110,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 
 	public static class CodeViewerListener implements ChangeListener, ResourceChangedListener {
 		public final String lineSeparator = Options.lineSeparator;
-		public final String truncationNotice = this.lineSeparator + this.lineSeparator + "Only the first " + 512000 + " bytes shown";
+		public final String truncationNotice = this.lineSeparator + this.lineSeparator + I18n.t("Only the first ") + 512000 + " bytes shown";
 		public ObservableReference codeViewStatus;
 		public JTextArea codeView;
 		public PlatformAdaptiveScrollPanel codeViewPanel;
@@ -1274,7 +1275,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 			try {
 				loadLogWriter = new NoDuplicatePrintWriter(new FileWriter("ZKM_LoadLog.txt"), true);
 			} catch (IOException loadLogOpenException) {
-				this.logger.error("ERROR:", "Couldn't open ZKM_LoadLog.txt : " + loadLogOpenException.getClass().getName());
+				this.logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ZKM_LoadLog.txt : ") + loadLogOpenException.getClass().getName());
 			}
 
 			PrintWriter warningLogWriter = null;
@@ -1282,7 +1283,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 			try {
 				warningLogWriter = new PrintWriter(new FileWriter("ZKM_WarningLog.txt"), true);
 			} catch (IOException warningLogOpenException) {
-				this.logger.error("ERROR:", "Couldn't open ZKM_WarningLog.txt : " + warningLogOpenException.getClass().getName());
+				this.logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ZKM_WarningLog.txt : ") + warningLogOpenException.getClass().getName());
 			}
 
 			AtomicInt reflectionWarningCount = new AtomicInt(0);
@@ -1316,13 +1317,13 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				if (!GUI.getWorkspaceInternal(this.gui).isEmpty() && !GUI.getWorkspaceInternal(this.gui).hasClasses()) {
 					this.logger
 						.errorWithDetails(
-							"FATAL ERROR:",
-							"No classes other than module-info opened",
-							"No classes other than module-info opened. module-info classes are supported but they cannot be directly changed. Use the \"File | Open\" menu to also open your ordinary classes."
+							I18n.t("FATAL ERROR:"),
+							I18n.t("No classes other than module-info opened"),
+							I18n.t("No classes other than module-info opened. module-info classes are supported but they cannot be directly changed. Use the \"File | Open\" menu to also open your ordinary classes.")
 						);
 				}
 			} catch (Throwable loadFailure) {
-				this.logger.errorWithDetails("FATAL ERROR:", "Unknown error : " + loadFailure.getClass().getName(), GlobalUtils.getStackTrace(loadFailure));
+				this.logger.errorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Unknown error : ") + loadFailure.getClass().getName(), GlobalUtils.getStackTrace(loadFailure));
 			} finally {
 				if (loadLogWriter != null) {
 					loadLogWriter.close();
@@ -1341,11 +1342,11 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				loadLogReader.mark(1);
 				if (loadLogReader.read() != -1) {
 					loadLogReader.reset();
-					new ScrollableMessagePrompt(this.gui, "Class Open Errors", "The following errors were encounted...", loadLogReader, false, true);
+					new ScrollableMessagePrompt(this.gui, I18n.t("Class Open Errors"), I18n.t("The following errors were encounted..."), loadLogReader, false, true);
 				}
 			} catch (FileNotFoundException ignoredMissingLoadLog) {
 			} catch (IOException loadLogReadException) {
-				new CopyablePrompt(this.gui, "Error", "Error reading ZKM_LoadLog.txt : " + loadLogReadException.getClass().getName());
+				new CopyablePrompt(this.gui, I18n.t("Error"), I18n.t("Error reading ZKM_LoadLog.txt : ") + loadLogReadException.getClass().getName());
 			} finally {
 				if (loadLogReader != null) {
 					try {
@@ -1360,11 +1361,11 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				warningLogReader.mark(1);
 				if (warningLogReader.read() != -1) {
 					warningLogReader.reset();
-					new WarningPrompt(this.gui, "Class Open Warnings", "API calls detected that may not be handled automatically...", warningLogReader, false, true);
+					new WarningPrompt(this.gui, I18n.t("Class Open Warnings"), I18n.t("API calls detected that may not be handled automatically..."), warningLogReader, false, true);
 				}
 			} catch (FileNotFoundException ignoredMissingWarningLog) {
 			} catch (IOException warningLogReadException) {
-				new CopyablePrompt(this.gui, "Error", "Error reading ZKM_WarningLog.txt : " + warningLogReadException.getClass().getName());
+				new CopyablePrompt(this.gui, I18n.t("Error"), I18n.t("Error reading ZKM_WarningLog.txt : ") + warningLogReadException.getClass().getName());
 			} finally {
 				if (warningLogReader != null) {
 					try {
@@ -1576,7 +1577,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 			this.propertiesListStatus = propertiesListStatus;
 			this.propertiesList = propertiesList;
 			this.propertiesModel = (DefaultListModel<String>)propertiesList.getModel();
-			this.propertiesModel.addElement("no properties available");
+			this.propertiesModel.addElement(I18n.t("no properties available"));
 			this.propertiesList.setEnabled(false);
 			propertiesListStatus.subscribe(this);
 			this.relayoutList();
@@ -1610,7 +1611,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				}
 			} else {
 				this.propertiesModel = new DefaultListModel<>();
-				this.propertiesModel.addElement("no properties available");
+				this.propertiesModel.addElement(I18n.t("no properties available"));
 				this.propertiesList.setModel(this.propertiesModel);
 				this.propertiesList.setEnabled(false);
 				this.relayoutList();
@@ -1709,7 +1710,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 					this.classLoadingStatus.setStatus(false, null);
 				}
 
-				this.logger.error("ERROR:", "Couldn't open ZKM_TrimLog.txt : " + trimLogOpenException.getClass().getName());
+				this.logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ZKM_TrimLog.txt : ") + trimLogOpenException.getClass().getName());
 			}
 
 			GUI.getWorkspaceInternal(this.gui).trim(this.trimConfig, this.excludeStatements, null, null, null, trimLogWriter, this.logger, this.completionCallback, this.classLoadingStatus, this.scriptContext);
@@ -1730,11 +1731,11 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				trimLogReader.mark(1);
 				if (trimLogReader.read() != -1) {
 					trimLogReader.reset();
-					new ScrollableMessagePrompt(this.gui, "Trim report", "Trim Report (ZKM_TrimLog.txt)...", trimLogReader, false, true, false);
+					new ScrollableMessagePrompt(this.gui, I18n.t("Trim report"), I18n.t("Trim Report (ZKM_TrimLog.txt)..."), trimLogReader, false, true, false);
 				}
 			} catch (FileNotFoundException ignoredMissingTrimLog) {
 			} catch (IOException trimLogReadException) {
-				new CopyablePrompt(this.gui, "Error", "Error reading ZKM_TrimLog.txt : " + trimLogReadException.getClass().getName());
+				new CopyablePrompt(this.gui, I18n.t("Error"), I18n.t("Error reading ZKM_TrimLog.txt : ") + trimLogReadException.getClass().getName());
 			} finally {
 				if (trimLogReader != null) {
 					try {

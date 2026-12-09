@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.annotation.AnnotationNode;
@@ -42,7 +43,7 @@ public abstract class AbstractParameterAnnotationsAttributeNode extends Abstract
 		try {
 			if (this.length < 1) {
 				super.isParsedSuccessfully = false;
-				printWriter.println("ERROR: " + this.getRawSourcePath() + " : " + attributeLabel + " (B) : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + " (B) : length=" + this.length);
 				super.rawData = attributeBytes;
 			} else {
 				int parameterCount = attributeBuffer.readUnsignedByte();
@@ -56,7 +57,7 @@ public abstract class AbstractParameterAnnotationsAttributeNode extends Abstract
 						this.parameterAnnotations[parameterIndex][annotationIndex] = AnnotationNode.readAnnotationNode(this, attributeBuffer, utf8References);
 						if (!this.parameterAnnotations[parameterIndex][annotationIndex].isValid()) {
 							super.isParsedSuccessfully = false;
-							printWriter.println("ERROR: " + this.getRawSourcePath() + " : " + attributeLabel + " (A) " + this.parameterAnnotations[parameterIndex][annotationIndex].getErrorMsg());
+							printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + " (A) " + this.parameterAnnotations[parameterIndex][annotationIndex].getErrorMsg());
 							super.rawData = attributeBytes;
 							return;
 						}
@@ -65,7 +66,7 @@ public abstract class AbstractParameterAnnotationsAttributeNode extends Abstract
 			}
 		} catch (IOException ioException) {
 			super.isParsedSuccessfully = false;
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : " + attributeLabel + " is possibly corrupt : " + ioException);
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + I18n.t(" is possibly corrupt : ") + ioException);
 			super.rawData = attributeBytes;
 		} finally {
 			attributeBuffer.close();
@@ -174,13 +175,13 @@ public abstract class AbstractParameterAnnotationsAttributeNode extends Abstract
 					if (trimExcludes.isAnnotationTypeExcluded(typeClass)) {
 						allExcluded = false;
 						retainedAnnotations.add(annotation);
-						String retentionMessage = "Retaining element in '"
+						String retentionMessage = I18n.t("Retaining element in '")
 							+ this.getAttributeName()
 							+ "' attribute in "
 							+ (this.isOwnedByClass() ? "" : "'" + this.getName() + "' in ")
 							+ "class '"
 							+ this.getSourcePath()
-							+ "' because of annotation attribute exclusion for class '"
+							+ I18n.t("' because of annotation attribute exclusion for class '")
 							+ typeClass.getSourceName()
 							+ "'.";
 						if (scriptContext.isVerbose()) {

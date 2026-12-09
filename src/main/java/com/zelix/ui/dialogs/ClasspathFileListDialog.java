@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.klassmaster.KlassMaster;
@@ -80,7 +81,7 @@ public class ClasspathFileListDialog extends FileListDialog {
 		boolean classpathValid = false;
 		AtomicReference<String> errorMessageRef = new AtomicReference<>();
 		if (!ClasspathManager.normalizeAndExpandClasspath(classpath, new File(SystemConstants.userDirectory), new AtomicReference<>(), (AbstractLogger)null, errorMessageRef)) {
-			GuiUtils.createMessageDialog(this, "Invalid classpath", "Invalid classpath", errorMessageRef.get());
+			GuiUtils.createMessageDialog(this, I18n.t("Invalid classpath"), I18n.t("Invalid classpath"), errorMessageRef.get());
 		} else {
 			StringBuilder classpathBuffer = new StringBuilder();
 
@@ -95,7 +96,7 @@ public class ClasspathFileListDialog extends FileListDialog {
 				this.classpathManager.setClasspath(rawClasspath);
 				this.classpathManager.initializeBootClasspath(new AtomicReference<>(), new AtomicReference<>());
 				GuiUtils.createMessageDialog(
-					this, "Incomplete classpath", "Incomplete classpath", "No path to java.lang.Object. (Note that current 'java.home' is '" + SystemConstants.javaHome + "')"
+					this, I18n.t("Incomplete classpath"), I18n.t("Incomplete classpath"), I18n.t("No path to java.lang.Object. (Note that current 'java.home' is '") + SystemConstants.javaHome + "')"
 				);
 			}
 
@@ -135,16 +136,16 @@ public class ClasspathFileListDialog extends FileListDialog {
 
 		listPanel.add(new PlatformAdaptiveScrollPanel(super.fileListView), "pathLst");
 		super.fileListView.setSelectionMode(2);
-		super.addButton = new JButton("Add");
+		super.addButton = new JButton(I18n.t("Add"));
 		super.addButton.setToolTipText(HelpManager.getToolTip("BROWSE_CLASSPATH"));
 		listPanel.add(super.addButton, "browseBtn");
-		super.removeButton = new JButton("Remove");
+		super.removeButton = new JButton(I18n.t("Remove"));
 		super.removeButton.setToolTipText(HelpManager.getToolTip("REMOVE_FROM_CLASSPATH"));
 		listPanel.add(super.removeButton, "removeBtn");
-		super.upButton = new JButton("Move Up");
+		super.upButton = new JButton(I18n.t("Move Up"));
 		super.upButton.setToolTipText(HelpManager.getToolTip("MOVE_UP_IN_LIST"));
 		listPanel.add(super.upButton, "upBtn");
-		super.downButton = new JButton("Move Down");
+		super.downButton = new JButton(I18n.t("Move Down"));
 		super.downButton.setToolTipText(HelpManager.getToolTip("MOVE_DOWN_IN_LIST"));
 		listPanel.add(super.downButton, "downBtn");
 		listLayout.setProperties(FileListDialog.listPanelProperties);
@@ -174,7 +175,7 @@ public class ClasspathFileListDialog extends FileListDialog {
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new FoldersAndArchives()};
 		String initialDirectoryPath = this.currentDirectory.getAbsolutePath();
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(this.currentDirectory, true, 3, fileFilters, 0, false);
-		if (fileSelectPanel.showOpenDialog(this, "Classpath") == 1) {
+		if (fileSelectPanel.showOpenDialog(this, I18n.t("Classpath")) == 1) {
 			if (!initialDirectoryPath.equals(fileSelectPanel.getCurrentDirectory().getAbsolutePath())) {
 				this.currentDirectory = fileSelectPanel.getCurrentDirectory();
 			}
@@ -185,7 +186,7 @@ public class ClasspathFileListDialog extends FileListDialog {
 				File file = selectedFiles[i];
 				String filePath = file.getAbsolutePath();
 				if (!file.exists()) {
-					new CopyablePrompt(this, "File Error", "'" + filePath + "' does not exist");
+					new CopyablePrompt(this, I18n.t("File Error"), "'" + filePath + I18n.t("' does not exist"));
 					break;
 				}
 

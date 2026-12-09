@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.klassmaster.KlassMaster;
@@ -234,7 +235,7 @@ public class HelpFrame extends BaseFrame implements ActionListener, ComponentLis
 		this.messagePane = new JEditorPane();
 		this.messagePane.setEditable(false);
 		contentPane.add(new PlatformAdaptiveScrollPanel(this.messagePane), "msgArea");
-		this.closeButton = new JButton("Close");
+		this.closeButton = new JButton(I18n.t("Close"));
 		this.closeButton.setToolTipText(HelpManager.getToolTip("HELP_EXIT"));
 		contentPane.add(this.closeButton, "closeBtn");
 		this.backButton = new JButton("<");

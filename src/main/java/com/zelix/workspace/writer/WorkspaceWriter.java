@@ -1,5 +1,6 @@
 package com.zelix.workspace.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.exceptions.MethodAnalyzerException;
 import com.zelix.exceptions.ProcessingException;
@@ -181,7 +182,7 @@ public class WorkspaceWriter {
 		if (FileUtils.isArchiveExtensionLenient(outputTarget.getAbsolutePath())) {
 			if (jadFileMap != null && jadFileMap.size() > 0) {
 				this.isOutputToArchive = false;
-				logger.error("ERROR:", "Must specify a base save directory when processing JAD files. Cannot save to a base archive : '" + outputTarget.getAbsolutePath() + "'");
+				logger.error(I18n.t("ERROR:"), I18n.t("Must specify a base save directory when processing JAD files. Cannot save to a base archive : '") + outputTarget.getAbsolutePath() + "'");
 			} else {
 				this.isOutputToArchive = true;
 				if (outputTarget.exists()) {
@@ -192,7 +193,7 @@ public class WorkspaceWriter {
 					this.mainOutputZipStream = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(outputTarget), 2048));
 					this.outputStreamPathMap.put(this.mainOutputZipStream, outputTarget.getAbsolutePath());
 				} catch (IOException ioException) {
-					logger.error("FILE ERROR:", "Couldn't create '" + outputTarget.getAbsolutePath() + "' : " + ioException.getMessage() + " : (1)");
+					logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't create '") + outputTarget.getAbsolutePath() + "' : " + ioException.getMessage() + " : (1)");
 				}
 			}
 		} else {
@@ -233,9 +234,9 @@ public class WorkspaceWriter {
 		try {
 			sha256Hash = new SHA256Utils(file.getAbsolutePath()).getHexDigest().toLowerCase();
 		} catch (NoSuchAlgorithmException algorithmException) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' couldn't be analyzed : '" + algorithmException + "' (5)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + algorithmException + "' (5)");
 		} catch (IOException ioException) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' couldn't be analyzed : '" + ioException + "' (6)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + ioException + "' (6)");
 		}
 
 		return sha256Hash;
@@ -316,8 +317,8 @@ public class WorkspaceWriter {
 
 			this.logger
 				.fatal(
-					"ERROR:",
-					"Duplicate unqualified archive names while attempting to save '"
+					I18n.t("ERROR:"),
+					I18n.t("Duplicate unqualified archive names while attempting to save '")
 						+ archiveNode.getDisplayPath()
 						+ "' to '"
 						+ outputPath
@@ -347,11 +348,11 @@ public class WorkspaceWriter {
 				classNode.write(dataOutputStream, this.typeResolver, this.workspace, this.scriptContext);
 			}
 		} catch (IOException ioException) {
-			this.logger.error("FILE ERROR:", "Saving " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), "Saving " + ioException.getMessage());
 		} catch (MethodAnalyzerException methodAnalyzerException) {
-			this.logger.error("ERROR:", "Method '" + methodAnalyzerException.getMethodName() + "' could not be analyzed (H). Consider excluding it from Flow and Exception Obfuscation.");
+			this.logger.error(I18n.t("ERROR:"), I18n.t("Method '") + methodAnalyzerException.getMethodName() + I18n.t("' could not be analyzed (H). Consider excluding it from Flow and Exception Obfuscation."));
 		} catch (ProcessingException processingException) {
-			this.logger.error("ERROR:", processingException.getMessage());
+			this.logger.error(I18n.t("ERROR:"), processingException.getMessage());
 		} finally {
 			if (dataOutputStream != null) {
 				try {
@@ -379,7 +380,7 @@ public class WorkspaceWriter {
 					this.writtenEntryTracker.addReference(zipOutputStream, targetEntryName);
 				} else {
 					this.scriptContext
-						.logWarning("File Error: Couldn't copy '" + sourceEntryName + "' from '" + zipFile.getName() + "' to new archive because the entry appears to be corrupt (B)");
+						.logWarning(I18n.t("File Error: Couldn't copy '") + sourceEntryName + "' from '" + zipFile.getName() + I18n.t("' to new archive because the entry appears to be corrupt (B)"));
 				}
 			} finally {
 				if (entryInputStream != null) {
@@ -390,7 +391,7 @@ public class WorkspaceWriter {
 				}
 			}
 		} catch (IOException ioException) {
-			this.logger.error("FILE ERROR:", "Couldn't copy '" + sourceEntryName + "' from '" + zipFile.getName() + "' to new archive (B) : " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't copy '") + sourceEntryName + "' from '" + zipFile.getName() + I18n.t("' to new archive (B) : ") + ioException.getMessage());
 		}
 	}
 
@@ -408,17 +409,17 @@ public class WorkspaceWriter {
 					this.inputArchiveFileCache.put(this.allArchiveNodes[i], zipFileWrapper);
 				} catch (IOException archiveOpenException) {
 					if (archiveFilePath.equals(this.allArchiveNodes[i].getFullPath())) {
-						this.scriptContext.logSpecialError("Couldn't open '" + archiveFilePath + "' as an archive file. : " + archiveOpenException.getMessage() + " : Please check if it is corrupt.");
+						this.scriptContext.logSpecialError(I18n.t("Couldn't open '") + archiveFilePath + I18n.t("' as an archive file. : ") + archiveOpenException.getMessage() + I18n.t(" : Please check if it is corrupt."));
 					} else {
 						this.scriptContext
 							.logSpecialError(
-								"Couldn't open '"
+								I18n.t("Couldn't open '")
 									+ archiveFilePath
-									+ "' as an archive file. : "
+									+ I18n.t("' as an archive file. : ")
 									+ archiveOpenException.getMessage()
-									+ " : Temporary copy of "
+									+ I18n.t(" : Temporary copy of ")
 									+ this.allArchiveNodes[i].getFullPath()
-									+ " : Please check if the original is corrupt."
+									+ I18n.t(" : Please check if the original is corrupt.")
 							);
 					}
 				}
@@ -471,7 +472,7 @@ public class WorkspaceWriter {
 						outputPath = archiveNode.getShortPath();
 					}
 				} catch (IOException tempFileCreationException) {
-					this.logger.fatal("FILE ERROR:", "Could not create temporary file in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : " + tempFileCreationException + " (3)");
+					this.logger.fatal(I18n.t("FILE ERROR:"), I18n.t("Could not create temporary file in '") + TempFileManager.TEMP_DIRECTORY_PATH + "' : " + tempFileCreationException + " (3)");
 					return;
 				}
 			}
@@ -482,7 +483,7 @@ public class WorkspaceWriter {
 					zipOutputStream = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(outputFile), 2048));
 					this.outputStreamPathMap.put(zipOutputStream, outputPath);
 				} catch (IOException outputStreamCreationException) {
-					this.logger.fatal("FILE ERROR:", "Couldn't create '" + outputFile.getAbsolutePath() + "' : " + outputStreamCreationException.getMessage() + " : (2)");
+					this.logger.fatal(I18n.t("FILE ERROR:"), I18n.t("Couldn't create '") + outputFile.getAbsolutePath() + "' : " + outputStreamCreationException.getMessage() + " : (2)");
 				}
 			} else {
 				zipOutputStream = this.mainOutputZipStream;
@@ -502,21 +503,21 @@ public class WorkspaceWriter {
 			String actualHash = new SHA256Utils(outputFile.getAbsolutePath()).getHexDigest().toLowerCase();
 			if (!expectedHash.equals(actualHash)) {
 				scriptContext.logFatalError(
-					"File '"
+					I18n.t("File '")
 						+ sourceFile.getAbsolutePath()
-						+ "' was expected to be saved as "
+						+ I18n.t("' was expected to be saved as ")
 						+ outputFile.getAbsolutePath()
-						+ " with the SHA256 hash '"
+						+ I18n.t(" with the SHA256 hash '")
 						+ expectedHash
-						+ "' but the actual hash was '"
+						+ I18n.t("' but the actual hash was '")
 						+ actualHash
 						+ "'"
 				);
 			}
 		} catch (NoSuchAlgorithmException algorithmException) {
-			scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + "' couldn't be analyzed : '" + algorithmException + "' (7)");
+			scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + algorithmException + "' (7)");
 		} catch (IOException ioException) {
-			scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + "' couldn't be analyzed : '" + ioException + "' (8)");
+			scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + ioException + "' (8)");
 		}
 	}
 
@@ -524,15 +525,15 @@ public class WorkspaceWriter {
 		try {
 			long epochMillis = Long.parseLong(timestampString);
 			FileTime fileTimeFromMillis = FileTime.fromMillis(epochMillis);
-			this.scriptContext.getWriter().println("All archive entries will have their last modified dates set to '" + fileTimeFromMillis + "' : " + timestampString);
+			this.scriptContext.getWriter().println(I18n.t("All archive entries will have their last modified dates set to '") + fileTimeFromMillis + "' : " + timestampString);
 			return epochMillis;
 		} catch (NumberFormatException ignored) {
 			try {
 				FileTime fileTimeFromInstant = FileTime.from(Instant.parse(timestampString));
-				this.scriptContext.getWriter().println("All archive entries will have their last modified dates set to '" + fileTimeFromInstant + "' : '" + timestampString + "'");
+				this.scriptContext.getWriter().println(I18n.t("All archive entries will have their last modified dates set to '") + fileTimeFromInstant + "' : '" + timestampString + "'");
 				return fileTimeFromInstant.toMillis();
 			} catch (DateTimeParseException dateTimeParseException) {
-				this.scriptContext.logFatalError("Could not successfully parse '" + timestampString + "' : '" + dateTimeParseException + "'");
+				this.scriptContext.logFatalError(I18n.t("Could not successfully parse '") + timestampString + "' : '" + dateTimeParseException + "'");
 				return null;
 			}
 		}
@@ -545,7 +546,7 @@ public class WorkspaceWriter {
 			new ZipEntryWriter(zipOutputStream, entryName, isDeflated, entryInputStream, (int)zipEntry.getSize()).writeEntry(this.globalTimestamp);
 			this.writtenEntryTracker.addReference(zipOutputStream, entryName);
 		} catch (IOException ioException) {
-			this.logger.error("FILE ERROR:", "Couldn't save '" + zipEntry.getName() + "' from '" + zipFile.getName() + "' to new archive (D) : " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't save '") + zipEntry.getName() + "' from '" + zipFile.getName() + I18n.t("' to new archive (D) : ") + ioException.getMessage());
 		}
 	}
 
@@ -553,7 +554,7 @@ public class WorkspaceWriter {
 		if (this.writtenEntryTracker.isReferencedBy(zipOutputStream, entryName)) {
 			if (warnOnDuplicate) {
 				this.logger
-					.warn("WARNING:", "Duplicate entry '" + entryName + "' while writing to '" + this.outputStreamPathMap.get(zipOutputStream) + "'. Using only the first entry encountered.");
+					.warn(I18n.t("WARNING:"), I18n.t("Duplicate entry '") + entryName + I18n.t("' while writing to '") + this.outputStreamPathMap.get(zipOutputStream) + I18n.t("'. Using only the first entry encountered."));
 			}
 
 			return true;
@@ -572,7 +573,7 @@ public class WorkspaceWriter {
 
 			FileUtils.copyFile(sourceFilePath, classFilePath);
 		} catch (IOException ioException) {
-			this.logger.error("FILE ERROR:", "Copying " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), "Copying " + ioException.getMessage());
 		}
 	}
 
@@ -630,15 +631,15 @@ public class WorkspaceWriter {
 										+ "' saved to '"
 										+ outputFile.getAbsolutePath()
 										+ "'"
-										+ (!Options.ZKM_USE_PARALLEL && Options.ZKM_REPRODUCIBLE_RANDOM ? " with SHA256 hash '" + getSha256Hash(outputFile, this.scriptContext) + "'" : "")
+										+ (!Options.ZKM_USE_PARALLEL && Options.ZKM_REPRODUCIBLE_RANDOM ? I18n.t(" with SHA256 hash '") + getSha256Hash(outputFile, this.scriptContext) + "'" : "")
 										+ "."
 								);
 						}
 					}
 				} catch (ZKMException invalidXmlException) {
-					this.logger.error("FILE ERROR:", "Invalid XML file '" + xmlFilePath + "' : " + invalidXmlException.getMessage());
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid XML file '") + xmlFilePath + "' : " + invalidXmlException.getMessage());
 				} catch (IOException ioException) {
-					this.logger.error("FILE ERROR:", "Error reading or writing XML file '" + xmlFilePath + "' : " + ioException);
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing XML file '") + xmlFilePath + "' : " + ioException);
 				}
 			}
 		}
@@ -677,24 +678,24 @@ public class WorkspaceWriter {
 
 					if (nonFilesystemClasses.size() > 0) {
 						StringBuilder warningBuffer = new StringBuilder();
-						this.buildCaseClashWarning(warningBuffer, nonFilesystemClasses, "the file system");
+						this.buildCaseClashWarning(warningBuffer, nonFilesystemClasses, I18n.t("the file system"));
 						if (filesystemClasses.size() > 0) {
 							this.buildCaseClashWarning(warningBuffer, filesystemClasses, "archive files");
 						}
 
 						if (nonFilesystemClasses.size() + filesystemClasses.size() > 2) {
-							warningBuffer.append("Some of these class names");
+							warningBuffer.append(I18n.t("Some of these class names"));
 						} else {
-							warningBuffer.append("These class names");
+							warningBuffer.append(I18n.t("These class names"));
 						}
 
 						if (FileUtils.IS_UNIX) {
-							warningBuffer.append(" would clash in a case insensitive environment.");
-							this.logger.warn("WARNING:", warningBuffer.toString());
+							warningBuffer.append(I18n.t(" would clash in a case insensitive environment."));
+							this.logger.warn(I18n.t("WARNING:"), warningBuffer.toString());
 						} else {
-							warningBuffer.append(" will clash in the current case insensitive environment. : ");
+							warningBuffer.append(I18n.t(" will clash in the current case insensitive environment. : "));
 							warningBuffer.append(FileUtils.OS_NAME);
-							this.logger.warn("WARNING:", warningBuffer.toString());
+							this.logger.warn(I18n.t("WARNING:"), warningBuffer.toString());
 							classClashDetected = true;
 						}
 					}
@@ -702,7 +703,7 @@ public class WorkspaceWriter {
 			}
 
 			if (classClashDetected) {
-				this.logger.fatal("FATAL ERROR:", "Classes would be saved to the file system with clashing mixed case names. See warnings for details.");
+				this.logger.fatal(I18n.t("FATAL ERROR:"), I18n.t("Classes would be saved to the file system with clashing mixed case names. See warnings for details."));
 			}
 
 			boolean packageClashDetected = false;
@@ -713,16 +714,16 @@ public class WorkspaceWriter {
 				if (clashingPackageNames.size() > 1) {
 					String quotedPackageNames = GlobalUtils.stringArrayToQuotedList(clashingPackageNames.toArray(new String[clashingPackageNames.size()]));
 					if (FileUtils.IS_UNIX) {
-						this.logger.warn("WARNING:", "Packages will be saved to the file system with names that would clash in a case insensitive environment : " + quotedPackageNames);
+						this.logger.warn(I18n.t("WARNING:"), I18n.t("Packages will be saved to the file system with names that would clash in a case insensitive environment : ") + quotedPackageNames);
 					} else {
 						packageClashDetected = true;
-						this.logger.warn("WARNING:", "Packages would be saved to the file system with clashing names : " + quotedPackageNames);
+						this.logger.warn(I18n.t("WARNING:"), I18n.t("Packages would be saved to the file system with clashing names : ") + quotedPackageNames);
 					}
 				}
 			}
 
 			if (packageClashDetected) {
-				this.logger.fatal("FATAL ERROR:", "Packages would be saved to the file system with clashing mixed case package names.");
+				this.logger.fatal(I18n.t("FATAL ERROR:"), I18n.t("Packages would be saved to the file system with clashing mixed case package names."));
 			}
 		}
 	}
@@ -739,7 +740,7 @@ public class WorkspaceWriter {
 			File directory = new File(directoryPath);
 			if (!directory.exists()) {
 				if (!directory.mkdirs()) {
-					this.scriptContext.logWarning("Creation of directories '" + directory.getAbsolutePath() + "' failed while preparing to savie class '" + classNode.getBinaryName() + "'.");
+					this.scriptContext.logWarning(I18n.t("Creation of directories '") + directory.getAbsolutePath() + I18n.t("' failed while preparing to savie class '") + classNode.getBinaryName() + "'.");
 				}
 			}
 		}
@@ -756,23 +757,23 @@ public class WorkspaceWriter {
 			String backupPath = absolutePath + ".BACKUP";
 			File backupFile = new File(backupPath);
 			if (backupFile.exists() && !backupFile.delete()) {
-				throw new Exception("Could not delete '" + backupFile.getAbsolutePath() + "'");
+				throw new Exception(I18n.t("Could not delete '") + backupFile.getAbsolutePath() + "'");
 			}
 
 			if (Options.ZKM_CREATE_BACKUP) {
 				if (!outputFile.renameTo(backupFile)) {
-					throw new Exception("Could not rename '" + outputFile.getAbsolutePath() + "' to '" + backupFile.getAbsolutePath() + "'");
+					throw new Exception(I18n.t("Could not rename '") + outputFile.getAbsolutePath() + "' to '" + backupFile.getAbsolutePath() + "'");
 				}
 
 				this.scriptContext
 					.logWarning(
-						"File '" + absolutePath + "' already exists" + (this.isOutputToArchive ? "" : " in '" + this.outputTarget.getAbsolutePath()) + "'. Renaming to '" + backupPath + "'."
+						I18n.t("File '") + absolutePath + "' already exists" + (this.isOutputToArchive ? "" : " in '" + this.outputTarget.getAbsolutePath()) + "'. Renaming to '" + backupPath + "'."
 					);
 			}
 		} catch (DebugAssertFailedException debugAssertException) {
 			throw debugAssertException;
 		} catch (Exception backupException) {
-			this.logger.error("FILE ERROR:", "Couldn't back up and recreate '" + absolutePath + "' : " + backupException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't back up and recreate '") + absolutePath + "' : " + backupException.getMessage());
 		}
 	}
 
@@ -780,7 +781,7 @@ public class WorkspaceWriter {
 		try {
 			zipOutputStream.close();
 		} catch (IOException ioException) {
-			this.scriptContext.logWarning("FILE ERROR (2) '" + outputPath + "' : " + ioException.getMessage());
+			this.scriptContext.logWarning(I18n.t("FILE ERROR (2) '") + outputPath + "' : " + ioException.getMessage());
 		}
 	}
 
@@ -794,7 +795,7 @@ public class WorkspaceWriter {
 			try {
 				zipFile.close();
 			} catch (IOException archiveCloseException) {
-				this.scriptContext.logWarning("FILE ERROR (1) '" + archiveFilePath + "' : " + archiveCloseException.getMessage());
+				this.scriptContext.logWarning(I18n.t("FILE ERROR (1) '") + archiveFilePath + "' : " + archiveCloseException.getMessage());
 			}
 		}
 
@@ -808,7 +809,7 @@ public class WorkspaceWriter {
 			if (archiveNode.isRoot()) {
 				ZipOutputStream zipOutputStream = this.outputStreamMap.get(archiveNode);
 				if (!closedStreams.contains(zipOutputStream)) {
-					DebugUtils.assertNotNull(zipOutputStream, "Null zip outputstream '" + archiveNode.getDisplayPath() + "' : '" + archiveNode.getFilePath() + "'");
+					DebugUtils.assertNotNull(zipOutputStream, I18n.t("Null zip outputstream '") + archiveNode.getDisplayPath() + "' : '" + archiveNode.getFilePath() + "'");
 					this.closeZipStream(zipOutputStream, archiveNode.getRelativePath());
 					File outputFile = this.outputFileHandleMap.get(archiveNode);
 					if (outputFile != null && outputFile.exists()) {
@@ -819,11 +820,11 @@ public class WorkspaceWriter {
 						if (!Options.ZKM_USE_PARALLEL && Options.ZKM_REPRODUCIBLE_RANDOM && Options.ZKM_RANDOM_SEED != null) {
 							try {
 								String sha256Hash = new SHA256Utils(outputFile.getAbsolutePath()).getHexDigest().toLowerCase();
-								this.scriptContext.getWriter().println("\tFile '" + outputFile.getAbsolutePath() + "' saved with SHA256 hash '" + sha256Hash + "'");
+								this.scriptContext.getWriter().println("\tFile '" + outputFile.getAbsolutePath() + I18n.t("' saved with SHA256 hash '") + sha256Hash + "'");
 							} catch (NoSuchAlgorithmException algorithmException) {
-								this.scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + "' couldn't be analyzed : '" + algorithmException + "' (5)");
+								this.scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + algorithmException + "' (5)");
 							} catch (IOException ioException) {
-								this.scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + "' couldn't be analyzed : '" + ioException + "' (6)");
+								this.scriptContext.logFatalError("'" + outputFile.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + ioException + "' (6)");
 							}
 						}
 					}
@@ -842,9 +843,9 @@ public class WorkspaceWriter {
 		Iterator<Entry<ArchiveNode, ZipFile>> inputArchiveEntryIterator = this.inputArchiveFileCache.entrySet().iterator();
 		if (this.inputArchiveFileCache.size() > 0) {
 			if (!Options.ZKM_COPY_ARCHIVE_DIRECTORIES) {
-				this.logger.message("INFO:", "'ZKM_COPY_ARCHIVE_DIRECTORIES' command line option set to 'false'. No archive directories will not be copied.");
+				this.logger.message(I18n.t("INFO:"), I18n.t("'ZKM_COPY_ARCHIVE_DIRECTORIES' command line option set to 'false'. No archive directories will not be copied."));
 			} else if (Options.ZKM_DELETE_EMPTY_DIRECTORIES) {
-				this.logger.message("INFO:", "'ZKM_DELETE_EMPTY_DIRECTORIES' command line option set to 'true'. Empty archive directories will not be copied.");
+				this.logger.message(I18n.t("INFO:"), I18n.t("'ZKM_DELETE_EMPTY_DIRECTORIES' command line option set to 'true'. Empty archive directories will not be copied."));
 			}
 		}
 
@@ -890,7 +891,7 @@ public class WorkspaceWriter {
 											}
 										} else {
 											this.scriptContext
-												.logWarning("File Error: Couldn't copy '" + entryName + "' from '" + relativePath + "' to new archive because the entry appears to be corrupt (A)");
+												.logWarning(I18n.t("File Error: Couldn't copy '") + entryName + "' from '" + relativePath + I18n.t("' to new archive because the entry appears to be corrupt (A)"));
 										}
 									} finally {
 										if (entryInputStream != null) {
@@ -901,7 +902,7 @@ public class WorkspaceWriter {
 										}
 									}
 								} catch (IOException copyException) {
-									this.logger.error("FILE ERROR:", "Couldn't copy '" + entryName + "' from '" + relativePath + "' to new archive (A) : " + copyException.getMessage());
+									this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't copy '") + entryName + "' from '" + relativePath + I18n.t("' to new archive (A) : ") + copyException.getMessage());
 								}
 							}
 						}
@@ -941,7 +942,7 @@ public class WorkspaceWriter {
 									try {
 										xmlContent = XmlParser.readZipEntry(zipFile, zipEntry, xmlEncoding, xmlBomSkipLength, xmlBomLength, xmlByteOrder);
 									} catch (OutOfMemoryError outOfMemoryError) {
-										this.logger.error("FILE ERROR:", "OutOfMemoryError reading or writing '" + entryName + "' in '" + relativePath + "' : " + zipEntry.getSize() + " : " + outOfMemoryError);
+										this.logger.error(I18n.t("FILE ERROR:"), I18n.t("OutOfMemoryError reading or writing '") + entryName + "' in '" + relativePath + "' : " + zipEntry.getSize() + " : " + outOfMemoryError);
 										throw outOfMemoryError;
 									}
 
@@ -967,9 +968,9 @@ public class WorkspaceWriter {
 									);
 									this.writtenEntryTracker.addReference(outputStream, entryName);
 								} catch (ZKMException xmlException) {
-									this.logger.error("FILE ERROR:", "Invalid '" + entryName + "' in '" + relativePath + "' : " + xmlException.getMessage());
+									this.logger.error(I18n.t("FILE ERROR:"), "Invalid '" + entryName + "' in '" + relativePath + "' : " + xmlException.getMessage());
 								} catch (IOException xmlIoException) {
-									this.logger.error("FILE ERROR:", "Error reading or writing '" + entryName + "' in '" + relativePath + "' : " + xmlIoException);
+									this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing '") + entryName + "' in '" + relativePath + "' : " + xmlIoException);
 								}
 							} else if (this.skippedYamlResources != null && this.skippedYamlResources.contains(archiveNode, entryName)) {
 								if (this.isEntryAlreadyWritten(outputStream, entryName)) {
@@ -999,7 +1000,7 @@ public class WorkspaceWriter {
 									);
 									this.writtenEntryTracker.addReference(outputStream, entryName);
 								} catch (IOException yamlIoException) {
-									this.logger.error("FILE ERROR:", "Error reading or writing '" + entryName + "' in '" + relativePath + "' : " + yamlIoException);
+									this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing '") + entryName + "' in '" + relativePath + "' : " + yamlIoException);
 								}
 							} else if (this.skippedPropertiesResources != null && this.skippedPropertiesResources.contains(archiveNode, entryName)) {
 								if (this.isEntryAlreadyWritten(outputStream, entryName)) {
@@ -1044,7 +1045,7 @@ public class WorkspaceWriter {
 									);
 									this.writtenEntryTracker.addReference(outputStream, entryName);
 								} catch (IOException propertiesIoException) {
-									this.logger.error("FILE ERROR:", "Error reading or writing '" + entryName + "' in '" + relativePath + "' : " + propertiesIoException);
+									this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing '") + entryName + "' in '" + relativePath + "' : " + propertiesIoException);
 								}
 							} else if (entryName.equalsIgnoreCase("META-INF/INDEX.LIST")) {
 								try {
@@ -1056,9 +1057,9 @@ public class WorkspaceWriter {
 									indexListProcessor.writeRemappedIndex(outputStream, this.globalTimestamp, rootEntryGraph, directoryEntryGraph, deflated);
 									this.writtenEntryTracker.addReference(outputStream, "META-INF/INDEX.LIST");
 								} catch (ZKMException indexListException) {
-									this.logger.error("FILE ERROR:", "Invalid INDEX.LIST file '" + entryName + "' in '" + relativePath + "' : " + indexListException.getMessage());
+									this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid INDEX.LIST file '") + entryName + "' in '" + relativePath + "' : " + indexListException.getMessage());
 								} catch (IOException indexListIoException) {
-									this.logger.error("FILE ERROR:", "Error reading or writing INDEX.LIST file '" + entryName + "' in '" + relativePath + "' : " + indexListIoException);
+									this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing INDEX.LIST file '") + entryName + "' in '" + relativePath + "' : " + indexListIoException);
 								}
 							} else if (!upperEntryName.startsWith("META-INF/") || !upperEntryName.endsWith(".SF") && !upperEntryName.endsWith(".DSA") && !upperEntryName.endsWith(".RSA") && !upperEntryName.endsWith(".PGP")) {
 								String entryPath;
@@ -1074,7 +1075,7 @@ public class WorkspaceWriter {
 
 								this.copyZipEntry(zipFile, zipEntry, outputStream, entryName, entryPath, deflated);
 							} else if (upperEntryName.endsWith(".SF")) {
-								this.scriptContext.logWarning("File '" + relativePath + "' appears to have been signed. Signature data removed. You must re-sign AFTER obfuscation.");
+								this.scriptContext.logWarning(I18n.t("File '") + relativePath + I18n.t("' appears to have been signed. Signature data removed. You must re-sign AFTER obfuscation."));
 							}
 						}
 
@@ -1150,7 +1151,7 @@ public class WorkspaceWriter {
 	}
 
 	private void writeNestedArchives() {
-		this.statusReporter.set("Writing nested archive files");
+		this.statusReporter.set(I18n.t("Writing nested archive files"));
 
 		for (int i = 0; i < this.rootArchives.size(); i++) {
 			ArchiveNode rootArchive = this.rootArchives.get(i);
@@ -1192,7 +1193,7 @@ public class WorkspaceWriter {
 							String serviceInterfaceName = serviceProcessor.getServiceInterfaceName();
 							processorsByServiceName.put(serviceInterfaceName, serviceProcessor);
 						} catch (IOException serviceReadException) {
-							this.logger.error("FILE ERROR:", "Error reading service provider in '" + zipFile.getName() + "' : " + serviceReadException);
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading service provider in '") + zipFile.getName() + "' : " + serviceReadException);
 						}
 					}
 				}
@@ -1215,7 +1216,7 @@ public class WorkspaceWriter {
 					try {
 						mergedProcessor.writeRemappedServiceFile(outputStream, this.globalTimestamp, this.classRenameMap, deflated);
 					} catch (IOException serviceWriteException) {
-						this.logger.error("FILE ERROR:", "Error writing service provider 'META-INF/services/" + serviceName + "' : " + serviceWriteException);
+						this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error writing service provider 'META-INF/services/") + serviceName + "' : " + serviceWriteException);
 					}
 
 					this.writtenEntryTracker.addReference(outputStream, remappedPath);
@@ -1329,7 +1330,7 @@ public class WorkspaceWriter {
 		try {
 			return FileUtils.isNestedArchive(zipFile, zipEntry);
 		} catch (IOException ioException) {
-			logger.error("FILE ERROR:", "File read error : " + ioException.getMessage());
+			logger.error(I18n.t("FILE ERROR:"), I18n.t("File read error : ") + ioException.getMessage());
 			return false;
 		}
 	}
@@ -1339,13 +1340,13 @@ public class WorkspaceWriter {
 			String actualHash = new SHA256Utils(outputFile).getHexDigest().toLowerCase();
 			if (!expectedHash.equals(actualHash)) {
 				scriptContext.logFatalError(
-					"File '" + sourceFile.getAbsolutePath() + "' was expected to be saved with the SHA256 hash '" + expectedHash + "' but the actual hash was '" + actualHash + "'"
+					I18n.t("File '") + sourceFile.getAbsolutePath() + I18n.t("' was expected to be saved with the SHA256 hash '") + expectedHash + I18n.t("' but the actual hash was '") + actualHash + "'"
 				);
 			}
 		} catch (NoSuchAlgorithmException noSuchAlgorithmException) {
-			scriptContext.logFatalError("'" + sourceFile.getAbsolutePath() + "' couldn't be analyzed : '" + noSuchAlgorithmException + "' (9)");
+			scriptContext.logFatalError("'" + sourceFile.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + noSuchAlgorithmException + "' (9)");
 		} catch (IOException ioException) {
-			scriptContext.logFatalError("'" + sourceFile.getAbsolutePath() + "' couldn't be analyzed : '" + ioException + "' (10)");
+			scriptContext.logFatalError("'" + sourceFile.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + ioException + "' (10)");
 		}
 	}
 
@@ -1428,7 +1429,7 @@ public class WorkspaceWriter {
 									+ "' saved to '"
 									+ outputFile.getAbsolutePath()
 									+ "'"
-									+ (!Options.ZKM_USE_PARALLEL && Options.ZKM_REPRODUCIBLE_RANDOM ? " with SHA256 hash '" + getSha256Hash(outputFile, this.scriptContext) + "'" : "")
+									+ (!Options.ZKM_USE_PARALLEL && Options.ZKM_REPRODUCIBLE_RANDOM ? I18n.t(" with SHA256 hash '") + getSha256Hash(outputFile, this.scriptContext) + "'" : "")
 									+ "."
 							);
 					}
@@ -1443,7 +1444,7 @@ public class WorkspaceWriter {
 				} catch (IOException ioException) {
 					this.logger
 						.error(
-							"FILE ERROR:", "Error reading or writing " + (FileUtils.isYamlFile(textFileResource.getResourceName()) ? "YAML" : "PROPERTIES") + " file '" + textFilePath + "' : " + ioException
+							I18n.t("FILE ERROR:"), I18n.t("Error reading or writing ") + (FileUtils.isYamlFile(textFileResource.getResourceName()) ? "YAML" : "PROPERTIES") + " file '" + textFilePath + "' : " + ioException
 						);
 					resourceGuard = false;
 				} finally {
@@ -1500,13 +1501,13 @@ public class WorkspaceWriter {
 				zipEntryWriter.writeEntry(this.globalTimestamp);
 				this.writtenEntryTracker.addReference(zipOutputStream, entryName);
 			} catch (MethodAnalyzerException methodAnalyzerException) {
-				this.logger.fatal("ERROR:", "Method '" + methodAnalyzerException.getMethodName() + "' could not be analyzed (G). Consider excluding it from Flow and Exception Obfuscation.");
+				this.logger.fatal(I18n.t("ERROR:"), I18n.t("Method '") + methodAnalyzerException.getMethodName() + I18n.t("' could not be analyzed (G). Consider excluding it from Flow and Exception Obfuscation."));
 			} catch (ProcessingException processingException) {
-				this.logger.fatal("ERROR:", processingException.getMessage());
+				this.logger.fatal(I18n.t("ERROR:"), processingException.getMessage());
 			}
 		} catch (IOException ioException) {
 			this.logger
-				.fatal("FILE ERROR:", "Couldn't save '" + classNode.getBinaryName() + "' from '" + sourceArchivePath + "' to new archive (C) : '" + entryName + "' : " + ioException.getMessage());
+				.fatal(I18n.t("FILE ERROR:"), I18n.t("Couldn't save '") + classNode.getBinaryName() + "' from '" + sourceArchivePath + I18n.t("' to new archive (C) : '") + entryName + "' : " + ioException.getMessage());
 		}
 	}
 
@@ -1525,7 +1526,7 @@ public class WorkspaceWriter {
 						manifestFile.write(outputZipStream, this.globalTimestamp, this.packageRenameMap, this.classRenameMap, this.pathRemapper, isDeflated, this.logger);
 						this.writtenEntryTracker.addReference(outputZipStream, "META-INF/MANIFEST.MF");
 					} catch (IOException ioException) {
-						this.logger.error("FILE ERROR:", "Couldn't write MANIFEST.MF to '" + this.outputStreamPathMap.get(outputZipStream) + "' : " + ioException);
+						this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't write MANIFEST.MF to '") + this.outputStreamPathMap.get(outputZipStream) + "' : " + ioException);
 					}
 				}
 			}
@@ -1557,7 +1558,7 @@ public class WorkspaceWriter {
 				try {
 					jadFileProcessor.writeRemappedJad(jadOutputFile, this.packageRenameMap, this.classRenameMap, this.pathRemapper, archiveNode.getFilePath(), this.logger);
 				} catch (ZKMException zkmException) {
-					this.logger.error("JAD FILE ERROR:", "JAD file write error : " + zkmException.getMessage());
+					this.logger.error(I18n.t("JAD FILE ERROR:"), I18n.t("JAD file write error : ") + zkmException.getMessage());
 				}
 			}
 		}
@@ -1570,7 +1571,7 @@ public class WorkspaceWriter {
 			zipEntryWriter.writeEntry(this.globalTimestamp);
 			this.writtenEntryTracker.addReference(zipOutputStream, targetEntryName);
 		} catch (IOException ioException) {
-			this.logger.error("FILE ERROR:", "Couldn't save '" + sourceFilePath + "' to new archive (A) : " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't save '") + sourceFilePath + I18n.t("' to new archive (A) : ") + ioException.getMessage());
 		}
 	}
 
@@ -1578,7 +1579,7 @@ public class WorkspaceWriter {
 		if (clashingClasses.size() > 1) {
 			warning.append("Classes ");
 		} else {
-			warning.append("Class ");
+			warning.append(I18n.t("Class "));
 		}
 
 		String[] sourcePaths = new String[clashingClasses.size()];
@@ -1594,7 +1595,7 @@ public class WorkspaceWriter {
 			binaryNames[binaryNameIndex] = clashingClasses.get(binaryNameIndex).getBinaryName();
 		}
 
-		warning.append(" will be saved to ");
+		warning.append(I18n.t(" will be saved to "));
 		warning.append(saveLocation);
 		warning.append(" as ");
 		warning.append(GlobalUtils.stringArrayToQuotedList(binaryNames));
@@ -1613,7 +1614,7 @@ public class WorkspaceWriter {
 
 		ZipOutputStream parentZipStream = this.outputStreamMap.get(parentArchive);
 		ZipOutputStream nestedZipStream = this.outputStreamMap.get(nestedArchive);
-		DebugUtils.assertNotNull(nestedZipStream, "Problem with " + nestedArchive.getFullPath() + " : " + nestedArchive.getFilePath());
+		DebugUtils.assertNotNull(nestedZipStream, I18n.t("Problem with ") + nestedArchive.getFullPath() + " : " + nestedArchive.getFilePath());
 
 		try {
 			try {
@@ -1624,7 +1625,7 @@ public class WorkspaceWriter {
 				new ZipEntryWriter(parentZipStream, nestedArchive.getRelativePath(), isDeflated, nestedOutputFile).writeEntry(this.globalTimestamp);
 				this.writtenEntryTracker.addReference(nestedZipStream, nestedArchive.getRelativePath());
 			} catch (IOException ioException) {
-				this.logger.error("FILE ERROR:", "Couldn't write " + nestedArchive.getRelativePath() + " to '" + parentArchive.getRelativePath() + "' : " + ioException);
+				this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Couldn't write ") + nestedArchive.getRelativePath() + " to '" + parentArchive.getRelativePath() + "' : " + ioException);
 			}
 		} finally {
 			;
@@ -1664,11 +1665,11 @@ public class WorkspaceWriter {
 					if (generationException instanceof MethodAnalyzerException) {
 						this.logger
 							.fatal(
-								"ERROR:",
-								"Method '" + ((MethodAnalyzerException)generationException).getMethodName() + "' could not be analyzed (I). Consider excluding it from Flow and Exception Obfuscation."
+								I18n.t("ERROR:"),
+								I18n.t("Method '") + ((MethodAnalyzerException)generationException).getMethodName() + I18n.t("' could not be analyzed (I). Consider excluding it from Flow and Exception Obfuscation.")
 							);
 					} else {
-						this.logger.fatal("ERROR:", generationException.getMessage());
+						this.logger.fatal(I18n.t("ERROR:"), generationException.getMessage());
 					}
 				}
 			}
@@ -1704,7 +1705,7 @@ public class WorkspaceWriter {
 					boolean fixedTotallyUnchanged = this.fixedClassManager != null && this.fixedClassManager.isInFixedClasses(classNode) && Options.ZKM_FIXED_TOTALLY_UNCHANGED;
 					if (fixedTotallyUnchanged && !this.fixedClassManager.isChangedClass(classNode)) {
 						if (this.scriptContext.isVerbose()) {
-							this.scriptContext.getWriter().println("\tClass '" + binaryName + "' saved unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set.");
+							this.scriptContext.getWriter().println("\tClass '" + binaryName + I18n.t("' saved unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set."));
 						}
 
 						if (!classSource.isFileSystemResource()) {
@@ -1736,7 +1737,7 @@ public class WorkspaceWriter {
 						if (fixedTotallyUnchanged) {
 							String changeReason = this.fixedClassManager.getChangeReason(classNode);
 							this.scriptContext
-								.logError("'Fixed' class '" + binaryName + "' NOT saved unchanged in spite of 'ZKM_FIXED_TOTALLY_UNCHANGED' being set because : '" + changeReason + "'.");
+								.logError(I18n.t("'Fixed' class '") + binaryName + I18n.t("' NOT saved unchanged in spite of 'ZKM_FIXED_TOTALLY_UNCHANGED' being set because : '") + changeReason + "'.");
 						}
 
 						byte[] classBytes = classBytesByClassNode.get(classNode);

@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.FieldNode;
@@ -509,7 +510,7 @@ public class XmlParser {
 			}
 		}
 
-		throw new XMLParseException("Unterminated comment in '" + this.resourcePath + "'");
+		throw new XMLParseException(I18n.t("Unterminated comment in '") + this.resourcePath + "'");
 	}
 
 	private void parse(PushbackReader reader, List<Object> tokens, PrintWriter writer, boolean deleteComments) throws IOException {

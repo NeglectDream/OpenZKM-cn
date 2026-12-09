@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.analyzer.AnalyzingNode;
 import com.zelix.framework.tree.ArchiveNode;
 import com.zelix.framework.tree.ClasspathResource;
@@ -43,7 +44,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 		if (!directory.exists()) {
 			if (!directory.mkdirs()) {
 				scriptContext.logFatalError(
-					"Could not create directory \"" + directory.getAbsolutePath() + "\" in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + "."
+					I18n.t("Could not create directory \"") + directory.getAbsolutePath() + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + "."
 				);
 			} else if (scriptContext.isVerbose()) {
 				writer.println("\tCreated directory " + directory.getAbsolutePath() + "\"");
@@ -57,12 +58,12 @@ public abstract class OutputStatement extends OutputStatementBase {
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		Workspace workspace = scriptContext.getWorkspace();
 		if (!workspace.hasWorkspaceClasses()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " before opening classes");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" before opening classes"));
 		} else if (workspace.isEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with no classes opened");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with no classes opened"));
 		} else if (!workspace.isErrorEmpty()) {
 			scriptContext.logFatalError(
-				"Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with unuseable classes : " + workspace.getError()
+				I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with unuseable classes : ") + workspace.getError()
 			);
 		}
 
@@ -131,7 +132,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 		if (super.stringArguments.size() != 1 || !FileUtils.isArchiveExtensionLenient(super.stringArguments.get(0)) || archiveNodes.length + xmlResources.length <= 1 && !scriptContext.hasLoadedClasses()) {
 			for (String savePathArgument : super.stringArguments) {
 				if (savePathArgument.trim().length() == 0) {
-					scriptContext.logFatalError("Missing base save directory or archive name in '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + ".");
+					scriptContext.logFatalError(I18n.t("Missing base save directory or archive name in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + ".");
 				}
 
 				File outputFile = this.resolveOutputFile(savePathArgument, scriptContext.getDefaultDirectory());
@@ -141,19 +142,19 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousArchiveOutputFile != null) {
 						outputFilesByArchiveNode.put(archiveNodesByFileName.get(argumentFileName), previousArchiveOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + "' appears more than once in '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
 						);
 					}
 
 					if (duplicateFileNames.contains(argumentFileName)) {
 						scriptContext.logFatalError(
-							"Ambiguous save file reference in '"
+							I18n.t("Ambiguous save file reference in '")
 								+ this.getCommandName()
-								+ "' statement at line "
+								+ I18n.t("' statement at line ")
 								+ this.getLineNumber()
 								+ " : '"
 								+ argumentFileName
-								+ "' appears more than once in 'open' statement. Cannot resolve save reference. (A)"
+								+ I18n.t("' appears more than once in 'open' statement. Cannot resolve save reference. (A)")
 						);
 					}
 				} else if (jadFilesByFileName.containsKey(argumentFileName)) {
@@ -161,19 +162,19 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousJadOutputFile != null) {
 						outputFilesByJadFile.put(jadFilesByFileName.get(argumentFileName), previousJadOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + "' appears more than once in '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
 						);
 					}
 
 					if (duplicateFileNames.contains(argumentFileName)) {
 						scriptContext.logFatalError(
-							"Ambiguous save file reference in '"
+							I18n.t("Ambiguous save file reference in '")
 								+ this.getCommandName()
-								+ "' statement at line "
+								+ I18n.t("' statement at line ")
 								+ this.getLineNumber()
 								+ " : '"
 								+ argumentFileName
-								+ "' appears more than once in 'open' statement. Cannot resolve save reference. (B)"
+								+ I18n.t("' appears more than once in 'open' statement. Cannot resolve save reference. (B)")
 						);
 					}
 				} else if (xmlResourcesByFileName.containsKey(argumentFileName)) {
@@ -181,19 +182,19 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousXmlOutputFile != null) {
 						outputFilesByXmlResource.put(xmlResourcesByFileName.get(argumentFileName), previousXmlOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + "' appears more than once in '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
 						);
 					}
 
 					if (duplicateFileNames.contains(argumentFileName)) {
 						scriptContext.logFatalError(
-							"Ambiguous save file reference in '"
+							I18n.t("Ambiguous save file reference in '")
 								+ this.getCommandName()
-								+ "' statement at line "
+								+ I18n.t("' statement at line ")
 								+ this.getLineNumber()
 								+ " : '"
 								+ argumentFileName
-								+ "' appears more than once in 'open' statement. Cannot resolve save reference. (C)"
+								+ I18n.t("' appears more than once in 'open' statement. Cannot resolve save reference. (C)")
 						);
 					}
 				} else if (yamlResourcesByFileName.containsKey(argumentFileName)) {
@@ -201,19 +202,19 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousYamlOutputFile != null) {
 						outputFilesByYamlResource.put(yamlResourcesByFileName.get(argumentFileName), previousYamlOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + "' appears more than once in '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
 						);
 					}
 
 					if (duplicateFileNames.contains(argumentFileName)) {
 						scriptContext.logFatalError(
-							"Ambiguous save file reference in '"
+							I18n.t("Ambiguous save file reference in '")
 								+ this.getCommandName()
-								+ "' statement at line "
+								+ I18n.t("' statement at line ")
 								+ this.getLineNumber()
 								+ " : '"
 								+ argumentFileName
-								+ "' appears more than once in 'open' statement. Cannot resolve save reference. (D)"
+								+ I18n.t("' appears more than once in 'open' statement. Cannot resolve save reference. (D)")
 						);
 					}
 				} else if (propertiesResourcesByFileName.containsKey(argumentFileName)) {
@@ -221,32 +222,32 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousPropertiesOutputFile != null) {
 						outputFilesByPropertiesResource.put(propertiesResourcesByFileName.get(argumentFileName), previousPropertiesOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + "' appears more than once in '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
 						);
 					}
 
 					if (duplicateFileNames.contains(argumentFileName)) {
 						scriptContext.logFatalError(
-							"Ambiguous save file reference in '"
+							I18n.t("Ambiguous save file reference in '")
 								+ this.getCommandName()
-								+ "' statement at line "
+								+ I18n.t("' statement at line ")
 								+ this.getLineNumber()
 								+ " : '"
 								+ argumentFileName
-								+ "' appears more than once in 'open' statement. Cannot resolve save reference. (E)"
+								+ I18n.t("' appears more than once in 'open' statement. Cannot resolve save reference. (E)")
 						);
 					}
 				} else if (baseOutputFile == null) {
 					baseOutputFile = outputFile;
 				} else if (FileUtils.isArchiveExtensionLenient(outputFile.getName())) {
-					scriptContext.logWarning(" '" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " specifies a redundant path : '" + savePathArgument + "' ignored.");
+					scriptContext.logWarning(" '" + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + I18n.t(" specifies a redundant path : '") + savePathArgument + "' ignored.");
 				} else {
 					scriptContext.logWarning(
 						" '"
 							+ this.getCommandName()
-							+ "' statement at line "
+							+ I18n.t("' statement at line ")
 							+ this.getLineNumber()
-							+ " specifies more than one base save directory or archive : '"
+							+ I18n.t(" specifies more than one base save directory or archive : '")
 							+ savePathArgument
 							+ "' ignored."
 					);
@@ -261,9 +262,9 @@ public abstract class OutputStatement extends OutputStatementBase {
 				scriptContext.logFatalError(
 					" '"
 						+ this.getCommandName()
-						+ "' statement at line "
+						+ I18n.t("' statement at line ")
 						+ this.getLineNumber()
-						+ " doesn't specify a base save directory or archive name yet not all archives given a specific save path."
+						+ I18n.t(" doesn't specify a base save directory or archive name yet not all archives given a specific save path.")
 				);
 			}
 
@@ -271,9 +272,9 @@ public abstract class OutputStatement extends OutputStatementBase {
 				scriptContext.logFatalError(
 					" '"
 						+ this.getCommandName()
-						+ "' statement at line "
+						+ I18n.t("' statement at line ")
 						+ this.getLineNumber()
-						+ " doesn't specify a base save directory or archive name yet not all JAD files given a specific save path."
+						+ I18n.t(" doesn't specify a base save directory or archive name yet not all JAD files given a specific save path.")
 				);
 			}
 
@@ -281,9 +282,9 @@ public abstract class OutputStatement extends OutputStatementBase {
 				scriptContext.logFatalError(
 					" '"
 						+ this.getCommandName()
-						+ "' statement at line "
+						+ I18n.t("' statement at line ")
 						+ this.getLineNumber()
-						+ " doesn't specify a base save directory or archive name yet not all opened XML files given a specific save path."
+						+ I18n.t(" doesn't specify a base save directory or archive name yet not all opened XML files given a specific save path.")
 				);
 			}
 
@@ -291,9 +292,9 @@ public abstract class OutputStatement extends OutputStatementBase {
 				scriptContext.logFatalError(
 					" '"
 						+ this.getCommandName()
-						+ "' statement at line "
+						+ I18n.t("' statement at line ")
 						+ this.getLineNumber()
-						+ " doesn't specify a base save directory or archive name yet classes have been opened from the file system."
+						+ I18n.t(" doesn't specify a base save directory or archive name yet classes have been opened from the file system.")
 				);
 			}
 		}

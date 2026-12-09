@@ -1,5 +1,6 @@
 package com.zelix.tools;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.MixCaseType;
 import com.zelix.exceptions.*;
 import com.zelix.framework.*;
@@ -193,7 +194,7 @@ public class Obfuscator extends AbstractObfuscator {
 		this.newMethodNames = newMethodNameList;
 		AtomicBool enableMPC = new AtomicBool(methodParameterChanges != 0);
 		if (workspace.isClasspathChanged()) {
-			logger.fatal("FATAL ERROR:", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (A)");
+			logger.fatal(I18n.t("FATAL ERROR:"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (A)"));
 		} else {
 			scriptContext.getMessageCount();
 			scriptContext.getWarningCount();
@@ -211,7 +212,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 				ChangeLogContext changeLogContext = null;
 				if (changelogIn != null && changelogIn.length > 0) {
-					status.set("Parsing Input Change Log");
+					status.set(I18n.t("Parsing Input Change Log"));
 					changeLogContext = this.loadAndMergeChangeLogs(changelogIn, logger, scriptContext, isLooseChangeLogFile, aggressiveMethodRenaming);
 				}
 
@@ -324,7 +325,7 @@ public class Obfuscator extends AbstractObfuscator {
 						);
 						referenceSitesByMember = obfuscateReferenceExcludes.filterReferencesToObfuscate(referenceSiteGraph, staticBlockAnalyzer, fixedClassManager);
 					} else {
-						scriptContext.logWarning("You elected to obfuscate references but you have not specified any references to be obfuscate.");
+						scriptContext.logWarning(I18n.t("You elected to obfuscate references but you have not specified any references to be obfuscate."));
 					}
 				}
 
@@ -335,7 +336,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 				workspace.refreshClassChangeData(this, 3, 2);
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (A).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (A)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				StringEncryptionExcludes stringEncryptionExcludes = null;
@@ -350,7 +351,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 				if (encryptIntegerConstants != 0 && workspace.isIntegerConstantsEncrypted()) {
 					scriptContext.logWarning(
-						"Integer Constant Encryption : Cannot perform Integer Constant Encryption more than once on the same classes. Setting of the 'encryptIntegerConstants' parameter of the 'obfuscate' statement will be ignored."
+						I18n.t("Integer Constant Encryption : Cannot perform Integer Constant Encryption more than once on the same classes. Setting of the 'encryptIntegerConstants' parameter of the 'obfuscate' statement will be ignored.")
 					);
 					encryptIntegerConstants = 0;
 				}
@@ -367,7 +368,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 				if (encryptLongConstants != 0 && workspace.isLongConstantsEncrypted()) {
 					scriptContext.logWarning(
-						"Long Constant Encryption : Cannot perform Long Constant Encryption more than once on the same classes. Setting of the 'encryptLongConstants' parameter of the 'obfuscate' statement will be ignored."
+						I18n.t("Long Constant Encryption : Cannot perform Long Constant Encryption more than once on the same classes. Setting of the 'encryptLongConstants' parameter of the 'obfuscate' statement will be ignored.")
 					);
 					encryptLongConstants = 0;
 				}
@@ -395,7 +396,7 @@ public class Obfuscator extends AbstractObfuscator {
 						if (!methodParameterChangeReferenceGraph.isEmpty()) {
 							enableMPC.set(false);
 							scriptContext.logWarning(
-								"Method Parameter List Changing : Cannot allow method parameter changing more than once on the same classes. Setting of the 'methodParameterChanges' parameter of the 'obfuscate' statement will be ignored."
+								I18n.t("Method Parameter List Changing : Cannot allow method parameter changing more than once on the same classes. Setting of the 'methodParameterChanges' parameter of the 'obfuscate' statement will be ignored.")
 							);
 						} else {
 							AtomicReference<Set<MethodNode>> parameterChangeMethodsRef = new AtomicReference<>();
@@ -418,9 +419,9 @@ public class Obfuscator extends AbstractObfuscator {
 					}
 				} else if (changeLogContext != null && changeLogContext.hasParameterChangeData() && isLooseChangeLogFile) {
 					scriptContext.logWarning(
-						"Input change log '"
+						I18n.t("Input change log '")
 							+ changeLogContext.getLogFileName()
-							+ "' contains method parameter change data but the 'methodParameterChanges' parameter of the 'obfuscate' statement is missing or is set to 'none'. The method parameter change data will be ignored because the change log is specified as loose."
+							+ I18n.t("' contains method parameter change data but the 'methodParameterChanges' parameter of the 'obfuscate' statement is missing or is set to 'none'. The method parameter change data will be ignored because the change log is specified as loose.")
 					);
 				}
 
@@ -445,7 +446,7 @@ public class Obfuscator extends AbstractObfuscator {
 				if (obfuscateParameters != 0) {
 					if (workspace.isMethodParameterObfuscated()) {
 						scriptContext.logWarning(
-							"Parameter Obfuscation : Cannot allow method parameter obfuscation more than once on the same classes. Setting of the 'obfuscateParameters' parameter of the 'obfuscate' statement will be ignored."
+							I18n.t("Parameter Obfuscation : Cannot allow method parameter obfuscation more than once on the same classes. Setting of the 'obfuscateParameters' parameter of the 'obfuscate' statement will be ignored.")
 						);
 						obfuscateParameters = 0;
 					} else {
@@ -514,9 +515,9 @@ public class Obfuscator extends AbstractObfuscator {
 				HashSet<MethodNode> flowObfuscationGeneratedMethods = GlobalUtils.newHashSet();
 				if (obfuscateControlFlow != 0) {
 					//String var701 = xorWithRepeatingKey("\u0002'5&2$$N$+4s\"(+N?*?s'+*Mm,=s.))Cm*=6a(7\u001a92<s,\"1R\"! s()e_,&;s\"+$I>", "MESSAGE:");
-					status.set("Obfuscating control flow");
+					status.set(I18n.t("Obfuscating control flow"));
 					if (false) {
-						scriptContext.logMessage("Obfuscating control flow" + (licenseHashMatched ? "" : (Options.useDotIndentSuffix ? " ." : " ")));
+						scriptContext.logMessage(I18n.t("Obfuscating control flow") + (licenseHashMatched ? "" : (Options.useDotIndentSuffix ? " ." : " ")));
 					}
 
 					controlFlowBuilder = new ControlFlowBuilder(
@@ -546,7 +547,7 @@ public class Obfuscator extends AbstractObfuscator {
 					);
 					flowObfuscationGeneratedMethods.addAll(controlFlowBuilder.getGeneratedMethods());
 					if (flowReferenceSites != null && !flowReferenceSites.isEmpty()) {
-						this.mergeReferenceSites(flowReferenceSites, referenceSitesByMember, obfuscateReferenceExcludes, "Flow Obfuscation");
+						this.mergeReferenceSites(flowReferenceSites, referenceSitesByMember, obfuscateReferenceExcludes, I18n.t("Flow Obfuscation"));
 						flowReferenceSites.clear();
 					}
 				}
@@ -575,9 +576,9 @@ public class Obfuscator extends AbstractObfuscator {
 					packageRenameMap = packageManager.getPackageNameMappings(changeLogContext);
 					if (collapsePackagesWithDefault) {
 						if (!packageManager.isEmpty()) {
-							scriptContext.logWarning("You elected to collapse packages but all packages excluded from being renamed.");
+							scriptContext.logWarning(I18n.t("You elected to collapse packages but all packages excluded from being renamed."));
 						} else {
-							scriptContext.logWarning("You elected to collapse packages but no packages found to collapse.");
+							scriptContext.logWarning(I18n.t("You elected to collapse packages but no packages found to collapse."));
 						}
 					}
 				} else {
@@ -620,7 +621,7 @@ public class Obfuscator extends AbstractObfuscator {
 				workspace.updatePackageRenameMap(packageRenameMap);
 				Thread.yield();
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (B).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (B)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				int mapInitialCapacity = GlobalUtils.getInitialCapacity(super.classes.length);
@@ -640,7 +641,7 @@ public class Obfuscator extends AbstractObfuscator {
 						workspace.createHierarchySnapshot();
 					}
 				} else {
-					status.set("Obfuscating class names");
+					status.set(I18n.t("Obfuscating class names"));
 					this.runClassNameObfuscation(
 						defaultExcludes,
 						changeLogContext,
@@ -676,11 +677,11 @@ public class Obfuscator extends AbstractObfuscator {
 				HierarchicalMultiMap<String, Integer, Integer> lineNumberMappings = null;
 				switch (lineNumbers) {
 					case 0:
-						status.set("Removing line numbers");
+						status.set(I18n.t("Removing line numbers"));
 						this.removeAllLineNumberMetadata();
 						break;
 					case 1:
-						status.set("Scrambling line numbers");
+						status.set(I18n.t("Scrambling line numbers"));
 						lineNumberMappings = new HierarchicalMultiMap<>(super.classes.length, 75, 2);
 						this.scrambleAndRecordLineNumbers(lineNumberMappings, newToOldClassNames, fixedClassManager, changeLogContext, isLooseChangeLogFile, scriptContext);
 				}
@@ -693,14 +694,14 @@ public class Obfuscator extends AbstractObfuscator {
 					this.mergeLineMappings(lineNumberMappings, changeLogContext);
 				}
 
-				status.set("Obfuscating method names");
+				status.set(I18n.t("Obfuscating method names"));
 				Thread.yield();
 				if (changeLogContext != null) {
 					changeLogContext.buildProcessedMethodMappings(oldToNewClassNames, newToOldClassNames, workspace, typeResolver, super.classRepository);
 				}
 
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (E).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (E)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				DualKeyMap<String, MethodSignature, MethodSignature> oldToNewMethodSignatures = new DualKeyMap<>(super.classes.length, 25);
@@ -741,7 +742,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (C).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (C)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				DualKeyMap<String, FieldSignature, FieldSignature> oldToNewFieldSignatures = new DualKeyMap<>(super.classes.length, 20);
@@ -751,7 +752,7 @@ public class Obfuscator extends AbstractObfuscator {
 						workspace.refreshFieldRefsAndConstants(targetClasses, scriptContext);
 					}
 				} else {
-					status.set("Obfuscating field names");
+					status.set(I18n.t("Obfuscating field names"));
 					this.runFieldNameObfuscation(
 						defaultExcludes,
 						changeLogContext,
@@ -772,7 +773,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (D).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (D)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				this.applyLocalVarTablePolicy(localVariableTables, status);
@@ -784,7 +785,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (keepInnerClassInfo != 0) {
-					status.set("Removing inner class information");
+					status.set(I18n.t("Removing inner class information"));
 					this.applyInnerClassPolicy(keepInnerClassInfo, newToOldClassNames, fixedClassManager, scriptContext);
 				}
 
@@ -794,7 +795,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 				workspace.updateStringReferences(newToOldClassNames, oldToNewClassNames, packageRenameMap, scriptContext);
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (F).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (F)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				HashMap<ClassNode, Boolean> microEditionClasses = workspace.detectMicroEditionClasses();
@@ -831,11 +832,11 @@ public class Obfuscator extends AbstractObfuscator {
 								stringTargetMethodEntryIterator.remove();
 								if (scriptContext.isVerbose()) {
 									scriptContext.logMessage(
-										"String Encryption : Strings in method '"
+										I18n.t("String Encryption : Strings in method '")
 											+ stringTargetMethodToCheck.getSignature()
 											+ "' in class '"
 											+ stringTargetMethodToCheck.getClassNameBinary()
-											+ "' will not be encrypted because the method is called by the static initializer of a super class."
+											+ I18n.t("' will not be encrypted because the method is called by the static initializer of a super class.")
 									);
 								}
 							}
@@ -875,11 +876,11 @@ public class Obfuscator extends AbstractObfuscator {
 								integerTargetMethodEntryIterator.remove();
 								if (scriptContext.isVerbose()) {
 									scriptContext.logMessage(
-										"Integer Constant Encryption : Values in method '"
+										I18n.t("Integer Constant Encryption : Values in method '")
 											+ integerTargetMethodToCheck.getSignature()
 											+ "' in class '"
 											+ integerTargetMethodToCheck.getClassNameBinary()
-											+ "' will not be encrypted because the method is called by the static initializer of a super class. (A)"
+											+ I18n.t("' will not be encrypted because the method is called by the static initializer of a super class. (A)")
 									);
 								}
 							}
@@ -922,11 +923,11 @@ public class Obfuscator extends AbstractObfuscator {
 								longTargetMethodEntryIterator.remove();
 								if (scriptContext.isVerbose()) {
 									scriptContext.logMessage(
-										"Integer Constant Encryption : Values in method '"
+										I18n.t("Integer Constant Encryption : Values in method '")
 											+ longTargetMethodToCheck.getSignature()
 											+ "' in class '"
 											+ longTargetMethodToCheck.getClassNameBinary()
-											+ "' will not be encrypted because the method is called by the static initializer of a super class. (A)"
+											+ I18n.t("' will not be encrypted because the method is called by the static initializer of a super class. (A)")
 									);
 								}
 							}
@@ -1048,7 +1049,7 @@ public class Obfuscator extends AbstractObfuscator {
 								MethodNode staticInitializerMethod = workspace.getMethodBySignature(staticInitializerClassNode, MethodSignature.STATIC_INITIALIZER);
 								if (staticInitializerMethod == null) {
 									ArrayList<TypeWriter> constantPoolEntries = new ArrayList<>();
-									staticInitializerMethod = staticInitializerClassNode.getOrCreateStaticInitializer(constantPoolEntries, workspace, "Flow Obfuscation", 2);
+									staticInitializerMethod = staticInitializerClassNode.getOrCreateStaticInitializer(constantPoolEntries, workspace, I18n.t("Flow Obfuscation"), 2);
 									staticInitializerClassNode.appendEntriesToConstantPool(constantPoolEntries);
 									parameterChangeMethods.add(staticInitializerMethod);
 								}
@@ -1077,9 +1078,9 @@ public class Obfuscator extends AbstractObfuscator {
 
 					if (methodsEligibleForParameterChange == null || methodsEligibleForParameterChange.size() == 0) {
 						scriptContext.logMessage(
-							"Method Parameter List Changing : 'methodParameterChanges' is not 'none' but no method parameter lists "
+							I18n.t("Method Parameter List Changing : 'methodParameterChanges' is not 'none' but no method parameter lists ")
 								+ (changeTargetsFound ? "available" : "required")
-								+ " to be changed."
+								+ I18n.t(" to be changed.")
 						);
 					}
 				}
@@ -1229,11 +1230,11 @@ public class Obfuscator extends AbstractObfuscator {
 							} else {
 								parameterChangeMethod.setParameterObfuscationMarked(false);
 								scriptContext.getWriter().println(
-									"\tEXcluded from Method Parameter Obfuscation \""
+									I18n.t("\tEXcluded from Method Parameter Obfuscation \"")
 										+ ExcludeStatementManager.getFormattedMethodSignature(parameterChangeMethod, false, null)
 										+ "\" in class \""
 										+ ExcludeStatementManager.getFormattedClassSignature(parameterChangeMethod.getMethodOwner(), null, false)
-										+ "\" because of the presence of a MethodParameters attribute."
+										+ I18n.t("\" because of the presence of a MethodParameters attribute.")
 										+ (
 											parameterChangeMethod != baseOrSelfMethod
 												? " "
@@ -1247,11 +1248,11 @@ public class Obfuscator extends AbstractObfuscator {
 						}
 						else if (parameterObfuscationExcludes.isMethodExcluded(parameterChangeMethod) && parameterChangeMethod.isNameChanged()) {
 							scriptContext.getWriter().println(
-								"\tEXcluded from Method Parameter Obfuscation \""
+								I18n.t("\tEXcluded from Method Parameter Obfuscation \"")
 									+ ExcludeStatementManager.getFormattedMethodSignature(parameterChangeMethod, false, null)
 									+ "\" in class \""
 									+ ExcludeStatementManager.getFormattedClassSignature(parameterChangeMethod.getMethodOwner(), null, false)
-									+ "\" because its name or the name of its containing class have been obfuscated."
+									+ I18n.t("\" because its name or the name of its containing class have been obfuscated.")
 							);
 						}
 					}
@@ -1288,9 +1289,9 @@ public class Obfuscator extends AbstractObfuscator {
 				boolean heavyExceptionObfuscation = false;
 				if (exceptionObfuscation != 0) {
 					if (exceptionObfuscation == 1) {
-						status.set("Performing light exception obfuscation");
+						status.set(I18n.t("Performing light exception obfuscation"));
 					} else if (exceptionObfuscation == 2) {
-						status.set("Performing heavy exception obfuscation");
+						status.set(I18n.t("Performing heavy exception obfuscation"));
 						heavyExceptionObfuscation = true;
 					}
 
@@ -1317,7 +1318,7 @@ public class Obfuscator extends AbstractObfuscator {
 							packageGroupingManagers, packageGroupingManagerByClass, fixedClassManager, flowObfuscateExclude, obfuscateExceptionExclude, inheritance, flowObfuscationGeneratedMethods, exceptionReferenceSites, decryptionLocalVarsByMethod, typeResolver, workspace, scriptContext, heavyExceptionObfuscation, keepBalancedLocks, classMetrics
 						);
 						if (exceptionReferenceSites != null && !exceptionReferenceSites.isEmpty()) {
-							this.mergeReferenceSites(exceptionReferenceSites, referenceSitesByMember, obfuscateReferenceExcludes, "Exception Obfuscation");
+							this.mergeReferenceSites(exceptionReferenceSites, referenceSitesByMember, obfuscateReferenceExcludes, I18n.t("Exception Obfuscation"));
 							exceptionReferenceSites.clear();
 						}
 					}
@@ -1325,7 +1326,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 				HashSet<StringNode> encryptedStringNodes = null;
 				if (encryptStringLiterals != 0) {
-					status.set("Encrypting strings");
+					status.set(I18n.t("Encrypting strings"));
 					if (parameterChangerBuilder != null && changeLogContext != null && changeLogContext.hasParameterChangeData()) {
 						Map<AbstractClassNode, Long> stringEncryptionKeys = changeLogContext.getClassEncryptionKeys();
 						parameterChangerBuilder.setClassEncryptionKeys(stringEncryptionKeys);
@@ -1372,7 +1373,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (encryptIntegerConstants != 0) {
-					status.set("Encrypting integer constants");
+					status.set(I18n.t("Encrypting integer constants"));
 					if (parameterChangerBuilder != null && changeLogContext != null && changeLogContext.hasParameterChangeData()) {
 						Map<AbstractClassNode, Long> integerEncryptionKeys = changeLogContext.getClassEncryptionKeys();
 						parameterChangerBuilder.setClassEncryptionKeys(integerEncryptionKeys);
@@ -1383,7 +1384,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (encryptLongConstants != 0) {
-					status.set("Encrypting long constants");
+					status.set(I18n.t("Encrypting long constants"));
 					if (parameterChangerBuilder != null && changeLogContext != null && changeLogContext.hasParameterChangeData()) {
 						Map<AbstractClassNode, Long> longEncryptionKeys = changeLogContext.getClassEncryptionKeys();
 						parameterChangerBuilder.setClassEncryptionKeys(longEncryptionKeys);
@@ -1395,21 +1396,21 @@ public class Obfuscator extends AbstractObfuscator {
 
 				if (autoReflectionHandling != 0) {
 					if (!obfuscateReferencesClassGraph.isEmpty()) {
-						scriptContext.logSpecialError("Auto Reflection Handling : Cannot perform autoReflection handling more than once on the same classes.");
+						scriptContext.logSpecialError(I18n.t("Auto Reflection Handling : Cannot perform autoReflection handling more than once on the same classes."));
 					} else if (microEditionClasses.size() == 0) {
 						if (defaultExcludes.hasNoProcessablePackages() && defaultExcludes.hasNoProcessableClasses() && defaultExcludes.hasNoProcessableFields() && defaultExcludes.hasNoProcessableMethods()) {
 							scriptContext.logMessage(
-								"Auto Reflection Handling : Will not perform automatic Reflection API handling because no packages, classes, fields or methods have been renamed."
+								I18n.t("Auto Reflection Handling : Will not perform automatic Reflection API handling because no packages, classes, fields or methods have been renamed.")
 							);
 						} else {
 							if (super.enableVerbose) {
 								if (accessedByReflectionStatements != null && accessedByReflectionStatements.size() != 0) {
 									scriptContext.logMessage(
-										"Auto Reflection Handling : There is an 'accessedByReflection' statement in effect so only classes, fields and methods specified by that statement are eligible for AutoReflection mapping."
+										I18n.t("Auto Reflection Handling : There is an 'accessedByReflection' statement in effect so only classes, fields and methods specified by that statement are eligible for AutoReflection mapping.")
 									);
 								} else {
 									scriptContext.logMessage(
-										"Auto Reflection Handling : There is no 'accessedByReflection' statement in effect so all classes, fields and methods are by default eligible for AutoReflection mapping."
+										I18n.t("Auto Reflection Handling : There is no 'accessedByReflection' statement in effect so all classes, fields and methods are by default eligible for AutoReflection mapping.")
 									);
 								}
 							}
@@ -1462,7 +1463,7 @@ public class Obfuscator extends AbstractObfuscator {
 							);
 						}
 					} else {
-						scriptContext.logMessage("Auto Reflection Handling : Will not perform automatic Reflection API handling because CLDC classes are present.");
+						scriptContext.logMessage(I18n.t("Auto Reflection Handling : Will not perform automatic Reflection API handling because CLDC classes are present."));
 					}
 				}
 
@@ -1480,14 +1481,14 @@ public class Obfuscator extends AbstractObfuscator {
 					}
 
 					if (staticInitializerReferenceSites != null && !staticInitializerReferenceSites.isEmpty()) {
-						this.mergeReferenceSites(staticInitializerReferenceSites, referenceSitesByMember, obfuscateReferenceExcludes, "Flow Obfuscation");
+						this.mergeReferenceSites(staticInitializerReferenceSites, referenceSitesByMember, obfuscateReferenceExcludes, I18n.t("Flow Obfuscation"));
 						staticInitializerReferenceSites.clear();
 					}
 				}
 
 				if (obfuscateReferenceExcludes != null && (!obfuscateReferenceExcludes.hasNoExcludedClasses() || !obfuscateReferenceExcludes.hasNoIncludedMethods() || !obfuscateReferenceExcludes.hasNoIncludedFields())) {
 					if (!autoReflectionClassReferenceGraph.isEmpty()) {
-						scriptContext.logSpecialError("Reference Obfuscation : Cannot perform Reference Obfuscation more than once on the same classes.");
+						scriptContext.logSpecialError(I18n.t("Reference Obfuscation : Cannot perform Reference Obfuscation more than once on the same classes."));
 					} else if (!scriptContext.hasMicroEditionClasses()) {
 						ParameterRotateEntry referenceObfuscationRotateEntry = null;
 						if (Options.analyzeReferenceDataClass && !Options.dontRotateReferenceParams && parameterChangerBuilder != null && parameterChangerBuilder.hasMpcClassTriplets() && namedModuleClasses.isEmpty()) {
@@ -1523,7 +1524,7 @@ public class Obfuscator extends AbstractObfuscator {
 							scriptContext
 						);
 					} else {
-						scriptContext.logMessage("Reference Obfuscation : Will not perform obfuscation of references because CLDC classes are present.");
+						scriptContext.logMessage(I18n.t("Reference Obfuscation : Will not perform obfuscation of references because CLDC classes are present."));
 					}
 				}
 
@@ -1601,7 +1602,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 								parameterInstructionNode.obfuscateMethodParams(parameterObfuscationValue, methodsNeedingClassSeedXor.contains(ownerMethod) ? staticInitializerKey : null, parameterPattern, instructionBlockEntry.getValue(), parameterChangeConstantPoolEntries, random);
 								if (scriptContext.isVerbose()) {
-									writer.println("\tObfuscated flow using new method parameters in method '" + ownerMethod.getOriginalNameWithParams() + "' in class '" + ownerMethod.getClassNameBinary());
+									writer.println(I18n.t("\tObfuscated flow using new method parameters in method '") + ownerMethod.getOriginalNameWithParams() + "' in class '" + ownerMethod.getClassNameBinary());
 								}
 							}
 						}
@@ -1634,7 +1635,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-					logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during obfuscation (G).", scriptContext.getSpecialErrorsAsString());
+					logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during obfuscation (G)."), scriptContext.getSpecialErrorsAsString());
 				}
 
 				Thread.yield();
@@ -1645,7 +1646,7 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				if (changeLogPrintWriter != null) {
-					status.set("Writing change log");
+					status.set(I18n.t("Writing change log"));
 				}
 
 				new ChangeLogsWriter(
@@ -1705,52 +1706,52 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				workspace.validateMethodAnalyzers(typeResolver, scriptContext);
-				status.set("Reporting messages...");
+				status.set(I18n.t("Reporting messages..."));
 				workspace.remapResourceFilePaths(packageRenameMap, logger);
 				status.set(" ");
 			} catch (HierarchyClassNotFoundException hierarchyException) {
-				logger.specialError("FILE ERROR:", hierarchyException.getMessage());
+				logger.specialError(I18n.t("FILE ERROR:"), hierarchyException.getMessage());
 			} catch (MethodAnalyzerException analyzerException) {
 				ArrayList<String> obfuscationPassNames = new ArrayList<>();
 				if (obfuscateControlFlow != 0) {
-					obfuscationPassNames.add("Flow Obfuscation");
+					obfuscationPassNames.add(I18n.t("Flow Obfuscation"));
 				}
 
 				if (exceptionObfuscation != 0) {
-					obfuscationPassNames.add("Exception Obfuscation");
+					obfuscationPassNames.add(I18n.t("Exception Obfuscation"));
 				}
 
 				if (encryptStringLiterals != 0) {
-					obfuscationPassNames.add("String Encryption");
+					obfuscationPassNames.add(I18n.t("String Encryption"));
 				}
 
 				if (encryptIntegerConstants != 0) {
-					obfuscationPassNames.add("Integer Constant Encryption");
+					obfuscationPassNames.add(I18n.t("Integer Constant Encryption"));
 				}
 
 				if (encryptLongConstants != 0) {
-					obfuscationPassNames.add("Long Constant Encryption");
+					obfuscationPassNames.add(I18n.t("Long Constant Encryption"));
 				}
 
 				if ((encryptStringLiterals == 4 || encryptIntegerConstants != 0 || encryptLongConstants != 0 || obfuscateReferences != 0 || methodParameterChanges == 3) && enableMPC.get()) {
-					obfuscationPassNames.add("Method Parameter List Changing");
+					obfuscationPassNames.add(I18n.t("Method Parameter List Changing"));
 				}
 
 				if (obfuscateParameters != 0) {
-					obfuscationPassNames.add("Method Parameter Obfuscation");
+					obfuscationPassNames.add(I18n.t("Method Parameter Obfuscation"));
 				}
 
 				logger.specialError(
-					"SERIOUS ERROR:",
-					"Method '"
+					I18n.t("SERIOUS ERROR:"),
+					I18n.t("Method '")
 						+ analyzerException.getMethodName()
-						+ "' could not be analyzed (F). "
-						+ (obfuscationPassNames.isEmpty() ? "Consider excluding it." : "Consider excluding it from " + GlobalUtils.toString(obfuscationPassNames) + ".")
+						+ I18n.t("' could not be analyzed (F). ")
+						+ (obfuscationPassNames.isEmpty() ? I18n.t("Consider excluding it.") : I18n.t("Consider excluding it from ") + GlobalUtils.toString(obfuscationPassNames) + ".")
 				);
 			} catch (ProcessingException processingException) {
-				logger.specialError("SERIOUS ERROR:", processingException.getMessage());
+				logger.specialError(I18n.t("SERIOUS ERROR:"), processingException.getMessage());
 			} catch (InvalidBytecodeException bytecodeException) {
-				logger.specialError("SERIOUS ERROR:", bytecodeException.getMessage());
+				logger.specialError(I18n.t("SERIOUS ERROR:"), bytecodeException.getMessage());
 			} finally {
 				completionCallback.accept();
 				ClassHierarchyNode.setHierarchyValidationEnabled(false);
@@ -1850,14 +1851,14 @@ public class Obfuscator extends AbstractObfuscator {
 				if (super.classProvider.getClassNode(internalExceptionClassName, false) != null) {
 					if (!internalExceptionClassName.equals("java/lang/Throwable") && !workspace.isClassInstanceOf(internalExceptionClassName, "java/lang/Throwable")) {
 						scriptContext.logWarning(
-							"Class '" + binaryExceptionClassName + "' specified in ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION String '" + useExceptionOption + "' is not a Throwable. It will not be used."
+							I18n.t("Class '") + binaryExceptionClassName + I18n.t("' specified in ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION String '") + useExceptionOption + I18n.t("' is not a Throwable. It will not be used.")
 						);
 					} else {
 						specifiedExceptionTypes.add(internalExceptionClassName);
 					}
 				} else {
 					scriptContext.logWarning(
-						"Class '" + binaryExceptionClassName + "' specified in ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION String '" + useExceptionOption + "' could not be found. It will not be used."
+						I18n.t("Class '") + binaryExceptionClassName + I18n.t("' specified in ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION String '") + useExceptionOption + I18n.t("' could not be found. It will not be used.")
 					);
 				}
 			}
@@ -2027,25 +2028,25 @@ public class Obfuscator extends AbstractObfuscator {
 	private void applyLocalVarTablePolicy(int localVariableTableMode, AtomicReference<String> status) {
 		switch (localVariableTableMode) {
 			case 0:
-				status.set("Removing local variables");
+				status.set(I18n.t("Removing local variables"));
 				this.removeAllLocalVars();
 			case 1:
 			default:
 				break;
 			case 2:
-				status.set("Obfuscating local variables");
+				status.set(I18n.t("Obfuscating local variables"));
 				this.obfuscateLocalVariableNames();
 				break;
 			case 3:
-				status.set("Removing most local variables");
+				status.set(I18n.t("Removing most local variables"));
 				this.removeSelectiveLocalVars(true, false);
 				break;
 			case 4:
-				status.set("Removing most local variables");
+				status.set(I18n.t("Removing most local variables"));
 				this.removeSelectiveLocalVars(true, true);
 				break;
 			case 5:
-				status.set("Removing most local variables");
+				status.set(I18n.t("Removing most local variables"));
 				this.removeSelectiveLocalVars(false, true);
 		}
 	}
@@ -2053,25 +2054,25 @@ public class Obfuscator extends AbstractObfuscator {
 	private void applyMethodParameterPolicy(int methodParameterMode, AtomicReference<String> status) {
 		switch (methodParameterMode) {
 			case 0:
-				status.set("Removing method parameters");
+				status.set(I18n.t("Removing method parameters"));
 				this.removeAllMethodParameters();
 			case 1:
 			default:
 				break;
 			case 2:
-				status.set("Obfuscating method parameters");
+				status.set(I18n.t("Obfuscating method parameters"));
 				this.obfuscateParameterNames();
 				break;
 			case 3:
-				status.set("Removing most method parameters");
+				status.set(I18n.t("Removing most method parameters"));
 				this.removeSelectiveParameters(true, false);
 				break;
 			case 4:
-				status.set("Removing most method parameters");
+				status.set(I18n.t("Removing most method parameters"));
 				this.removeSelectiveParameters(true, true);
 				break;
 			case 5:
-				status.set("Removing most method parameters");
+				status.set(I18n.t("Removing most method parameters"));
 				this.removeSelectiveParameters(false, true);
 		}
 	}
@@ -2111,11 +2112,11 @@ public class Obfuscator extends AbstractObfuscator {
 					}
 
 					scriptContext.logError(
-						"Class '"
+						I18n.t("Class '")
 							+ classToRemove.getSourcePath()
-							+ "' will be ignored because 1) it references class '"
+							+ I18n.t("' will be ignored because 1) it references class '")
 							+ missingClassName
-							+ "' that could not be found and 2) that missing class was specified to be ignored and 3) the missing class could not be safely ignored in '"
+							+ I18n.t("' that could not be found and 2) that missing class was specified to be ignored and 3) the missing class could not be safely ignored in '")
 							+ classToRemove.getClassNameBinary()
 							+ "'."
 					);
@@ -2214,7 +2215,7 @@ public class Obfuscator extends AbstractObfuscator {
 			Collections.sort(verboseEncryptionClasses, integerEncryptionComparator);
 
 			for (ClassNode encryptedClass : verboseEncryptionClasses) {
-				writer.println("\tInteger Constant Encryption performed in class '" + encryptedClass.getSourcePath() + "'");
+				writer.println(I18n.t("\tInteger Constant Encryption performed in class '") + encryptedClass.getSourcePath() + "'");
 			}
 		}
 	}
@@ -2240,11 +2241,11 @@ public class Obfuscator extends AbstractObfuscator {
 			if (fixedClassManager != null && fixedClassManager.isInFixedClasses(classNode)) {
 				if (classLineNumbers != null && !classLineNumbers.isEmpty() && (scriptContext.isVerbose() || !isLooseChangeLogFile)) {
 					scriptContext.logWarning(
-						"Did not remap line numbers in class '"
+						I18n.t("Did not remap line numbers in class '")
 							+ GlobalUtils.internalToBinaryName(mappedInternalName)
-							+ "' as specified in input change log '"
+							+ I18n.t("' as specified in input change log '")
 							+ changeLogContext.getLogFileName()
-							+ "' because it is a fixed class."
+							+ I18n.t("' because it is a fixed class.")
 					);
 				}
 
@@ -2257,7 +2258,7 @@ public class Obfuscator extends AbstractObfuscator {
 					for (AbstractClassNode innerClass : classNode.getInnerClasses()) {
 						((ClassNode)innerClass).removeLineNumberMetadata();
 						scriptContext.logWarning(
-							"Cannot scramble line numbers for multi-release versions.  Line numbers for version '"
+							I18n.t("Cannot scramble line numbers for multi-release versions.  Line numbers for version '")
 								+ innerClass.getInnerClassOrdinal()
 								+ "' of class '"
 								+ classNode.getClassNameBinary()
@@ -2299,7 +2300,7 @@ public class Obfuscator extends AbstractObfuscator {
 							if (Options.validateNameListIdentifiers) {
 								if (!Character.isJavaIdentifierStart(line.charAt(0))) {
 									scriptContext.logWarning(
-										"Line '" + rawLine + "' in file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter is not a valid Java identifier and will not be used. (A)"
+										I18n.t("Line '") + rawLine + "' in file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter is not a valid Java identifier and will not be used. (A)")
 									);
 									continue;
 								}
@@ -2307,8 +2308,8 @@ public class Obfuscator extends AbstractObfuscator {
 							for (int charIndex = 0; charIndex < line.length(); charIndex++) {
 								if (Character.isWhitespace(line.charAt(charIndex))) {
 									scriptContext.logWarning(
-										"Line '" + rawLine + "' in file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter contains white space at " + charIndex
-											+ ". If you have specified a change log that needs to be parsable then it may cause unexpected problems."
+										I18n.t("Line '") + rawLine + "' in file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter contains white space at ") + charIndex
+											+ I18n.t(". If you have specified a change log that needs to be parsable then it may cause unexpected problems.")
 									);
 								}
 							}
@@ -2317,9 +2318,9 @@ public class Obfuscator extends AbstractObfuscator {
 						}
 					}
 				} catch (FileNotFoundException fileNotFoundException) {
-					scriptContext.logFatalError("Could not read file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter : '" + fileNotFoundException.getMessage() + "'.");
+					scriptContext.logFatalError(I18n.t("Could not read file '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter : '" + fileNotFoundException.getMessage() + "'.");
 				} catch (IOException ioException) {
-					scriptContext.logFatalError("Error reading file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter : '" + ioException.getMessage() + "'.");
+					scriptContext.logFatalError(I18n.t("Error reading file '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter : '" + ioException.getMessage() + "'.");
 				} finally {
 					if (reader != null) {
 						try {
@@ -2332,9 +2333,9 @@ public class Obfuscator extends AbstractObfuscator {
 				return new ArrayList<>(overrideNames);
 			}
 
-			scriptContext.logFatalError("File '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter is a directory.");
+			scriptContext.logFatalError(I18n.t("File '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter is a directory."));
 		} else {
-			scriptContext.logFatalError("File '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter does not exist.");
+			scriptContext.logFatalError(I18n.t("File '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter does not exist."));
 		}
 
 		return null;
@@ -2542,9 +2543,9 @@ public class Obfuscator extends AbstractObfuscator {
 					}
 				}
 			} catch (MethodAnalyzerException methodAnalyzerException) {
-				scriptContext.logMessage("Couldn't obfuscate references in '" + classNode.getSourcePath() + "' : \"" + methodAnalyzerException.getMessage());
+				scriptContext.logMessage(I18n.t("Couldn't obfuscate references in '") + classNode.getSourcePath() + "' : \"" + methodAnalyzerException.getMessage());
 			} catch (InvalidBytecodeException invalidBytecodeException) {
-				scriptContext.logMessage("Couldn't obfuscate references in '" + classNode.getSourcePath() + "' : \"" + invalidBytecodeException.getMessage() + "\"");
+				scriptContext.logMessage(I18n.t("Couldn't obfuscate references in '") + classNode.getSourcePath() + "' : \"" + invalidBytecodeException.getMessage() + "\"");
 			}
 		}
 
@@ -2943,7 +2944,7 @@ public class Obfuscator extends AbstractObfuscator {
 				if (scriptContext.isVerbose()) {
 					scriptContext.getWriter()
 						.println(
-							"\tReference Obfuscation : Obfuscated "
+							I18n.t("\tReference Obfuscation : Obfuscated ")
 								+ obfuscatedReferenceCount.get()
 								+ " reference"
 								+ (obfuscatedReferenceCount.get() == 1 ? "" : 's')
@@ -2973,7 +2974,7 @@ public class Obfuscator extends AbstractObfuscator {
 							}
 
 							autoReflectionClass.validateConstantPoolSize(
-								"Reference Obfuscation", "Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (B)"
+								I18n.t("Reference Obfuscation"), I18n.t("Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (B)")
 							);
 						}
 					}
@@ -3003,7 +3004,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 					if (scriptContext.isVerbose()) {
 						PrintWriter writer = scriptContext.getWriter();
-						String logMessage = InjectedClassManager.logCreatedClassesFromMap("Reference Obfuscation", generatedDataClasses, archiveToDataClassNodeMap);
+						String logMessage = InjectedClassManager.logCreatedClassesFromMap(I18n.t("Reference Obfuscation"), generatedDataClasses, archiveToDataClassNodeMap);
 						writer.print(logMessage);
 					}
 				}
@@ -3015,7 +3016,7 @@ public class Obfuscator extends AbstractObfuscator {
 				referenceObfuscationDataClassNode.setNull();
 				archiveToDataClassNodeMap.clear();
 				autoReflectionClassGraph.clear();
-				scriptContext.logMessage("Reference Obfuscation : No matching references found so no processing required or done.");
+				scriptContext.logMessage(I18n.t("Reference Obfuscation : No matching references found so no processing required or done."));
 			}
 		}
 	}
@@ -3124,7 +3125,7 @@ public class Obfuscator extends AbstractObfuscator {
 			Collections.sort(encryptedClasses, comparator);
 
 			for (ClassNode encryptedClass : encryptedClasses) {
-				writer.println("\tString Encryption performed in class '" + encryptedClass.getSourcePath() + "'");
+				writer.println(I18n.t("\tString Encryption performed in class '") + encryptedClass.getSourcePath() + "'");
 			}
 		}
 	}
@@ -3230,7 +3231,7 @@ public class Obfuscator extends AbstractObfuscator {
 		ScriptContext scriptContext,
 		int keyLocalSlot
 	) {
-		String analysisMessage = "analyzing fields and methods in the inheritance hierarchy of class '" + classNode.getBinaryName() + "' (" + classNode.getClassType() + ")";
+		String analysisMessage = I18n.t("analyzing fields and methods in the inheritance hierarchy of class '") + classNode.getBinaryName() + "' (" + classNode.getClassType() + ")";
 		HashSet<StringNode> processedStrings = GlobalUtils.newHashSet();
 		StringEncryptionBuilder stringEncryptionBuilder = new StringEncryptionBuilder(false, useDoubleArrayStorage);
 		ClassNode[] inheritanceClasses = new ClassNode[]{classNode};
@@ -3312,7 +3313,7 @@ public class Obfuscator extends AbstractObfuscator {
 		int packageNameCount = packageNames.size();
 		ReferenceGraph<AbstractClassNode, FieldSignature> groupingConditionGraph = controlFlowBuilder.buildGroupingConditions(packageNames, excludes, super.classTreeManager, inheritance, super.workspace, flowObfuscateExclude, initializationOrderBuilder);
 		if (controlFlowBuilder.getConditionCount() == 0) {
-			scriptContext.logWarning("Couldn't obfuscate control flow. All candidate 'intersection' classes may be interfaces, non-public or excluded.");
+			scriptContext.logWarning(I18n.t("Couldn't obfuscate control flow. All candidate 'intersection' classes may be interfaces, non-public or excluded."));
 			return null;
 		} else {
 			if (controlFlowBuilder.getConditionCount() < controlFlowBuilder.getPackageGroupingCount()) {
@@ -3328,9 +3329,9 @@ public class Obfuscator extends AbstractObfuscator {
 				}
 
 				scriptContext.logWarning(
-					"Couldn't obfuscate control flow in some or all of the classes in the groupings "
+					I18n.t("Couldn't obfuscate control flow in some or all of the classes in the groupings ")
 						+ unobfuscatedClassList
-						+ ". All candidate 'intersection' classes in these groupings may be interfaces, non-public or excluded."
+						+ I18n.t(". All candidate 'intersection' classes in these groupings may be interfaces, non-public or excluded.")
 				);
 			}
 
@@ -3711,7 +3712,7 @@ public class Obfuscator extends AbstractObfuscator {
 	) {
 		boolean anyHandlingApplied = false;
 		if (trackedMethodInvocations.isEmpty()) {
-			scriptContext.logMessage("Auto Reflection Handling : No remaining unresolved Reflection API calls found so no processing required or done.");
+			scriptContext.logMessage(I18n.t("Auto Reflection Handling : No remaining unresolved Reflection API calls found so no processing required or done."));
 			return false;
 		} else {
 			boolean preJava14ClassFound = false;
@@ -3725,7 +3726,7 @@ public class Obfuscator extends AbstractObfuscator {
 			String hashAlgorithm = preJava14ClassFound ? "SHA-1" : "SHA-512";
 			if (autoReflectionHash != null && autoReflectionHash.length() > 0) {
 				if (super.enableVerbose) {
-					writer.println("\tAuto Reflection Handling hash algorithm changed from '" + hashAlgorithm + "' to '" + autoReflectionHash + "' as specified.");
+					writer.println(I18n.t("\tAuto Reflection Handling hash algorithm changed from '") + hashAlgorithm + "' to '" + autoReflectionHash + "' as specified.");
 				}
 
 				hashAlgorithm = autoReflectionHash;
@@ -3742,7 +3743,7 @@ public class Obfuscator extends AbstractObfuscator {
 			ReadOnlyRegistryView<AbstractClassNode, MethodSignature, MethodSignature> methodRegistryView = workspace.getMethodRegistryReadOnlyView();
 			autoReflectionBuilder.collectReflectionMappings(trackedMethodInvocations, classNameToInternalNameMap, internalToBinaryNameMap, fieldRegistryView, methodRegistryView, classMappings, fieldMappings, methodMappings, hasReflectionStatements, hasReflectionExcludes, workspace, super.classProvider, scriptContext);
 			if (classMappings.size() <= 0 && fieldMappings.getGroupCount() <= 0 && methodMappings.getGroupCount() <= 0) {
-				scriptContext.logMessage("Auto Reflection Handling : No matching renamed classes, fields or methods so no processing required or done.");
+				scriptContext.logMessage(I18n.t("Auto Reflection Handling : No matching renamed classes, fields or methods so no processing required or done."));
 			} else {
 				HashMap<ArchiveNode, String> archiveToDataClassNameMap = GlobalUtils.newHashMap();
 				HashMap<ClassNode, String> classToDataClassNameMap = GlobalUtils.newHashMap();
@@ -3861,10 +3862,10 @@ public class Obfuscator extends AbstractObfuscator {
 					}
 
 					if (scriptContext.isVerbose()) {
-						String createdClassesLog = InjectedClassManager.logCreatedClassesFromMap("Auto Reflection Handling", generatedDataClasses, archiveToDataClassNodeMap);
+						String createdClassesLog = InjectedClassManager.logCreatedClassesFromMap(I18n.t("Auto Reflection Handling"), generatedDataClasses, archiveToDataClassNodeMap);
 						writer.print(createdClassesLog);
 						if (AutoReflectionHandlingBuilder.minNameLength != 11) {
-							writer.println("\tAuto Reflection Handling : Minimum reasonable AutoReflection object name length changed from 11 to " + AutoReflectionHandlingBuilder.minNameLength);
+							writer.println(I18n.t("\tAuto Reflection Handling : Minimum reasonable AutoReflection object name length changed from 11 to ") + AutoReflectionHandlingBuilder.minNameLength);
 						}
 
 						autoReflectionBuilder.logIncludedMappings(internalToBinaryNameMap, classMappings, fieldMappings, methodMappings, scriptContext.getWriter());
@@ -3889,7 +3890,7 @@ public class Obfuscator extends AbstractObfuscator {
 							dataClass.updateIntegerConstantValue(Integer.MAX_VALUE, GlobalUtils.getInitialCapacity(mappingCount));
 						}
 					} catch (UnsupportedEncodingException unsupportedEncodingException) {
-						throw new ProcessingException("Auto Reflection Handling : UnsupportedEncodingException : " + unsupportedEncodingException.getMessage());
+						throw new ProcessingException(I18n.t("Auto Reflection Handling : UnsupportedEncodingException : ") + unsupportedEncodingException.getMessage());
 					}
 
 					if (Options.analyzeAutoReflectionClass) {
@@ -3901,8 +3902,8 @@ public class Obfuscator extends AbstractObfuscator {
 					for (ClassNode validatedClass : generatedDataClasses) {
 						if (validatedClass.getConstantPoolManager().getConstantPoolSize() > 65535) {
 							validatedClass.validateConstantPoolSize(
-								"Auto Reflection Handling",
-								"Consider using ZKM Script 'accessedByReflection' statement to specify only those classes, fields and methods which are actually accessed by Reflection and for which the Reflection access has not been resolved by " + CopyrightConstants.NAME + "."
+								I18n.t("Auto Reflection Handling"),
+								I18n.t("Consider using ZKM Script 'accessedByReflection' statement to specify only those classes, fields and methods which are actually accessed by Reflection and for which the Reflection access has not been resolved by ") + CopyrightConstants.NAME + "."
 							);
 						}
 					}
@@ -3915,7 +3916,7 @@ public class Obfuscator extends AbstractObfuscator {
 					archiveToDataClassNodeMap.clear();
 					classReferenceGraph.clear();
 					scriptContext.logMessage(
-						"Auto Reflection Handling : No remaining unresolved Reflection API calls could be processed with the matching renamed classes, fields or methods. No processing done."
+						I18n.t("Auto Reflection Handling : No remaining unresolved Reflection API calls could be processed with the matching renamed classes, fields or methods. No processing done.")
 					);
 				}
 			}
@@ -4007,7 +4008,7 @@ public class Obfuscator extends AbstractObfuscator {
 			Collections.sort(verboseEncryptionClasses, longEncryptionComparator);
 
 			for (ClassNode encryptedClass : verboseEncryptionClasses) {
-				writer.println("\tLong Constant Encryption performed in class '" + encryptedClass.getSourcePath() + "'");
+				writer.println(I18n.t("\tLong Constant Encryption performed in class '") + encryptedClass.getSourcePath() + "'");
 			}
 		}
 	}

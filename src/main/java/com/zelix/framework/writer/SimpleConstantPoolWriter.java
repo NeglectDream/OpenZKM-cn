@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.exceptions.LookupException;
@@ -124,7 +125,7 @@ public class SimpleConstantPoolWriter extends AbstractConstantPoolWriter {
 			}
 
 			if (++attemptCount > 3) {
-				throw new ClassParseFailedException(this.getOwnerSourcePath() + " :  Unknown problem validating constant pool (B).");
+				throw new ClassParseFailedException(this.getOwnerSourcePath() + I18n.t(" :  Unknown problem validating constant pool (B)."));
 			}
 		} while (unresolvedFound);
 	}

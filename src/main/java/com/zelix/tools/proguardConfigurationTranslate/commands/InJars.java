@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.commands;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.base.KeepCommand;
 import com.zelix.tools.proguardConfigurationTranslate.parser.ClassPathEntryNode;
@@ -37,9 +38,9 @@ public class InJars extends KeepCommand {
 					expressionBuilder.append(" && ");
 					if (!getFilterSuffix(trimmedFilter).equals(previousNegatedSuffix)) {
 						warningMessage.set(
-							"File filters in ProGuard '-injars' command may be too complicated for translation : '"
+							I18n.t("File filters in ProGuard '-injars' command may be too complicated for translation : '")
 								+ filter
-								+ "' preceded by negated filter with '"
+								+ I18n.t("' preceded by negated filter with '")
 								+ previousNegatedSuffix
 								+ "' suffix."
 						);
@@ -110,7 +111,7 @@ public class InJars extends KeepCommand {
 
 		if (classPathEntry.hasArchiveFilters()) {
 			scriptTranslator.logWarning(
-				"Archive level filters not supported in ProGuard '" + this.getProguardCommandName() + "' command : '" + classPathEntry.buildArchiveFilterString() + "' ignored in '" + classPathEntry.buildJarPathsAndFilters() + "'"
+				I18n.t("Archive level filters not supported in ProGuard '") + this.getProguardCommandName() + "' command : '" + classPathEntry.buildArchiveFilterString() + "' ignored in '" + classPathEntry.buildJarPathsAndFilters() + "'"
 			);
 		}
 	}

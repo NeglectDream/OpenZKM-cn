@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
 import com.zelix.klassmaster.script.base.ScriptNode;
@@ -48,7 +49,7 @@ public class GarbageCollectStatement extends ScriptCommand {
 	@Override
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		PrintWriter writer = scriptContext.getWriter();
-		String logMessage = AbstractScriptNode.getTimestampPrefix() + " Garbage collecting...";
+		String logMessage = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Garbage collecting...");
 		writer.println(logMessage);
 		System.out.println(logMessage);
 		Runtime runtime = Runtime.getRuntime();
@@ -66,9 +67,9 @@ public class GarbageCollectStatement extends ScriptCommand {
 		int usedMemoryAfterKb = (int)(runtime.totalMemory() - runtime.freeMemory()) / 1024;
 		long maxMemory = runtime.maxMemory();
 		if (maxMemory > -1L) {
-			writer.println("\tMaximum memory is " + maxMemory / 1024L + "K. " + usedMemoryAfterKb + "K in use. Changed by " + (usedMemoryAfterKb - usedMemoryBeforeKb) + "K.");
+			writer.println(I18n.t("\tMaximum memory is ") + maxMemory / 1024L + "K. " + usedMemoryAfterKb + I18n.t("K in use. Changed by ") + (usedMemoryAfterKb - usedMemoryBeforeKb) + "K.");
 		} else {
-			writer.println("\t" + usedMemoryAfterKb + "K in use. Changed by " + (usedMemoryAfterKb - usedMemoryBeforeKb) + "K.");
+			writer.println("\t" + usedMemoryAfterKb + I18n.t("K in use. Changed by ") + (usedMemoryAfterKb - usedMemoryBeforeKb) + "K.");
 		}
 	}
 }

@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -60,7 +61,7 @@ public class BootstrapMethodEntry extends StructureNode implements LongConstants
 			this.bootstrapMethodHandle = (ResolvedMethodHandleWriter)methodHandle;
 		} else {
 			this.isValid = false;
-			this.errorMessage = "Invalid bootstrap method handle entry '" + TypeWriter.getConstantPoolTagName(methodHandle.getTypeTag()) + "'";
+			this.errorMessage = I18n.t("Invalid bootstrap method handle entry '") + TypeWriter.getConstantPoolTagName(methodHandle.getTypeTag()) + "'";
 		}
 
 		if (this.isValid) {
@@ -75,7 +76,7 @@ public class BootstrapMethodEntry extends StructureNode implements LongConstants
 					&& !(argument instanceof MethodDescriptorWriter)
 					&& !(argument instanceof DynamicConstantWriter)) {
 					this.isValid = false;
-					this.errorMessage = "Invalid bootstrap method argument entry '" + TypeWriter.getConstantPoolTagName(argument.getTypeTag()) + "'";
+					this.errorMessage = I18n.t("Invalid bootstrap method argument entry '") + TypeWriter.getConstantPoolTagName(argument.getTypeTag()) + "'";
 					break;
 				}
 

@@ -1,5 +1,6 @@
 package com.zelix.utils.enumerations;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.GlobalUtils;
 import java.util.Arrays;
 import java.util.Collection;
@@ -24,7 +25,7 @@ public class ArrayEnumeration<T> implements Enumeration<T> {
 
 	public static <S> Enumeration<S> newCollectionEnumeration(Collection<S> collection) {
 		if (collection == null) {
-			throw new IllegalArgumentException("Collection cannot be null");
+			throw new IllegalArgumentException(I18n.t("Collection cannot be null"));
 		} else {
 			@SuppressWarnings("unchecked")
 			S[] elements = (S[])(new Object[collection.size()]);

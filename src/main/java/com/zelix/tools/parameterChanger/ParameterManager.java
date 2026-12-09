@@ -1,5 +1,6 @@
 package com.zelix.tools.parameterChanger;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractMethodNode;
 import com.zelix.framework.constant.ConstantPoolManager;
@@ -165,7 +166,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 						MethodSignature changedSignature = ChangeLogContext.buildChangedMethodSignature(method, extraParameters);
 						this.changeLogContext
 							.logWarning(
-								"Could not change parameter list in method '"
+								I18n.t("Could not change parameter list in method '")
 									+ method.getOriginalNameWithParams()
 									+ "' to '"
 									+ changedSignature.toFullString()
@@ -203,13 +204,13 @@ public class ParameterManager extends LicenseCheckConstants2 {
 					if (ownerBySignature.get(changedSignature) == baseMethod.getClassNode()) {
 						changeLogContext.removeExtraParameters(baseMethod);
 						changeLogContext.logWarning(
-							"Method '"
+							I18n.t("Method '")
 								+ changedMethod.getSignature()
 								+ "' in class '"
 								+ changedMethod.getClassNameBinary()
-								+ "' could not be changed to '"
+								+ I18n.t("' could not be changed to '")
 								+ changedSignature
-								+ "' because of existing synthetic method. You may need to distribute this application as a whole. (A)"
+								+ I18n.t("' because of existing synthetic method. You may need to distribute this application as a whole. (A)")
 						);
 						continue;
 					}
@@ -332,24 +333,24 @@ public class ParameterManager extends LicenseCheckConstants2 {
 					if (classHierarchyNode.isWorkspaceClass()) {
 						this.changeLogContext
 							.logWarning(
-								"Method '"
+								I18n.t("Method '")
 									+ methodNode.getSignature()
 									+ "' in class '"
 									+ classNode.getClassNameBinary()
-									+ "' could not have its parameter list changed to '"
+									+ I18n.t("' could not have its parameter list changed to '")
 									+ changedSignature.toFullString()
-									+ "' because of a possible clash. (1)"
+									+ I18n.t("' because of a possible clash. (1)")
 							);
 					} else {
 						this.changeLogContext
 							.logSpecialError(
-								"Method '"
+								I18n.t("Method '")
 									+ methodNode.getSignature()
 									+ "' in class '"
 									+ classNode.getClassNameBinary()
-									+ "' could not have its parameter list changed to '"
+									+ I18n.t("' could not have its parameter list changed to '")
 									+ changedSignature.toFullString()
-									+ "' because of a possible clash. (2)"
+									+ I18n.t("' because of a possible clash. (2)")
 							);
 					}
 
@@ -370,26 +371,26 @@ public class ParameterManager extends LicenseCheckConstants2 {
 				if (classHierarchyNode.isWorkspaceClass()) {
 					this.changeLogContext
 						.logWarning(
-							"Method '"
+							I18n.t("Method '")
 								+ methodNode.getSignature()
 								+ "' in class '"
 								+ classNode.getClassNameBinary()
-								+ "' could not have its parameter list changed to '"
+								+ I18n.t("' could not have its parameter list changed to '")
 								+ changedSignature.toFullString()
-								+ "' because of a name clash"
+								+ I18n.t("' because of a name clash")
 								+ clashDetail
 								+ ". (3)"
 						);
 				} else {
 					this.changeLogContext
 						.logSpecialError(
-							"Method '"
+							I18n.t("Method '")
 								+ methodNode.getSignature()
 								+ "' in class '"
 								+ classNode.getClassNameBinary()
-								+ "' could not have its parameter list changed to '"
+								+ I18n.t("' could not have its parameter list changed to '")
 								+ changedSignature.toFullString()
-								+ "' because of a possible name clash"
+								+ I18n.t("' because of a possible name clash")
 								+ clashDetail
 								+ ". (4)"
 						);
@@ -578,7 +579,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 
 				for (ClassNode changedClass : changedClasses) {
 					classCount++;
-					writer.println("\tChanged parameter lists in class '" + ExcludeStatementManager.getFormattedClassSignature(changedClass, this.workspace, false) + "'");
+					writer.println(I18n.t("\tChanged parameter lists in class '") + ExcludeStatementManager.getFormattedClassSignature(changedClass, this.workspace, false) + "'");
 					List<MethodNode> changedMethods = changedMethodsByClass.get(changedClass);
 					Collections.sort(changedMethods, methodComparator);
 
@@ -601,7 +602,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 					this.scriptContext
 						.getWriter()
 						.println(
-							"\tMethod Parameter List Changing : Changed parameter lists in "
+							I18n.t("\tMethod Parameter List Changing : Changed parameter lists in ")
 								+ (isLargeProject ? "" : " ")
 								+ methodCount
 								+ " method"
@@ -720,7 +721,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 	private void collectAncestorReferences(AbstractClassNode classNode, ReferenceGraph<AbstractMethodKey, AbstractMethodNode> referenceGraph) {
 		HashSet<AbstractClassNode> visitedClasses = GlobalUtils.newHashSet();
 		Obfuscator.collectInheritedMethods(
-			classNode, referenceGraph, this.useFullSignatureMatching, visitedClasses, this.workspace.getClassProvider(), "Method Parameter List Changing"
+			classNode, referenceGraph, this.useFullSignatureMatching, visitedClasses, this.workspace.getClassProvider(), I18n.t("Method Parameter List Changing")
 		);
 	}
 
@@ -742,15 +743,15 @@ public class ParameterManager extends LicenseCheckConstants2 {
 						if (!implementationSignature.equals(changedSignature)) {
 							this.changeLogContext
 								.logWarning(
-									"Method '"
+									I18n.t("Method '")
 										+ methodNode.getOriginalNameWithParams()
 										+ "' in class '"
 										+ methodNode.getClassNameBinary()
-										+ "' could not have its parameter list changed to '"
+										+ I18n.t("' could not have its parameter list changed to '")
 										+ changedSignature.toFullString()
-										+ "' because it now overrides a method in '"
+										+ I18n.t("' because it now overrides a method in '")
 										+ implementationClass.getClassNameBinary()
-										+ "' which has not been opened."
+										+ I18n.t("' which has not been opened.")
 								);
 							this.changeLogContext.removeExtraParameters(methodNode);
 						}
@@ -1012,7 +1013,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 					if (otherExtraParameters.length > 0) {
 						if (methodWithoutExtraParameters != null) {
 							this.revertInterfaceMappings(
-								implementationNodes, methodSignature, "clashing mappings in between related interfaces (1) : " + methodWithoutExtraParameters.getOriginalNameWithParams() + " : " + otherMethod.getOriginalNameWithParams()
+								implementationNodes, methodSignature, I18n.t("clashing mappings in between related interfaces (1) : ") + methodWithoutExtraParameters.getOriginalNameWithParams() + " : " + otherMethod.getOriginalNameWithParams()
 							);
 							changedSignature = null;
 							break;
@@ -1020,7 +1021,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 
 						if (!GlobalUtils.areEquals(extraParameters, otherExtraParameters)) {
 							this.revertInterfaceMappings(
-								implementationNodes, methodSignature, "clashing mappings in between related interfaces (2) : " + changedMethod.getOriginalNameWithParams() + " : " + otherMethod.getOriginalNameWithParams()
+								implementationNodes, methodSignature, I18n.t("clashing mappings in between related interfaces (2) : ") + changedMethod.getOriginalNameWithParams() + " : " + otherMethod.getOriginalNameWithParams()
 							);
 							changedSignature = null;
 							break;
@@ -1034,7 +1035,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 			AtomicReference<AbstractMethodKey> conflictingKeyRef = new AtomicReference<>();
 			ParameterPattern parameterPattern = new ParameterPattern(changedMethod.getDescriptor(), extraParameters);
 			if (!this.hierarchy.checkMethodChangeForGroup(implementationsRef, changedSignature, methodSignature, conflictingKeyRef, parameterPattern)) {
-				this.revertInterfaceMappings(implementationNodes, methodSignature, "clashing mappings in between related interface sets");
+				this.revertInterfaceMappings(implementationNodes, methodSignature, I18n.t("clashing mappings in between related interface sets"));
 			}
 		}
 	}

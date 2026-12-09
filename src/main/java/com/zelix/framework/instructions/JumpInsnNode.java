@@ -1,5 +1,6 @@
 package com.zelix.framework.instructions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LookupException;
 import com.zelix.framework.SettingFlag;
 import com.zelix.framework.analyzer.*;
@@ -30,7 +31,7 @@ public class JumpInsnNode extends AbstractInsnNode implements IControlFlowElemen
 		this.bytecodeOffset = bytecodeOffset;
 		int targetOffset = this.readBranchOffset(dataBuffer);
 		if (targetOffset < 0) {
-			throw new LookupException("Bad offset : " + opcode + " : " + bytecodeOffset + " : " + this.bytecodeOffset + " : " + targetOffset);
+			throw new LookupException(I18n.t("Bad offset : ") + opcode + " : " + bytecodeOffset + " : " + this.bytecodeOffset + " : " + targetOffset);
 		} else {
 			elementsByOffset.put(AbstractInsnNode.INTEGER_CACHE.valueOf(targetOffset), this);
 		}

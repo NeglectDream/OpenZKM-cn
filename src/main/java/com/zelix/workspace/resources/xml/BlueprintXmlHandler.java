@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
 import com.zelix.framework.signature.MethodSignature;
@@ -60,10 +61,10 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 				} else if (ambiguous.get()) {
 					super.logger
 						.error(
-							"ERROR:",
-							"Could not update method name \""
+							I18n.t("ERROR:"),
+							I18n.t("Could not update method name \"")
 								+ methodName
-								+ "\" in  XML file \""
+								+ I18n.t("\" in  XML file \"")
 								+ super.fullResourcePath
 								+ "\" : \""
 								+ reference.getReferenceReason()
@@ -172,14 +173,14 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 							} else if (ambiguous.get()) {
 								super.logger
 									.error(
-										"ERROR:",
-										"Could not update '"
+										I18n.t("ERROR:"),
+										I18n.t("Could not update '")
 											+ beanAttributeName
-											+ "' attribute of tag '"
+											+ I18n.t("' attribute of tag '")
 											+ tagName
-											+ "' in  XML file '"
+											+ I18n.t("' in  XML file '")
 											+ super.fullResourcePath
-											+ "' : existing value is '"
+											+ I18n.t("' : existing value is '")
 											+ existingMethodName
 											+ "' : \""
 											+ errorMessage.get()
@@ -187,7 +188,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 									);
 							}
 						} else if (factoryBeanReference != null) {
-							String referenceReason = "reference in '" + super.fullResourcePath + "' by 'factory-method' attribute in '" + tagName + "' tag";
+							String referenceReason = "reference in '" + super.fullResourcePath + I18n.t("' by 'factory-method' attribute in '") + tagName + "' tag";
 							this.deferredMethodNameReferences
 								.put(existingMethodName, new DeferredAttributeReference(factoryBeanReference, beanAttributeValueRef, referenceReason));
 						}
@@ -420,7 +421,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 			AtomicReference<String> nameAttributeRef = element.getAttributeValueRef("name");
 			if (nameAttributeRef != null) {
 				String propertyName = nameAttributeRef.get();
-				String propertyReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'name' attribute";
+				String propertyReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'name' attribute");
 				String enclosingBeanClassName = this.findEnclosingBeanClassName();
 				if (enclosingBeanClassName != null) {
 					ClassNode enclosingBeanClassNode = this.getWorkspaceClassNode(enclosingBeanClassName);
@@ -430,7 +431,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 				}
 			}
 		} else if (tagName.equalsIgnoreCase("argument")) {
-			String argumentReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'argument' attribute";
+			String argumentReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'argument' attribute");
 			String enclosingBeanClassName = this.findEnclosingBeanClassName();
 			if (enclosingBeanClassName != null) {
 				ClassNode enclosingBeanClassNode = this.getWorkspaceClassNode(enclosingBeanClassName);
@@ -463,14 +464,14 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 		} else if (ambiguous.get()) {
 			super.logger
 				.error(
-					"ERROR:",
-					"Could not update '"
+					I18n.t("ERROR:"),
+					I18n.t("Could not update '")
 						+ attributeName
-						+ "' attribute of tag '"
+						+ I18n.t("' attribute of tag '")
 						+ element.getName()
-						+ "' in  XML file '"
+						+ I18n.t("' in  XML file '")
 						+ super.fullResourcePath
-						+ "' : existing value is '"
+						+ I18n.t("' : existing value is '")
 						+ existingMethodName
 						+ "' : \""
 						+ errorMessage.get()

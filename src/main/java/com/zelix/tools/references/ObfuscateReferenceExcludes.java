@@ -1,5 +1,6 @@
 package com.zelix.tools.references;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -81,7 +82,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		this.markFieldIncluded(field, reason);
 		if (this.includedFieldReferences.addReference(field, referencingInstruction) && super.scriptContext.isVerbose() && super.logWriter != null) {
 			StringBuilder messageBuilder = new StringBuilder();
-			messageBuilder.append("\tMatched for obfuscate references inclusion field \"");
+			messageBuilder.append(I18n.t("\tMatched for obfuscate references inclusion field \""));
 			messageBuilder.append(ExcludeStatementManager.formatFieldForDisplay(field, this));
 			messageBuilder.append("\" in class \"");
 			messageBuilder.append(this.formatClassForDisplay(field.getClassNode()));
@@ -92,7 +93,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 				messageBuilder.append(this.formatClassForDisplay(referencingInstruction.getClassNode()));
 				messageBuilder.append("\"");
 			} else {
-				messageBuilder.append("\" referenced from any methods");
+				messageBuilder.append(I18n.t("\" referenced from any methods"));
 			}
 
 			messageBuilder.append(" because of \"");
@@ -209,11 +210,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isContainedInMethodTarget() && parameter.hasContainedInClause()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '"
+					I18n.t("Reference Obfuscation : Parameter '")
 						+ parameter
 						+ "' in '"
 						+ statementName
-						+ "' has a 'containedIn' clause which matches higher levels. The higher level specification will be ignored.",
+						+ I18n.t("' has a 'containedIn' clause which matches higher levels. The higher level specification will be ignored."),
 					true
 				);
 		}
@@ -221,11 +222,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isContainedInMethodTarget() && parameter.hasExplicitPackageOrClass()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '"
+					I18n.t("Reference Obfuscation : Parameter '")
 						+ parameter
 						+ "' in '"
 						+ statementName
-						+ "' cannot match higher levels (e.g. containing class or package). The higher level specification will be ignored.",
+						+ I18n.t("' cannot match higher levels (e.g. containing class or package). The higher level specification will be ignored."),
 					true
 				);
 		}
@@ -235,11 +236,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (this.includedMethodReferences.addReference(method, (InstructionListNode)null)) {
 			if (Options.logObfuscateRefInclusions && super.scriptContext.isVerbose() && super.logWriter != null) {
 				StringBuilder messageBuilder = new StringBuilder();
-				messageBuilder.append("\tMatched for obfuscate references inclusion method \"");
+				messageBuilder.append(I18n.t("\tMatched for obfuscate references inclusion method \""));
 				messageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(method, this));
 				messageBuilder.append("\" in class \"");
 				messageBuilder.append(this.formatClassForDisplay(method.getClassNode()));
-				messageBuilder.append("\" referenced from any methods because of \"");
+				messageBuilder.append(I18n.t("\" referenced from any methods because of \""));
 				messageBuilder.append(reason);
 				messageBuilder.append("\"");
 				super.logWriter.println(messageBuilder.toString());
@@ -254,11 +255,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 			if (referencingInstruction == null) {
 				if (super.scriptContext.isVerbose() && super.logWriter != null) {
 					StringBuilder anyMethodsMessageBuilder = new StringBuilder();
-					anyMethodsMessageBuilder.append("\tMatched for obfuscate references exclusion method \"");
+					anyMethodsMessageBuilder.append(I18n.t("\tMatched for obfuscate references exclusion method \""));
 					anyMethodsMessageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(method, this));
 					anyMethodsMessageBuilder.append("\" in class \"");
 					anyMethodsMessageBuilder.append(this.formatClassForDisplay(method.getClassNode()));
-					anyMethodsMessageBuilder.append("\" referenced from any methods because of \"");
+					anyMethodsMessageBuilder.append(I18n.t("\" referenced from any methods because of \""));
 					anyMethodsMessageBuilder.append(reason);
 					anyMethodsMessageBuilder.append("\"");
 					super.logWriter.println(anyMethodsMessageBuilder.toString());
@@ -279,7 +280,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 
 				if (referenceRemoved && super.scriptContext.isVerbose() && super.logWriter != null) {
 					StringBuilder specificMethodMessageBuilder = new StringBuilder();
-					specificMethodMessageBuilder.append("\tMatched for obfuscate references exclusion method \"");
+					specificMethodMessageBuilder.append(I18n.t("\tMatched for obfuscate references exclusion method \""));
 					specificMethodMessageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(method, this));
 					specificMethodMessageBuilder.append("\" in class \"");
 					specificMethodMessageBuilder.append(this.formatClassForDisplay(method.getClassNode()));
@@ -335,13 +336,13 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 							String className = instructionNode.getClassNameBinary();
 							super.scriptContext
 								.logMessage(
-									"Reference Obfuscation : References in method '"
+									I18n.t("Reference Obfuscation : References in method '")
 										+ instructionNode.getMethodNode().getSignature()
 										+ "' in class '"
 										+ className
-										+ "' will not be obfuscated because the containing class '"
+										+ I18n.t("' will not be obfuscated because the containing class '")
 										+ className
-										+ "' is specified in a 'fixedClasses' statement."
+										+ I18n.t("' is specified in a 'fixedClasses' statement.")
 								);
 						}
 					} else if (memberIsField && this.isFieldReferenceIncluded((AbstractFieldNode)memberNode, instructionNode) || !memberIsField && this.isMethodReferenceIncluded((AbstractMethodNode)memberNode, instructionNode)) {
@@ -351,11 +352,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 						} else if (super.scriptContext.isVerbose()) {
 							super.scriptContext
 								.logMessage(
-									"Reference Obfuscation : References in method '"
+									I18n.t("Reference Obfuscation : References in method '")
 										+ methodNode.getSignature()
 										+ "' in class '"
 										+ methodNode.getClassNameBinary()
-										+ "' will not be obfuscated because the method is called by the static initializer of a super class."
+										+ I18n.t("' will not be obfuscated because the method is called by the static initializer of a super class.")
 								);
 						}
 					}
@@ -386,7 +387,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		this.markMethodIncluded(method, reason);
 		if (this.includedMethodReferences.addReference(method, referencingInstruction) && super.scriptContext.isVerbose() && super.logWriter != null) {
 			StringBuilder messageBuilder = new StringBuilder();
-			messageBuilder.append("\tMatched for obfuscate references inclusion method \"");
+			messageBuilder.append(I18n.t("\tMatched for obfuscate references inclusion method \""));
 			messageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(method, this));
 			messageBuilder.append("\" in class \"");
 			messageBuilder.append(this.formatClassForDisplay(method.getClassNode()));
@@ -397,7 +398,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 				messageBuilder.append(this.formatClassForDisplay(referencingInstruction.getClassNode()));
 				messageBuilder.append("\"");
 			} else {
-				messageBuilder.append("\" referenced from any methods");
+				messageBuilder.append(I18n.t("\" referenced from any methods"));
 			}
 
 			messageBuilder.append(" because of \"");
@@ -420,11 +421,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 			if (referencingInstruction == null) {
 				if (super.scriptContext.isVerbose() && super.logWriter != null) {
 					StringBuilder anyMethodsMessageBuilder = new StringBuilder();
-					anyMethodsMessageBuilder.append("\tMatched for obfuscate references exclusion field \"");
+					anyMethodsMessageBuilder.append(I18n.t("\tMatched for obfuscate references exclusion field \""));
 					anyMethodsMessageBuilder.append(ExcludeStatementManager.formatFieldForDisplay(field, this));
 					anyMethodsMessageBuilder.append("\" in class \"");
 					anyMethodsMessageBuilder.append(this.formatClassForDisplay(field.getClassNode()));
-					anyMethodsMessageBuilder.append("\" referenced from any methods because of \"");
+					anyMethodsMessageBuilder.append(I18n.t("\" referenced from any methods because of \""));
 					anyMethodsMessageBuilder.append(reason);
 					anyMethodsMessageBuilder.append("\"");
 					super.logWriter.println(anyMethodsMessageBuilder.toString());
@@ -445,7 +446,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 
 				if (referenceRemoved && super.scriptContext.isVerbose() && super.logWriter != null) {
 					StringBuilder specificMethodMessageBuilder = new StringBuilder();
-					specificMethodMessageBuilder.append("\tMatched for obfuscate references exclusion field \"");
+					specificMethodMessageBuilder.append(I18n.t("\tMatched for obfuscate references exclusion field \""));
 					specificMethodMessageBuilder.append(ExcludeStatementManager.formatFieldForDisplay(field, this));
 					specificMethodMessageBuilder.append("\" in class \"");
 					specificMethodMessageBuilder.append(this.formatClassForDisplay(field.getClassNode()));
@@ -501,11 +502,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (this.includedFieldReferences.addReference(field, (InstructionListNode)null)) {
 			if (Options.logObfuscateRefInclusions && super.scriptContext.isVerbose() && super.logWriter != null) {
 				StringBuilder messageBuilder = new StringBuilder();
-				messageBuilder.append("\tMatched for obfuscate references inclusion field \"");
+				messageBuilder.append(I18n.t("\tMatched for obfuscate references inclusion field \""));
 				messageBuilder.append(ExcludeStatementManager.formatFieldForDisplay(field, this));
 				messageBuilder.append("\" in class \"");
 				messageBuilder.append(this.formatClassForDisplay(field.getClassNode()));
-				messageBuilder.append("\" referenced from any methods because of \"");
+				messageBuilder.append(I18n.t("\" referenced from any methods because of \""));
 				messageBuilder.append(reason);
 				messageBuilder.append("\"");
 				super.logWriter.println(messageBuilder.toString());
@@ -520,7 +521,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (!parameter.isMethodTarget() && !parameter.isFieldTarget()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '" + parameter + "' in '" + statementName + "' statement is not a field or method exclusion parameter. It will be ignored.", true
+					I18n.t("Reference Obfuscation : Parameter '") + parameter + "' in '" + statementName + I18n.t("' statement is not a field or method exclusion parameter. It will be ignored."), true
 				);
 			parameterValid = false;
 		}
@@ -528,7 +529,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isClassTarget() && parameter.isLinkClass()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '" + parameter + "' in '" + statementName + "' statement cannot use the '<link>' syntax. It will be ignored.", true
+					I18n.t("Reference Obfuscation : Parameter '") + parameter + "' in '" + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true
 				);
 			parameterValid = false;
 		}
@@ -536,7 +537,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isMethodTarget() && parameter.hasLinkMethodNamePattern()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '" + parameter + "' in '" + statementName + "' statement cannot use the '<link>' syntax. It will be ignored.", true
+					I18n.t("Reference Obfuscation : Parameter '") + parameter + "' in '" + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true
 				);
 			parameterValid = false;
 		}
@@ -544,7 +545,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isMethodTarget() && parameter.hasIncludeSignatureClasses()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '" + parameter + "' in '" + statementName + "' cannot use the '+signatureClasses' keyword. It will be ignored.", true
+					I18n.t("Reference Obfuscation : Parameter '") + parameter + "' in '" + statementName + I18n.t("' cannot use the '+signatureClasses' keyword. It will be ignored."), true
 				);
 			parameterValid = false;
 		}
@@ -552,11 +553,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (!parameter.isContainedInMethodTarget()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '"
+					I18n.t("Reference Obfuscation : Parameter '")
 						+ parameter
 						+ "' in '"
 						+ statementName
-						+ "' has a 'containedIn' clause which does not contain a method specification parameter. It will be ignored.",
+						+ I18n.t("' has a 'containedIn' clause which does not contain a method specification parameter. It will be ignored."),
 					true
 				);
 			parameterValid = false;
@@ -565,7 +566,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isContainedInMethodTarget() && parameter.isContainedInLinkMethod()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '" + parameter + "' in '" + statementName + "' has a 'containedIn' clause which uses the '<link>' syntax. It will be ignored.", true
+					I18n.t("Reference Obfuscation : Parameter '") + parameter + "' in '" + statementName + I18n.t("' has a 'containedIn' clause which uses the '<link>' syntax. It will be ignored."), true
 				);
 			parameterValid = false;
 		}
@@ -573,11 +574,11 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 		if (parameter.isContainedInMethodTarget() && parameter.hasContainedInSignatureClasses()) {
 			super.scriptContext
 				.logWarningInternal(
-					"Reference Obfuscation : Parameter '"
+					I18n.t("Reference Obfuscation : Parameter '")
 						+ parameter
 						+ "' in '"
 						+ statementName
-						+ "' has a 'containedIn' clause which uses the '+signatureClasses' keyword. It will be ignored.",
+						+ I18n.t("' has a 'containedIn' clause which uses the '+signatureClasses' keyword. It will be ignored."),
 					true
 				);
 			parameterValid = false;

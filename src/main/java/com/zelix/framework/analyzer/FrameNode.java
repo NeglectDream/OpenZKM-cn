@@ -1,5 +1,6 @@
 package com.zelix.framework.analyzer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.InvalidBytecodeException;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.hierarchy.TypeResolver;
@@ -138,7 +139,7 @@ public class FrameNode {
 	private static StackFrameType[] mergeStack(TypeResolver typeResolver, StackFrameType[] stack, StackFrameType[] otherStack, boolean copy, AtomicBool changedFlag, String debugContext) {
 		changedFlag.set(false);
 		if (stack.length != otherStack.length) {
-			throw new InvalidBytecodeException("Inconsistent stack heights " + stack.length + " " + otherStack.length + " : '" + debugContext + "'");
+			throw new InvalidBytecodeException(I18n.t("Inconsistent stack heights ") + stack.length + " " + otherStack.length + " : '" + debugContext + "'");
 		} else {
 			int stackLength = stack.length;
 			StackFrameType[] mergedStack;
@@ -152,7 +153,7 @@ public class FrameNode {
 				if (!otherStack[i].equals(mergedStack[i])) {
 					changedFlag.set(true);
 					if (!isReferenceType(otherStack[i]) || !isReferenceType(mergedStack[i])) {
-						throw new InvalidBytecodeException("Stack mismatch with types: " + mergedStack[i].getDescriptor() + " " + otherStack[i].getDescriptor() + " : '" + debugContext + "'");
+						throw new InvalidBytecodeException(I18n.t("Stack mismatch with types: ") + mergedStack[i].getDescriptor() + " " + otherStack[i].getDescriptor() + " : '" + debugContext + "'");
 					}
 
 					if (mergedStack[i].isThatType("n")) {
@@ -301,7 +302,7 @@ public class FrameNode {
 		int localsLength = this.localVariables.length;
 		StackFrameType[] otherLocals = otherFrame.localVariables;
 		if (localsLength != otherLocals.length) {
-			throw new ProcessingException("Mismatched local variable counts: " + localsLength + " " + otherLocals.length);
+			throw new ProcessingException(I18n.t("Mismatched local variable counts: ") + localsLength + " " + otherLocals.length);
 		} else {
 			for (int i = 0; i < localsLength; i++) {
 				if (!this.localVariables[i].equals(otherLocals[i]) && !otherLocals[i].isThatType("?")) {

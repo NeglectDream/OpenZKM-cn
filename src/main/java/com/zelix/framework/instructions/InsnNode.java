@@ -1,5 +1,6 @@
 package com.zelix.framework.instructions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.MethodAnalyzerException;
 import com.zelix.framework.analyzer.AnalyzeStackDebugContext;
 import com.zelix.framework.analyzer.FrameNode;
@@ -609,7 +610,7 @@ public class InsnNode extends AbstractInsnNode {
 				return new FrameNode(referenceArrayStoreStack, localVariables, localsInitState, activeMonitors);
 			case POP:
 				if (stackSize - 1 < 0) {
-					throw new MethodAnalyzerException("Method may be corrupt (A)", "Unknown");
+					throw new MethodAnalyzerException(I18n.t("Method may be corrupt (A)"), "Unknown");
 				}
 
 				StackFrameType[] popStack = StackFrameType.createEmptyFrame(stackSize - 1);
@@ -617,14 +618,14 @@ public class InsnNode extends AbstractInsnNode {
 				return new FrameNode(popStack, localVariables, localsInitState, activeMonitors);
 			case POP2:
 				if (stackSize - 1 < 0) {
-					throw new MethodAnalyzerException("Method may be corrupt (B)", "Unknown");
+					throw new MethodAnalyzerException(I18n.t("Method may be corrupt (B)"), "Unknown");
 				} else if (FrameNode.isCategory2Type(operandStack[stackSize - 1])) {
 					StackFrameType[] pop2Category2Stack = StackFrameType.createEmptyFrame(stackSize - 1);
 					System.arraycopy(operandStack, 0, pop2Category2Stack, 0, stackSize - 1);
 					return new FrameNode(pop2Category2Stack, localVariables, localsInitState, activeMonitors);
 				} else {
 					if (stackSize - 2 < 0) {
-						throw new MethodAnalyzerException("Method may be corrupt (C)", "Unknown");
+						throw new MethodAnalyzerException(I18n.t("Method may be corrupt (C)"), "Unknown");
 					}
 
 					StackFrameType[] pop2Category1Stack = StackFrameType.createEmptyFrame(stackSize - 2);

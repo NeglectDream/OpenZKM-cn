@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AttributesNode;
 import com.zelix.framework.StructureNode;
@@ -52,7 +53,7 @@ public class ConstantValueAttribute extends AttributesNode implements LongConsta
 		}
 
 		if (!(this.constantValue instanceof ConstantNode)) {
-			throw new ClassParseFailedException(this.getRawSourcePath() + " : Invalid ConstantValue Attribute");
+			throw new ClassParseFailedException(this.getRawSourcePath() + I18n.t(" : Invalid ConstantValue Attribute"));
 		}
 	}
 

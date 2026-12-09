@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools.trim;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.exceptions.ProcessingException;
@@ -38,10 +39,10 @@ public abstract class WrappedTrimExcludeFrame extends TrimExcludeFrame {
 		this.applyToConfig();
 		List<?> ruleStrings = super.filterConfig.getParameters();
 		if (super.workspace.isEmpty()) {
-			new CopyablePrompt(this, "No classes opened", "The are no classes opened. Use the \"File | Open\" menu on the Browser window.");
+			new CopyablePrompt(this, I18n.t("No classes opened"), I18n.t("The are no classes opened. Use the \"File | Open\" menu on the Browser window."));
 		} else if (!super.workspace.hasClasses()) {
 			new CopyablePrompt(
-				this, "Only module-info.class files opened", "The are no classes other than module-info opened. Use the \"File | Open\" menu on the Browser window."
+				this, I18n.t("Only module-info.class files opened"), I18n.t("The are no classes other than module-info opened. Use the \"File | Open\" menu on the Browser window.")
 			);
 		} else {
 			Vector<ExclusionInclusionStatement> excludeStatements = new Vector<>(1);
@@ -52,7 +53,7 @@ public abstract class WrappedTrimExcludeFrame extends TrimExcludeFrame {
 					statement = TrimExcludeStatement.parseTrimExcludeStatement(statementText, super.scriptContext);
 				} catch (ProcessingException processingException) {
 					super.scriptContext.logWarning(processingException.getMessage());
-					new CopyablePrompt(this, "Error", "Unexpected error in exclude parameters. (3) See the log for more detail.");
+					new CopyablePrompt(this, I18n.t("Error"), I18n.t("Unexpected error in exclude parameters. (3) See the log for more detail."));
 					return;
 				}
 
@@ -104,12 +105,12 @@ public abstract class WrappedTrimExcludeFrame extends TrimExcludeFrame {
 				printWriter.close();
 				String reportText = reportBuffer.toString();
 				if (reportText.length() > -1) {
-					new ScrollableMessagePrompt(this.wrappedTrimExcludeFrame, "Test trim report", "Test Trim Report...", reportText, false, true, false);
+					new ScrollableMessagePrompt(this.wrappedTrimExcludeFrame, I18n.t("Test trim report"), I18n.t("Test Trim Report..."), reportText, false, true, false);
 				}
 			} catch (TrimClassNotFoundException trimClassNotFoundException) {
-				this.logger.error("FILE ERROR:", trimClassNotFoundException.getMessage());
+				this.logger.error(I18n.t("FILE ERROR:"), trimClassNotFoundException.getMessage());
 			} catch (ProcessingException processingException) {
-				this.logger.error("ERROR:", processingException.getMessage());
+				this.logger.error(I18n.t("ERROR:"), processingException.getMessage());
 			}
 		}
 	}

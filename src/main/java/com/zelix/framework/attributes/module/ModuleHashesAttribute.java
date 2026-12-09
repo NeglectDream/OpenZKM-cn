@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -31,14 +32,14 @@ public class ModuleHashesAttribute extends AbstractAttributeNode implements Simp
 			if (algorithmNameWriter == null) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + algorithmNameIndex + " : File is probably corrupt (V)"
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + algorithmNameIndex + I18n.t(" : File is probably corrupt (V)")
 				);
 			}
 
 			if (!(algorithmNameWriter instanceof UTFStringWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + algorithmNameIndex + " : '" + algorithmNameWriter.getClass().getName() + "' : File is probably corrupt (W)"
+					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + algorithmNameIndex + " : '" + algorithmNameWriter.getClass().getName() + I18n.t("' : File is probably corrupt (W)")
 				);
 			}
 

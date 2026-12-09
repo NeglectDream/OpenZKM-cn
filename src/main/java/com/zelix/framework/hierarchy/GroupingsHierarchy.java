@@ -1,5 +1,6 @@
 package com.zelix.framework.hierarchy;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.signature.MethodSignature;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.klassmaster.script.ScriptContext;
@@ -158,12 +159,12 @@ public class GroupingsHierarchy implements ClassHierarchy {
 
 			for (RenameFilterParameter filterParameter : this.groupingParameters.getGroup(sortedGroupKey).keySet()) {
 				if (!filterParameter.isClassTarget()) {
-					this.scriptContext.logWarningInternal("Parameter '" + filterParameter + "' in 'groupings' statement is not a class exclusion parameter. It will be ignored.", true);
+					this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filterParameter + I18n.t("' in 'groupings' statement is not a class exclusion parameter. It will be ignored."), true);
 				} else if (filterParameter.isLinkClass()) {
-					this.scriptContext.logWarningInternal("Parameter '" + filterParameter + "' in 'groupings' statement cannot use the '<link>' syntax. It will be ignored.", true);
+					this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filterParameter + I18n.t("' in 'groupings' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else {
 					if (filterParameter.isClassWildcard()) {
-						this.scriptContext.logWarningInternal("Parameter '" + filterParameter + "' in 'groupings' statement cannot use the '+' tag. The tag will be ignored.", true);
+						this.scriptContext.logWarningInternal(I18n.t("Parameter '") + filterParameter + I18n.t("' in 'groupings' statement cannot use the '+' tag. The tag will be ignored."), true);
 					}
 
 					HashSet<ClassNode> matchingClasses = GlobalUtils.newHashSet();

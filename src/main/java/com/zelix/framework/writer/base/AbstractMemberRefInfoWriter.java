@@ -1,5 +1,6 @@
 package com.zelix.framework.writer.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
 import com.zelix.framework.listener.ReferenceUpdateListener;
@@ -52,7 +53,7 @@ public abstract class AbstractMemberRefInfoWriter extends TypeWriter implements 
 				return null;
 			} else if (!(classEntry instanceof ClassInfoWriter)) {
 				String invalidClassIndexMessage = this.constantPool.getOwnerRawSourcePath()
-					+ " : Invalid Constant Pool class index : "
+					+ I18n.t(" : Invalid Constant Pool class index : ")
 					+ this.classIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -60,7 +61,7 @@ public abstract class AbstractMemberRefInfoWriter extends TypeWriter implements 
 				throw new ClassParseFailedException(invalidClassIndexMessage);
 			} else if (!(nameAndTypeEntry instanceof NameAndTypeWriter)) {
 				String invalidNameAndTypeIndexMessage = this.constantPool.getOwnerRawSourcePath()
-					+ " : Invalid Constant Pool name and type index : "
+					+ I18n.t(" : Invalid Constant Pool name and type index : ")
 					+ this.nameAndTypeIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -76,7 +77,7 @@ public abstract class AbstractMemberRefInfoWriter extends TypeWriter implements 
 			}
 		} catch (ArrayIndexOutOfBoundsException indexOutOfRangeException) {
 			String indexOutOfRangeMessage = this.constantPool.getOwnerRawSourcePath()
-				+ " : Constant Pool index out of range : "
+				+ I18n.t(" : Constant Pool index out of range : ")
 				+ indexOutOfRangeException.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

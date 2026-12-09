@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -247,7 +248,7 @@ public abstract class FileListDialog extends BaseDialog implements ActionListene
 	protected final void exportFileList() {
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new TextFile(), new AllFiles()};
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(FileUtils.USER_DIRECTORY, false, 1, fileFilters, 0, true);
-		if (fileSelectPanel.showOpenDialog(this, "Select export destination") == 1) {
+		if (fileSelectPanel.showOpenDialog(this, I18n.t("Select export destination")) == 1) {
 			File selectedFile = fileSelectPanel.getFile();
 			BufferedWriter writer = null;
 
@@ -256,7 +257,7 @@ public abstract class FileListDialog extends BaseDialog implements ActionListene
 				writer = new BufferedWriter(new FileWriter(selectedFile));
 				writer.write(fileListText, 0, fileListText.length());
 			} catch (IOException ioException) {
-				new CopyablePrompt(this, "File Error", "Couldn't save \"" + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
+				new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Couldn't save \"") + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
 			} finally {
 				if (writer != null) {
 					try {
@@ -272,16 +273,16 @@ public abstract class FileListDialog extends BaseDialog implements ActionListene
 		this.okButton = new JButton(okButtonText);
 		this.okButton.setToolTipText(okButtonToolTip);
 		container.add(this.okButton, "okBtn");
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		container.add(this.cancelButton, "cancelBtn");
-		this.importButton = new JButton("Import");
+		this.importButton = new JButton(I18n.t("Import"));
 		this.importButton.setToolTipText(HelpManager.getToolTip("IMPORT_DIALOG"));
 		container.add(this.importButton, "importBtn");
-		this.exportButton = new JButton("Export");
+		this.exportButton = new JButton(I18n.t("Export"));
 		this.exportButton.setToolTipText(HelpManager.getToolTip("EXPORT_DIALOG"));
 		container.add(this.exportButton, "exportBtn");
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		container.add(this.helpButton, "helpBtn");
 		this.okButton.addKeyListener(this);
@@ -413,7 +414,7 @@ public abstract class FileListDialog extends BaseDialog implements ActionListene
 		if (!missingPaths.isEmpty()) {
 			int displayedPathCount = Math.min(20, missingPaths.size());
 			GuiUtils.createMessageDialog(
-				this, "FILE ERROR: Files not found", "These strings did not match an existing file.", GlobalUtils.toQuotedString(missingPaths.subList(0, displayedPathCount))
+				this, I18n.t("FILE ERROR: Files not found"), I18n.t("These strings did not match an existing file."), GlobalUtils.toQuotedString(missingPaths.subList(0, displayedPathCount))
 			);
 		}
 	}
@@ -428,7 +429,7 @@ public abstract class FileListDialog extends BaseDialog implements ActionListene
 	protected final void importFileList() {
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new TextFile(), new AllFiles()};
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(FileUtils.USER_DIRECTORY, false, 1, fileFilters, 0, true);
-		if (fileSelectPanel.showOpenDialog(this, "Select import file") == 1) {
+		if (fileSelectPanel.showOpenDialog(this, I18n.t("Select import file")) == 1) {
 			File selectedFile = fileSelectPanel.getFile();
 			ArrayList<String> missingPaths = new ArrayList<>();
 			BufferedReader reader = null;
@@ -438,7 +439,7 @@ public abstract class FileListDialog extends BaseDialog implements ActionListene
 				List<File> files = this.readFileList(reader, missingPaths);
 				this.setFiles(files, missingPaths);
 			} catch (IOException ioException) {
-				new CopyablePrompt(this, "File Error", "Couldn't open or read \"" + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
+				new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Couldn't open or read \"") + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
 			} finally {
 				if (reader != null) {
 					try {

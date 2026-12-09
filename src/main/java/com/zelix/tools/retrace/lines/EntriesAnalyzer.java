@@ -1,5 +1,6 @@
 package com.zelix.tools.retrace.lines;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.StacktraceAnalysisException;
 import com.zelix.framework.wrappers.MethodNode;
 import com.zelix.tools.retrace.ChangeLogInput;
@@ -96,15 +97,15 @@ public class EntriesAnalyzer extends AbstractLineAnalyzer {
 					}
 
 					throw new StacktraceAnalysisException(
-						"Method '"
+						I18n.t("Method '")
 							+ returnType
 							+ " "
 							+ methodName
 							+ "("
 							+ parameterListBuilder.toString()
-							+ ")' is in the bytecode of class with original name '"
+							+ I18n.t(")' is in the bytecode of class with original name '")
 							+ super.className
-							+ "' but doesn't appear in the change log. Change log does not correspond to obfuscated bytecode."
+							+ I18n.t("' but doesn't appear in the change log. Change log does not correspond to obfuscated bytecode.")
 					);
 				}
 

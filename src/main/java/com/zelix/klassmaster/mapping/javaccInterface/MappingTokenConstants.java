@@ -1,4 +1,6 @@
 package com.zelix.klassmaster.mapping.javaccInterface;
+import com.zelix.i18n.I18n;
+
 
 public interface MappingTokenConstants {
 	String[] tokenImage = new String[]{
@@ -7,7 +9,7 @@ public interface MappingTokenConstants {
 		"\"\\t\"",
 		"\"\\f\"",
 		"\"//\"",
-		"<token of kind 5>",
+		I18n.t("<token of kind 5>"),
 		"\"/*\"",
 		"<SINGLE_LINE_COMMENT>",
 		"\"*/\"",
@@ -30,7 +32,7 @@ public interface MappingTokenConstants {
 		"\"package-info\"",
 		"\"\\\"\"",
 		"\"\\\"\"",
-		"<token of kind 28>",
+		I18n.t("<token of kind 28>"),
 		"<INTEGER_LITERAL>",
 		"<NAME>"
 	};

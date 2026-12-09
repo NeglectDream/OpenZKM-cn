@@ -1,5 +1,6 @@
 package com.zelix.tools.flow;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -144,7 +145,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 			this.groupingManagerByClass = buildGroupingManagers(classNodes, flowObfuscationClasses, changeLogContext, deriveGroupingsFromChangeLog, this.groupings, this.packageGroupingManagers);
 		} else {
 			if (this.groupingsHierarchy != null) {
-				scriptContext.logWarning("'deriveGroupingsFromInputChangeLog' specified but 'groupings' statement present. 'groupings' statement will be ignored.");
+				scriptContext.logWarning(I18n.t("'deriveGroupingsFromInputChangeLog' specified but 'groupings' statement present. 'groupings' statement will be ignored."));
 			}
 
 			if (changeLogContext != null) {
@@ -152,12 +153,12 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 					this.groupings = buildGroupingsFromChangeLog(this.flowObfuscationClasses, changeLogContext, null);
 					this.groupingManagerByClass = deriveGroupingManagers(classNodes, this.flowObfuscationClasses, changeLogContext, deriveGroupingsFromChangeLog, this.groupings, this.packageGroupingManagers);
 				} else {
-					scriptContext.logSpecialError("'deriveGroupingsFromInputChangeLog' specified but input change log '" + changeLogContext.getLogFileName() + " has no flow obfuscation data.");
+					scriptContext.logSpecialError(I18n.t("'deriveGroupingsFromInputChangeLog' specified but input change log '") + changeLogContext.getLogFileName() + I18n.t(" has no flow obfuscation data."));
 					this.groupings = null;
 					this.groupingManagerByClass = null;
 				}
 			} else {
-				scriptContext.logSpecialError("'deriveGroupingsFromInputChangeLog' specified but there is no input change log.");
+				scriptContext.logSpecialError(I18n.t("'deriveGroupingsFromInputChangeLog' specified but there is no input change log."));
 				this.groupings = null;
 				this.groupingManagerByClass = null;
 			}
@@ -187,7 +188,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 				while (classSources.hasMoreElements()) {
 					ClasspathResource classSource = classSources.nextElement();
 					if (classSource.isFileSystemResource()) {
-						groupedClassesByName.put("FILE SYSTEM", classNode, classNode);
+						groupedClassesByName.put(I18n.t("FILE SYSTEM"), classNode, classNode);
 					} else {
 						ArchiveNode archiveNode = classSource.getArchiveNode();
 						groupedClassesByName.put(archiveNode.getFullPath(), classNode, classNode);
@@ -493,7 +494,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 			groupingManagersByClass = buildGroupingManagers(classNodes, changeLogClasses, changeLogContext, deriveGroupingsFromChangeLog, classpathGroupings, groupingManagers);
 		} else {
 			if (groupingsHierarchy != null) {
-				scriptContext.logWarning("'deriveGroupingsFromInputChangeLog' specified but 'groupings' statement present. 'groupings' statement will be ignored.");
+				scriptContext.logWarning(I18n.t("'deriveGroupingsFromInputChangeLog' specified but 'groupings' statement present. 'groupings' statement will be ignored."));
 			}
 
 			if (changeLogContext != null) {
@@ -501,10 +502,10 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 					NamedSet<? extends AbstractClassNode>[] changeLogGroupings = buildGroupingsFromChangeLog(changeLogClasses, changeLogContext, classNameToInternalNameMap);
 					groupingManagersByClass = deriveGroupingManagers(classNodes, changeLogClasses, changeLogContext, deriveGroupingsFromChangeLog, changeLogGroupings, groupingManagers);
 				} else {
-					scriptContext.logSpecialError("'deriveGroupingsFromInputChangeLog' specified but input change log '" + changeLogContext.getLogFileName() + " has no flow obfuscation data.");
+					scriptContext.logSpecialError(I18n.t("'deriveGroupingsFromInputChangeLog' specified but input change log '") + changeLogContext.getLogFileName() + I18n.t(" has no flow obfuscation data."));
 				}
 			} else {
-				scriptContext.logSpecialError("'deriveGroupingsFromInputChangeLog' specified but there is no input change log.");
+				scriptContext.logSpecialError(I18n.t("'deriveGroupingsFromInputChangeLog' specified but there is no input change log."));
 			}
 		}
 
@@ -534,7 +535,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 			if (!changeLogContext.hasOldClass(internalClassName)) {
 				String binaryClassName = GlobalUtils.internalToBinaryName(internalClassName);
 				throw new ProcessingException(
-					"'deriveGroupingsFromInputChangeLog' specified but opened class '" + binaryClassName + "' does not appear in log '" + changeLogContext.getLogFileName() + "'"
+					I18n.t("'deriveGroupingsFromInputChangeLog' specified but opened class '") + binaryClassName + I18n.t("' does not appear in log '") + changeLogContext.getLogFileName() + "'"
 				);
 			}
 		}
@@ -628,7 +629,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.addFieldSetterInstructions(instructions, localVariableTable, classNode, field, writers);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		MethodNode setterMethod = classNode.createPublicStaticMethod(setterDescriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, "Flow Obfuscation", writers, inheritance, workspace, 2);
+		MethodNode setterMethod = classNode.createPublicStaticMethod(setterDescriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, I18n.t("Flow Obfuscation"), writers, inheritance, workspace, 2);
 		this.generatedMethods.add(setterMethod);
 		return setterMethod;
 	}
@@ -672,11 +673,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 					Condition previousCondition = conditionsByClass.put(classNode, condition.getFieldName(), condition);
 				} else if (originalFieldDescriptor != null && !condition.getFieldDescriptor().equals(originalFieldDescriptor)) {
 					changeLogContext.logError(
-						"The field '"
+						I18n.t("The field '")
 							+ originalFieldName
 							+ "' in class '"
 							+ classNode.getBinaryName()
-							+ "' appears in the change log more than once but with different types.  You must distribute this application as a whole."
+							+ I18n.t("' appears in the change log more than once but with different types.  You must distribute this application as a whole.")
 					);
 				}
 			} else {
@@ -690,9 +691,9 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 			Condition previousClassOnlyCondition = conditionsByClass.put(classNode, condition.getFieldName(), condition);
 		} else {
 			changeLogContext.logFatalError(
-				"Class '"
+				I18n.t("Class '")
 					+ classNode.getBinaryName()
-					+ "' appears in the change log flow obfuscation data but has not been opened for obfuscation yet its flow obfuscation data is incomplete.  For incremental obfuscation, the flow data must be complete."
+					+ I18n.t("' appears in the change log flow obfuscation data but has not been opened for obfuscation yet its flow obfuscation data is incomplete.  For incremental obfuscation, the flow data must be complete.")
 			);
 		}
 
@@ -729,7 +730,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.buildBooleanAccessorBody(instructions, localVariableTable, classNode, getterMethod, writers, random);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		MethodNode booleanGetterMethod = classNode.createPublicStaticMethod(methodName, getterDescriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, "Flow Obfuscation", writers, inheritance, workspace, 2);
+		MethodNode booleanGetterMethod = classNode.createPublicStaticMethod(methodName, getterDescriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, I18n.t("Flow Obfuscation"), writers, inheritance, workspace, 2);
 		this.generatedMethods.add(booleanGetterMethod);
 		return booleanGetterMethod;
 	}
@@ -783,7 +784,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.buildBooleanAccessorBody(instructions, localVariableTable, classNode, getterMethod, writers, random);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		return classNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, writers, inheritance, "Flow Obfuscation", 2);
+		return classNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, writers, inheritance, I18n.t("Flow Obfuscation"), 2);
 	}
 
 	public boolean isConditionalBlockClass(AbstractClassNode classNode) {
@@ -908,22 +909,22 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		if (!this.changeLogContext.hasOldClass(internalClassName) && !this.changeLogContext.wasClassPruned(internalClassName)) {
 			this.changeLogContext
 				.logFatalError(
-					"Class '"
+					I18n.t("Class '")
 						+ binaryClassName
-						+ "' appears as a Flow Obfuscation "
+						+ I18n.t("' appears as a Flow Obfuscation ")
 						+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
-						+ " but does not appear in the main part of the change log. (C)"
+						+ I18n.t(" but does not appear in the main part of the change log. (C)")
 				);
 		} else {
 			String remappedClassName = entry.getRemappedClassName();
 			if (!entry.isClassOnlyEntry() && !entry.isPartiallyMapped()) {
 				this.changeLogContext
 					.logFatalError(
-						"Class '"
+						I18n.t("Class '")
 							+ binaryClassName
-							+ "' appears as a Flow Obfuscation "
+							+ I18n.t("' appears as a Flow Obfuscation ")
 							+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
-							+ " but its entry in the main part of the change log is corrupt."
+							+ I18n.t(" but its entry in the main part of the change log is corrupt.")
 					);
 			} else {
 				AbstractClassNode classNode = ClassHierarchyNode.getClassNodeByInternalName(internalClassName);
@@ -937,11 +938,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 							errorMessage.set(
 								"Type '"
 									+ GlobalUtils.internalToBinaryName(fieldTypeInternalName)
-									+ "' appears in Flow Obfuscation "
+									+ I18n.t("' appears in Flow Obfuscation ")
 									+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
 									+ " '"
 									+ binaryClassName
-									+ "' but it is no longer available within the corresponding group. You must distribute this application as a whole."
+									+ I18n.t("' but it is no longer available within the corresponding group. You must distribute this application as a whole.")
 							);
 						}
 					}
@@ -954,11 +955,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 								if (!classNode.isPublic() && packageCount != 1) {
 									this.changeLogContext
 										.logError(
-											"Class '"
+											I18n.t("Class '")
 												+ binaryClassName
-												+ "' appears as a Flow Obfuscation "
+												+ I18n.t("' appears as a Flow Obfuscation ")
 												+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
-												+ " but it is no longer public. Another class had to be used. You must distribute this application as a whole."
+												+ I18n.t(" but it is no longer public. Another class had to be used. You must distribute this application as a whole.")
 										);
 								} else {
 									condition = this.getOrCreateFieldCondition(entry, classNode, remappedClassName, this.changeLogContext, random, conditionsByClass, fieldRenames, methodRenames, inheritance, workspace);
@@ -969,11 +970,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 						} else {
 							this.changeLogContext
 								.logError(
-									"Class '"
+									I18n.t("Class '")
 										+ binaryClassName
-										+ "' appears as a Flow Obfuscation "
+										+ I18n.t("' appears as a Flow Obfuscation ")
 										+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
-										+ " but it is now an interface. Another class had to be used.  You must distribute this application as a whole."
+										+ I18n.t(" but it is now an interface. Another class had to be used.  You must distribute this application as a whole.")
 								);
 						}
 					} else {
@@ -1007,23 +1008,23 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 						} else {
 							this.changeLogContext
 								.logError(
-									"Class '"
+									I18n.t("Class '")
 										+ binaryClassName
-										+ "' appears as a Flow Obfuscation "
+										+ I18n.t("' appears as a Flow Obfuscation ")
 										+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
-										+ " but is no longer available. Another class had to be used.  You must distribute this application as a whole."
+										+ I18n.t(" but is no longer available. Another class had to be used.  You must distribute this application as a whole.")
 								);
 						}
 					} else {
 						this.changeLogContext
 							.logFatalError(
-								"Class '"
+								I18n.t("Class '")
 									+ binaryClassName
-									+ "' appears as a Flow Obfuscation "
+									+ I18n.t("' appears as a Flow Obfuscation ")
 									+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
-									+ " but could not be found. However, it must be referenced by '"
+									+ I18n.t(" but could not be found. However, it must be referenced by '")
 									+ referencingLibraryClass.getBinaryName()
-									+ "' which has not be opened."
+									+ I18n.t("' which has not be opened.")
 							);
 					}
 				}
@@ -1053,28 +1054,28 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 			String fieldDescriptor = entry.getOriginalFieldDescriptor();
 			String humanReadableDescriptor = entry.getHumanReadableFieldType();
 			String originalClassName = entry.getOriginalClassName();
-			String alreadyUsedMessage = "' is associated with a Flow Obfuscation "
+			String alreadyUsedMessage = I18n.t("' is associated with a Flow Obfuscation ")
 				+ (entry.isTraceBackClassEntry() ? "TraceBackClass:" : "ForwardClass:")
-				+ " but it has been used in an earlier flow obfuscation pass. You have probably used the wrong input change log! Otherwise, you must distribute this application as a whole.";
+				+ I18n.t(" but it has been used in an earlier flow obfuscation pass. You have probably used the wrong input change log! Otherwise, you must distribute this application as a whole.");
 			Set<FieldSignature> fieldSignatures = inheritance.getFieldSignatures(classNode);
 			Set<MethodParameterKey> methodParameterKeys = inheritance.getMethodParameterKeys(classNode);
 			if (fieldSignatures != null && fieldSignatures.contains(new FieldSignature(entry.getOriginalFieldName(), fieldDescriptor))) {
-				errorMessage.set("Field '" + humanReadableDescriptor + " " + entry.getOriginalFieldName() + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Field '") + humanReadableDescriptor + " " + entry.getOriginalFieldName() + "' in class '" + originalClassName + alreadyUsedMessage);
 				return true;
 			} else if (entry.getOriginalSetterName() != null
 				&& methodParameterKeys != null
 				&& methodParameterKeys.contains(new MethodParameterKey(entry.getOriginalSetterName(), Condition.buildSetterMethodDescriptor(fieldDescriptor)))) {
-				errorMessage.set("Method '" + entry.getOriginalSetterName() + Condition.buildSetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Method '") + entry.getOriginalSetterName() + Condition.buildSetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
 				return true;
 			} else if (entry.getOriginalGetterName() != null
 				&& methodParameterKeys != null
 				&& methodParameterKeys.contains(new MethodParameterKey(entry.getOriginalGetterName(), Condition.buildGetterMethodDescriptor(fieldDescriptor)))) {
-				errorMessage.set("Method '" + entry.getOriginalGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Method '") + entry.getOriginalGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
 				return true;
 			} else if (entry.getOriginalBooleanGetterName() != null
 				&& methodParameterKeys != null
 				&& methodParameterKeys.contains(new MethodParameterKey(entry.getOriginalBooleanGetterName(), Condition.buildGetterMethodDescriptor(fieldDescriptor)))) {
-				errorMessage.set("Method '" + entry.getOriginalBooleanGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Method '") + entry.getOriginalBooleanGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
 				return true;
 			} else {
 				return false;
@@ -1097,7 +1098,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.addFieldGetterInstructions(instructions, localVariableTable, classNode, field, writers);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		MethodNode staticMethod = classNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 0, localVariableTable, tryCatchBlocks, "Flow Obfuscation", writers, inheritance, workspace, 2);
+		MethodNode staticMethod = classNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 0, localVariableTable, tryCatchBlocks, I18n.t("Flow Obfuscation"), writers, inheritance, workspace, 2);
 		this.generatedMethods.add(staticMethod);
 		return staticMethod;
 	}
@@ -1317,7 +1318,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.buildBooleanAccessorBody(instructions, localVariableTable, classNode, getterMethod, typeWriters, random);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		MethodNode staticMethod = classNode.createPublicStaticMethod(descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, "Flow Obfuscation", typeWriters, inheritance, workspace, 2);
+		MethodNode staticMethod = classNode.createPublicStaticMethod(descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, I18n.t("Flow Obfuscation"), typeWriters, inheritance, workspace, 2);
 		this.generatedMethods.add(staticMethod);
 		return staticMethod;
 	}
@@ -1642,11 +1643,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 
 			if (field != null && field.isWorkspaceNode() && defaultExcludes.isFieldExcluded(field)) {
 				errorMessage.set(
-					"Class '"
+					I18n.t("Class '")
 						+ originalClassName
-						+ "' appears as a Flow Obfuscation "
+						+ I18n.t("' appears as a Flow Obfuscation ")
 						+ (entry.isTraceBackClassEntry() ? "TraceBackClass:" : "ForwardClass:")
-						+ " but it is now incompatible. You must distribute this application as a whole. : "
+						+ I18n.t(" but it is now incompatible. You must distribute this application as a whole. : ")
 						+ field.getDisplayName()
 				);
 				KeyValuePair<String, String> fieldKey = new KeyValuePair<>(originalFieldName, humanReadableDescriptor);
@@ -1663,11 +1664,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 
 				if (setterMethod != null && setterMethod.isWorkspaceNode() && defaultExcludes.isMethodExcluded(setterMethod)) {
 					errorMessage.set(
-						"Class '"
+						I18n.t("Class '")
 							+ originalClassName
-							+ "' appears as a Flow Obfuscation "
+							+ I18n.t("' appears as a Flow Obfuscation ")
 							+ (entry.isTraceBackClassEntry() ? "TraceBackClass:" : "ForwardClass:")
-							+ " but it is now incompatible. You must distribute this application as a whole. : "
+							+ I18n.t(" but it is now incompatible. You must distribute this application as a whole. : ")
 							+ setterMethod.getDisplayName()
 							+ " (A)"
 					);
@@ -1685,11 +1686,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 
 				if (getterMethod != null && getterMethod.isWorkspaceNode() && defaultExcludes.isMethodExcluded(getterMethod)) {
 					errorMessage.set(
-						"Class '"
+						I18n.t("Class '")
 							+ originalClassName
-							+ "' appears as a Flow Obfuscation "
+							+ I18n.t("' appears as a Flow Obfuscation ")
 							+ (entry.isTraceBackClassEntry() ? "TraceBackClass:" : "ForwardClass:")
-							+ " but it is now incompatible. You must distribute this application as a whole. : "
+							+ I18n.t(" but it is now incompatible. You must distribute this application as a whole. : ")
 							+ getterMethod.getDisplayName()
 							+ " (B)"
 					);
@@ -1707,11 +1708,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 
 				if (booleanGetterMethod != null && booleanGetterMethod.isWorkspaceNode() && defaultExcludes.isMethodExcluded(booleanGetterMethod)) {
 					errorMessage.set(
-						"Class '"
+						I18n.t("Class '")
 							+ originalClassName
-							+ "' appears as a Flow Obfuscation "
+							+ I18n.t("' appears as a Flow Obfuscation ")
 							+ (entry.isTraceBackClassEntry() ? "TraceBackClass:" : "ForwardClass:")
-							+ " but it is now incompatible. You must distribute this application as a whole. : "
+							+ I18n.t(" but it is now incompatible. You must distribute this application as a whole. : ")
 							+ booleanGetterMethod.getDisplayName()
 							+ " (C)"
 					);
@@ -1808,7 +1809,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 				AbstractClassNode memberClassNode = ClassHierarchyNode.getClassNodeByInternalName(GlobalUtils.binaryToInternalName(memberClassBinaryName));
 				if (memberClassNode != null) {
 					if (memberClassNode.isInterface() && !memberClassNode.isJava8OrNewer()) {
-						this.changeLogContext.logMessage("Class '" + memberClassBinaryName + "' has been changed to be an interface. No action required.");
+						this.changeLogContext.logMessage(I18n.t("Class '") + memberClassBinaryName + I18n.t("' has been changed to be an interface. No action required."));
 					} else {
 						KeyValuePair<FlowObfuscationEntry, FlowObfuscationEntry> groupingEntryPair = groupingMemberClassEntry.getValue();
 						FlowObfuscationEntry groupingConditionEntry = groupingEntryPair.getKey();
@@ -1817,12 +1818,12 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 						Condition packageCondition = conditionsByEntry.get(packageConditionEntry);
 						if (groupingCondition == null || packageCondition == null) {
 							allEntriesResolved = false;
-							this.changeLogContext.logError("Class '" + memberClassBinaryName + "' affected by a change in class grouping (B). You must distribute this application as a whole.");
+							this.changeLogContext.logError(I18n.t("Class '") + memberClassBinaryName + I18n.t("' affected by a change in class grouping (B). You must distribute this application as a whole."));
 						} else if (this.isGroupedWithConditionClass(memberClassNode, groupingCondition) && this.isGroupedWithConditionClass(memberClassNode, packageCondition)) {
 							this.packageConditionByClass.put(memberClassNode, new PackageCondition(groupingCondition, packageCondition, memberClassNode.getPackageName()));
 						} else {
 							allEntriesResolved = false;
-							this.changeLogContext.logError("Class '" + memberClassBinaryName + "' affected by a change in class grouping (A). You must distribute this application as a whole.");
+							this.changeLogContext.logError(I18n.t("Class '") + memberClassBinaryName + I18n.t("' affected by a change in class grouping (A). You must distribute this application as a whole."));
 						}
 					}
 				}
@@ -1890,7 +1891,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.addFieldGetterInstructions(instructions, localVariableTable, libraryClassNode, fieldNode, typeWriters);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		return libraryClassNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 0, localVariableTable, tryCatchBlocks, typeWriters, inheritance, "Flow Obfuscation", 2);
+		return libraryClassNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 0, localVariableTable, tryCatchBlocks, typeWriters, inheritance, I18n.t("Flow Obfuscation"), 2);
 	}
 
 	private LibraryMethodNode createLibrarySetterMethod(LibraryClassNode libraryClassNode, String methodName, LibraryFieldNode libraryFieldNode, List<TypeWriter> typeWriters, Inheritance inheritance) {
@@ -1899,7 +1900,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.addFieldSetterInstructions(instructions, localVariableTable, libraryClassNode, libraryFieldNode, typeWriters);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		return libraryClassNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, typeWriters, inheritance, "Flow Obfuscation", 2);
+		return libraryClassNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, typeWriters, inheritance, I18n.t("Flow Obfuscation"), 2);
 	}
 
 	public List<String> getUnobfuscatedClasses() {
@@ -1947,7 +1948,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.addFieldSetterInstructions(instructions, localVariableTable, classNode, fieldNode, typeWriters);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		MethodNode staticMethod = classNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, "Flow Obfuscation", typeWriters, inheritance, workspace, 2);
+		MethodNode staticMethod = classNode.createPublicStaticMethod(methodName, descriptor, instructions, 1, 1, localVariableTable, tryCatchBlocks, I18n.t("Flow Obfuscation"), typeWriters, inheritance, workspace, 2);
 		this.generatedMethods.add(staticMethod);
 		return staticMethod;
 	}
@@ -1958,7 +1959,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.addFieldGetterInstructions(instructions, localVariableTable, classNode, fieldNode, typeWriters);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-		MethodNode staticMethod = classNode.createPublicStaticMethod(descriptor, instructions, 1, 0, localVariableTable, tryCatchBlocks, "Flow Obfuscation", typeWriters, inheritance, workspace, 2);
+		MethodNode staticMethod = classNode.createPublicStaticMethod(descriptor, instructions, 1, 0, localVariableTable, tryCatchBlocks, I18n.t("Flow Obfuscation"), typeWriters, inheritance, workspace, 2);
 		this.generatedMethods.add(staticMethod);
 		return staticMethod;
 	}

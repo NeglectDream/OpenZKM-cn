@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.klassmaster.KlassMaster;
@@ -43,12 +44,12 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 
 public class ProguardTranslatorDialog extends BaseDialog implements ActionListener, KeyListener, MouseListener {
-	public static String initialStatusText = "Open a ProGuard configuration file or paste contents into upper area.";
-	public static String initialResultsText = "1) Open a ProGuard configuration file or paste contents into upper area,"
+	public static String initialStatusText = I18n.t("Open a ProGuard configuration file or paste contents into upper area.");
+	public static String initialResultsText = I18n.t("1) Open a ProGuard configuration file or paste contents into upper area,")
 		+ Options.lineSeparator
-		+ "2) Click on the <Translate> button,"
+		+ I18n.t("2) Click on the <Translate> button,")
 		+ Options.lineSeparator
-		+ "3) The translated ZKM Script will appear here.";
+		+ I18n.t("3) The translated ZKM Script will appear here.");
 	public static String[] dialogStyles = new String[]{
 		"layout.minWidth=btnWidth*4",
 		"layout.width=550",
@@ -164,27 +165,27 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 		this.resultsArea.setFont(monospacedFont);
 		this.resultsArea.setEditable(false);
 		this.resultsArea.setToolTipText(HelpManager.getToolTip("RESULTS_PROGUARD_SCRIPT_TRANSLATE"));
-		this.openButton = new JButton("Open");
+		this.openButton = new JButton(I18n.t("Open"));
 		this.openButton.setToolTipText(HelpManager.getToolTip("OPEN_PROGUARD_SCRIPT_TRANSLATE"));
-		this.saveButton = new JButton("Save");
+		this.saveButton = new JButton(I18n.t("Save"));
 		this.saveButton.setToolTipText(HelpManager.getToolTip("SAVE_PROGUARD_SCRIPT_TRANSLATE"));
-		this.pasteButton = new JButton("Paste");
+		this.pasteButton = new JButton(I18n.t("Paste"));
 		this.pasteButton.setToolTipText(HelpManager.getToolTip("PASTE_CONTENTS"));
-		this.copyButton = new JButton("Copy");
+		this.copyButton = new JButton(I18n.t("Copy"));
 		this.copyButton.setToolTipText(HelpManager.getToolTip("COPY_PROGUARD_SCRIPT_TRANSLATE"));
-		this.translateButton = new JButton("Translate");
-		this.cancelButton = new JButton("Cancel");
+		this.translateButton = new JButton(I18n.t("Translate"));
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
-		JLabel proGuardFileNameLabel = new JLabel("ProGuard configuration file :");
+		JLabel proGuardFileNameLabel = new JLabel(I18n.t("ProGuard configuration file :"));
 		contentPane.add(this.proGuardFileNameField, "proGuardScriptFileNameFld");
 		BeveledPanel proGuardPanel = new BeveledPanel(false, true);
 		PowerLayout proGuardLayout = new PowerLayout(proGuardPanel);
 		proGuardPanel.setLayout(proGuardLayout);
 		proGuardPanel.add(new PlatformAdaptiveScrollPanel(this.proGuardArea), "proGuardArea");
 		proGuardPanel.add(this.pasteButton, "proGuardAreaPasteBtn");
-		JLabel proGuardAreaLabel = new JLabel("Open a ProGuard configuration file or paste contents into here...");
+		JLabel proGuardAreaLabel = new JLabel(I18n.t("Open a ProGuard configuration file or paste contents into here..."));
 		proGuardPanel.add(proGuardAreaLabel, "proGuardAreaLbl");
 		contentPane.add(proGuardPanel, "proGuardPnl");
 		BeveledPanel resultsPanel = new BeveledPanel(false, true);
@@ -193,7 +194,7 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 		resultsPanel.add(new PlatformAdaptiveScrollPanel(this.resultsArea), "resultsArea");
 		resultsPanel.add(this.saveButton, "resultsAreaSaveBtn");
 		resultsPanel.add(this.copyButton, "resultsAreaCopyBtn");
-		JLabel resultsAreaLabel = new JLabel("Translated ZKM Script will appear here...");
+		JLabel resultsAreaLabel = new JLabel(I18n.t("Translated ZKM Script will appear here..."));
 		resultsPanel.add(resultsAreaLabel, "resultsAreaLbl");
 		contentPane.add(resultsPanel, "resultsPnl");
 		this.statusPanel = new BorderedPanel(false);
@@ -300,7 +301,7 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new TextFile(), new AllFiles()};
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(initialDirectory, false, 1, fileFilters, 0, true);
-		if (fileSelectPanel.showOpenDialog(this, "Select a ProGuard Configuration File") == 1) {
+		if (fileSelectPanel.showOpenDialog(this, I18n.t("Select a ProGuard Configuration File")) == 1) {
 			File selectedFile = fileSelectPanel.getFile();
 
 			try {
@@ -310,7 +311,7 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 				this.proGuardArea.setText(configText);
 				this.proGuardArea.setCaretPosition(0);
 			} catch (IOException ioException) {
-				new CopyablePrompt(this, "File Error", "'" + selectedFile.getAbsolutePath() + "' : '" + ioException.getMessage() + "'");
+				new CopyablePrompt(this, I18n.t("File Error"), "'" + selectedFile.getAbsolutePath() + "' : '" + ioException.getMessage() + "'");
 			}
 
 			File parentDirectory = selectedFile.getParentFile();
@@ -390,7 +391,7 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new TextFile(), new AllFiles()};
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(initialDirectory, false, 1, fileFilters, 0, true);
 		fileSelectPanel.setFile(new File(initialDirectory, "script.txt"));
-		if (fileSelectPanel.showSaveDialog(this, "Save ZKM Script File") == 1) {
+		if (fileSelectPanel.showSaveDialog(this, I18n.t("Save ZKM Script File")) == 1) {
 			File selectedFile = fileSelectPanel.getFile();
 			BufferedWriter writer = null;
 
@@ -405,7 +406,7 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 					this.uiConfig.saveConfig();
 				}
 			} catch (IOException ioException) {
-				new CopyablePrompt(this, "File Error", "Couldn't save \"" + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
+				new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Couldn't save \"") + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
 			} finally {
 				if (writer != null) {
 					try {
@@ -435,7 +436,7 @@ public class ProguardTranslatorDialog extends BaseDialog implements ActionListen
 	public void startTranslation() {
 		ProguardTranslatorDialog.TranslateConfigThread translateThread = new ProguardTranslatorDialog.TranslateConfigThread(this);
 		this.resultsArea.setText("");
-		this.statusLabel.setText("Analyzing.  Please wait...");
+		this.statusLabel.setText(I18n.t("Analyzing.  Please wait..."));
 		this.setWaitCursor();
 		translateThread.start();
 	}

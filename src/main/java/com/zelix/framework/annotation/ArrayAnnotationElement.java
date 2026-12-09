@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
@@ -32,7 +33,7 @@ public class ArrayAnnotationElement extends AnnotationElementNode {
 			AnnotationElementNode element = AnnotationElementNode.createAnnotationElement(this, dataBuffer, utf8References);
 			if (!element.isValid()) {
 				this.setValid(false);
-				this.setErrorMessage("Invalid nested annotation : " + element.getErrorMessage());
+				this.setErrorMessage(I18n.t("Invalid nested annotation : ") + element.getErrorMessage());
 				return;
 			}
 

@@ -1,5 +1,6 @@
 package com.zelix.tools.retrace.lines;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ChangeLogMethodException;
 import com.zelix.exceptions.ChangeLogsParserException;
 import com.zelix.exceptions.ClassResolveException;
@@ -72,7 +73,7 @@ public class StacktraceAnalyzer {
 			this.classpathManager = classpathManager;
 			acquireThreadLock();
 		} else {
-			throw new IllegalArgumentException("Input change log file name must be provided");
+			throw new IllegalArgumentException(I18n.t("Input change log file name must be provided"));
 		}
 	}
 
@@ -87,7 +88,7 @@ public class StacktraceAnalyzer {
 		long threadId = GlobalUtils.getThreadId();
 		if (owningThreadId != -1L && threadId != owningThreadId) {
 			throw new LookupException(
-				"FATAL ERROR: : " + CopyrightConstants.NAME + " Stack Trace Translate Tool is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM."
+				I18n.t("FATAL ERROR: : ") + CopyrightConstants.NAME + I18n.t(" Stack Trace Translate Tool is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM.")
 			);
 		} else {
 			owningThreadId = threadId;
@@ -104,7 +105,7 @@ public class StacktraceAnalyzer {
 		String[] translatedStacktraces = this.getPossibleTranslations(stackTrace, analyzeBytecode, paramTypesMode, anyClassInChangeLog);
 		if (!anyClassInChangeLog.get()) {
 			outputBuffer.append(
-				"NOTE: None of the classes in the stack trace were found in the change log or no stack trace lines found. Is the correct change log selected?  Do the stack trace lines start with 'at'?"
+				I18n.t("NOTE: None of the classes in the stack trace were found in the change log or no stack trace lines found. Is the correct change log selected?  Do the stack trace lines start with 'at'?")
 			);
 			outputBuffer.append(Options.lineSeparator);
 			outputBuffer.append(Options.lineSeparator);
@@ -112,19 +113,19 @@ public class StacktraceAnalyzer {
 
 		if (translatedStacktraces.length == 1) {
 			if (!analyzeBytecode || this.classpathManager == null) {
-				outputBuffer.append("NOTE: Obfuscated bytecode not analyzed so there could be multiple possible methods for each trace line.");
+				outputBuffer.append(I18n.t("NOTE: Obfuscated bytecode not analyzed so there could be multiple possible methods for each trace line."));
 				outputBuffer.append(Options.lineSeparator);
 				outputBuffer.append(Options.lineSeparator);
 			}
 
 			outputBuffer.append(translatedStacktraces[0]);
 		} else {
-			outputBuffer.append("NOTE: " + translatedStacktraces.length + " translated stack traces are possible.");
+			outputBuffer.append("NOTE: " + translatedStacktraces.length + I18n.t(" translated stack traces are possible."));
 			outputBuffer.append(Options.lineSeparator);
 			outputBuffer.append(Options.lineSeparator);
 
 			for (int translationIndex = 0; translationIndex < translatedStacktraces.length; translationIndex++) {
-				String traceHeader = "Possible stack trace " + (translationIndex + 1) + " of " + translatedStacktraces.length + "...";
+				String traceHeader = I18n.t("Possible stack trace ") + (translationIndex + 1) + " of " + translatedStacktraces.length + "...";
 				outputBuffer.append(traceHeader + Options.lineSeparator);
 				outputBuffer.append(StringUtils.repeat(traceHeader.length(), 61) + Options.lineSeparator);
 				outputBuffer.append(translatedStacktraces[translationIndex]);
@@ -199,7 +200,7 @@ public class StacktraceAnalyzer {
 		for (String changeLogFileName : this.changeLogFileNames) {
 			ChangeLogInput changeLogInput = this.loadChangeLog(changeLogFileName);
 			if (changeLogInput == null) {
-				throw new StacktraceAnalysisException("Change log '" + changeLogFileName + "' appears to contain no change log data.");
+				throw new StacktraceAnalysisException(I18n.t("Change log '") + changeLogFileName + I18n.t("' appears to contain no change log data."));
 			}
 
 			if (this.changeLog == null) {
@@ -271,11 +272,11 @@ public class StacktraceAnalyzer {
 
 			if (stacktraces.size() > 16000) {
 				throw new StacktraceAnalysisException(
-					"Bytecode analysis exceeded maximum complexity threshold (A). "
+					I18n.t("Bytecode analysis exceeded maximum complexity threshold (A). ")
 						+ stacktraces.size()
 						+ " > "
 						+ 16000
-						+ ". Try translating just the final lines of the stack trace."
+						+ I18n.t(". Try translating just the final lines of the stack trace.")
 				);
 			}
 		}
@@ -288,11 +289,11 @@ public class StacktraceAnalyzer {
 
 		if (stacktraces.size() > 2000) {
 			throw new StacktraceAnalysisException(
-				"Bytecode analysis exceeded maximum complexity threshold (B). "
+				I18n.t("Bytecode analysis exceeded maximum complexity threshold (B). ")
 					+ stacktraces.size()
 					+ " > "
 					+ 2000
-					+ ". Try translating just the final lines of the stack trace."
+					+ I18n.t(". Try translating just the final lines of the stack trace.")
 			);
 		} else {
 			int sizeBeforeMerge;
@@ -385,7 +386,7 @@ public class StacktraceAnalyzer {
 
 	private List<StacktraceAnalyzer.AbstractTranslation> analyzeStacktrace(String stackTrace, boolean analyzeBytecode) {
 		if (stackTrace == null) {
-			throw new IllegalArgumentException("Stack trace is null");
+			throw new IllegalArgumentException(I18n.t("Stack trace is null"));
 		} else {
 			if (!this.changeLogsLoaded) {
 				this.loadChangeLogs();
@@ -406,7 +407,7 @@ public class StacktraceAnalyzer {
 					List<StacktraceAnalyzer.StacktraceEntryCandidates> entryCandidates = this.buildPossibleStacktraces(classInfos, this.classResolver);
 					translations = this.createEntryAnalyzers(entryCandidates);
 				} catch (ClassResolveNotFoundException missingClassException) {
-					throw new StacktraceAnalysisException("Class '" + missingClassException.getClassName() + "' not found in obfuscated bytecode classpath '" + this.classpathManager.getRawClasspath() + "'");
+					throw new StacktraceAnalysisException(I18n.t("Class '") + missingClassException.getClassName() + I18n.t("' not found in obfuscated bytecode classpath '") + this.classpathManager.getRawClasspath() + "'");
 				} catch (ClassResolveException classResolveException) {
 					throw new StacktraceAnalysisException(classResolveException.getMessage() + " : '" + this.classpathManager.getRawClasspath() + "'");
 				}
@@ -471,13 +472,13 @@ public class StacktraceAnalyzer {
 				changeLogInput.remapMethodParameterLists();
 			}
 		} catch (UnsupportedEncodingException ignoredUnsupportedEncoding) {
-			throw new StacktraceAnalysisException("File Error : UnsupportedEncodingException in \"" + changeLogFileName + "\"");
+			throw new StacktraceAnalysisException(I18n.t("File Error : UnsupportedEncodingException in \"") + changeLogFileName + "\"");
 		} catch (FileNotFoundException ignoredFileNotFound) {
-			throw new StacktraceAnalysisException("File Error : Couldn't open file \"" + changeLogFileName + "\"");
+			throw new StacktraceAnalysisException(I18n.t("File Error : Couldn't open file \"") + changeLogFileName + "\"");
 		} catch (TokenMgrError tokenMgrError) {
-			throw new StacktraceAnalysisException("Lexical error while reading \"" + changeLogFileName + "\" : \"" + tokenMgrError.getMessage() + "\"");
+			throw new StacktraceAnalysisException(I18n.t("Lexical error while reading \"") + changeLogFileName + "\" : \"" + tokenMgrError.getMessage() + "\"");
 		} catch (ChangeLogsParserException changeLogsParserException) {
-			throw new StacktraceAnalysisException("Parse error while reading \"" + changeLogFileName + "\" : \"" + changeLogsParserException.getMessage() + "\"");
+			throw new StacktraceAnalysisException(I18n.t("Parse error while reading \"") + changeLogFileName + "\" : \"" + changeLogsParserException.getMessage() + "\"");
 		} finally {
 			if (changeLogsRoot != null) {
 				changeLogsRoot.dispose();
@@ -634,14 +635,14 @@ public class StacktraceAnalyzer {
 					if (lineAnalyzer.isElementParsed()) {
 						String analyzerClassName = lineAnalyzer.getClassName();
 						if (analyzerClassName.startsWith("java.") || analyzerClassName.startsWith("sun.")) {
-							traceBuffer.append("<Break in method call trace.>" + Options.lineSeparator);
+							traceBuffer.append(I18n.t("<Break in method call trace.>") + Options.lineSeparator);
 						} else if (previousAnalyzer.isClassInitializer()) {
-							traceBuffer.append("<Break in method call trace due to class initializer call.>" + Options.lineSeparator);
+							traceBuffer.append(I18n.t("<Break in method call trace due to class initializer call.>") + Options.lineSeparator);
 						} else {
-							traceBuffer.append("<Break in method call trace. Could be due to JIT compiler inlining of method.>" + Options.lineSeparator);
+							traceBuffer.append(I18n.t("<Break in method call trace. Could be due to JIT compiler inlining of method.>") + Options.lineSeparator);
 						}
 					} else {
-						traceBuffer.append("<Break in method call trace.>" + Options.lineSeparator);
+						traceBuffer.append(I18n.t("<Break in method call trace.>") + Options.lineSeparator);
 					}
 				}
 

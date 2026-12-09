@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.components.panels.base.ContainingPanel;
 import com.zelix.ui.dataset.ParameterModel;
 import com.zelix.ui.layouts.PowerLayout;
@@ -59,10 +60,10 @@ public class ContainingClassSuffixPanel extends ContainingPanel implements Actio
 			String classNameSuffix = this.suffixField.getText().trim();
 			if (classNameSuffix.length() == 0) {
 				this.suffixField.setText(super.parameterModel.getClassNameSuffix());
-				CopyablePrompt.show(super.parentFrame, "Error", "Class suffix must be specified. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Class suffix must be specified. Field restored."));
 			} else if (classNameSuffix.indexOf("*") != -1) {
 				this.suffixField.setText(super.parameterModel.getClassNameSuffix());
-				CopyablePrompt.show(super.parentFrame, "Error", "Class suffix cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Class suffix cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setClassNameSuffix(classNameSuffix);
 			}
@@ -70,7 +71,7 @@ public class ContainingClassSuffixPanel extends ContainingPanel implements Actio
 			String extendsClassName = this.extendsField.getText().trim();
 			if (extendsClassName.indexOf("*") != -1) {
 				this.extendsField.setText(super.parameterModel.getExtendsClassName());
-				CopyablePrompt.show(super.parentFrame, "Error", "Extends class name cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Extends class name cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setExtendsClassName(extendsClassName);
 			}
@@ -78,7 +79,7 @@ public class ContainingClassSuffixPanel extends ContainingPanel implements Actio
 			String implementsClassNames = this.implementsField.getText().trim();
 			if (implementsClassNames.indexOf("*") != -1) {
 				this.implementsField.setText(super.parameterModel.getImplementsClassNames());
-				CopyablePrompt.show(super.parentFrame, "Error", "Implements class names cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Implements class names cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setImplementsClassNames(implementsClassNames);
 			}
@@ -97,13 +98,13 @@ public class ContainingClassSuffixPanel extends ContainingPanel implements Actio
 	public void initComponents() {
 		PowerLayout powerLayout = new PowerLayout(this);
 		this.setLayout(powerLayout);
-		JLabel suffixLabel = new JLabel("Suffix:", 2);
+		JLabel suffixLabel = new JLabel(I18n.t("Suffix:"), 2);
 		this.suffixField = new JTextField();
-		JLabel extendsLabel = new JLabel("Extends:", 2);
+		JLabel extendsLabel = new JLabel(I18n.t("Extends:"), 2);
 		this.extendsField = new JTextField();
-		JLabel implementsLabel = new JLabel("Implements:", 2);
+		JLabel implementsLabel = new JLabel(I18n.t("Implements:"), 2);
 		this.implementsField = new JTextField();
-		JLabel annotatedByLabel = new JLabel("Annotated by:", 2);
+		JLabel annotatedByLabel = new JLabel(I18n.t("Annotated by:"), 2);
 		this.annotatedByField = new JTextField();
 		super.hintLabel = new JLabel(" ");
 		this.add(this.suffixField, "nameFld");
@@ -134,13 +135,13 @@ public class ContainingClassSuffixPanel extends ContainingPanel implements Actio
 	public void focusGained(FocusEvent e) {
 		Object eventSource = e.getSource();
 		if (eventSource == this.suffixField) {
-			super.hintLabel.setText("Enter the class name suffix. No wildcards.");
+			super.hintLabel.setText(I18n.t("Enter the class name suffix. No wildcards."));
 		} else if (eventSource == this.extendsField) {
-			super.hintLabel.setText("Enter fully qualified class name. May not contain wildcards.");
+			super.hintLabel.setText(I18n.t("Enter fully qualified class name. May not contain wildcards."));
 		} else if (eventSource == this.implementsField) {
-			super.hintLabel.setText("Enter comma separated list of fully qualified class names. May not contain wildcards.");
+			super.hintLabel.setText(I18n.t("Enter comma separated list of fully qualified class names. May not contain wildcards."));
 		} else if (eventSource == this.annotatedByField) {
-			super.hintLabel.setText("Enter fully qualified class name. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter fully qualified class name. May contain the \"*\" wildcard."));
 		}
 	}
 

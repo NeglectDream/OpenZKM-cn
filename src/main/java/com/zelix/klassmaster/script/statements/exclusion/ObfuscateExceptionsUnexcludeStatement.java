@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.exclusion;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
@@ -18,7 +19,7 @@ public class ObfuscateExceptionsUnexcludeStatement extends ExclusionInclusionSta
 	@Override
 	protected void printStatementMessage(ScriptContext scriptContext) {
 		PrintWriter writer = scriptContext.getWriter();
-		String message = AbstractScriptNode.getTimestampPrefix() + " Setting exception obfuscation unexclusions...";
+		String message = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Setting exception obfuscation unexclusions...");
 		writer.println(message);
 		System.out.println(message);
 	}

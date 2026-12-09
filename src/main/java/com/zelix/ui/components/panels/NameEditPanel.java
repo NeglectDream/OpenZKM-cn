@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.EventRegistry;
 import com.zelix.event.INotifier;
 import com.zelix.exceptions.ProcessingException;
@@ -42,20 +43,20 @@ public class NameEditPanel extends BaseEditPanel {
 		int oldAccessFlags = this.classNode.getAccessFlags();
 		ClassHierarchyNode hierarchyNode = ClassHierarchyNode.getNodeByInternalName(this.classNode.getInternalName());
 		if ((accessFlags & 1024) != 0 && (accessFlags & 16) != 0) {
-			throw new ValidationException("An abstract class cannot also be final");
+			throw new ValidationException(I18n.t("An abstract class cannot also be final"));
 		} else {
 			if ((accessFlags & 512) != 0 && (oldAccessFlags & 512) == 0) {
 				if (!this.classNode.getSuperclassName().equals("java/lang/Object")) {
-					throw new ValidationException("An interface can only have Object as it's superclass");
+					throw new ValidationException(I18n.t("An interface can only have Object as it's superclass"));
 				}
 
 				if (hierarchyNode.hasSubclasses()) {
-					throw new ValidationException("This class has subclasses. It cannot be changed to an interface.");
+					throw new ValidationException(I18n.t("This class has subclasses. It cannot be changed to an interface."));
 				}
 			}
 
 			if ((accessFlags & 512) == 0 && (oldAccessFlags & 512) != 0 && hierarchyNode.hasImplementers()) {
-				throw new ValidationException("This class is implemented by other classes. It must remain an interface.");
+				throw new ValidationException(I18n.t("This class is implemented by other classes. It must remain an interface."));
 			} else {
 				synchronized (super.workspace) {
 					this.classNode.setClassAccessFlags(accessFlags);
@@ -167,8 +168,8 @@ public class NameEditPanel extends BaseEditPanel {
 			if (this.classNode.hasInnerClasses()) {
 				new CopyablePrompt(
 					super.gui,
-					"Error",
-					"Cannot rename a class with multi-release versions : " + this.classNode.getRawSourcePath() + "' : '" + this.classNode.getInnerClasses().get(0).getRawSourcePath() + "'"
+					I18n.t("Error"),
+					I18n.t("Cannot rename a class with multi-release versions : ") + this.classNode.getRawSourcePath() + "' : '" + this.classNode.getInnerClasses().get(0).getRawSourcePath() + "'"
 				);
 			} else if (enteredName.length() > 0) {
 				newClassName = this.packagePrefix + enteredName;
@@ -177,13 +178,13 @@ public class NameEditPanel extends BaseEditPanel {
 					if (!ClassHierarchyNode.isWorkspaceClassByInternalName(newInternalName)) {
 						validatedInternalName = newInternalName;
 					} else {
-						new CopyablePrompt(super.gui, "Error", "Class " + newClassName + " already exists.");
+						new CopyablePrompt(super.gui, I18n.t("Error"), I18n.t("Class ") + newClassName + I18n.t(" already exists."));
 					}
 				} else {
-					new CopyablePrompt(super.gui, "Error", "Cannot rename inner classes in this version : " + this.classNode.getRawSourcePath() + "'");
+					new CopyablePrompt(super.gui, I18n.t("Error"), I18n.t("Cannot rename inner classes in this version : ") + this.classNode.getRawSourcePath() + "'");
 				}
 			} else {
-				new CopyablePrompt(super.gui, "Error", "Class name cannot be blank");
+				new CopyablePrompt(super.gui, I18n.t("Error"), I18n.t("Class name cannot be blank"));
 			}
 		}
 
@@ -191,8 +192,8 @@ public class NameEditPanel extends BaseEditPanel {
 			if (this.classNode.hasInnerClasses()) {
 				new CopyablePrompt(
 					super.gui,
-					"Error",
-					"Cannot modify a class with multi-release versions : " + this.classNode.getRawSourcePath() + "' : '" + this.classNode.getInnerClasses().get(0).getRawSourcePath() + "'"
+					I18n.t("Error"),
+					I18n.t("Cannot modify a class with multi-release versions : ") + this.classNode.getRawSourcePath() + "' : '" + this.classNode.getInnerClasses().get(0).getRawSourcePath() + "'"
 				);
 			} else {
 				newAccessFlags = this.classNode.getAccessFlags() & -1586;
@@ -228,7 +229,7 @@ public class NameEditPanel extends BaseEditPanel {
 				try {
 					super.workspace.processReferences(renameMap, null, null);
 				} catch (ProcessingException processingException) {
-					new CopyablePrompt(super.gui, "Error", processingException.getMessage());
+					new CopyablePrompt(super.gui, I18n.t("Error"), processingException.getMessage());
 				}
 
 				super.workspace.applyClassNameMappings(renameMap);
@@ -241,7 +242,7 @@ public class NameEditPanel extends BaseEditPanel {
 				this.applyClassAccessFlags(newAccessFlags);
 				super.savedAccessIndex = super.accessComboBox.getSelectedIndex();
 			} catch (ValidationException validationException) {
-				new CopyablePrompt(super.gui, "Error", validationException.getMessage());
+				new CopyablePrompt(super.gui, I18n.t("Error"), validationException.getMessage());
 			}
 		}
 	}

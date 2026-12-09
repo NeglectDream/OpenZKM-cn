@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.changelogs.parser;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.TokenMgrError;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -191,7 +192,7 @@ public class ChangeLogsTokenManager implements ChangeLogsTokenList {
 
 	public ChangeLogsTokenManager(SimpleCharStream3 stream) {
 		if (input_stream != null) {
-			throw new TokenMgrError("ERROR: Second call to constructor of static lexer. You must use ReInit() to initialize the static variables.", 1);
+			throw new TokenMgrError(I18n.t("ERROR: Second call to constructor of static lexer. You must use ReInit() to initialize the static variables."), 1);
 		} else {
 			input_stream = stream;
 		}

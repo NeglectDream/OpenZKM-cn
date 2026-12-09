@@ -1,5 +1,6 @@
 package com.zelix.ui.layouts.expression;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.layouts.PowerLayout;
 import java.util.ArrayList;
 import java.util.List;
@@ -159,7 +160,7 @@ public class StylesExpression implements LayoutExpression {
 						int literalValue = Integer.parseInt(token);
 						operand = new IntegerLiteral(literalValue);
 					} catch (NumberFormatException ignored) {
-						return "Parse error '" + this.expression + "'";
+						return I18n.t("Parse error '") + this.expression + "'";
 					}
 				} else {
 					StylesExpression style = this.layout.getStyle(token);
@@ -173,7 +174,7 @@ public class StylesExpression implements LayoutExpression {
 
 				this.operands.add(operand);
 				if (this.operands.size() > 1 && operand.isContainerReference()) {
-					return "Parse error. Only the first operand can be container relative : '" + token + "' in '" + this.expression + "'";
+					return I18n.t("Parse error. Only the first operand can be container relative : '") + token + "' in '" + this.expression + "'";
 				}
 			}
 		}

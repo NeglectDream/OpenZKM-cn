@@ -1,5 +1,6 @@
 package com.zelix;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ChangeLogsParserException;
 import com.zelix.exceptions.ClassResolveException;
 import com.zelix.framework.attributes.code.CodeAttribute;
@@ -64,23 +65,23 @@ public class ZKMChangeLogConvert {
 		}
 
 		if (!this.inputFile.exists() || this.inputFile.isDirectory()) {
-			System.out.println("File '" + this.inputFile.getAbsolutePath() + "' doesn't exist or is a directory");
+			System.out.println(I18n.t("File '") + this.inputFile.getAbsolutePath() + I18n.t("' doesn't exist or is a directory"));
 		} else if (this.outputFile.isDirectory()) {
-			System.out.println("File '" + this.outputFile.getAbsolutePath() + "' is a directory");
+			System.out.println(I18n.t("File '") + this.outputFile.getAbsolutePath() + "' is a directory");
 		} else {
 			AtomicReference<String> errorMessage = new AtomicReference<>();
 			this.convertChangeLog(errorMessage);
 			if (errorMessage.isNull()) {
-				System.out.println("Converted contents of '" + this.inputFile.getAbsolutePath() + "' written to '" + this.outputFile.getAbsolutePath() + "'");
+				System.out.println(I18n.t("Converted contents of '") + this.inputFile.getAbsolutePath() + "' written to '" + this.outputFile.getAbsolutePath() + "'");
 			} else {
-				System.out.println("ERROR: " + errorMessage.get());
+				System.out.println(I18n.t("ERROR: ") + errorMessage.get());
 			}
 		}
 	}
 
 	public static void main(String[] args) throws Exception {
 		if (args.length != 2 && args.length != 3) {
-			System.out.println("Usage: java com.zelix.ZKMChangeLogConvert <changeLogFileName> <outputFileName> [obfuscatedByteCodeClasspath]");
+			System.out.println(I18n.t("Usage: java com.zelix.ZKMChangeLogConvert <changeLogFileName> <outputFileName> [obfuscatedByteCodeClasspath]"));
 			System.exit(1);
 		}
 
@@ -187,7 +188,7 @@ public class ZKMChangeLogConvert {
 										}
 									} else {
 										this.scriptContext
-											.logError("Method '" + methodSignature + "' not found in class '" + classNode.getBinaryName() + "'. Line numbers could not be included in mapping.");
+											.logError(I18n.t("Method '") + methodSignature + I18n.t("' not found in class '") + classNode.getBinaryName() + I18n.t("'. Line numbers could not be included in mapping."));
 									}
 								}
 
@@ -206,7 +207,7 @@ public class ZKMChangeLogConvert {
 					}
 				}
 			} else {
-				errorRef.set("'" + this.inputFile.getAbsolutePath() + "' contains no class mappings.");
+				errorRef.set("'" + this.inputFile.getAbsolutePath() + I18n.t("' contains no class mappings."));
 			}
 		} finally {
 			if (outputWriter != null) {
@@ -267,11 +268,11 @@ public class ZKMChangeLogConvert {
 
 			this.changeLogContext.markParsed();
 		} catch (FileNotFoundException ignored) {
-			throw new Exception("File Error : Couldn't open file \"" + this.inputFile.getAbsolutePath() + "\"");
+			throw new Exception(I18n.t("File Error : Couldn't open file \"") + this.inputFile.getAbsolutePath() + "\"");
 		} catch (TokenMgrError tokenMgrError) {
-			throw new Exception("Lexical error while reading \"" + this.inputFile.getAbsolutePath() + "\" : \"" + tokenMgrError.getMessage() + "\"");
+			throw new Exception(I18n.t("Lexical error while reading \"") + this.inputFile.getAbsolutePath() + "\" : \"" + tokenMgrError.getMessage() + "\"");
 		} catch (ChangeLogsParserException parserException) {
-			throw new Exception("Parse error while reading \"" + this.inputFile.getAbsolutePath() + "\" : \"" + parserException.getMessage() + "\"");
+			throw new Exception(I18n.t("Parse error while reading \"") + this.inputFile.getAbsolutePath() + "\" : \"" + parserException.getMessage() + "\"");
 		} finally {
 			if (rootNode != null) {
 				rootNode.dispose();

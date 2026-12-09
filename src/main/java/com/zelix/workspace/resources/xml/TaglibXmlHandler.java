@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
@@ -39,7 +40,7 @@ public class TaglibXmlHandler extends AbstractFrameworkXmlHandler {
 	@Override
 	public void handleCharacterData(String characterData, String tagName, List<Object> outputFragments) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (7)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (7)");
 		} else {
 			if (!tagName.equals("tagclass")
 				&& !tagName.equals("teiclass")
@@ -59,7 +60,7 @@ public class TaglibXmlHandler extends AbstractFrameworkXmlHandler {
 		String characterData, String tagName, Map<ClassNode, String> classReferences, Map<FieldNode, String> fieldReferences, Map<MethodNode, String> methodReferences, DualKeyMap<MethodNode, String, Object> methodAccessorReferences
 	) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (7a)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (7a)");
 		} else {
 			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
 			if (!tagName.equals("tagclass")

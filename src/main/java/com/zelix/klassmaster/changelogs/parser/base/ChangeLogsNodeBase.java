@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.changelogs.parser.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.changelogs.AbstractChangeLogContext;
 import com.zelix.klassmaster.changelogs.parser.ChangeLogsTokenConstants;
 
@@ -39,7 +40,7 @@ public abstract class ChangeLogsNodeBase implements ChangeLogsNode {
 
 	@Override
 	public void interpret(ChangeLogsNode parent, AbstractChangeLogContext context) {
-		throw new Error("Node class needed for or interpret() not defined for " + this.getNodeTypeName());
+		throw new Error(I18n.t("Node class needed for or interpret() not defined for ") + this.getNodeTypeName());
 	}
 
 	@Override

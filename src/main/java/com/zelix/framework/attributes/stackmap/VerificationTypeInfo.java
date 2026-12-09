@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.stackmap;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.analyzer.StackFrameType;
 import com.zelix.framework.analyzer.UnresolvedNewType;
@@ -149,7 +150,7 @@ public class VerificationTypeInfo extends StructureNode {
 			default:
 				typeInfo = new VerificationTypeInfo(stackMapAttribute, tagValue);
 				typeInfo.isValid = false;
-				printWriter.println("ERROR: " + typeInfo.getRawSourcePath() + " : Invalid StackMap attribute '" + tagValue + "' (D)");
+				printWriter.println(I18n.t("ERROR: ") + typeInfo.getRawSourcePath() + I18n.t(" : Invalid StackMap attribute '") + tagValue + "' (D)");
 		}
 
 		return typeInfo;
@@ -168,12 +169,12 @@ public class VerificationTypeInfo extends StructureNode {
 	}
 
 	public final String getMnemonics() {
-		return "StackMap Type";
+		return I18n.t("StackMap Type");
 	}
 
 	protected void writeToStream(DataOutputStream dataOutputStream, Map<TypeWriter, TypeWriter> writerMap) throws IOException {
 		if (!this.isValid) {
-			DebugUtils.assertTrue(false, new String[]{"Invalid StackMap Entry in " + this.getBinaryName()});
+			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid StackMap Entry in ") + this.getBinaryName()});
 		}
 
 		dataOutputStream.writeByte(this.tag);

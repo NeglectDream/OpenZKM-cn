@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.annotations;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.annotation.AnnotationElementNode;
@@ -60,7 +61,7 @@ public class RuntimeInvisibleAnnotationsAttribute extends AbstractAnnotationsAtt
 				String enumValueName = enumElement.getEnumValueName();
 				annotationSet.put(parameterName, ObfuscateConfig.policyNameToConfigName(enumValueName));
 			} else {
-				printWriter.println("ERROR: " + this.getRawSourcePath() + " :  Invalid tag '" + (char)annotationElement.getTypeTag() + "' in 'com/zelix/annotation/ZKMClassLevel'");
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " :  Invalid tag '" + (char)annotationElement.getTypeTag() + I18n.t("' in 'com/zelix/annotation/ZKMClassLevel'"));
 			}
 		}
 	}
@@ -85,7 +86,7 @@ public class RuntimeInvisibleAnnotationsAttribute extends AbstractAnnotationsAtt
 					StructureNode parentNode = this.getParent();
 					scriptContext.getWriter()
 						.println(
-							"Removing the processing specification annotation '"
+							I18n.t("Removing the processing specification annotation '")
 								+ AbstractClassNode.internalToBinaryName(typeInternalName)
 								+ "' from "
 								+ (

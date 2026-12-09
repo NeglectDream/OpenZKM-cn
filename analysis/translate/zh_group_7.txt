@@ -1,0 +1,211 @@
+Method Parameter List Changing	方法参数列表变更
+Attempt to use \"	尝试使用 \"
+Error while executing \"	错误: 执行 \"
+Auto Reflection Handling	自动反射处理
+\" appears more than once in \"	\" 出现不止一次，位于 \"
+' which is referenced in class '	'，它被类 '
+\" for name obfuscation because \"	\" 用于名称混淆，因为 \"
+' because of parameter +\"	'，因为参数 +\"
+ERROR: Class '	错误: 类 '
+Invalid XML file '	无效的 XML 文件 '
+ProGuard '	ProGuard '
+\" is remapped to \"	\" 被重映射为 \"
+ out of range : 	 超出范围 : 
+' because it does not match specified filter '	'，因为它不匹配指定的过滤器 '
+Containing package	所在包
+More than one method \"	有多个方法 \"
+Was expecting:	期望的是:
+\" from Integer Constant Encryption because of \"	\" 来自整型常量加密，因为 \"
+ : Invalid method name for reference kind 	 : 引用类型的方法名无效 
+' cannot match higher levels (e.g. containing class or package). The higher level specification will be ignored.	' 无法匹配更高层级 (例如所在类或包)。更高层级的规范将被忽略。
+Class \"	类 \"
+Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)	类路径已更改，但类尚未重新打开。必须重新打开这些类。(G)
+Package name \"	包名 \"
+Removing most method parameters	移除大部分方法参数
+\tExcluding from exception obfuscation class \"	\t从异常混淆中排除类 \"
+ Pool Entry #	 池条目 #
+ for a linked method in the class '	 用于链接方法，位于类 '
+ with SHA256 hash '	 SHA256 哈希为 '
+' because it is a fixed class.	'，因为它是固定类。
+' but it has no relevant structures.	'，但它没有相关的结构。
+' by 'beans' tag default-destroy-method='	'，由 'beans' 标签 default-destroy-method='
+' doesn't exist or is a directory	' 不存在或是一个文件夹
+' has a 'containedIn' clause which uses the '+signatureClasses' keyword. It will be ignored.	' 有一个 'containedIn' 子句，其中使用了 '+signatureClasses' 关键字。它将被忽略。
+' in 'obfuscateFlowExclude' statement cannot use the '<link>' syntax. It will be ignored.	' 在 'obfuscateFlowExclude' 语句中不能使用 '<link>' 语法。它将被忽略。
+' is mapped to new name '	' 被映射到新名称 '
+' is not a valid method signature (3)	' 不是有效的方法签名 (3)
+' not opened. It was specified as falsely initialized before class '	' 未打开。它先前被指定为错误地初始化，位于类 '
+' will not be encrypted because the method is called by the static initializer of a super class. (A)	' 不会被加密，因为该方法被超类的静态初始化器调用。(A)
+) that is in a package that matches \"	)，它位于匹配 \"
+<Break in method call trace.>	<方法调用跟踪中断。>
+Also exclude the name of 	同时排除以下项的名称 
+Bad parameter '	错误的参数 '
+Cannot invoke \"	无法调用 \"
+Class name '	类名 '
+Contains method '	包含方法 '
+Couldn't encrypt Strings in '	无法加密 ' 中的字符串
+ERROR: Default directory \"	错误: 默认目录 \"
+Error opening 	打开时出错 
+Error reading file '	读取文件出错 '
+Error while determining classes with main methods : 	确定含 main 方法的类时出错 : 
+Implements class names cannot contain wildcards. Field restored.	Implements 类名不能包含通配符。字段已还原。
+Maximum memory is 	最大内存为 
+Move Up	上移
+Multiple ARETURNs	多个 ARETURN
+No field method found matching '	没有找到匹配的字段方法 '
+Referenced in '	被引用于 '
+Relationship file '	关系文件 '
+Startup Error. (Check that ZKM.jar is in classpath) (2)	启动错误。(请检查 ZKM.jar 是否在类路径中) (2)
+Unexpected error analyzing YAML file '	分析 YAML 文件时出现意外错误 '
+ZKM: Unexpected Error (A). Please report the problem to bugs2	ZKM: 意外错误 (A)。请将问题报告至 bugs2
+\" could not be opened in \"	\" 无法打开于 \"
+\" referenced from any methods	\" 被任何方法引用
+\tExcluding from flow obfuscation method \"	\t从控制流混淆中排除方法 \"
+\tMatched for obfuscate references inclusion method \"	\t匹配为混淆引用包含项的方法 \"
+compare two doubles on stack	比较栈上的两个 double
+push % onto stack	将 % 压入栈
+specified in file \"	指定于文件 \"
+\n							+ ((ClassNode)triplet.getFirst()).getBinaryName()\n							+ 	\n							+ ((ClassNode)triplet.getFirst()).getBinaryName()\n							+ 
+\n						+ ((ClassNode)methodParameterChangeTriplet.getSecond()).getBinaryName()\n						+ 	\n						+ ((ClassNode)methodParameterChangeTriplet.getSecond()).getBinaryName()\n						+ 
+\n	);\n	byte[] MODERN_CLASS_TEMPLATE = GlobalUtils.baseNStringToByteArray(\n			\n	);\n	byte[] MODERN_CLASS_TEMPLATE = GlobalUtils.baseNStringToByteArray(\n		
+             *.* static final long serialVersionUID and              //Serialization 	             *.* static final long serialVersionUID and              //序列化 
+             @javax.ejb.Remote *.*^ public *(*) and                              	             @javax.ejb.Remote *.*^ public *(*) and                              
+             @javax.persistence.Entity *.*^ public *(*) and                      	             @javax.persistence.Entity *.*^ public *(*) and                      
+             @javax.xml.bind.annotation.XmlType *.* * and             //JAXB	             @javax.xml.bind.annotation.XmlType *.* * and             //JAXB
+      *.* @javax.xml.bind.annotation.XmlTransient public set<link>(*) and	      *.* @javax.xml.bind.annotation.XmlTransient public set<link>(*) and
+      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop 	      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI 与 iiop 
+      @javax.jws.WebService *.*^ @javax.jws.WebMethod *(*) and      	      @javax.jws.WebService *.*^ @javax.jws.WebMethod *(*) and      
+      @javax.xml.bind.annotation.XmlRootElement *.* public is<link>() and	      @javax.xml.bind.annotation.XmlRootElement *.* public is<link>() and
+     \tDefaults to current working directory.	     \t默认为当前工作目录。
+     \tUse specified log file. Default name is 'ZKM_log.txt'	     \t使用指定的日志文件。默认名称为 'ZKM_log.txt'
+   c) an archive containing java.lang.Object (eg. rt.jar)	   c) 包含 java.lang.Object 的归档文件 (例如 rt.jar)
+ + encodedForwardEntry);\n				}\n\n				packageConditionToIndex.put(forwardPackageName, forwardCondition, this.integerCache.valueOf(entryCounter++));\n			}\n\n			if (controlFlowBuilder != null) {\n				for (int renameIndex = 0; renameIndex < renameProperties.length; renameIndex++) {\n					RenameProperty renameEntry = renameProperties[renameIndex];\n					String classInternalName = renameEntry.getName();\n					String memberPackageName = AbstractClassNode.getPackageName(classInternalName);\n					AbstractClassNode memberClassNode = (AbstractClassNode)renameEntry.getExtra();\n					PackageCondition packageCondition = controlFlowBuilder.getPackageCondition(memberClassNode);\n					if (packageCondition != null) {\n						Condition groupCondition = packageCondition.getGroupCondition();\n						if (groupCondition != null) {\n							Condition packageMemberCondition = packageCondition.getPackageCondition();\n							DebugUtils.assertNotNull(packageMemberCondition, 	 + encodedForwardEntry);\n				}\n\n				packageConditionToIndex.put(forwardPackageName, forwardCondition, this.integerCache.valueOf(entryCounter++));\n			}\n\n			if (controlFlowBuilder != null) {\n				for (int renameIndex = 0; renameIndex < renameProperties.length; renameIndex++) {\n					RenameProperty renameEntry = renameProperties[renameIndex];\n					String classInternalName = renameEntry.getName();\n					String memberPackageName = AbstractClassNode.getPackageName(classInternalName);\n					AbstractClassNode memberClassNode = (AbstractClassNode)renameEntry.getExtra();\n					PackageCondition packageCondition = controlFlowBuilder.getPackageCondition(memberClassNode);\n					if (packageCondition != null) {\n						Condition groupCondition = packageCondition.getGroupCondition();\n						if (groupCondition != null) {\n							Condition packageMemberCondition = packageCondition.getPackageCondition();\n							DebugUtils.assertNotNull(packageMemberCondition, 
+ : File is probably corrupt (L)	 : 文件可能已损坏 (L)
+ : File is probably corrupt (V)	 : 文件可能已损坏 (V)
+ : Illegal constant pool index in 'NestHost' attribute : 	 : 'NestHost' 属性中的常量池索引非法 : 
+ : Invalid Constant Pool class index : 	 : 常量池类索引无效 : 
+ : Invalid ConstantValue Attribute	 : ConstantValue 属性无效
+ : Invalid InnerClasses Attribute (2)	 : InnerClasses 属性无效 (2)
+ : Invalid LineNumberTable Attribute (D). Could not be corrected!	 : LineNumberTable 属性无效 (D)。无法修正！
+ : Invalid type descriptor : '	 : 类型描述符无效 : '
+ : SimpleCharStream3.GetImage();\n		}\n\n		throw new TokenMgrError(eofSeen, curLexState, errorLine, errorColumn, errorAfter, curChar, 0);\n	}\n\n	private static int jjMoveStringLiteralDfa0_1() {\n		return jjMoveNfa_1(0, 0);\n	}\n\n	private static final boolean jjCanMove_1(int highByte, int highIndex, int lowIndex, long highMask, long lowMask) {\n		switch (highByte) {\n			case 0:\n				return (jjbitVec0[lowIndex] & lowMask) != 0L;\n			default:\n				return (jjbitVec1[highIndex] & highMask) != 0L;\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa11_0(long old0, long active0, long old1, long active1) {\n		if (((active0 = active0 & old0) | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(9, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(10, active0, active1);\n				return 11;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active0 & 1152921504606846976L) != 0L) {\n						return jjStopAtPos(11, 60);\n					}\n					break;\n				case 'O':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 2L);\n				case 'a':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 4L);\n				case 'd':\n					if ((active0 & 2305843009213693952L) != 0L) {\n						return jjStartNfaWithStates_0(11, 61, 7);\n					}\n\n					return jjMoveStringLiteralDfa12_0(active0, Long.MIN_VALUE, active1, 0L);\n				case 'e':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 128L);\n				case 'f':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 64L);\n				case 'g':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 1L);\n				case 'i':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 32L);\n				case 'o':\n					if ((active0 & 576460752303423488L) != 0L) {\n						return jjStartNfaWithStates_0(11, 59, 6);\n					}\n					break;\n				case 's':\n					return jjMoveStringLiteralDfa12_0(active0, 4611686018427387904L, active1, 0L);\n				case 't':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 24L);\n			}\n\n			return jjStartNfa_0(10, active0, active1);\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa16_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(14, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(15, 0L, active1);\n				return 16;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa17_0(active1, 32L);\n				case 'b':\n				case 'd':\n				case 'e':\n				case 'f':\n				default:\n					return jjStartNfa_0(15, 0L, active1);\n				case 'c':\n					return jjMoveStringLiteralDfa17_0(active1, 64L);\n				case 'g':\n					return jjMoveStringLiteralDfa17_0(active1, 24L);\n				case 'h':\n					return jjMoveStringLiteralDfa17_0(active1, 128L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa3_0(long old0, long active0, long old1, long active1) {\n		if (((active0 = active0 & old0) | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(1, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(2, active0, active1);\n				return 3;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa4_0(active0, 1407376494166016L, active1, 0L);\n				case 'b':\n					return jjMoveStringLiteralDfa4_0(active0, 1152921504606846976L, active1, 0L);\n				case 'c':\n					return jjMoveStringLiteralDfa4_0(active0, 2305847407260205056L, active1, 4L);\n				case 'd':\n					return jjMoveStringLiteralDfa4_0(active0, 137438953472L, active1, 0L);\n				case 'e':\n					if ((active0 & 134217728L) != 0L) {\n						return jjStartNfaWithStates_0(3, 27, 7);\n					} else {\n						if ((active0 & 268435456L) != 0L) {\n							return jjStartNfaWithStates_0(3, 28, 7);\n						}\n\n						return jjMoveStringLiteralDfa4_0(active0, 9007199254740992L, active1, 3L);\n					}\n				case 'f':\n				case 'g':\n				case 'j':\n				case 'p':\n				case 'q':\n				default:\n					return jjStartNfa_0(2, active0, active1);\n				case 'h':\n					return jjMoveStringLiteralDfa4_0(active0, 72057598332895232L, active1, 128L);\n				case 'i':\n					return jjMoveStringLiteralDfa4_0(active0, 36301063585792L, active1, 0L);\n				case 'k':\n					return jjMoveStringLiteralDfa4_0(active0, 576531121047601152L, active1, 0L);\n				case 'l':\n					return jjMoveStringLiteralDfa4_0(active0, 36037867989893120L, active1, 0L);\n				case 'm':\n					if ((active0 & 67108864L) != 0L) {\n						return jjStartNfaWithStates_0(3, 26, 7);\n					}\n\n					return jjMoveStringLiteralDfa4_0(active0, 68719476736L, active1, 0L);\n				case 'n':\n					return jjMoveStringLiteralDfa4_0(active0, 18014398509481984L, active1, 24L);\n				case 'o':\n					return jjMoveStringLiteralDfa4_0(active0, 288230376151711744L, active1, 32L);\n				case 'r':\n					return jjMoveStringLiteralDfa4_0(active0, 144132780261900288L, active1, 0L);\n				case 's':\n					return jjMoveStringLiteralDfa4_0(active0, 36507222016L, active1, 0L);\n				case 't':\n					return jjMoveStringLiteralDfa4_0(active0, 7318899150290944L, active1, 0L);\n				case 'u':\n					return jjMoveStringLiteralDfa4_0(active0, -9223369837831520256L, active1, 64L);\n				case 'v':\n					return jjMoveStringLiteralDfa4_0(active0, 140746078289920L, active1, 0L);\n				case 'w':\n					return jjMoveStringLiteralDfa4_0(active0, 4611686018427387904L, active1, 0L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa25_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(23, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(24, 0L, active1);\n				return 25;\n			}\n\n			switch (curChar) {\n				case 's':\n					return jjMoveStringLiteralDfa26_0(active1, 128L);\n				default:\n					return jjStartNfa_0(24, 0L, active1);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa14_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(12, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(13, 0L, active1);\n				return 14;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active1 & 4L) != 0L) {\n						return jjStopAtPos(14, 66);\n					}\n				default:\n					return jjStartNfa_0(13, 0L, active1);\n				case 'C':\n					return jjMoveStringLiteralDfa15_0(active1, 32L);\n				case 'a':\n					return jjMoveStringLiteralDfa15_0(active1, 24L);\n				case 'e':\n					return jjMoveStringLiteralDfa15_0(active1, 64L);\n				case 'r':\n					return jjMoveStringLiteralDfa15_0(active1, 128L);\n			}\n		}\n	}\n\n	private static void jjCheckNAdd(int state) {\n		if (jjrounds[state] != jjround) {\n			jjstateSet[jjnewStateCnt++] = state;\n			jjrounds[state] = jjround;\n		}\n	}\n\n	private static int jjStartNfaWithStates_0(int pos, int kind, int state) {\n		jjmatchedKind = kind;\n		jjmatchedPos = pos;\n\n		try {\n			curChar = SimpleCharStream3.readChar();\n		} catch (IOException ignored) {\n			return pos + 1;\n		}\n\n		return jjMoveNfa_0(state, pos + 1);\n	}\n\n	private static int jjMoveStringLiteralDfa13_0(long old0, long active0, long old1, long active1) {\n		long maskedActive0 = active0 & old0;\n		long unusedActive0Mask = active0 & old0;\n		if ((maskedActive0 | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(11, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(12, 0L, active1);\n				return 13;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active1 & 2L) != 0L) {\n						return jjStopAtPos(13, 65);\n					}\n					break;\n				case 'd':\n					if ((active1 & 1L) != 0L) {\n						return jjStartNfaWithStates_0(13, 64, 7);\n					}\n					break;\n				case 'e':\n					return jjMoveStringLiteralDfa14_0(active1, 128L);\n				case 'h':\n					return jjMoveStringLiteralDfa14_0(active1, 24L);\n				case 'n':\n					return jjMoveStringLiteralDfa14_0(active1, 32L);\n				case 'r':\n					return jjMoveStringLiteralDfa14_0(active1, 64L);\n				case 's':\n					return jjMoveStringLiteralDfa14_0(active1, 4L);\n			}\n\n			return jjStartNfa_0(12, 0L, active1);\n		}\n	}\n\n	public static void SkipLexicalActions(Token3 matchedToken) {\n	}\n\n	private static int jjMoveStringLiteralDfa1_0(long active0, long active1) {\n		try {\n			curChar = SimpleCharStream3.readChar();\n		} catch (IOException ignored) {\n			jjStopStringLiteralDfa_0(0, active0, active1);\n			return 1;\n		}\n\n		switch (curChar) {\n			case '*':\n				if ((active0 & 256L) != 0L) {\n					return jjStartNfaWithStates_0(1, 8, 0);\n				}\n			case '+':\n			case ',':\n			case '-':\n			case '.':\n			case '0':\n			case '1':\n			case '2':\n			case '3':\n			case '4':\n			case '5':\n			case '6':\n			case '7':\n			case '8':\n			case '9':\n			case ';':\n			case '<':\n			case '=':\n			case '?':\n			case '@':\n			case 'A':\n			case 'B':\n			case 'C':\n			case 'D':\n			case 'E':\n			case 'F':\n			case 'G':\n			case 'H':\n			case 'I':\n			case 'J':\n			case 'K':\n			case 'L':\n			case 'M':\n			case 'N':\n			case 'O':\n			case 'P':\n			case 'Q':\n			case 'R':\n			case 'S':\n			case 'T':\n			case 'U':\n			case 'V':\n			case 'W':\n			case 'X':\n			case 'Y':\n			case 'Z':\n			case '[':\n			case '\\':\n			case ']':\n			case '^':\n			case '_':\n			case '`':\n			case 'd':\n			case 'f':\n			case 'h':\n			case 'j':\n			case 'k':\n			case 'm':\n			case 'p':\n			case 'q':\n			case 's':\n			case 'v':\n			case 'w':\n			default:\n				break;\n			case '/':\n				if ((active0 & 64L) != 0L) {\n					return jjStopAtPos(1, 6);\n				}\n				break;\n			case ':':\n				if ((active0 & 65536L) != 0L) {\n					return jjStopAtPos(1, 16);\n				}\n				break;\n			case '>':\n				if ((active0 & 16777216L) != 0L) {\n					return jjStopAtPos(1, 24);\n				}\n				break;\n			case 'a':\n				return jjMoveStringLiteralDfa2_0(active0, -8646839813611192320L, active1, 1L);\n			case 'b':\n				return jjMoveStringLiteralDfa2_0(active0, 562949953421312L, active1, 64L);\n			case 'c':\n				return jjMoveStringLiteralDfa2_0(active0, 35184372088832L, active1, 0L);\n			case 'e':\n				return jjMoveStringLiteralDfa2_0(active0, 1224979107234709504L, active1, 128L);\n			case 'g':\n				return jjMoveStringLiteralDfa2_0(active0, 144115188075855872L, active1, 0L);\n			case 'i':\n				return jjMoveStringLiteralDfa2_0(active0, 36028819567542272L, active1, 26L);\n			case 'l':\n				return jjMoveStringLiteralDfa2_0(active0, 34359738368L, active1, 0L);\n			case 'n':\n				return jjMoveStringLiteralDfa2_0(active0, 297519050483826688L, active1, 0L);\n			case 'o':\n				return jjMoveStringLiteralDfa2_0(active0, 4612831778397224960L, active1, 0L);\n			case 'r':\n				return jjMoveStringLiteralDfa2_0(active0, 20407073518911488L, active1, 4L);\n			case 't':\n				return jjMoveStringLiteralDfa2_0(active0, 549755813888L, active1, 0L);\n			case 'u':\n				return jjMoveStringLiteralDfa2_0(active0, 274877906944L, active1, 32L);\n			case 'x':\n				return jjMoveStringLiteralDfa2_0(active0, 13194139533312L, active1, 0L);\n			case 'y':\n				return jjMoveStringLiteralDfa2_0(active0, 2310346608841064448L, active1, 0L);\n		}\n\n		return jjStartNfa_0(0, active0, active1);\n	}\n\n	private static int jjMoveNfa_4(int startState, int curPos) {\n		int startsAt = 0;\n		jjnewStateCnt = 3;\n		int stateIndex = 1;\n		jjstateSet[0] = startState;\n		int matchedKind = Integer.MAX_VALUE;\n\n		while (true) {\n			if (++jjround == Integer.MAX_VALUE) {\n				ReInitRounds();\n			}\n\n			if (curChar < '@') {\n				long lowCharMask = 1L << curChar;\n\n				do {\n					stateIndex--;\n					switch (jjstateSet[stateIndex]) {\n						case 0:\n							if ((-17179882497L & lowCharMask) != 0L) {\n								if (matchedKind > 74) {\n									matchedKind = 74;\n								}\n							} else if (curChar == '	 : SimpleCharStream3.GetImage();\n		}\n\n		throw new TokenMgrError(eofSeen, curLexState, errorLine, errorColumn, errorAfter, curChar, 0);\n	}\n\n	private static int jjMoveStringLiteralDfa0_1() {\n		return jjMoveNfa_1(0, 0);\n	}\n\n	private static final boolean jjCanMove_1(int highByte, int highIndex, int lowIndex, long highMask, long lowMask) {\n		switch (highByte) {\n			case 0:\n				return (jjbitVec0[lowIndex] & lowMask) != 0L;\n			default:\n				return (jjbitVec1[highIndex] & highMask) != 0L;\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa11_0(long old0, long active0, long old1, long active1) {\n		if (((active0 = active0 & old0) | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(9, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(10, active0, active1);\n				return 11;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active0 & 1152921504606846976L) != 0L) {\n						return jjStopAtPos(11, 60);\n					}\n					break;\n				case 'O':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 2L);\n				case 'a':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 4L);\n				case 'd':\n					if ((active0 & 2305843009213693952L) != 0L) {\n						return jjStartNfaWithStates_0(11, 61, 7);\n					}\n\n					return jjMoveStringLiteralDfa12_0(active0, Long.MIN_VALUE, active1, 0L);\n				case 'e':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 128L);\n				case 'f':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 64L);\n				case 'g':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 1L);\n				case 'i':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 32L);\n				case 'o':\n					if ((active0 & 576460752303423488L) != 0L) {\n						return jjStartNfaWithStates_0(11, 59, 6);\n					}\n					break;\n				case 's':\n					return jjMoveStringLiteralDfa12_0(active0, 4611686018427387904L, active1, 0L);\n				case 't':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 24L);\n			}\n\n			return jjStartNfa_0(10, active0, active1);\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa16_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(14, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(15, 0L, active1);\n				return 16;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa17_0(active1, 32L);\n				case 'b':\n				case 'd':\n				case 'e':\n				case 'f':\n				default:\n					return jjStartNfa_0(15, 0L, active1);\n				case 'c':\n					return jjMoveStringLiteralDfa17_0(active1, 64L);\n				case 'g':\n					return jjMoveStringLiteralDfa17_0(active1, 24L);\n				case 'h':\n					return jjMoveStringLiteralDfa17_0(active1, 128L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa3_0(long old0, long active0, long old1, long active1) {\n		if (((active0 = active0 & old0) | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(1, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(2, active0, active1);\n				return 3;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa4_0(active0, 1407376494166016L, active1, 0L);\n				case 'b':\n					return jjMoveStringLiteralDfa4_0(active0, 1152921504606846976L, active1, 0L);\n				case 'c':\n					return jjMoveStringLiteralDfa4_0(active0, 2305847407260205056L, active1, 4L);\n				case 'd':\n					return jjMoveStringLiteralDfa4_0(active0, 137438953472L, active1, 0L);\n				case 'e':\n					if ((active0 & 134217728L) != 0L) {\n						return jjStartNfaWithStates_0(3, 27, 7);\n					} else {\n						if ((active0 & 268435456L) != 0L) {\n							return jjStartNfaWithStates_0(3, 28, 7);\n						}\n\n						return jjMoveStringLiteralDfa4_0(active0, 9007199254740992L, active1, 3L);\n					}\n				case 'f':\n				case 'g':\n				case 'j':\n				case 'p':\n				case 'q':\n				default:\n					return jjStartNfa_0(2, active0, active1);\n				case 'h':\n					return jjMoveStringLiteralDfa4_0(active0, 72057598332895232L, active1, 128L);\n				case 'i':\n					return jjMoveStringLiteralDfa4_0(active0, 36301063585792L, active1, 0L);\n				case 'k':\n					return jjMoveStringLiteralDfa4_0(active0, 576531121047601152L, active1, 0L);\n				case 'l':\n					return jjMoveStringLiteralDfa4_0(active0, 36037867989893120L, active1, 0L);\n				case 'm':\n					if ((active0 & 67108864L) != 0L) {\n						return jjStartNfaWithStates_0(3, 26, 7);\n					}\n\n					return jjMoveStringLiteralDfa4_0(active0, 68719476736L, active1, 0L);\n				case 'n':\n					return jjMoveStringLiteralDfa4_0(active0, 18014398509481984L, active1, 24L);\n				case 'o':\n					return jjMoveStringLiteralDfa4_0(active0, 288230376151711744L, active1, 32L);\n				case 'r':\n					return jjMoveStringLiteralDfa4_0(active0, 144132780261900288L, active1, 0L);\n				case 's':\n					return jjMoveStringLiteralDfa4_0(active0, 36507222016L, active1, 0L);\n				case 't':\n					return jjMoveStringLiteralDfa4_0(active0, 7318899150290944L, active1, 0L);\n				case 'u':\n					return jjMoveStringLiteralDfa4_0(active0, -9223369837831520256L, active1, 64L);\n				case 'v':\n					return jjMoveStringLiteralDfa4_0(active0, 140746078289920L, active1, 0L);\n				case 'w':\n					return jjMoveStringLiteralDfa4_0(active0, 4611686018427387904L, active1, 0L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa25_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(23, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(24, 0L, active1);\n				return 25;\n			}\n\n			switch (curChar) {\n				case 's':\n					return jjMoveStringLiteralDfa26_0(active1, 128L);\n				default:\n					return jjStartNfa_0(24, 0L, active1);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa14_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(12, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(13, 0L, active1);\n				return 14;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active1 & 4L) != 0L) {\n						return jjStopAtPos(14, 66);\n					}\n				default:\n					return jjStartNfa_0(13, 0L, active1);\n				case 'C':\n					return jjMoveStringLiteralDfa15_0(active1, 32L);\n				case 'a':\n					return jjMoveStringLiteralDfa15_0(active1, 24L);\n				case 'e':\n					return jjMoveStringLiteralDfa15_0(active1, 64L);\n				case 'r':\n					return jjMoveStringLiteralDfa15_0(active1, 128L);\n			}\n		}\n	}\n\n	private static void jjCheckNAdd(int state) {\n		if (jjrounds[state] != jjround) {\n			jjstateSet[jjnewStateCnt++] = state;\n			jjrounds[state] = jjround;\n		}\n	}\n\n	private static int jjStartNfaWithStates_0(int pos, int kind, int state) {\n		jjmatchedKind = kind;\n		jjmatchedPos = pos;\n\n		try {\n			curChar = SimpleCharStream3.readChar();\n		} catch (IOException ignored) {\n			return pos + 1;\n		}\n\n		return jjMoveNfa_0(state, pos + 1);\n	}\n\n	private static int jjMoveStringLiteralDfa13_0(long old0, long active0, long old1, long active1) {\n		long maskedActive0 = active0 & old0;\n		long unusedActive0Mask = active0 & old0;\n		if ((maskedActive0 | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(11, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(12, 0L, active1);\n				return 13;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active1 & 2L) != 0L) {\n						return jjStopAtPos(13, 65);\n					}\n					break;\n				case 'd':\n					if ((active1 & 1L) != 0L) {\n						return jjStartNfaWithStates_0(13, 64, 7);\n					}\n					break;\n				case 'e':\n					return jjMoveStringLiteralDfa14_0(active1, 128L);\n				case 'h':\n					return jjMoveStringLiteralDfa14_0(active1, 24L);\n				case 'n':\n					return jjMoveStringLiteralDfa14_0(active1, 32L);\n				case 'r':\n					return jjMoveStringLiteralDfa14_0(active1, 64L);\n				case 's':\n					return jjMoveStringLiteralDfa14_0(active1, 4L);\n			}\n\n			return jjStartNfa_0(12, 0L, active1);\n		}\n	}\n\n	public static void SkipLexicalActions(Token3 matchedToken) {\n	}\n\n	private static int jjMoveStringLiteralDfa1_0(long active0, long active1) {\n		try {\n			curChar = SimpleCharStream3.readChar();\n		} catch (IOException ignored) {\n			jjStopStringLiteralDfa_0(0, active0, active1);\n			return 1;\n		}\n\n		switch (curChar) {\n			case '*':\n				if ((active0 & 256L) != 0L) {\n					return jjStartNfaWithStates_0(1, 8, 0);\n				}\n			case '+':\n			case ',':\n			case '-':\n			case '.':\n			case '0':\n			case '1':\n			case '2':\n			case '3':\n			case '4':\n			case '5':\n			case '6':\n			case '7':\n			case '8':\n			case '9':\n			case ';':\n			case '<':\n			case '=':\n			case '?':\n			case '@':\n			case 'A':\n			case 'B':\n			case 'C':\n			case 'D':\n			case 'E':\n			case 'F':\n			case 'G':\n			case 'H':\n			case 'I':\n			case 'J':\n			case 'K':\n			case 'L':\n			case 'M':\n			case 'N':\n			case 'O':\n			case 'P':\n			case 'Q':\n			case 'R':\n			case 'S':\n			case 'T':\n			case 'U':\n			case 'V':\n			case 'W':\n			case 'X':\n			case 'Y':\n			case 'Z':\n			case '[':\n			case '\\':\n			case ']':\n			case '^':\n			case '_':\n			case '`':\n			case 'd':\n			case 'f':\n			case 'h':\n			case 'j':\n			case 'k':\n			case 'm':\n			case 'p':\n			case 'q':\n			case 's':\n			case 'v':\n			case 'w':\n			default:\n				break;\n			case '/':\n				if ((active0 & 64L) != 0L) {\n					return jjStopAtPos(1, 6);\n				}\n				break;\n			case ':':\n				if ((active0 & 65536L) != 0L) {\n					return jjStopAtPos(1, 16);\n				}\n				break;\n			case '>':\n				if ((active0 & 16777216L) != 0L) {\n					return jjStopAtPos(1, 24);\n				}\n				break;\n			case 'a':\n				return jjMoveStringLiteralDfa2_0(active0, -8646839813611192320L, active1, 1L);\n			case 'b':\n				return jjMoveStringLiteralDfa2_0(active0, 562949953421312L, active1, 64L);\n			case 'c':\n				return jjMoveStringLiteralDfa2_0(active0, 35184372088832L, active1, 0L);\n			case 'e':\n				return jjMoveStringLiteralDfa2_0(active0, 1224979107234709504L, active1, 128L);\n			case 'g':\n				return jjMoveStringLiteralDfa2_0(active0, 144115188075855872L, active1, 0L);\n			case 'i':\n				return jjMoveStringLiteralDfa2_0(active0, 36028819567542272L, active1, 26L);\n			case 'l':\n				return jjMoveStringLiteralDfa2_0(active0, 34359738368L, active1, 0L);\n			case 'n':\n				return jjMoveStringLiteralDfa2_0(active0, 297519050483826688L, active1, 0L);\n			case 'o':\n				return jjMoveStringLiteralDfa2_0(active0, 4612831778397224960L, active1, 0L);\n			case 'r':\n				return jjMoveStringLiteralDfa2_0(active0, 20407073518911488L, active1, 4L);\n			case 't':\n				return jjMoveStringLiteralDfa2_0(active0, 549755813888L, active1, 0L);\n			case 'u':\n				return jjMoveStringLiteralDfa2_0(active0, 274877906944L, active1, 32L);\n			case 'x':\n				return jjMoveStringLiteralDfa2_0(active0, 13194139533312L, active1, 0L);\n			case 'y':\n				return jjMoveStringLiteralDfa2_0(active0, 2310346608841064448L, active1, 0L);\n		}\n\n		return jjStartNfa_0(0, active0, active1);\n	}\n\n	private static int jjMoveNfa_4(int startState, int curPos) {\n		int startsAt = 0;\n		jjnewStateCnt = 3;\n		int stateIndex = 1;\n		jjstateSet[0] = startState;\n		int matchedKind = Integer.MAX_VALUE;\n\n		while (true) {\n			if (++jjround == Integer.MAX_VALUE) {\n				ReInitRounds();\n			}\n\n			if (curChar < '@') {\n				long lowCharMask = 1L << curChar;\n\n				do {\n					stateIndex--;\n					switch (jjstateSet[stateIndex]) {\n						case 0:\n							if ((-17179882497L & lowCharMask) != 0L) {\n								if (matchedKind > 74) {\n									matchedKind = 74;\n								}\n							} else if (curChar == '
+License No.:                                         	许可证号:                                         
+Loop in it implementation hierarchy : 	其实现层级中存在循环 : 
+Member '	成员 '
+Method Parameter Changing's 	方法参数变更的 
+Method call not internal: 	方法调用不是内部的: 
+Method may be corrupt (B)	方法可能已损坏 (B)
+Method parameter changes:	方法参数变更:
+Method was abstract or in an interface: 	方法是抽象的或位于接口中: 
+Missing ZKM Script file name	缺少 ZKM Script 文件名
+Missing outer class : 	缺少外部类 : 
+More than one 'extends' clause annotation in class specification : '	类规范中有多个 'extends' 子句注解 : '
+Multi-release versions of containing class	所在类的 multi-release 版本
+Must specify a base directory. Cannot translate '	必须指定一个基础目录。无法翻译 '
+Name index does not point to a CONSTANT_Utf8 : 	名称索引未指向 CONSTANT_Utf8 : 
+New method name cannot be null	新的方法名不能为 null
+No class files were found in the selected directories or archives	在选定的文件夹或归档文件中未找到任何类文件
+No contents for '-include' in file '	没有 '-include' 内容，位于文件 '
+No source found 1):	未找到来源 1):
+No value found	未找到值
+NoSuchMethodException in 	NoSuchMethodException 发生于 
+Non-class files '	非类文件 '
+Note that the ZKM Script language also allows you to specify the reference obfuscation	请注意，ZKM Script 语言也允许你指定引用混淆
+Old package name '	旧的包名 '
+Open a ProGuard configuration file or paste contents into upper area.	打开 ProGuard 配置文件，或将内容粘贴到上方区域。
+PREPROCESSOR ERROR: '	预处理器错误: '
+PREPROCESSOR ERROR: Missing opening '\"' in 'include' directive '	预处理器错误: 缺少开头的 '\"' 于 'include' 指令 '
+Packages would be saved to the file system with clashing names : 	包将以冲突的名称保存到文件系统 : 
+Parse error in 	解析出错于 
+Performing heavy exception obfuscation	正在执行重度异常混淆
+Possible loop	可能存在循环
+Possible stack trace 	可能的堆栈跟踪 
+ProGuard command '	ProGuard 命令 '
+Put in NestedMultiMap: 	放入 NestedMultiMap: 
+Reference Obfuscation : ConstantPool length too large in class '	引用混淆 : ConstantPool 长度过大，位于类 '
+Removing line numbers	移除行号
+Removing the processing specification annotation '	移除处理规范注解 '
+Select Output Change Log File	选择输出变更日志文件
+Selected files	选定的文件
+Serious Errors detected during 	检测到严重错误，发生于 
+Serious Errors detected during obfuscation (F).	在混淆过程中检测到严重错误 (F)。
+Skipping class file '	跳过类文件 '
+Source is method parameter: 	来源是方法参数: 
+SplitLayout Error - Unknown Component	SplitLayout 错误 - 未知组件
+Stack underflow : 	栈下溢 : 
+Startup Error. (Check that ZKMTranslate.jar is in classpath) (1)	启动错误。(请检查 ZKMTranslate.jar 是否在类路径中) (1)
+String too large to be String encrypted in class '	字符串过大，无法进行字符串加密，位于类 '
+The field '	字段 '
+The following errors were encounted...	遇到了以下错误...
+The specified array must contain unique objects.	指定的数组必须包含唯一对象。
+These strings did not match an existing file.	这些字符串不匹配任何现有文件。
+Throws class names cannot contain wildcards. Field restored.	Throws 类名不能包含通配符。字段已还原。
+Type mismatch at dynamic method invocation : 	动态方法调用时类型不匹配 : 
+UNRESOLVED : Field inadequately resolved (A)	未解析 : 字段解析不充分 (A)
+Unexpected Error [B]. Please report the problem to bugs2	意外错误 [B]。请将问题报告至 bugs2
+Unexpected error while analyzing method '	分析方法时出现意外错误 '
+Unexpected structure (09) mode=	意外结构 (09) mode=
+Unexpected usage (F) 	意外用法 (F) 
+Unknown object for '	未知对象，对应 '
+Usage: java -jar ZKM.jar [[-options] <scriptFileName>]	用法: java -jar ZKM.jar [[-options] <scriptFileName>]
+Variable Uninitialized : 	变量未初始化 : 
+While parsing 	在解析 
+Will use the internal default exclude statement and ignore \"	将使用内部默认的排除语句，并忽略 \"
+ZKM ERROR (2): \"	ZKM 错误 (2): \"
+ZKM ERROR (5): \"	ZKM 错误 (5): \"
+ZKM Script Helper - \"classpath\" Statement	ZKM Script 助手 - \"classpath\" 语句
+ZKM Script Helper - \"saveAll\" Statement	ZKM Script 助手 - \"saveAll\" 语句
+ZKM: JAD file '	ZKM: JAD 文件 '
+ZKM: Startup Error. (Check that ZKM.jar is in classpath) (2)	ZKM: 启动错误。(请检查 ZKM.jar 是否在类路径中) (2)
+\" appears as the Reference Obfuscation lookup class but it also appears as a new class name for the class '	\" 作为引用混淆的查找类出现，但也作为新类名出现，对应类 '
+\" because its name or the name of its containing class have been obfuscated.	\"，因为它的名称或它所在类的名称已被混淆。
+\" but this will result in a clash with excluded	\"，但这会与以下排除项发生冲突: 
+\" but this would result in a clash with class \"	\"，但这会与类 \"
+\" doesn't end with \".class\"	\" 不以 \".class\" 结尾
+\" from getting flow obfuscation fields because change log \"	\" 获得控制流混淆字段，因为变更日志 \"
+\" has the invalid combination of modifiers : abstract and private. The parameter will be ignored.	\" 的修饰符组合无效 : abstract 与 private。该参数将被忽略。
+\" is not a valid ZKM Script file name	\" 不是有效的 ZKM Script 文件名
+\" is not a valid stdout redirect file name	\" 不是有效的标准输出重定向文件名
+\" parameters cannot specify a package exclusion. Package exclusion in \"	\" 参数不能指定包排除项。包排除项位于 \"
+\" were used as input change logs.	\" 被用作输入变更日志。
+\". Cannot satisfy both matches.	\"。无法同时满足两个匹配项。
+\". You must correct this error or preverify AFTER obfuscation. (A)	\"。你必须修正此错误，或在混淆后进行预校验。(A)
+\"allowMethodParameterChanges\" set to \"false\" but \"methodParameterChanges\" set to \"	\"allowMethodParameterChanges\" 设为 \"false\"，但 \"methodParameterChanges\" 设为 \"
+\"obfuscateFlow\" is set to \"extraAggressive\" which is now deprecated because of JVM bugs.  It will be set to \"aggressive\" instead.	\"obfuscateFlow\" 被设为 \"extraAggressive\"，该值现已因 JVM 缺陷而弃用。  将改为设为 \"aggressive\"。
+\tException obfuscated method '	\t异常混淆的方法 '
+\tExcluding from String Encryption class \"	\t从字符串加密中排除类 \"
+\tIncluded AutoReflection mapping for method '	\t已包含 AutoReflection 映射，用于方法 '
+\tMatched as NOT accessed by Reflection class \"	\t匹配为未被反射访问的类 \"
+\tMatched as included for possible method parameter changes \"	\t匹配为可能的方法参数变更包含项 \"
+\tObfuscate Exception Unexclusion parameters:	\t混淆异常取消排除的参数:
+\tString Encryption Exclusion parameters:	\t字符串加密排除参数:
+\tUNEXCLUDING all Long constants in method \"	\t取消排除所有长整型常量，位于方法 \"
+\tUNEXCLUDING from Long Constant Encryption initialization values of all fields of class \"	\t取消排除以下类的所有字段的长整型常量加密初始值，类 \"
+\tUnmatching for annotation attribute exclusion class \"	\t取消匹配注解属性排除项，类 \"
+any package containing a class containing a matching method	任何包含含有匹配方法的类的包
+bitwise XOR of two longs	两个 long 的按位异或
+convert double to long	将 double 转换为 long
+convert float to long	将 float 转换为 long
+convert long to int	将 long 转换为 int
+delete Source Debug Extension attributes	删除 Source Debug Extension 属性
+duplicate top stack word	复制栈顶的字
+given a new name	被赋予新名称
+goto % if int1 != int2	若 int1 != int2 则 goto %
+goto % if ref1 != ref2	若 ref1 != ref2 则 goto %
+if only in archive	仅当在归档文件中
+java -jar ZKM.jar 	java -jar ZKM.jar 
+logical shift long right by low 6 bits of int	将 long 按 int 的低 6 位逻辑右移
+looking for interfaces implemented by '	查找以下对象实现的接口 '
+obfuscate   changeLogFileOut=\"ChangeLog.txt\"	obfuscate   changeLogFileOut=\"ChangeLog.txt\"
+pop double into local3	弹出 double 到 local3
+pop int from stack into local%	从栈中弹出 int 到 local%
+pop into float array	弹出到 float 数组
+pop reference into local%	弹出引用到 local%
+push 0 onto stack	将 0 压入栈
+push 3 onto stack	将 3 压入栈
+push double from local%	从 local% 压入 double
+push float from local1	从 local1 压入 float
+push int from local3	从 local3 压入 int
+push long or double % from constant pool	从常量池压入 long 或 double %
+push remainder of two longs	压入两个 long 的余数
+subtract float at stack top from float below it	用下方的 float 减去栈顶的 float

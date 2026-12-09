@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.ui.components.panels.filter.ContainingPackagePanel;
 import com.zelix.ui.dataset.ParameterModel;
@@ -22,6 +23,6 @@ public class AddPackageFilterDialog extends BaseAddFilterDialog {
 	@Override
 	public void initTabs() {
 		this.packagePanel = new ContainingPackagePanel(this, super.parameterModel, false, super.targetType);
-		super.tabbedPane.addTab("Package", this.packagePanel);
+		super.tabbedPane.addTab(I18n.t("Package"), this.packagePanel);
 	}
 }

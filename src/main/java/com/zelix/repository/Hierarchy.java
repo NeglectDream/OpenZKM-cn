@@ -1,5 +1,6 @@
 package com.zelix.repository;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
 import com.zelix.exceptions.HierarchyClassNotFoundException;
@@ -131,7 +132,7 @@ public class Hierarchy {
 				ClassHierarchyNode classRoot = classRoots.get(i);
 				AbstractClassNode classNode = classRoot.getClassNode();
 				String internalName = classNode.getInternalName();
-				String context = "looking for superclass of '" + classNode.getRawSourcePath() + "'";
+				String context = I18n.t("looking for superclass of '") + classNode.getRawSourcePath() + "'";
 				this.getOrLoadClassMethodMap(internalName, integrityResult, scriptContext, random, context);
 				classRoot.buildMethodOverrideMaps(this, this.classProvider, integrityResult, scriptContext, random);
 			}
@@ -253,7 +254,7 @@ public class Hierarchy {
 					}
 
 					AbstractMethodNode determiningMethod = determiningClass.findMethod(groupSignature);
-					DebugUtils.assertNotNull(determiningClass, "Failed to find deemed determining interface " + groupSignature + " " + groupMembers);
+					DebugUtils.assertNotNull(determiningClass, I18n.t("Failed to find deemed determining interface ") + groupSignature + " " + groupMembers);
 
 					for (int detailIndex = 0; detailIndex < groupMembers.size(); detailIndex++) {
 						ClassHierarchyNode member = groupMembers.elementAt(detailIndex);
@@ -477,7 +478,7 @@ public class Hierarchy {
 						}
 					}
 
-					DebugUtils.assertTrue(false, new String[]{"LOOP detected..." + methodSignature + Options.lineSeparator + loopPathBuffer});
+					DebugUtils.assertTrue(false, new String[]{I18n.t("LOOP detected...") + methodSignature + Options.lineSeparator + loopPathBuffer});
 				}
 			}
 		}
@@ -935,7 +936,7 @@ public class Hierarchy {
 			try {
 				classNode = this.classProvider.getClassNode(internalName, context);
 			} catch (ClasspathException classpathException) {
-				throw new HierarchyClassNotFoundException("Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found while " + context + ". (1)");
+				throw new HierarchyClassNotFoundException(I18n.t("Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found while ") + context + ". (1)");
 			} catch (FileException fileException) {
 				throw new HierarchyClassNotFoundException(fileException.getMessage());
 			}

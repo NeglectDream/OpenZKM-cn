@@ -1,5 +1,6 @@
 package com.zelix.tools.retrace;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassResolveException;
 import com.zelix.exceptions.ClassResolveNotFoundException;
 import com.zelix.exceptions.StacktraceAnalysisException;
@@ -28,12 +29,12 @@ public class StacktraceClassInfo implements StacktraceLine {
 				this.classNode = resolver.resolveClass(GlobalUtils.binaryToInternalName(binaryClassName));
 			} catch (ClassResolveNotFoundException ignoredClassResolveNotFound) {
 				if (classNotInChangeLog) {
-					element.setError("Class '" + binaryClassName + "' not found in the change log or the obfuscated bytecode classpath.");
+					element.setError(I18n.t("Class '") + binaryClassName + I18n.t("' not found in the change log or the obfuscated bytecode classpath."));
 					return;
 				}
 
 				throw new StacktraceAnalysisException(
-					"Class '" + binaryClassName + "' is in the change log but NOT in the obfuscated bytecode classpath. The obfuscated bytecode classpath is incorrect or incomplete."
+					I18n.t("Class '") + binaryClassName + I18n.t("' is in the change log but NOT in the obfuscated bytecode classpath. The obfuscated bytecode classpath is incorrect or incomplete.")
 				);
 			} catch (ClassResolveException classResolveException) {
 				throw new StacktraceAnalysisException(classResolveException.getMessage());
@@ -44,18 +45,18 @@ public class StacktraceClassInfo implements StacktraceLine {
 				MethodNode methodNode = this.classNode.findMethodNode(methodSignature);
 				if (methodNode == null) {
 					if (classNotInChangeLog) {
-						element.setError("Method '" + methodSignature.toHumanReadableString() + "' in class '" + binaryClassName + "' not found.");
+						element.setError(I18n.t("Method '") + methodSignature.toHumanReadableString() + "' in class '" + binaryClassName + "' not found.");
 						return;
 					}
 
 					throw new StacktraceAnalysisException(
-						"Error analyzing '"
+						I18n.t("Error analyzing '")
 							+ element.getLine()
 							+ "'. Class '"
 							+ this.classNode.getBinaryName()
-							+ "' contains no matching method '"
+							+ I18n.t("' contains no matching method '")
 							+ methodSignature.toHumanReadableString()
-							+ "'. Obfuscated bytecode classpath is incorrect."
+							+ I18n.t("'. Obfuscated bytecode classpath is incorrect.")
 					);
 				}
 
@@ -110,27 +111,27 @@ public class StacktraceClassInfo implements StacktraceLine {
 		if (this.methods.size() == 0) {
 			if (!classNotInChangeLog) {
 				throw new StacktraceAnalysisException(
-					"Error analyzing '"
+					I18n.t("Error analyzing '")
 						+ this.element.getLine()
 						+ "'. Class '"
 						+ classNode.getBinaryName()
-						+ "' contains no matching method '"
+						+ I18n.t("' contains no matching method '")
 						+ this.element.getMethodName()
 						+ "'"
-						+ (this.element.getLineNumber() > -1 ? " with line number " + this.element.getLineNumber() + "." : ".")
-						+ " Please check that you have specified the correct obfuscated bytecode."
+						+ (this.element.getLineNumber() > -1 ? I18n.t(" with line number ") + this.element.getLineNumber() + "." : ".")
+						+ I18n.t(" Please check that you have specified the correct obfuscated bytecode.")
 				);
 			}
 
 			this.element
 				.setError(
-					"Class '"
+					I18n.t("Class '")
 						+ classNode.getBinaryName()
-						+ "' contains no matching method '"
+						+ I18n.t("' contains no matching method '")
 						+ this.element.getMethodName()
 						+ "'"
-						+ (this.element.getLineNumber() > -1 ? " with line number " + this.element.getLineNumber() + "." : ".")
-						+ " The classpath may be incorrect."
+						+ (this.element.getLineNumber() > -1 ? I18n.t(" with line number ") + this.element.getLineNumber() + "." : ".")
+						+ I18n.t(" The classpath may be incorrect.")
 				);
 		}
 	}

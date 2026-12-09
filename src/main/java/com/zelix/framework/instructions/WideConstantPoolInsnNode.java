@@ -1,5 +1,6 @@
 package com.zelix.framework.instructions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.FileException;
 import com.zelix.exceptions.InvalidBytecodeException;
 import com.zelix.framework.TypeNode;
@@ -323,9 +324,9 @@ public class WideConstantPoolInsnNode
 				try {
 					if (!FrameNode.isAssignable(actualParameterType, expectedParameterType, typeResolver, methodSignature)) {
 						throw new InvalidBytecodeException(
-							"Type mismatch at method invocation : "
+							I18n.t("Type mismatch at method invocation : ")
 								+ actualParameterType.getDescriptor()
-								+ " not assignment compatible with "
+								+ I18n.t(" not assignment compatible with ")
 								+ expectedParameterType.getDescriptor()
 								+ " :  parameter "
 								+ parameterIndex
@@ -344,7 +345,7 @@ public class WideConstantPoolInsnNode
 
 		int newStackSize = stackSize - parameterCount - (hasReceiver ? 1 : 0) + returnSize;
 		if (newStackSize - returnSize < 0) {
-			throw new InvalidBytecodeException("Stack underflow : " + newStackSize + " in class " + methodCallWriter.getOwnerRawSourcePath() + " while " + debugContext);
+			throw new InvalidBytecodeException(I18n.t("Stack underflow : ") + newStackSize + " in class " + methodCallWriter.getOwnerRawSourcePath() + " while " + debugContext);
 		} else {
 			StackFrameType[] newOperandStack = StackFrameType.createEmptyFrame(newStackSize);
 			System.arraycopy(operandStack, 0, newOperandStack, 0, newStackSize - returnSize);
@@ -757,9 +758,9 @@ public class WideConstantPoolInsnNode
 					try {
 						if (!FrameNode.isAssignable(actualParameterType, expectedParameterType, typeResolver, methodSignature)) {
 							throw new InvalidBytecodeException(
-								"Type mismatch at dynamic method invocation : "
+								I18n.t("Type mismatch at dynamic method invocation : ")
 									+ actualParameterType.getDescriptor()
-									+ " not assignment compatible with "
+									+ I18n.t(" not assignment compatible with ")
 									+ expectedParameterType.getDescriptor()
 									+ " :  parameter "
 									+ parameterIndex
@@ -776,7 +777,7 @@ public class WideConstantPoolInsnNode
 
 			int newStackSize = stackSize - parameterCount + returnSize;
 			if (newStackSize - returnSize < 0) {
-				throw new InvalidBytecodeException("Stack underflow in dynamic method invocation : " + newStackSize + " while " + debugContext);
+				throw new InvalidBytecodeException(I18n.t("Stack underflow in dynamic method invocation : ") + newStackSize + " while " + debugContext);
 			} else {
 				StackFrameType[] newOperandStack = StackFrameType.createEmptyFrame(newStackSize);
 				System.arraycopy(operandStack, 0, newOperandStack, 0, newStackSize - returnSize);

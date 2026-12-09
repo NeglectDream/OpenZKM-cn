@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.ui.base.BaseDialog;
@@ -72,11 +73,11 @@ public class AddMembersDialog extends BaseDialog implements ActionListener, KeyL
 		Container contentPane = this.getContentPane();
 		PowerLayout rootLayout = new PowerLayout(contentPane);
 		contentPane.setLayout(rootLayout);
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		this.okButton.setToolTipText(HelpManager.getToolTip("OK_PROCEED"));
-		this.exitButton = new JButton("Exit");
+		this.exitButton = new JButton(I18n.t("Exit"));
 		this.exitButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.okButton.addActionListener(this);
 		this.exitButton.addActionListener(this);
@@ -145,11 +146,11 @@ public class AddMembersDialog extends BaseDialog implements ActionListener, KeyL
 	public void createTypePanel() {
 		PowerLayout mainPanelLayout = new PowerLayout(this.mainPanel);
 		this.mainPanel.setLayout(mainPanelLayout);
-		JLabel typeLabel = new JLabel("Select the include parameter type:");
+		JLabel typeLabel = new JLabel(I18n.t("Select the include parameter type:"));
 		this.mainPanel.add(typeLabel, "typeLbl");
 		this.typeButtonGroup = new ButtonGroup();
-		this.fieldRadio = new JRadioButton("Field", false);
-		this.methodRadio = new JRadioButton("Method", true);
+		this.fieldRadio = new JRadioButton(I18n.t("Field"), false);
+		this.methodRadio = new JRadioButton(I18n.t("Method"), true);
 		this.typeButtonGroup.add(this.fieldRadio);
 		this.typeButtonGroup.add(this.methodRadio);
 		JPanel typeRadioPanel = new JPanel();

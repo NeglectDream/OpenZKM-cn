@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
 import com.zelix.framework.signature.MethodSignature;
@@ -108,7 +109,7 @@ public class E4XmiHandler extends GenericXmlHandler {
 						String className = attributeValue.substring(classSeparatorIndex + 1);
 						ClassNode classNode = this.getWorkspaceClassNode(className);
 						if (classNode != null) {
-							String referenceContext = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag '" + attributeName + "' attribute with value '" + attributeValue + "'";
+							String referenceContext = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag '" + attributeName + I18n.t("' attribute with value '") + attributeValue + "'";
 							classReferences.put(classNode, referenceContext);
 						}
 					}

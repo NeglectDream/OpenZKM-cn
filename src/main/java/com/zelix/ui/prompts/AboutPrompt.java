@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.klassmaster.constant.CopyrightConstants;
 import com.zelix.ui.base.BasePrompt;
@@ -48,7 +49,7 @@ public class AboutPrompt extends BasePrompt implements ActionListener {
 		}
 
 		contentPane.add(this.copyrightPanel, "bannerPnl");
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		this.okButton.addActionListener(this);
 		contentPane.add(this.okButton, "okBtn");
 		if (!this.copyrightPanel.isUsingColorImage()) {

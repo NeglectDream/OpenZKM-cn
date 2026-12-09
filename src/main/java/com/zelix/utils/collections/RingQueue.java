@@ -1,5 +1,6 @@
 package com.zelix.utils.collections;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LookupException;
 import com.zelix.utils.GlobalUtils;
 import java.util.Collection;
@@ -19,7 +20,7 @@ public class RingQueue<E> {
 
 	public RingQueue(int capacity) {
 		if (capacity <= 1) {
-			throw new IllegalArgumentException("Queue size must be greater than 1 : " + capacity);
+			throw new IllegalArgumentException(I18n.t("Queue size must be greater than 1 : ") + capacity);
 		} else {
 			this.buffer = new Object[capacity];
 			this.elementSet = GlobalUtils.newHashSet(GlobalUtils.getInitialCapacity(capacity));
@@ -49,7 +50,7 @@ public class RingQueue<E> {
 	@SuppressWarnings("unchecked")
 	public E pop() {
 		if (this.size == 0) {
-			throw new LookupException("Empty Queue");
+			throw new LookupException(I18n.t("Empty Queue"));
 		} else {
 			int capacity = this.buffer.length;
 			E element = (E)this.buffer[this.head];

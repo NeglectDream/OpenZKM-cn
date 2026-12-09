@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AccessNode;
 import com.zelix.framework.StructureNode;
@@ -52,14 +53,14 @@ public class ModuleAttribute extends AbstractAttributeNode implements SimpleRefe
 			if (moduleNameEntry == null) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleNameIndex + " : File is probably corrupt (J)"
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleNameIndex + I18n.t(" : File is probably corrupt (J)")
 				);
 			}
 
 			if (!(moduleNameEntry instanceof ModuleNameWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + "' : File is probably corrupt (K)"
+					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + I18n.t("' : File is probably corrupt (K)")
 				);
 			}
 
@@ -71,14 +72,14 @@ public class ModuleAttribute extends AbstractAttributeNode implements SimpleRefe
 				if (moduleVersionEntry == null) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleVersionIndex + " : File is probably corrupt (L)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleVersionIndex + I18n.t(" : File is probably corrupt (L)")
 					);
 				}
 
 				if (!(moduleVersionEntry instanceof UTFStringWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + "' : File is probably corrupt (M)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + I18n.t("' : File is probably corrupt (M)")
 					);
 				}
 
@@ -131,14 +132,14 @@ public class ModuleAttribute extends AbstractAttributeNode implements SimpleRefe
 				if (serviceInterfaceEntry == null) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + serviceInterfaceRefIndex + " : File is probably corrupt (N)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + serviceInterfaceRefIndex + I18n.t(" : File is probably corrupt (N)")
 					);
 				}
 
 				if (!(serviceInterfaceEntry instanceof ClassInfoWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + serviceInterfaceRefIndex + " : '" + serviceInterfaceEntry.getClass().getName() + "' : File is probably corrupt (O)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + serviceInterfaceRefIndex + " : '" + serviceInterfaceEntry.getClass().getName() + I18n.t("' : File is probably corrupt (O)")
 					);
 				}
 

@@ -1,5 +1,6 @@
 package com.zelix.tools.integerEncryption;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.FieldNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -54,11 +55,11 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 				ClassNode methodOwner = method.getMethodOwner();
 				super.logWriter
 					.println(
-						"\tExcluding all Integer constants in method \""
+						I18n.t("\tExcluding all Integer constants in method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(method, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(methodOwner)
-							+ "\" from Integer Constant Encryption because of \""
+							+ I18n.t("\" from Integer Constant Encryption because of \"")
 							+ reason
 							+ "\""
 					);
@@ -76,11 +77,11 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 					ClassNode fieldOwner = field.getOwnerClass();
 					super.logWriter
 						.println(
-							"\tExcluding initialization value of field \""
+							I18n.t("\tExcluding initialization value of field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(field, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(fieldOwner)
-								+ "\" from Integer Constant Encryption because of \""
+								+ I18n.t("\" from Integer Constant Encryption because of \"")
 								+ reason
 								+ "\""
 						);
@@ -114,7 +115,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 
 		Collections.sort(distinctExclusionParameters, new ExcludeSorter());
 		if (super.scriptContext.isVerbose() && distinctExclusionParameters.size() > 0) {
-			super.logWriter.println("\tInteger Constant Encryption Exclusion parameters:");
+			super.logWriter.println(I18n.t("\tInteger Constant Encryption Exclusion parameters:"));
 
 			for (RenameFilterParameter verboseExclusionParameter : distinctExclusionParameters) {
 				super.logWriter.println("\t\t\"" + verboseExclusionParameter + "\"");
@@ -125,18 +126,18 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 			if (!exclusionParameterToApply.isClassTarget() && !exclusionParameterToApply.isFieldTarget() && !exclusionParameterToApply.isMethodTarget()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Parameter '" + exclusionParameterToApply + "' in 'encryptIntegerConstantsExclude' statement is not a class, field or method exclusion parameter. It will be ignored.", true
+						I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsExclude' statement is not a class, field or method exclusion parameter. It will be ignored."), true
 					);
 			} else if (exclusionParameterToApply.isClassTarget() && exclusionParameterToApply.isLinkClass()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'encryptIntegerConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			} else if (exclusionParameterToApply.isFieldTarget() && exclusionParameterToApply.isClassSpecifierRecursive()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'encryptIntegerConstantsExclude' statement cannot use the '^' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsExclude' statement cannot use the '^' syntax. It will be ignored."), true);
 			} else {
 				if (exclusionParameterToApply.isClassTarget() && exclusionParameterToApply.isClassWildcard()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'encryptIntegerConstantsExclude' cannot use the '+' tag. The tag will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsExclude' cannot use the '+' tag. The tag will be ignored."), true);
 				}
 
 				exclusionParameterToApply.excludeIntegerEncryption(this);
@@ -168,13 +169,13 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		if (distinctInclusionParameters.size() > 0 && distinctExclusionParameters.size() == 0) {
 			super.scriptContext
 				.logWarningInternal(
-					"A 'encryptIntegerConstantsUnexclude' statement can only operate on the results of a 'encryptIntegerConstantsExclude' statement. No 'encryptIntegerConstantsExclude' statement is in effect so the 'encryptIntegerConstantsUnexclude' statement will be ignored.",
+					I18n.t("A 'encryptIntegerConstantsUnexclude' statement can only operate on the results of a 'encryptIntegerConstantsExclude' statement. No 'encryptIntegerConstantsExclude' statement is in effect so the 'encryptIntegerConstantsUnexclude' statement will be ignored."),
 					true
 				);
 		} else {
 			Collections.sort(distinctInclusionParameters, new ExcludeSorter());
 			if (super.scriptContext.isVerbose() && distinctInclusionParameters.size() > 0) {
-				super.logWriter.println("\tInteger Constant Encryption Unexclusion parameters:");
+				super.logWriter.println(I18n.t("\tInteger Constant Encryption Unexclusion parameters:"));
 
 				for (RenameFilterParameter verboseInclusionParameter : distinctInclusionParameters) {
 					super.logWriter.println("\t\t\"" + verboseInclusionParameter + "\"");
@@ -185,19 +186,19 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 				if (!inclusionParameterToApply.isClassTarget() && !inclusionParameterToApply.isFieldTarget() && !inclusionParameterToApply.isMethodTarget()) {
 					super.scriptContext
 						.logWarningInternal(
-							"Parameter '" + inclusionParameterToApply + "' in 'encryptIntegerConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.",
+							I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored."),
 							true
 						);
 				} else if (inclusionParameterToApply.isClassTarget() && inclusionParameterToApply.isLinkClass()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + inclusionParameterToApply + "' in 'encryptIntegerConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else if (inclusionParameterToApply.isFieldTarget() && inclusionParameterToApply.isClassSpecifierRecursive()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + inclusionParameterToApply + "' in 'encryptIntegerConstantsUnexclude' statement cannot use the '^' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsUnexclude' statement cannot use the '^' syntax. It will be ignored."), true);
 				} else {
 					if (inclusionParameterToApply.isClassTarget() && inclusionParameterToApply.isClassWildcard()) {
 						super.scriptContext
-							.logWarningInternal("Parameter '" + inclusionParameterToApply + "' in 'encryptIntegerConstantsUnexclude' cannot use the '+' tag. The tag will be ignored.", true);
+							.logWarningInternal(I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptIntegerConstantsUnexclude' cannot use the '+' tag. The tag will be ignored."), true);
 					}
 
 					inclusionParameterToApply.includeIntegerEncryption(this);
@@ -212,7 +213,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		if (removedProcessableClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tExcluding from Integer Constant Encryption class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from Integer Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 
@@ -247,11 +248,11 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 			if (super.excludedClasses.containsKey(fieldOwner)) {
 				super.scriptContext
 					.logWarning(
-						"Cannot UNexclude initialization value of field \""
+						I18n.t("Cannot UNexclude initialization value of field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(field, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(fieldOwner)
-							+ "\" because class is excluded from all Integer encryption."
+							+ I18n.t("\" because class is excluded from all Integer encryption.")
 					);
 			} else {
 				ClassNode removedFieldOwner = super.excludedFields.remove(field);
@@ -261,11 +262,11 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 					if (super.scriptContext.isVerbose() && super.logWriter != null) {
 						super.logWriter
 							.println(
-								"\tUNEXCLUDING initialization value of field \""
+								I18n.t("\tUNEXCLUDING initialization value of field \"")
 									+ ExcludeStatementManager.formatFieldForDisplay(field, this)
 									+ "\" in class \""
 									+ this.formatClassForDisplay(fieldOwner)
-									+ "\" from Integer Constant Encryption because of \""
+									+ I18n.t("\" from Integer Constant Encryption because of \"")
 									+ reason
 									+ "\""
 							);
@@ -280,7 +281,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		Object removedExcludedClass = super.excludedClasses.remove(classNode);
 		if (removedExcludedClass != null) {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tUNEXCLUDING from Integer Constant Encryption class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from Integer Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 
 			super.processableClasses.put(classNode, classNode);
@@ -290,7 +291,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		if (removedExcludedClass == null && removedExcludedFields != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					"\tUNEXCLUDING from Integer Constant Encryption initialization values of all fields of class \""
+					I18n.t("\tUNEXCLUDING from Integer Constant Encryption initialization values of all fields of class \"")
 						+ this.formatClassForDisplay(classNode)
 						+ "\" because of \""
 						+ reason
@@ -311,7 +312,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		if (removedExcludedClass == null && removedExcludedMethods != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					"\tUNEXCLUDING from Integer Constant Encryption all Integer constants referenced by methods of class \""
+					I18n.t("\tUNEXCLUDING from Integer Constant Encryption all Integer constants referenced by methods of class \"")
 						+ this.formatClassForDisplay(classNode)
 						+ "\" because of \""
 						+ reason
@@ -369,11 +370,11 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		if (super.excludedClasses.containsKey(methodOwner)) {
 			super.scriptContext
 				.logWarning(
-					"Cannot UNexclude Integer constants in method \""
+					I18n.t("Cannot UNexclude Integer constants in method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(method, this)
 						+ "\" in class \""
 						+ this.formatClassForDisplay(methodOwner)
-						+ "\" because class is excluded from all Integer Constant Encryption."
+						+ I18n.t("\" because class is excluded from all Integer Constant Encryption.")
 				);
 		} else {
 			ClassNode removedMethodOwner = this.excludedMethods.remove(method);
@@ -383,11 +384,11 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 				if (super.scriptContext.isVerbose() && super.logWriter != null) {
 					super.logWriter
 						.println(
-							"\tUNEXCLUDING all Integer constants in method \""
+							I18n.t("\tUNEXCLUDING all Integer constants in method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(method, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(methodOwner)
-								+ "\" from Integer Constant Encryption because of \""
+								+ I18n.t("\" from Integer Constant Encryption because of \"")
 								+ reason
 								+ "\""
 						);

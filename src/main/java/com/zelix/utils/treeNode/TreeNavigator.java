@@ -1,5 +1,6 @@
 package com.zelix.utils.treeNode;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LookupException;
 import com.zelix.utils.GlobalUtils;
 
@@ -44,15 +45,15 @@ public class TreeNavigator<T> {
 		if (parentNode != null) {
 			this.currentNode = parentNode;
 		} else {
-			throw new LookupException("Root node has no parent");
+			throw new LookupException(I18n.t("Root node has no parent"));
 		}
 	}
 
 	private void removeNode(TreeNode<T> node) {
 		if (node == null) {
-			throw new IllegalArgumentException("Null node");
+			throw new IllegalArgumentException(I18n.t("Null node"));
 		} else if (node == this.rootNode) {
-			throw new LookupException("Cannot remove root");
+			throw new LookupException(I18n.t("Cannot remove root"));
 		} else {
 			TreeNode<T> ancestorNode = node;
 
@@ -61,7 +62,7 @@ public class TreeNavigator<T> {
 			}
 
 			if (ancestorNode != this.rootNode) {
-				throw new LookupException("Node not a member of Tree");
+				throw new LookupException(I18n.t("Node not a member of Tree"));
 			} else {
 				TreeNode.removeChild(TreeNode.getParent$synthetic(node), node);
 			}
@@ -88,7 +89,7 @@ public class TreeNavigator<T> {
 			this.currentNode = TreeNode.addChild(TreeNode.getParent$synthetic(this.currentNode), data);
 			this.nodeLookupMap.put(data, this.currentNode);
 		} else {
-			throw new LookupException("Cannot add sibling to root");
+			throw new LookupException(I18n.t("Cannot add sibling to root"));
 		}
 	}
 

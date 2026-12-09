@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AccessFlags;
 import com.zelix.ui.components.PlatformAdaptiveList;
 import com.zelix.ui.components.PlatformAdaptiveScrollPanel;
@@ -148,13 +149,13 @@ public class ContainingMethodPanel extends ContainingPanel implements ActionList
 		this.modifierListModel = new DefaultListModel<>();
 		this.modifierList = new PlatformAdaptiveList<>(this.modifierListModel);
 		this.modifierList.setSelectionMode(2);
-		JLabel nameLabel = new JLabel("Name:", 2);
+		JLabel nameLabel = new JLabel(I18n.t("Name:"), 2);
 		this.nameField = new JTextField();
-		JLabel argumentsTypeLabel = new JLabel("Arguments:", 2);
+		JLabel argumentsTypeLabel = new JLabel(I18n.t("Arguments:"), 2);
 		this.argumentsTypeField = new JTextField();
-		JLabel throwsLabel = new JLabel("Throws:", 2);
+		JLabel throwsLabel = new JLabel(I18n.t("Throws:"), 2);
 		this.throwsField = new JTextField();
-		JLabel annotatedByLabel = new JLabel("Annotated by:", 2);
+		JLabel annotatedByLabel = new JLabel(I18n.t("Annotated by:"), 2);
 		this.annotatedByField = new JTextField();
 		super.hintLabel = new JLabel(" ");
 		this.add(this.accessModifierComboBox, "accessModifierComboBox");
@@ -169,7 +170,7 @@ public class ContainingMethodPanel extends ContainingPanel implements ActionList
 		this.add(annotatedByLabel, "annotatedByLbl");
 		this.add(super.hintLabel, "hintLbl");
 		powerLayout.setProperties(layoutStyles);
-		this.accessModifierModel.addElement("<access not specified>");
+		this.accessModifierModel.addElement(I18n.t("<access not specified>"));
 		this.accessModifierModel.addElement("public");
 		this.accessModifierModel.addElement("protected");
 		this.accessModifierModel.addElement("private");
@@ -205,13 +206,13 @@ public class ContainingMethodPanel extends ContainingPanel implements ActionList
 	public void focusGained(FocusEvent e) {
 		Object eventSource = e.getSource();
 		if (eventSource == this.nameField) {
-			super.hintLabel.setText("Enter name of the method. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter name of the method. May contain the \"*\" wildcard."));
 		} else if (eventSource == this.argumentsTypeField) {
-			super.hintLabel.setText("Enter comma separated fully qualified class names or primitive types.");
+			super.hintLabel.setText(I18n.t("Enter comma separated fully qualified class names or primitive types."));
 		} else if (eventSource == this.throwsField) {
-			super.hintLabel.setText("Enter comma separated list of fully qualified class names. May not contain wildcards.");
+			super.hintLabel.setText(I18n.t("Enter comma separated list of fully qualified class names. May not contain wildcards."));
 		} else if (eventSource == this.annotatedByField) {
-			super.hintLabel.setText("Enter a fully qualified class name. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter a fully qualified class name. May contain the \"*\" wildcard."));
 		}
 	}
 
@@ -249,7 +250,7 @@ public class ContainingMethodPanel extends ContainingPanel implements ActionList
 			String methodNamePattern = this.nameField.getText().trim();
 			if (methodNamePattern.length() == 0) {
 				this.nameField.setText(super.parameterModel.getMethodNamePattern());
-				CopyablePrompt.show(super.parentFrame, "Error", "Method name must be specified. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Method name must be specified. Field restored."));
 			} else {
 				super.parameterModel.setMethodNamePattern(methodNamePattern);
 			}
@@ -257,7 +258,7 @@ public class ContainingMethodPanel extends ContainingPanel implements ActionList
 			String argumentTypeNames = this.argumentsTypeField.getText().trim();
 			if (argumentTypeNames.length() > 1 && argumentTypeNames.indexOf("*") != -1) {
 				this.argumentsTypeField.setText(super.parameterModel.getMethodArgumentTypeNames());
-				CopyablePrompt.show(super.parentFrame, "Error", "Argument type must either be a single \"*\" or else cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Argument type must either be a single \"*\" or else cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setMethodArgumentTypeNames(argumentTypeNames);
 			}
@@ -265,7 +266,7 @@ public class ContainingMethodPanel extends ContainingPanel implements ActionList
 			String throwsClassNames = this.throwsField.getText().trim();
 			if (throwsClassNames.indexOf("*") != -1) {
 				this.throwsField.setText(super.parameterModel.getThrowsClassNames());
-				CopyablePrompt.show(super.parentFrame, "Error", "Throws class names cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Throws class names cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setThrowsClassNames(throwsClassNames);
 			}

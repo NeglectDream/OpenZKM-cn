@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
@@ -30,7 +31,7 @@ public class PrimitiveAnnotationElement extends AnnotationElementNode {
 			this.valueNode = (IntegerNode)constantEntry;
 		} else {
 			this.setValid(false);
-			this.setErrorMessage("Invalid component constant index : " + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component constant index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
 		}
 	}
 

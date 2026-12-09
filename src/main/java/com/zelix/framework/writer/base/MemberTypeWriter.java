@@ -1,5 +1,6 @@
 package com.zelix.framework.writer.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.FileException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.MemberNode;
@@ -175,7 +176,7 @@ public abstract class MemberTypeWriter extends TypeWriter implements IVisitable,
 				if (!handleMethodDetected) {
 					AbstractClassNode memberClassNode = this.targetMember.getClassNode();
 					String memberType = this.targetMember.isField() ? "field" : "method";
-					String warningMessage = "Class '"
+					String warningMessage = I18n.t("Class '")
 						+ this.getOwnerClassName()
 						+ "' accesses a "
 						+ memberType
@@ -183,13 +184,13 @@ public abstract class MemberTypeWriter extends TypeWriter implements IVisitable,
 						+ this.targetMember.getDisplayName()
 						+ "' in class '"
 						+ memberClassNode.getClassNameBinary()
-						+ "'. However the descriptor of the "
+						+ I18n.t("'. However the descriptor of the ")
 						+ memberType
-						+ " needs to be changed to '"
+						+ I18n.t(" needs to be changed to '")
 						+ TypeWriter.formatMethodSignature(this.targetMember.getNameDisplay(), tDesc)
-						+ "'.  However this change cannot be made because class '"
+						+ I18n.t("'.  However this change cannot be made because class '")
 						+ memberClassNode.getClassNameBinary()
-						+ "' has not been opened for obfuscation.";
+						+ I18n.t("' has not been opened for obfuscation.");
 					scriptContext.logWarning(warningMessage);
 				}
 			}

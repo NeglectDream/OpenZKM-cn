@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools.trim;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -43,12 +44,12 @@ public class TrimOptionsFrame extends BaseFrame {
 		"deleteUnknownAttributesChk.left=deleteDebugExtensionAttributesChk.left"
 	};
 	public BorderedPanel mainPanel = new BorderedPanel(true);
-	public JCheckBox deleteSourceFileAttributes = new JCheckBox("delete Source File attributes");
-	public JCheckBox deleteDeprecatedAttributes = new JCheckBox("delete Deprecated attributes");
-	public JCheckBox deleteAnnotationAttributes = new JCheckBox("delete annotation attributes");
-	public JCheckBox deleteExceptionAttributes = new JCheckBox("delete Exception attributes");
-	public JCheckBox deleteDebugExtensionAttributes = new JCheckBox("delete Source Debug Extension attributes");
-	public JCheckBox deleteUnknownAttributes = new JCheckBox("delete unknown attributes");
+	public JCheckBox deleteSourceFileAttributes = new JCheckBox(I18n.t("delete Source File attributes"));
+	public JCheckBox deleteDeprecatedAttributes = new JCheckBox(I18n.t("delete Deprecated attributes"));
+	public JCheckBox deleteAnnotationAttributes = new JCheckBox(I18n.t("delete annotation attributes"));
+	public JCheckBox deleteExceptionAttributes = new JCheckBox(I18n.t("delete Exception attributes"));
+	public JCheckBox deleteDebugExtensionAttributes = new JCheckBox(I18n.t("delete Source Debug Extension attributes"));
+	public JCheckBox deleteUnknownAttributes = new JCheckBox(I18n.t("delete unknown attributes"));
 	public TrimConfig trimConfig;
 	public JFrame parentFrame;
 	public ZKMConsumer resultConsumer;
@@ -77,13 +78,13 @@ public class TrimOptionsFrame extends BaseFrame {
 	}
 
 	public void createButtons(String okButtonText, String okButtonToolTip) {
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
 		this.okButton = new JButton(okButtonText);
 		this.okButton.setToolTipText(okButtonToolTip);
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 	}
 

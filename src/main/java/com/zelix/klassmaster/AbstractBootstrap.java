@@ -1,5 +1,6 @@
 package com.zelix.klassmaster;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.EvaluationExpiredException;
 import com.zelix.exceptions.LookupException;
 import com.zelix.klassmaster.config.Options;
@@ -242,29 +243,29 @@ public abstract class AbstractBootstrap extends Bootstrap {
 
 			Class.forName(GlobalUtils.getKlassMasterClassName()).getConstructor(parameterTypes).newInstance(arguments);
 		} catch (InstantiationException ignoredInstantiation) {
-			throw new Exception("ZKM: Unexpected Error (A). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+			throw new Exception(I18n.t("ZKM: Unexpected Error (A). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 		} catch (IllegalAccessException ignoredIllegalAccess) {
-			throw new Exception("ZKM: Unexpected Error (B). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+			throw new Exception(I18n.t("ZKM: Unexpected Error (B). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 		} catch (NoClassDefFoundError ignoredNoClassDefFound) {
 			String classpath = System.getProperty("java.class.path");
-			System.err.println("ZKM: Classpath is: \"" + classpath + "\"");
+			System.err.println(I18n.t("ZKM: Classpath is: \"") + classpath + "\"");
 			if (classpath != null) {
 				if (classpath.indexOf("ZKM.jar") == -1) {
-					throw new Exception("ZKM: Startup Error. (Check that ZKM.jar is in classpath) (1)");
+					throw new Exception(I18n.t("ZKM: Startup Error. (Check that ZKM.jar is in classpath) (1)"));
 				}
 
 				if (isZKMJarInClasspath(classpath)) {
-					throw new Exception("ZKM: Unexpected Error (C). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+					throw new Exception(I18n.t("ZKM: Unexpected Error (C). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 				}
 
-				throw new Exception("ZKM: Startup Error. (ZKM.jar not found where specified by classpath)");
+				throw new Exception(I18n.t("ZKM: Startup Error. (ZKM.jar not found where specified by classpath)"));
 			}
 
-			throw new Exception("ZKM: Startup Error. (Check that ZKM.jar is in classpath) (2)");
+			throw new Exception(I18n.t("ZKM: Startup Error. (Check that ZKM.jar is in classpath) (2)"));
 		} catch (InvocationTargetException invocationTargetException) {
 			Throwable targetException = invocationTargetException.getTargetException();
 			if (targetException instanceof EvaluationExpiredException) {
-				throw new Exception("ZKM Evaluation has expired: " + targetException.getMessage());
+				throw new Exception(I18n.t("ZKM Evaluation has expired: ") + targetException.getMessage());
 			}
 
 			if (targetException instanceof LookupException) {
@@ -272,12 +273,12 @@ public abstract class AbstractBootstrap extends Bootstrap {
 			}
 
 			getStackTrace(targetException, logPrinterReference.get());
-			throw new Exception("ZKM: Unexpected Error (D). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+			throw new Exception(I18n.t("ZKM: Unexpected Error (D). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 		} catch (NoSuchMethodException ignoredNoSuchMethod) {
-			throw new Exception("ZKM: Unexpected Error (E). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+			throw new Exception(I18n.t("ZKM: Unexpected Error (E). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 		} catch (Throwable throwable) {
 			getStackTrace(throwable, logPrinterReference.get());
-			throw new Exception("ZKM: Unexpected Error (F). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+			throw new Exception(I18n.t("ZKM: Unexpected Error (F). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 		} finally {
 			if (USED_ERR_STREAM != null && USED_ERR_STREAM != System.err) {
 				System.setErr(USED_ERR_STREAM);
@@ -329,11 +330,11 @@ public abstract class AbstractBootstrap extends Bootstrap {
 
 	public static void processMIDlet(File jadFile, String inputJarFileName, File outputJarFile, String classpath, String projectDirectory) {
 		if (outputJarFile == null) {
-			throw new IllegalArgumentException("ZKM: Null output JAR file.");
+			throw new IllegalArgumentException(I18n.t("ZKM: Null output JAR file."));
 		} else if (inputJarFileName == null || inputJarFileName.length() <= 4) {
-			throw new IllegalArgumentException("ZKM: Invalid input JAR file name: '" + inputJarFileName + "'");
+			throw new IllegalArgumentException(I18n.t("ZKM: Invalid input JAR file name: '") + inputJarFileName + "'");
 		} else if (projectDirectory == null || projectDirectory.length() < 1) {
-			throw new IllegalArgumentException("ZKM: Invalid project directory name: '" + projectDirectory + "'");
+			throw new IllegalArgumentException(I18n.t("ZKM: Invalid project directory name: '") + projectDirectory + "'");
 		} else if (classpath != null && classpath.length() != 0) {
 			PropertyUtils.loadSystemProperties();
 			AtomicReference<PrintWriter> logPrinterReference = new AtomicReference<>();
@@ -344,30 +345,30 @@ public abstract class AbstractBootstrap extends Bootstrap {
 				Object[] arguments = new Object[]{jadFile, inputJarFileName, outputJarFile, classpath, projectDirectory, Boolean.TRUE, logPrinterReference};
 				constructor.newInstance(arguments);
 			} catch (InstantiationException ignoredInstantiation) {
-				System.err.println("ZKM: Unexpected Error (A). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+				System.err.println(I18n.t("ZKM: Unexpected Error (A). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 			} catch (IllegalAccessException ignoredIllegalAccess) {
-				System.err.println("ZKM: Unexpected Error (B). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+				System.err.println(I18n.t("ZKM: Unexpected Error (B). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 			} catch (NoClassDefFoundError ignoredNoClassDefFound) {
-				System.err.println("ZKM: Classpath is: \"" + classpath + "\"");
-				System.err.println("ZKM: Unexpected Error (C). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+				System.err.println(I18n.t("ZKM: Classpath is: \"") + classpath + "\"");
+				System.err.println(I18n.t("ZKM: Unexpected Error (C). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 			} catch (InvocationTargetException invocationTargetException) {
 				Throwable targetException = invocationTargetException.getTargetException();
 				if (targetException instanceof EvaluationExpiredException) {
-					System.err.println("ERROR: ZKM Evaluation has expired: " + targetException.getMessage());
+					System.err.println(I18n.t("ERROR: ZKM Evaluation has expired: ") + targetException.getMessage());
 				} else if (targetException instanceof LookupException) {
 					System.err.println("ZKM: " + targetException.getMessage());
 				} else {
 					getStackTrace(targetException, logPrinterReference.get());
-					System.err.println("ZKM: Unexpected Error (D). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+					System.err.println(I18n.t("ZKM: Unexpected Error (D). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 				}
 			} catch (NoSuchMethodException ignoredNoSuchMethod) {
-				System.err.println("ZKM: Unexpected Error (E). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+				System.err.println(I18n.t("ZKM: Unexpected Error (E). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 			} catch (Throwable throwable) {
 				getStackTrace(throwable, logPrinterReference.get());
-				System.err.println("ZKM: Unexpected Error (F). Please report the problem to bugs2" + CopyrightConstants.EMAIL);
+				System.err.println(I18n.t("ZKM: Unexpected Error (F). Please report the problem to bugs2") + CopyrightConstants.EMAIL);
 			}
 		} else {
-			throw new IllegalArgumentException("ZKM: Invalid classpath: '" + classpath + "'");
+			throw new IllegalArgumentException(I18n.t("ZKM: Invalid classpath: '") + classpath + "'");
 		}
 	}
 

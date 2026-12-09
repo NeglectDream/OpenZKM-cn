@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs.script;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.ui.base.BaseDialog;
@@ -60,7 +61,7 @@ public class ScriptBuildHelperDialog extends BaseDialog implements ActionListene
 		this.okButton.setToolTipText(HelpManager.getToolTip("OK_PROCEED"));
 		this.cancelButton = new JButton(cancelButtonText);
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.okButton.addActionListener(this);
 		this.cancelButton.addActionListener(this);

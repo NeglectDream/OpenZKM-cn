@@ -1,5 +1,6 @@
 package com.zelix.repository;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.ChangeListener;
 import com.zelix.event.EventRegistry;
 import com.zelix.event.INotifier;
@@ -67,7 +68,7 @@ public class ClassResolver implements ChangeListener {
 			if (resource == null) {
 				if (!this.classpathManager.isJrtInitialized()) {
 					throw new ClassResolveNotFoundException(
-						internalName, "Class '" + GlobalUtils.internalToBinaryName(internalName) + "' not found. Check the classpath option and reopen classes. (4)"
+						internalName, I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' not found. Check the classpath option and reopen classes. (4)")
 					);
 				}
 
@@ -76,7 +77,7 @@ public class ClassResolver implements ChangeListener {
 					byte[] classBytes = this.classpathManager.readFromJrtFileSystem(internalName, resourcePathRef);
 					if (classBytes == null) {
 						throw new ClassResolveNotFoundException(
-							internalName, "Class '" + GlobalUtils.internalToBinaryName(internalName) + "' not found. Check the classpath option and reopen classes. (3)"
+							internalName, I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' not found. Check the classpath option and reopen classes. (3)")
 						);
 					}
 
@@ -85,7 +86,7 @@ public class ClassResolver implements ChangeListener {
 					streamSize = classBytes.length;
 				} catch (IOException ioExceptionJrtRead) {
 					throw new ClassResolveNotFoundException(
-						internalName, "Class '" + GlobalUtils.internalToBinaryName(internalName) + "' not found. Check the classpath option and reopen classes. (1)"
+						internalName, I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' not found. Check the classpath option and reopen classes. (1)")
 					);
 				}
 			} else {
@@ -119,11 +120,11 @@ public class ClassResolver implements ChangeListener {
 						String containerPath = resource.getContainerPath();
 						if (containerPath != null) {
 							throw new ClassResolveException(
-								"File '"
+								I18n.t("File '")
 									+ resourceName
 									+ "' in '"
 									+ containerPath
-									+ "' contains the class '"
+									+ I18n.t("' contains the class '")
 									+ classNode.getBinaryName()
 									+ "' rather than '"
 									+ GlobalUtils.internalToBinaryName(internalName)
@@ -131,7 +132,7 @@ public class ClassResolver implements ChangeListener {
 							);
 						} else {
 							throw new ClassResolveException(
-								"File '" + resourceName + "' contains the class '" + classNode.getBinaryName() + "' rather than '" + GlobalUtils.internalToBinaryName(internalName) + "' as expected."
+								I18n.t("File '") + resourceName + I18n.t("' contains the class '") + classNode.getBinaryName() + "' rather than '" + GlobalUtils.internalToBinaryName(internalName) + "' as expected."
 							);
 						}
 					} else {
@@ -139,7 +140,7 @@ public class ClassResolver implements ChangeListener {
 						return classNode;
 					}
 				} else {
-					throw new ClassResolveException("Class '" + GlobalUtils.internalToBinaryName(internalName) + "' not found. Check the classpath option and reopen classes. (2)");
+					throw new ClassResolveException(I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' not found. Check the classpath option and reopen classes. (2)"));
 				}
 			} catch (IOException ioExceptionClassLoad) {
 				throw new ClassResolveException("'" + GlobalUtils.internalToBinaryName(internalName) + "' : File error (F) : " + ioExceptionClassLoad);

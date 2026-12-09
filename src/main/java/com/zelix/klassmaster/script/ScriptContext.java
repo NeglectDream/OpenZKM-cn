@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LookupException;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.reference.LinkedReferenceGraph;
@@ -155,16 +156,16 @@ public class ScriptContext extends AbstractScriptLogger {
 
 			AtomicReference<String> errMessageRef = new AtomicReference<>();
 			if (!FileUtils.testFileSystemWriteRead(this.logFilePath, errMessageRef)) {
-				throw new ProcessingException("Log file \"" + this.logFilePath + "\" could not be created, modified and read. : '" + errMessageRef.get() + "' (B)");
+				throw new ProcessingException(I18n.t("Log file \"") + this.logFilePath + I18n.t("\" could not be created, modified and read. : '") + errMessageRef.get() + "' (B)");
 			}
 
 			super.writer = new PrintWriter(new OutputStreamWriter(new FileOutputStream(logFile), "UTF-8"), true);
 		} catch (IOException ioException) {
-			throw new ProcessingException("Log file \"" + this.logFilePath + "\" could not be opened : " + ioException);
+			throw new ProcessingException(I18n.t("Log file \"") + this.logFilePath + I18n.t("\" could not be opened : ") + ioException);
 		}
 
 		if (defaultDirectory != null) {
-			this.logMessage("Default directory set to '" + this.defaultDirectory.getAbsolutePath() + "'" + Options.lineSeparator);
+			this.logMessage(I18n.t("Default directory set to '") + this.defaultDirectory.getAbsolutePath() + "'" + Options.lineSeparator);
 		}
 	}
 
@@ -282,7 +283,7 @@ public class ScriptContext extends AbstractScriptLogger {
 		if (defaultDirectory != null) {
 			this.defaultDirectory = new File(FileUtils.resolveRelativePath(FileUtils.normalizePathSeparators(defaultDirectory), null));
 			if (!this.defaultDirectory.exists() || !this.defaultDirectory.isDirectory()) {
-				throw new ProcessingException("ERROR: Default directory \"" + this.defaultDirectory.getAbsolutePath() + "\" does not exist or it is not a directory");
+				throw new ProcessingException(I18n.t("ERROR: Default directory \"") + this.defaultDirectory.getAbsolutePath() + I18n.t("\" does not exist or it is not a directory"));
 			}
 
 			this.defaultDirectory = new File(this.defaultDirectory.getAbsolutePath());
@@ -290,7 +291,7 @@ public class ScriptContext extends AbstractScriptLogger {
 			this.defaultDirectory = new File(FileUtils.resolveRelativePath(FileUtils.normalizePathSeparators(Options.ZKM_DEFAULT_DIR), null));
 			if (!this.defaultDirectory.exists() || !this.defaultDirectory.isDirectory()) {
 				throw new ProcessingException(
-					"ERROR: Default directory \"" + this.defaultDirectory.getAbsolutePath() + "\" specified by \"ZKM_DEFAULT_DIR\" does not exist or it is not a directory"
+					I18n.t("ERROR: Default directory \"") + this.defaultDirectory.getAbsolutePath() + I18n.t("\" specified by \"ZKM_DEFAULT_DIR\" does not exist or it is not a directory")
 				);
 			}
 		} else {
@@ -613,9 +614,9 @@ public class ScriptContext extends AbstractScriptLogger {
 
 	private void validateLogFilePaths(String logFilePath, String trimLogFilePath) {
 		if (logFilePath == null) {
-			throw new LookupException("The " + CopyrightConstants.NAME + " log file name cannot be null");
+			throw new LookupException("The " + CopyrightConstants.NAME + I18n.t(" log file name cannot be null"));
 		} else if (FileUtils.IS_UNIX && logFilePath.equals(trimLogFilePath) || !FileUtils.IS_UNIX && logFilePath.equalsIgnoreCase(trimLogFilePath)) {
-			throw new LookupException("The " + CopyrightConstants.NAME + " log file name cannot be the same as the Trim log file name. : " + FileUtils.OS_NAME);
+			throw new LookupException("The " + CopyrightConstants.NAME + I18n.t(" log file name cannot be the same as the Trim log file name. : ") + FileUtils.OS_NAME);
 		}
 	}
 

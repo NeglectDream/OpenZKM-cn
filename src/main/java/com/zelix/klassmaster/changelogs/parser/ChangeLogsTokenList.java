@@ -1,4 +1,6 @@
 package com.zelix.klassmaster.changelogs.parser;
+import com.zelix.i18n.I18n;
+
 
 public interface ChangeLogsTokenList {
 	String[] tokenImage = new String[]{
@@ -9,12 +11,12 @@ public interface ChangeLogsTokenList {
 		"\"\\r\"",
 		"\"\\f\"",
 		"\"//\"",
-		"<token of kind 7>",
+		I18n.t("<token of kind 7>"),
 		"\"/*\"",
 		"<SINGLE_LINE_COMMENT>",
 		"\"*/\"",
 		"\"*/\"",
-		"<token of kind 12>",
+		I18n.t("<token of kind 12>"),
 		"\"\\ufeff\"",
 		"\"(\"",
 		"\":\"",

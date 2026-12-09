@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.ui.base.BaseDialog;
@@ -86,11 +87,11 @@ public class ObfuscateNameExcludeDialog extends BaseDialog implements ActionList
 		Container contentPane = this.getContentPane();
 		PowerLayout rootLayout = new PowerLayout(contentPane);
 		contentPane.setLayout(rootLayout);
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		this.okButton.setToolTipText(HelpManager.getToolTip("OK_PROCEED"));
-		this.exitButton = new JButton("Exit");
+		this.exitButton = new JButton(I18n.t("Exit"));
 		this.exitButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.okButton.addActionListener(this);
 		this.exitButton.addActionListener(this);
@@ -150,14 +151,14 @@ public class ObfuscateNameExcludeDialog extends BaseDialog implements ActionList
 	public void createTypePanel() {
 		PowerLayout mainPanelLayout = new PowerLayout(this.mainPanel);
 		this.mainPanel.setLayout(mainPanelLayout);
-		JLabel typeLabel = new JLabel("Select the exclude parameter type:");
+		JLabel typeLabel = new JLabel(I18n.t("Select the exclude parameter type:"));
 		this.mainPanel.add(typeLabel, "typeLbl");
 		this.typeButtonGroup = new ButtonGroup();
-		this.packageRadio = new JRadioButton("Package", true);
-		this.classRadio = new JRadioButton("Class", false);
-		this.fieldRadio = new JRadioButton("Field", false);
-		this.methodRadio = new JRadioButton("Method", false);
-		this.classSuffixRadio = new JRadioButton("Class Suffix", false);
+		this.packageRadio = new JRadioButton(I18n.t("Package"), true);
+		this.classRadio = new JRadioButton(I18n.t("Class"), false);
+		this.fieldRadio = new JRadioButton(I18n.t("Field"), false);
+		this.methodRadio = new JRadioButton(I18n.t("Method"), false);
+		this.classSuffixRadio = new JRadioButton(I18n.t("Class Suffix"), false);
 		this.typeButtonGroup.add(this.packageRadio);
 		this.typeButtonGroup.add(this.classRadio);
 		this.typeButtonGroup.add(this.fieldRadio);

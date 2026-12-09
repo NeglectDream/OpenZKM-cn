@@ -1,5 +1,6 @@
 package com.zelix.tools.trim;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
 import com.zelix.exceptions.TrimClassNotFoundException;
@@ -89,7 +90,7 @@ public class CommonSuperClassAnalyzer {
 		try {
 			return this.classRepository.loadClass(className, true, reason);
 		} catch (ClasspathException classpathException) {
-			throw new TrimClassNotFoundException("Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found while " + reason + ". (2)");
+			throw new TrimClassNotFoundException(I18n.t("Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found while ") + reason + ". (2)");
 		} catch (FileException fileException) {
 			throw new TrimClassNotFoundException(fileException.getMessage());
 		}
@@ -204,7 +205,7 @@ public class CommonSuperClassAnalyzer {
 			ClassHierarchyNode superclassHierarchyNode = ClassHierarchyNode.getNodeByInternalName(superclassName);
 			if ((superclassHierarchyNode == null || !superclassHierarchyNode.isWorkspaceClass()) && !processedClassNames.contains(superclassName)) {
 				processedClassNames.add(superclassName);
-				String superclassReason = "looking for superclass of '" + classNode.getBinaryName() + "' : '" + classNode.getRawSourcePath() + "'";
+				String superclassReason = I18n.t("looking for superclass of '") + classNode.getBinaryName() + "' : '" + classNode.getRawSourcePath() + "'";
 				LibraryClassNode superclassLibraryClass = this.loadLibraryClass(superclassName, superclassReason);
 				this.addLibraryMethodSignatures(superclassLibraryClass, librarySignatures, signaturesByClass);
 				this.addLibraryAncestorSignatures(superclassLibraryClass, librarySignatures, processedClassNames, signaturesByClass);
@@ -217,7 +218,7 @@ public class CommonSuperClassAnalyzer {
 				ClassHierarchyNode interfaceHierarchyNode = ClassHierarchyNode.getNodeByInternalName(interfaceName);
 				if ((interfaceHierarchyNode == null || !interfaceHierarchyNode.isWorkspaceClass()) && !processedClassNames.contains(interfaceName)) {
 					processedClassNames.add(interfaceName);
-					String interfaceReason = "looking for interfaces implemented by '" + classNode.getBinaryName() + "' : '" + classNode.getRawSourcePath() + "'";
+					String interfaceReason = I18n.t("looking for interfaces implemented by '") + classNode.getBinaryName() + "' : '" + classNode.getRawSourcePath() + "'";
 					LibraryClassNode interfaceLibraryClass = this.loadLibraryClass(interfaceName, interfaceReason);
 					HashSet<MethodSignature> interfaceSignatures;
 					if (classNode.isWorkspaceNode()) {

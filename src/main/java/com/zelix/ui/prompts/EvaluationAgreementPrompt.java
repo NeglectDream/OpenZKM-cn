@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.ui.base.BasePrompt;
 import com.zelix.ui.components.panels.CopyrightPanel;
@@ -35,7 +36,7 @@ public class EvaluationAgreementPrompt extends BasePrompt implements ActionListe
 	public JButton disagreeButton;
 
 	public EvaluationAgreementPrompt(JFrame ownerFrame, KlassMaster klassMaster, ZKMConsumer completionCallback) {
-		super(ownerFrame, "Zelix KlassMaster Evaluation", true);
+		super(ownerFrame, I18n.t("Zelix KlassMaster Evaluation"), true);
 		this.completionCallback = completionCallback;
 		this.ownerFrame = ownerFrame;
 		this.initComponents(
@@ -59,9 +60,9 @@ public class EvaluationAgreementPrompt extends BasePrompt implements ActionListe
 		}
 
 		contentPane.add(this.copyrightPanel, "bannerPnl");
-		this.agreeButton = new JButton("I agree");
+		this.agreeButton = new JButton(I18n.t("I agree"));
 		contentPane.add(this.agreeButton, "okBtn");
-		this.disagreeButton = new JButton("I don't agree");
+		this.disagreeButton = new JButton(I18n.t("I don't agree"));
 		contentPane.add(this.disagreeButton, "cancelBtn");
 		if (!this.copyrightPanel.isUsingColorImage()) {
 			this.agreeButton.setBackground(CopyrightPanel.FALLBACK_GRAY);

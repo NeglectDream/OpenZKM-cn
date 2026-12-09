@@ -1,5 +1,6 @@
 package com.zelix.tools.initOrder;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.reference.ReferenceGraph;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.klassmaster.config.Options;
@@ -32,16 +33,16 @@ public class ClassInitializationOrderBuilder {
 							this.initializationOrderClasses.addAll(referenceHierarchyNode.getOuterWorkspaceClasses());
 						} else {
 							context.logWarning(
-								"Class name '"
+								I18n.t("Class name '")
 									+ GlobalUtils.internalToBinaryName(referenceClassName)
 									+ "' appears in a '"
 									+ ClassInitializationOrderStatement.COMMAND_NAME
-									+ "' statement but it has not been opened for obfuscation. It will be ignored."
+									+ I18n.t("' statement but it has not been opened for obfuscation. It will be ignored.")
 							);
 							context.logError(
-								"Class '"
+								I18n.t("Class '")
 									+ GlobalUtils.internalToBinaryName(referenceClassName)
-									+ "' not opened. It was specified as initialized after class '"
+									+ I18n.t("' not opened. It was specified as initialized after class '")
 									+ memberClassNode.getClassNameBinary()
 									+ " in a '"
 									+ ClassInitializationOrderStatement.COMMAND_NAME
@@ -51,9 +52,9 @@ public class ClassInitializationOrderBuilder {
 					}
 				} else {
 					context.logError(
-						"Class '"
+						I18n.t("Class '")
 							+ GlobalUtils.internalToBinaryName(memberClassName)
-							+ "' not opened. It was specified as initialized before "
+							+ I18n.t("' not opened. It was specified as initialized before ")
 							+ (((Set<?>)contextAdjacencyEntry.getValue()).size() == 1 ? "another class" : "other classes")
 							+ " in a '"
 							+ ClassInitializationOrderStatement.COMMAND_NAME
@@ -89,7 +90,7 @@ public class ClassInitializationOrderBuilder {
 				ClassNode startClassNode = referenceGraphAdjacencyEntry.getKey();
 				HashSet<ClassNode> visitedClasses = GlobalUtils.newHashSet();
 				if (this.hasReferenceLoop(startClassNode, this.referenceGraph.getReferences(startClassNode), visitedClasses)) {
-					context.logSpecialError("Loop inside of '" + ClassInitializationOrderStatement.COMMAND_NAME + "' statement : '" + startClassNode.getSourcePath() + "'");
+					context.logSpecialError(I18n.t("Loop inside of '") + ClassInitializationOrderStatement.COMMAND_NAME + "' statement : '" + startClassNode.getSourcePath() + "'");
 				}
 			}
 		}

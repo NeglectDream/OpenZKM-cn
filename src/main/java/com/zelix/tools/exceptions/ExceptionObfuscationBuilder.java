@@ -1,5 +1,6 @@
 package com.zelix.tools.exceptions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.attributes.code.CodeAttribute;
 import com.zelix.framework.attributes.code.ExceptionEntryNode;
 import com.zelix.framework.attributes.code.TryCatchBlockInfo;
@@ -66,7 +67,7 @@ public class ExceptionObfuscationBuilder {
 					} else if (phantomClassManager != null && (phantomClassManager.isInIgnoredClasses(exceptionName) || phantomClassManager.isInIgnoredClasses(exceptionTypeDescriptor.substring(1, exceptionTypeDescriptor.length() - 1)))) {
 						exceptionTypeDescriptor = "Ljava/lang/Throwable;";
 					} else {
-						exceptionTypeDescriptor = typeResolver.getCommonSupertype(exceptionTypeDescriptor, 'L' + exceptionName + ';', "Exception Obfuscation");
+						exceptionTypeDescriptor = typeResolver.getCommonSupertype(exceptionTypeDescriptor, 'L' + exceptionName + ';', I18n.t("Exception Obfuscation"));
 					}
 				}
 			}
@@ -77,7 +78,7 @@ public class ExceptionObfuscationBuilder {
 			helperMethodInstructions.add(AbstractInsnNode.loadObject(0, localVariableTable, 8));
 			helperMethodInstructions.add(InsnNode.of(ARETURN));
 			TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
-			MethodNode exceptionHelperMethod = classNode.createUniqueMethod(helperMethodDescriptor, helperMethodInstructions, 1, 1, 1, localVariableTable, tryCatchBlocks, "Exception Obfuscation", cpEntries, inheritance, workspace, 8);
+			MethodNode exceptionHelperMethod = classNode.createUniqueMethod(helperMethodDescriptor, helperMethodInstructions, 1, 1, 1, localVariableTable, tryCatchBlocks, I18n.t("Exception Obfuscation"), cpEntries, inheritance, workspace, 8);
 			generatedMethods.add(exceptionHelperMethod);
 			AbstractMethodCallWriter methodRefWriter = classNode.getOrCreateAnyMethodRef(exceptionHelperMethod, cpEntries);
 			helperCallInstruction = new WideConstantPoolInsnNode(INVOKESTATIC, methodRefWriter);
@@ -109,7 +110,7 @@ public class ExceptionObfuscationBuilder {
 				exceptionEntries.add((ExceptionEntryNode)exceptionEntryObj);
 			}
 
-			instructionListNode.applyPatchesWithoutStackCheck(instructionBlocks, "Exception Obfuscation");
+			instructionListNode.applyPatchesWithoutStackCheck(instructionBlocks, I18n.t("Exception Obfuscation"));
 			((CodeAttribute)instructionListNode.getParent()).reorderExceptionHandlers(true, exceptionEntries, typeResolver, classHierarchy, scriptContext);
 			instructionListNode.setModified(true);
 			if (memberObfuscationRefs != null && exceptionHelperContext != null && helperCallInstruction != null && decryptionLocalVarByMethod != null && decryptionLocalVarByMethod.containsKey(instructionListNode.getMethodNode())) {

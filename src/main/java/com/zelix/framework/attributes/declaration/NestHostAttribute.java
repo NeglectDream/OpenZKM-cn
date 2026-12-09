@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -38,11 +39,11 @@ public class NestHostAttribute extends AbstractAttributeNode implements SimpleRe
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
 					parent.getClassNode().getRawSourcePath()
-						+ " : Illegal constant pool index in 'NestHost' attribute : "
+						+ I18n.t(" : Illegal constant pool index in 'NestHost' attribute : ")
 						+ classIndex
 						+ " : '"
 						+ this.getRawSourcePath()
-						+ "' : File is probably corrupt (AV)"
+						+ I18n.t("' : File is probably corrupt (AV)")
 				);
 			}
 
@@ -50,11 +51,11 @@ public class NestHostAttribute extends AbstractAttributeNode implements SimpleRe
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
 					parent.getClassNode().getRawSourcePath()
-						+ " : Invalid attribute : 'NestHost' : "
+						+ I18n.t(" : Invalid attribute : 'NestHost' : ")
 						+ classIndex
 						+ " : '"
 						+ this.getRawSourcePath()
-						+ "' : File is probably corrupt (AW)"
+						+ I18n.t("' : File is probably corrupt (AW)")
 				);
 			}
 

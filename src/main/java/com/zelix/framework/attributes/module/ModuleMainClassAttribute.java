@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -39,14 +40,14 @@ public class ModuleMainClassAttribute extends AbstractAttributeNode implements S
 			if (mainClassWriter == null) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + mainClassIndex + " : File is probably corrupt (X)"
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + mainClassIndex + I18n.t(" : File is probably corrupt (X)")
 				);
 			}
 
 			if (!(mainClassWriter instanceof ClassInfoWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + mainClassIndex + " : '" + mainClassWriter.getClass().getName() + "' : File is probably corrupt (Y)"
+					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + mainClassIndex + " : '" + mainClassWriter.getClass().getName() + I18n.t("' : File is probably corrupt (Y)")
 				);
 			}
 

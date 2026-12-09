@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.PlatformType;
 import com.zelix.exceptions.FileException;
 import com.zelix.framework.AbstractClassNode;
@@ -642,7 +643,7 @@ public abstract class AbstractFrameworkXmlHandler extends AbstractXmlTagHandler 
 				}
 
 				ambiguous.set(true);
-				errorMessage.set("More than one method in class '" + className + "' or its hierarchy matches method name '" + methodName + "' : " + GlobalUtils.toQuotedString(candidateDescriptions));
+				errorMessage.set(I18n.t("More than one method in class '") + className + I18n.t("' or its hierarchy matches method name '") + methodName + "' : " + GlobalUtils.toQuotedString(candidateDescriptions));
 				return null;
 			}
 		}
@@ -653,7 +654,7 @@ public abstract class AbstractFrameworkXmlHandler extends AbstractXmlTagHandler 
 	public final String resolveFieldName(AbstractClassNode fieldOwner, String fieldName, String annotationType, int accessFlag, AtomicReference<String> errorMessage) {
 		List<AbstractFieldNode> candidateFields = this.findFieldsByName(fieldName, fieldOwner);
 		if (candidateFields == null) {
-			errorMessage.set("No field method found matching '" + fieldName + "' (2)");
+			errorMessage.set(I18n.t("No field method found matching '") + fieldName + "' (2)");
 			return null;
 		} else {
 			ArrayList<AbstractFieldNode> matchingFields = new ArrayList<>();
@@ -666,7 +667,7 @@ public abstract class AbstractFrameworkXmlHandler extends AbstractXmlTagHandler 
 
 			int matchCount = matchingFields.size();
 			if (matchCount == 0) {
-				errorMessage.set("No field method found matching '" + fieldName + "' (1)");
+				errorMessage.set(I18n.t("No field method found matching '") + fieldName + "' (1)");
 				return null;
 			} else if (matchCount == 1) {
 				return matchingFields.get(0).getNameDisplay();
@@ -680,7 +681,7 @@ public abstract class AbstractFrameworkXmlHandler extends AbstractXmlTagHandler 
 				if (distinctNames.size() == 1) {
 					return distinctNames.iterator().next();
 				} else {
-					errorMessage.set("More than one candidate method found matching '" + fieldName + "' : " + GlobalUtils.toQuotedString(distinctNames));
+					errorMessage.set(I18n.t("More than one candidate method found matching '") + fieldName + "' : " + GlobalUtils.toQuotedString(distinctNames));
 					return null;
 				}
 			}
@@ -832,7 +833,7 @@ public abstract class AbstractFrameworkXmlHandler extends AbstractXmlTagHandler 
 
 			int matchCount = matchingMethods.size();
 			if (matchCount == 0) {
-				errorMessage.set("No method found matching '" + methodName + "'");
+				errorMessage.set(I18n.t("No method found matching '") + methodName + "'");
 				return null;
 			} else if (matchCount == 1) {
 				return matchingMethods.get(0).getNameDisplay();
@@ -846,7 +847,7 @@ public abstract class AbstractFrameworkXmlHandler extends AbstractXmlTagHandler 
 				if (distinctNames.size() == 1) {
 					return distinctNames.iterator().next();
 				} else {
-					errorMessage.set("More than one candidate method found matching '" + methodName + "' : " + GlobalUtils.toQuotedString(distinctNames));
+					errorMessage.set(I18n.t("More than one candidate method found matching '") + methodName + "' : " + GlobalUtils.toQuotedString(distinctNames));
 					return null;
 				}
 			}

@@ -1,5 +1,6 @@
 package com.zelix.repository;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.framework.manifest.ManifestFile;
 import com.zelix.framework.tree.ArchiveNode;
@@ -114,7 +115,7 @@ public class ClasspathScanner {
 					} catch (IOException tempFileException) {
 						extractionFailed = true;
 						if (logger != null) {
-							logger.fatal("FATAL ERROR:", "Could not create temporary file in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : '" + entryPath + "' : " + tempFileException + " (4)");
+							logger.fatal(I18n.t("FATAL ERROR:"), I18n.t("Could not create temporary file in '") + TempFileManager.TEMP_DIRECTORY_PATH + "' : '" + entryPath + "' : " + tempFileException + " (4)");
 						}
 					}
 
@@ -126,8 +127,8 @@ public class ClasspathScanner {
 						} catch (IOException zipFileException) {
 							if (logger != null) {
 								logger.fatal(
-									"FATAL ERROR:",
-									"Could not open ZipFile '" + nestedArchiveFile.getAbsolutePath() + "' in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : '" + entryPath + "' : " + zipFileException
+									I18n.t("FATAL ERROR:"),
+									I18n.t("Could not open ZipFile '") + nestedArchiveFile.getAbsolutePath() + "' in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : '" + entryPath + "' : " + zipFileException
 								);
 							}
 						}

@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -72,7 +73,7 @@ public class RecordComponentNode extends StructureNode implements SimpleReferenc
 			utf8References.put(this.nameWriter, this);
 		} else {
 			this.isParsedSuccessfully = false;
-			this.errorMessage = "Name index does not point to a CONSTANT_Utf8 : " + nameEntry.getTypeTag();
+			this.errorMessage = I18n.t("Name index does not point to a CONSTANT_Utf8 : ") + nameEntry.getTypeTag();
 		}
 
 		int descriptorIndex = dataBuffer.readUnsignedShort();
@@ -82,7 +83,7 @@ public class RecordComponentNode extends StructureNode implements SimpleReferenc
 			utf8References.put(this.descriptorWriter, this);
 		} else {
 			this.isParsedSuccessfully = false;
-			this.errorMessage = "Descriptor index does not point to a CONSTANT_Utf8 : " + descriptorEntry.getTypeTag();
+			this.errorMessage = I18n.t("Descriptor index does not point to a CONSTANT_Utf8 : ") + descriptorEntry.getTypeTag();
 		}
 
 		int attributeCount = dataBuffer.readUnsignedShort();
@@ -100,7 +101,7 @@ public class RecordComponentNode extends StructureNode implements SimpleReferenc
 				this.attributes[i] = AttributesNode.readAttribute(this, dataBuffer, utf8References, nameAndTypeReferences, stringReferences, integerReferences, longReferences, classReferences, memberReferences, dynamicCallReferences, printWriter, graphElementReferences, unknownAttributes);
 			} catch (ProcessingException ignored) {
 				this.isParsedSuccessfully = false;
-				this.errorMessage = "Invalid attribute : '" + ignored.getMessage() + "'";
+				this.errorMessage = I18n.t("Invalid attribute : '") + ignored.getMessage() + "'";
 				throw ignored;
 			}
 		}

@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.code;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.exceptions.InvalidBytecodeException;
 import com.zelix.exceptions.MethodAnalyzerException;
@@ -420,7 +421,7 @@ public class CodeAttribute extends AttributesNode {
 				UnknownAttribute unknownAttribute = (UnknownAttribute)this.attributes[attributeIndex];
 				if (scriptContext.isVerbose()) {
 					scriptWriter.println(
-						"\tDeleting unknown attribute '"
+						I18n.t("\tDeleting unknown attribute '")
 							+ unknownAttribute.getAttributeName()
 							+ "' in method '"
 							+ this.getMethodDisplayName()
@@ -430,7 +431,7 @@ public class CodeAttribute extends AttributesNode {
 				}
 
 				printWriter.println(
-					"Deleting unknown attribute '"
+					I18n.t("Deleting unknown attribute '")
 						+ unknownAttribute.getAttributeName()
 						+ "' in method '"
 						+ this.getMethodDisplayName()
@@ -881,7 +882,7 @@ public class CodeAttribute extends AttributesNode {
 			new StringBuilder();
 			if (exceptionObfuscation && scriptContext.isVerbose()) {
 				scriptContext.getWriter()
-					.println("\tException obfuscated method '" + ((MethodNode)this.getParent()).getSignature() + "' in class '" + this.getClassNameBinary() + "'");
+					.println(I18n.t("\tException obfuscated method '") + ((MethodNode)this.getParent()).getSignature() + "' in class '" + this.getClassNameBinary() + "'");
 			}
 		}
 	}
@@ -1305,16 +1306,16 @@ public class CodeAttribute extends AttributesNode {
 			if (this.attributes[attributeIndex] instanceof UnknownAttribute && this.attributes[attributeIndex].getAttributeLength() > 0) {
 				UnknownAttribute unknownAttribute = (UnknownAttribute)this.attributes[attributeIndex];
 				if (unknownAttribute.isSharedByManyClasses()) {
-					scriptContext.logWarning("Method contain unknown attribute '" + unknownAttribute.getAttributeName() + "'. The integrity of this attribute may be affected by obfuscation.");
+					scriptContext.logWarning(I18n.t("Method contain unknown attribute '") + unknownAttribute.getAttributeName() + I18n.t("'. The integrity of this attribute may be affected by obfuscation."));
 				} else {
 					scriptContext.logWarning(
-						"Method '"
+						I18n.t("Method '")
 							+ this.getMethodDisplayName()
 							+ "' in class '"
 							+ this.getBinaryName()
-							+ "' contains unknown attribute '"
+							+ I18n.t("' contains unknown attribute '")
 							+ unknownAttribute.getAttributeName()
-							+ "'. The integrity of this attribute may be affected by obfuscation. Consider using the Trim function to delete it."
+							+ I18n.t("'. The integrity of this attribute may be affected by obfuscation. Consider using the Trim function to delete it.")
 					);
 				}
 			}
@@ -1543,7 +1544,7 @@ public class CodeAttribute extends AttributesNode {
 		if (maxStack <= 65535) {
 			this.maxStack = maxStack;
 		} else {
-			throw new ProcessingException("Stack size greater than 65535 in " + this.getAsString() + ". (" + maxStack + ")");
+			throw new ProcessingException(I18n.t("Stack size greater than 65535 in ") + this.getAsString() + ". (" + maxStack + ")");
 		}
 	}
 
@@ -1551,7 +1552,7 @@ public class CodeAttribute extends AttributesNode {
 		if (maxLocals <= 65535) {
 			this.maxLocals = maxLocals;
 		} else {
-			throw new ProcessingException("Local variable count greater than 65535 in " + this.getAsString() + ". (" + maxLocals + ")");
+			throw new ProcessingException(I18n.t("Local variable count greater than 65535 in ") + this.getAsString() + ". (" + maxLocals + ")");
 		}
 	}
 

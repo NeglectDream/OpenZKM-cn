@@ -1,5 +1,6 @@
 package com.zelix.ui.layouts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.layouts.expression.ComponentConstraint;
 import com.zelix.ui.layouts.expression.StylesExpression;
 import com.zelix.utils.GlobalUtils;
@@ -226,7 +227,7 @@ public class PowerLayout implements LayoutManager2 {
 	public ComponentConstraint getConstraint(String componentName) {
 		Component component = this.componentsByName.get(componentName);
 		if (component == null) {
-			this.fatalError("Component '" + componentName + "' has not been added to the container.");
+			this.fatalError("Component '" + componentName + I18n.t("' has not been added to the container."));
 		}
 
 		return this.constraintsByComponent.get(component);
@@ -237,14 +238,14 @@ public class PowerLayout implements LayoutManager2 {
 		try {
 			padValue = Integer.parseInt(value);
 		} catch (NumberFormatException ignored) {
-			return "Only an integer can be assigned to 'container." + property + "'";
+			return I18n.t("Only an integer can be assigned to 'container.") + property + "'";
 		}
 
 		if (property.equals("defaultRightPad")) {
 			this.defaultRightPad = padValue;
 		} else {
 			if (!property.equals("defaultBottomPad")) {
-				return "Property '" + property + "' is not valid for the 'container' object.";
+				return "Property '" + property + I18n.t("' is not valid for the 'container' object.");
 			}
 
 			this.defaultBottomPad = padValue;
@@ -270,7 +271,7 @@ public class PowerLayout implements LayoutManager2 {
 			case 7:
 				return availableSize.height / 2;
 			default:
-				this.fatalError("'container." + propertyName(propertyIndex) + "' is not a valid RHS property.");
+				this.fatalError("'container." + propertyName(propertyIndex) + I18n.t("' is not a valid RHS property."));
 				return -1;
 		}
 	}
@@ -280,7 +281,7 @@ public class PowerLayout implements LayoutManager2 {
 		synchronized (comp.getTreeLock()) {
 			Component existingComponent = this.componentsByName.put(name, comp);
 			if (existingComponent != null) {
-				this.fatalError("Multiple components with the name '" + name + "': " + existingComponent + " : " + comp);
+				this.fatalError(I18n.t("Multiple components with the name '") + name + "': " + existingComponent + " : " + comp);
 			}
 
 			this.constraintsByComponent.put(comp, new ComponentConstraint(name, comp, this));
@@ -291,12 +292,12 @@ public class PowerLayout implements LayoutManager2 {
 	public void addLayoutComponent(Component comp, Object constraints) {
 		synchronized (comp.getTreeLock()) {
 			if (!(constraints instanceof String)) {
-				throw new IllegalArgumentException("'addLayoutComponent' constraint must be a name String");
+				throw new IllegalArgumentException(I18n.t("'addLayoutComponent' constraint must be a name String"));
 			} else {
 				String name = (String)constraints;
 				Component existingComponent = this.componentsByName.put(name, comp);
 				if (existingComponent != null) {
-					this.fatalError("Multiple components with the name '" + name + "': " + existingComponent + " : " + comp);
+					this.fatalError(I18n.t("Multiple components with the name '") + name + "': " + existingComponent + " : " + comp);
 				}
 
 				this.constraintsByComponent.put(comp, new ComponentConstraint(name, comp, this));
@@ -348,7 +349,7 @@ public class PowerLayout implements LayoutManager2 {
 					messageBuffer.append(lineSeparator + constraint.toDebugString());
 				}
 
-				this.fatalError("Constraints could not be resolved: " + messageBuffer.toString());
+				this.fatalError(I18n.t("Constraints could not be resolved: ") + messageBuffer.toString());
 			}
 		}
 	}
@@ -426,7 +427,7 @@ public class PowerLayout implements LayoutManager2 {
 				this.sizeExpressions[2] = new StylesExpression(this, value);
 			} else {
 				if (!property.equals("minHeight")) {
-					return "Property '" + property + "' is not valid for the 'layout' object.";
+					return "Property '" + property + I18n.t("' is not valid for the 'layout' object.");
 				}
 
 				this.sizeExpressions[3] = new StylesExpression(this, value);
@@ -443,7 +444,7 @@ public class PowerLayout implements LayoutManager2 {
 			this.minWidth = sizeValue;
 		} else {
 			if (!property.equals("minHeight")) {
-				return "Property '" + property + "' is not valid for the 'layout' object.";
+				return "Property '" + property + I18n.t("' is not valid for the 'layout' object.");
 			}
 
 			this.minHeight = sizeValue;
@@ -510,7 +511,7 @@ public class PowerLayout implements LayoutManager2 {
 				Component component = container.getComponent(componentIndex);
 				ComponentConstraint constraint = this.constraintsByComponent.get(component);
 				if (!constraint.isResolved()) {
-					this.fatalError("Constraints could not be resolved while determining preferred size. '" + constraint + "'");
+					this.fatalError(I18n.t("Constraints could not be resolved while determining preferred size. '") + constraint + "'");
 				}
 
 				Point bottomRight = constraint.getBottomRight();

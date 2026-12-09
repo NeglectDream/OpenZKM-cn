@@ -1,5 +1,6 @@
 package com.zelix.tools.flow;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.MethodNode;
 import com.zelix.klassmaster.changelogs.parser.context.ChangeLogContext;
@@ -40,7 +41,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				super.logWriter
-					.println("\tUNEXCLUDING from getting flow obfuscation fields class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+					.println(I18n.t("\tUNEXCLUDING from getting flow obfuscation fields class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 	}
@@ -57,9 +58,9 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 					+ "\" because of \""
 					+ reason
 					+ "\"";
-				super.logWriter.println("\tExcluding from flow obfuscation method \"" + exclusionMessage);
+				super.logWriter.println(I18n.t("\tExcluding from flow obfuscation method \"") + exclusionMessage);
 				if (Options.ZKM_TREAT_EXCEPTION_OBFUSCATION_AS_FLOW_OBFUSCATION) {
-					super.logWriter.println("\tExcluding from exception obfuscation method \"" + exclusionMessage);
+					super.logWriter.println(I18n.t("\tExcluding from exception obfuscation method \"") + exclusionMessage);
 				}
 			}
 		}
@@ -75,7 +76,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println("\tUNEXCLUDING from flow obfuscation class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from flow obfuscation class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 
@@ -96,11 +97,11 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 				if (super.logWriter != null) {
 					super.scriptContext
 						.logWarning(
-							"Could NOT exclude class \""
+							I18n.t("Could NOT exclude class \"")
 								+ this.formatClassForDisplay(classNode)
-								+ "\" from getting flow obfuscation fields because change log \""
+								+ I18n.t("\" from getting flow obfuscation fields because change log \"")
 								+ this.changeLogContext.getLogFileName()
-								+ "\" specifies that it does : \""
+								+ I18n.t("\" specifies that it does : \"")
 								+ reason
 								+ "\"."
 						);
@@ -112,7 +113,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			ClassNode removedClass = super.processableClasses.remove(classNode);
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tExcluding from getting flow obfuscation fields class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from getting flow obfuscation fields class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 	}
@@ -125,7 +126,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 				ClassNode methodOwner = methodNode.getMethodOwner();
 				super.logWriter
 					.println(
-						"\tUNEXCLUDING from flow obfuscation method \""
+						I18n.t("\tUNEXCLUDING from flow obfuscation method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(methodOwner)
@@ -161,9 +162,9 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				String exclusionMessage = this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"";
-				super.logWriter.println("\tExcluding from flow obfuscation class \"" + exclusionMessage);
+				super.logWriter.println(I18n.t("\tExcluding from flow obfuscation class \"") + exclusionMessage);
 				if (alsoExcludeExceptions || Options.ZKM_TREAT_EXCEPTION_OBFUSCATION_AS_FLOW_OBFUSCATION) {
-					super.logWriter.println("\tExcluding from exception obfuscation class \"" + exclusionMessage);
+					super.logWriter.println(I18n.t("\tExcluding from exception obfuscation class \"") + exclusionMessage);
 				}
 			}
 		}
@@ -206,7 +207,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 
 		Collections.sort(distinctExclusionParameters, new ExcludeSorter());
 		if (super.scriptContext.isVerbose() && distinctExclusionParameters.size() > 0) {
-			super.logWriter.println("\tObfuscate Flow Exclusion parameters:");
+			super.logWriter.println(I18n.t("\tObfuscate Flow Exclusion parameters:"));
 
 			for (RenameFilterParameter verboseExclusionParameter : distinctExclusionParameters) {
 				super.logWriter.println("\t\t\"" + verboseExclusionParameter + "\"");
@@ -217,19 +218,19 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			if (distinctExclusionParameter.isMethodTarget() || distinctExclusionParameter.isClassTarget() || distinctExclusionParameter.isFieldTarget() && distinctExclusionParameter.isWildcardField()) {
 				if (distinctExclusionParameter.isClassTarget() && distinctExclusionParameter.isLinkClass()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + distinctExclusionParameter + "' in 'obfuscateFlowExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + distinctExclusionParameter + I18n.t("' in 'obfuscateFlowExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else if (distinctExclusionParameter.isMethodTarget() && distinctExclusionParameter.hasLinkMethodNamePattern()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + distinctExclusionParameter + "' in 'obfuscateFlowExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + distinctExclusionParameter + I18n.t("' in 'obfuscateFlowExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else if (distinctExclusionParameter.isMethodTarget() && distinctExclusionParameter.isClassSpecifierRecursive()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + distinctExclusionParameter + "' in 'obfuscateFlowExclude' statement cannot use the '^' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + distinctExclusionParameter + I18n.t("' in 'obfuscateFlowExclude' statement cannot use the '^' syntax. It will be ignored."), true);
 				} else {
 					if (distinctExclusionParameter.isMethodTarget() && distinctExclusionParameter.hasIncludeSignatureClasses()) {
 						super.scriptContext
-							.logWarningInternal("Parameter '" + distinctExclusionParameter + "' in 'obfuscateFlowExclude' cannot use the '+signatureClasses' keyword. It will be ignored.", true);
+							.logWarningInternal(I18n.t("Parameter '") + distinctExclusionParameter + I18n.t("' in 'obfuscateFlowExclude' cannot use the '+signatureClasses' keyword. It will be ignored."), true);
 					} else if (distinctExclusionParameter.isClassTarget() && distinctExclusionParameter.isClassWildcard()) {
-						super.scriptContext.logWarningInternal("Parameter '" + distinctExclusionParameter + "' in 'obfuscateFlowExclude' cannot use the '+' tag. The tag will be ignored.", true);
+						super.scriptContext.logWarningInternal(I18n.t("Parameter '") + distinctExclusionParameter + I18n.t("' in 'obfuscateFlowExclude' cannot use the '+' tag. The tag will be ignored."), true);
 					}
 
 					distinctExclusionParameter.excludeFlowObfuscation(this);
@@ -237,7 +238,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			} else {
 				super.scriptContext
 					.logWarningInternal(
-						"Parameter '" + distinctExclusionParameter + "' in 'obfuscateFlowExclude' statement is not a class or method exclusion parameter. It will be ignored.", true
+						I18n.t("Parameter '") + distinctExclusionParameter + I18n.t("' in 'obfuscateFlowExclude' statement is not a class or method exclusion parameter. It will be ignored."), true
 					);
 			}
 		}
@@ -267,13 +268,13 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 		if (distinctInclusionParameters.size() > 0 && distinctExclusionParameters.size() == 0) {
 			super.scriptContext
 				.logWarningInternal(
-					"An 'obfuscateFlowUnexclude' statement can only operate on the results of an 'obfuscateFlowExclude' statement. No 'obfuscateFlowExclude' statement is in effect so the 'obfuscateFlowUnexclude' statement will be ignored.",
+					I18n.t("An 'obfuscateFlowUnexclude' statement can only operate on the results of an 'obfuscateFlowExclude' statement. No 'obfuscateFlowExclude' statement is in effect so the 'obfuscateFlowUnexclude' statement will be ignored."),
 					true
 				);
 		} else {
 			Collections.sort(distinctInclusionParameters, new ExcludeSorter());
 			if (super.scriptContext.isVerbose() && distinctInclusionParameters.size() > 0) {
-				super.logWriter.println("\tObfuscate Flow Unexclusion parameters:");
+				super.logWriter.println(I18n.t("\tObfuscate Flow Unexclusion parameters:"));
 
 				for (RenameFilterParameter verboseInclusionParameter : distinctInclusionParameters) {
 					super.logWriter.println("\t\t\"" + verboseInclusionParameter + "\"");
@@ -284,19 +285,19 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 				if (distinctInclusionParameter.isMethodTarget() || distinctInclusionParameter.isClassTarget() || distinctInclusionParameter.isFieldTarget() && distinctInclusionParameter.isWildcardField()) {
 					if (distinctInclusionParameter.isClassTarget() && distinctInclusionParameter.isLinkClass()) {
 						super.scriptContext
-							.logWarningInternal("Parameter '" + distinctInclusionParameter + "' in 'obfuscateFlowUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+							.logWarningInternal(I18n.t("Parameter '") + distinctInclusionParameter + I18n.t("' in 'obfuscateFlowUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 					} else if (distinctInclusionParameter.isMethodTarget() && distinctInclusionParameter.hasLinkMethodNamePattern()) {
 						super.scriptContext
-							.logWarningInternal("Parameter '" + distinctInclusionParameter + "' in 'obfuscateFlowUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+							.logWarningInternal(I18n.t("Parameter '") + distinctInclusionParameter + I18n.t("' in 'obfuscateFlowUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 					} else if (distinctInclusionParameter.isMethodTarget() && distinctInclusionParameter.isClassSpecifierRecursive()) {
 						super.scriptContext
-							.logWarningInternal("Parameter '" + distinctInclusionParameter + "' in 'obfuscateFlowUnexclude' statement cannot use the '^' syntax. It will be ignored.", true);
+							.logWarningInternal(I18n.t("Parameter '") + distinctInclusionParameter + I18n.t("' in 'obfuscateFlowUnexclude' statement cannot use the '^' syntax. It will be ignored."), true);
 					} else {
 						if (distinctInclusionParameter.isMethodTarget() && distinctInclusionParameter.hasIncludeSignatureClasses()) {
 							super.scriptContext
-								.logWarningInternal("Parameter '" + distinctInclusionParameter + "' in 'obfuscateFlowUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored.", true);
+								.logWarningInternal(I18n.t("Parameter '") + distinctInclusionParameter + I18n.t("' in 'obfuscateFlowUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored."), true);
 						} else if (distinctInclusionParameter.isClassTarget() && distinctInclusionParameter.isClassWildcard()) {
-							super.scriptContext.logWarningInternal("Parameter '" + distinctInclusionParameter + "' in 'obfuscateFlowUnexclude' cannot use the '+' tag. The tag will be ignored.", true);
+							super.scriptContext.logWarningInternal(I18n.t("Parameter '") + distinctInclusionParameter + I18n.t("' in 'obfuscateFlowUnexclude' cannot use the '+' tag. The tag will be ignored."), true);
 						}
 
 						distinctInclusionParameter.includeFlowObfuscation(this);
@@ -304,7 +305,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 				} else {
 					super.scriptContext
 						.logWarningInternal(
-							"Parameter '" + distinctInclusionParameter + "' in 'obfuscateFlowUnexclude' statement is not a class or method exclusion parameter. It will be ignored.", true
+							I18n.t("Parameter '") + distinctInclusionParameter + I18n.t("' in 'obfuscateFlowUnexclude' statement is not a class or method exclusion parameter. It will be ignored."), true
 						);
 				}
 			}

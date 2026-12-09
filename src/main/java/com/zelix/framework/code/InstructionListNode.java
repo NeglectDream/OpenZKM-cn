@@ -1,5 +1,6 @@
 package com.zelix.framework.code;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.*;
 import com.zelix.framework.*;
 import com.zelix.framework.analyzer.*;
@@ -105,7 +106,7 @@ public class InstructionListNode extends StructureNode {
 		if (this.getByteCodeLength() > 65535) {
 			throw new ProcessingException(
 				operationName
-					+ " : Bytecode length greater than "
+					+ I18n.t(" : Bytecode length greater than ")
 					+ '\uffff'
 					+ " in "
 					+ this.getParentString()
@@ -204,7 +205,7 @@ public class InstructionListNode extends StructureNode {
 					}
 				}
 			} catch (IndexOutOfBoundsException descriptorException) {
-				throw new LookupException("ERROR:Invalid method parameter String '" + methodDescriptor + "'.", descriptorException);
+				throw new LookupException(I18n.t("ERROR:Invalid method parameter String '") + methodDescriptor + "'.", descriptorException);
 			}
 		} else {
 			descriptorBuilder.append(methodDescriptor.substring(0, closeParenIndex));
@@ -502,7 +503,7 @@ public class InstructionListNode extends StructureNode {
 									+ this.getMethodNode().getDisplayName()
 									+ "' in class '"
 									+ this.getRawSourcePath()
-									+ "' points into middle of an instruction : "
+									+ I18n.t("' points into middle of an instruction : ")
 									+ previousInstruction.getOpcodeMnemonics()
 									+ " : "
 									+ previousOffset
@@ -511,7 +512,7 @@ public class InstructionListNode extends StructureNode {
 							);
 						}
 
-						logWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid LineNumberTable Attribute (C). Can be ignored.");
+						logWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid LineNumberTable Attribute (C). Can be ignored."));
 					}
 
 					boolean lineNumberTableConflict = false;
@@ -533,7 +534,7 @@ public class InstructionListNode extends StructureNode {
 							newInstructions.add(labelNodes.get(labelIndex++));
 						} else {
 							labelIndex++;
-							logWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid LineNumberTable Attribute (D). Could not be corrected!");
+							logWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid LineNumberTable Attribute (D). Could not be corrected!"));
 						}
 
 						if (labelIndex < offsetCount) {
@@ -1003,7 +1004,7 @@ public class InstructionListNode extends StructureNode {
 				}
 			}
 
-			this.applyInstructionPatches(instructionBlocks, "Long Constant Encryption", isClinit);
+			this.applyInstructionPatches(instructionBlocks, I18n.t("Long Constant Encryption"), isClinit);
 			if (!isClinit) {
 				CodeAttribute codeAttribute = (CodeAttribute)this.getParent();
 				int maxStack = codeAttribute.getMaxStack();
@@ -1067,7 +1068,7 @@ public class InstructionListNode extends StructureNode {
 										if (fieldDescriptor != null && fieldName != null) {
 											FieldNode fieldNode = workspace.getFieldByNameAndDescriptor(classInternalName, fieldName, fieldDescriptor);
 											if (fieldNode == null) {
-												throw new ProcessingException("Unexpected structure (06) (" + fieldDescriptor + "," + fieldName + ")");
+												throw new ProcessingException(I18n.t("Unexpected structure (06) (") + fieldDescriptor + "," + fieldName + ")");
 											}
 
 											serialFields.add(fieldNode);
@@ -1076,7 +1077,7 @@ public class InstructionListNode extends StructureNode {
 											break label160;
 										}
 
-										throw new ProcessingException("Unexpected structure (07) ('" + fieldDescriptor + "', '" + (fieldName != null) + "')");
+										throw new ProcessingException(I18n.t("Unexpected structure (07) ('") + fieldDescriptor + "', '" + (fieldName != null) + "')");
 									}
 
 									if (opcode == ANEWARRAY && ((ClassInfoWriter)((WideConstantPoolInsnNode)currentInsn).getTypeWriter()).getInternalName().trim().equals("java/io/ObjectStreamField")) {
@@ -1088,12 +1089,12 @@ public class InstructionListNode extends StructureNode {
 								FieldTypeWriter elementFieldWriter = (FieldTypeWriter)((WideConstantPoolInsnNode)currentInsn).getTypeWriter();
 								if (fieldDescriptor == null) {
 									if (!elementFieldWriter.getDescriptor().equals("Ljava/lang/Class;") || !elementFieldWriter.getName().equals("TYPE")) {
-										throw new ProcessingException("Unexpected structure (04) : '" + elementFieldWriter.getValueAsString() + "'");
+										throw new ProcessingException(I18n.t("Unexpected structure (04) : '") + elementFieldWriter.getValueAsString() + "'");
 									}
 
 									String ownerDescriptor = TypeWriter.getDescriptorForWrapper(elementFieldWriter.getOwnerName());
 									if (ownerDescriptor == null) {
-										throw new ProcessingException("Unexpected structure (03) : '" + elementFieldWriter.getValueAsString() + "'");
+										throw new ProcessingException(I18n.t("Unexpected structure (03) : '") + elementFieldWriter.getValueAsString() + "'");
 									}
 
 									fieldDescriptor = ownerDescriptor;
@@ -1111,7 +1112,7 @@ public class InstructionListNode extends StructureNode {
 							if (ldcTypeWriter instanceof ClassInfoWriter) {
 								ClassInfoWriter classWriter = (ClassInfoWriter)ldcTypeWriter;
 								if (fieldDescriptor != null) {
-									throw new ProcessingException("Unexpected structure (01) : '" + fieldDescriptor + "' : '" + classWriter.getInternalName() + "'");
+									throw new ProcessingException(I18n.t("Unexpected structure (01) : '") + fieldDescriptor + "' : '" + classWriter.getInternalName() + "'");
 								}
 
 								fieldDescriptor = classWriter.getInternalName();
@@ -1121,7 +1122,7 @@ public class InstructionListNode extends StructureNode {
 									fieldDescriptor = utf8StringWriter.getValue();
 								} else {
 									if (fieldName != null) {
-										throw new ProcessingException("Unexpected structure (02) : '" + fieldName + "' : '" + fieldDescriptor + "' : '" + utf8StringWriter.getValue() + "'");
+										throw new ProcessingException(I18n.t("Unexpected structure (02) : '") + fieldName + "' : '" + fieldDescriptor + "' : '" + utf8StringWriter.getValue() + "'");
 									}
 
 									fieldName = utf8StringWriter.getValue();
@@ -1134,32 +1135,32 @@ public class InstructionListNode extends StructureNode {
 								switch (opcode) {
 									case ICONST_0:
 										if (serialFieldCount != 0) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + ",0)");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + ",0)");
 										}
 										break;
 									case ICONST_1:
 										if (serialFieldCount != 1) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + ",1)");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + ",1)");
 										}
 										break;
 									case ICONST_2:
 										if (serialFieldCount != 2) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + ",2)");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + ",2)");
 										}
 										break;
 									case ICONST_3:
 										if (serialFieldCount != 3) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + ",3)");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + ",3)");
 										}
 										break;
 									case ICONST_4:
 										if (serialFieldCount != 4) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + ",4)");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + ",4)");
 										}
 										break;
 									case ICONST_5:
 										if (serialFieldCount != 5) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + ",5)");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + ",5)");
 										}
 									case LCONST_0:
 									case LCONST_1:
@@ -1173,7 +1174,7 @@ public class InstructionListNode extends StructureNode {
 									case BIPUSH:
 										BiPushNode pushNode = (BiPushNode)currentInsn;
 										if (serialFieldCount != pushNode.getValue()) {
-											throw new ProcessingException("Unexpected structure (08) (" + serialFieldCount + "," + pushNode.getValue() + ")");
+											throw new ProcessingException(I18n.t("Unexpected structure (08) (") + serialFieldCount + "," + pushNode.getValue() + ")");
 										}
 								}
 							}
@@ -1184,7 +1185,7 @@ public class InstructionListNode extends StructureNode {
 				}
 
 				if (mode != 4) {
-					throw new ProcessingException("Unexpected structure (09) mode=" + mode);
+					throw new ProcessingException(I18n.t("Unexpected structure (09) mode=") + mode);
 				}
 
 				return;
@@ -1314,7 +1315,7 @@ public class InstructionListNode extends StructureNode {
 		this.applyFlowObfuscation(primaryTarget, secondaryTarget, instructionBlocks, groupCondition, packageCondition, memberObfuscationRefs, typeWriters, tailVariableSlots, constantPoolManager, methodAnalyzerCache, workspace, typeResolver, classProvider, random);
 		List<InstructionBlock> blocks = instructionBlocks.get(this);
 		boolean tailVariablesAdjusted = !tailVariableSlots.isEmpty() && Options.ZKM_ADJUST_LOCALS;
-		this.applyInstructionPatches(blocks, "Flow Obfuscation", tailVariablesAdjusted);
+		this.applyInstructionPatches(blocks, I18n.t("Flow Obfuscation"), tailVariablesAdjusted);
 		if (!tailVariableSlots.isEmpty() && Options.ZKM_ADJUST_LOCALS) {
 			this.moveTailVariables(tailVariableSlots);
 			int originalBytecodeLength = this.getByteCodeLength();
@@ -1322,7 +1323,7 @@ public class InstructionListNode extends StructureNode {
 			this.setModified(true);
 			if (this.getByteCodeLength() > 65535) {
 				throw new ProcessingException(
-					"Flow Obfuscation : Bytecode length greater than 65535 in "
+					I18n.t("Flow Obfuscation : Bytecode length greater than 65535 in ")
 						+ this.getParentString()
 						+ " in file '"
 						+ this.getRawSourcePath()
@@ -1815,12 +1816,12 @@ public class InstructionListNode extends StructureNode {
 						if (scriptContext.isVerbose()) {
 							AbstractMethodNode enclosingMethod = this.getMethodNode();
 							logWriter.println(
-								"\tRemoving call to method '"
+								I18n.t("\tRemoving call to method '")
 									+ targetMethod.getSignature()
 									+ (targetMethod.isNameChanged() ? " (" + targetMethod.getDisplayName() + ')' : "")
 									+ "' in class '"
 									+ targetMethod.getRawSourcePath()
-									+ "' from within method '"
+									+ I18n.t("' from within method '")
 									+ enclosingMethod.getSignature()
 									+ (enclosingMethod.isNameChanged() ? " (" + enclosingMethod.getDisplayName() + ')' : "")
 									+ "' (A)"
@@ -1911,12 +1912,12 @@ public class InstructionListNode extends StructureNode {
 					AbstractMethodNode removedMethod = methodByOffset.remove(offsetKey);
 					if (removedMethod != null) {
 						logWriter.println(
-							"\tRemoving call to method '"
+							I18n.t("\tRemoving call to method '")
 								+ removedMethod.getSignature()
 								+ (removedMethod.isNameChanged() ? " (" + removedMethod.getDisplayName() + ')' : "")
 								+ "' in class '"
 								+ removedMethod.getRawSourcePath()
-								+ "' from within method '"
+								+ I18n.t("' from within method '")
 								+ methodNode.getSignature()
 								+ (methodNode.isNameChanged() ? " (" + methodNode.getDisplayName() + ')' : "")
 								+ "' (B)"
@@ -1928,15 +1929,15 @@ public class InstructionListNode extends StructureNode {
 			for (Entry<Integer, AbstractMethodNode> entry : methodByOffset.entrySet()) {
 				AbstractMethodNode notRemovedMethod = entry.getValue();
 				logWriter.println(
-					"\tNOT removing call to method '"
+					I18n.t("\tNOT removing call to method '")
 						+ notRemovedMethod.getSignature()
 						+ (notRemovedMethod.isNameChanged() ? " (" + notRemovedMethod.getDisplayName() + ')' : "")
 						+ "' in class '"
 						+ notRemovedMethod.getRawSourcePath()
-						+ "' from within method '"
+						+ I18n.t("' from within method '")
 						+ methodNode.getSignature()
 						+ (methodNode.isNameChanged() ? " (" + methodNode.getDisplayName() + ')' : "")
-						+ "' because return value may be used : "
+						+ I18n.t("' because return value may be used : ")
 						+ this.instructions.get(entry.getKey() + 1).getOpcodeText()
 				);
 			}
@@ -1944,7 +1945,7 @@ public class InstructionListNode extends StructureNode {
 
 		boolean callsRemoved = instructionBlocks.size() > 0;
 		if (callsRemoved) {
-			this.applyPatchesWithoutStackCheck(instructionBlocks, "Remove Method Calls");
+			this.applyPatchesWithoutStackCheck(instructionBlocks, I18n.t("Remove Method Calls"));
 		}
 
 		return callsRemoved;
@@ -2119,7 +2120,7 @@ public class InstructionListNode extends StructureNode {
 	public void obfuscateMethodParams(Long xorKey, Long xorKeyOperand, ParameterPattern parameterPattern, List<InstructionBlock> instructionBlocks, List<TypeWriter> typeWriters, Random random) {
 		this.findFirstControlFlowLabel();
 		this.obfuscateLongBitwise(xorKey, xorKeyOperand, parameterPattern, instructionBlocks, typeWriters, random);
-		this.applyInstructionPatches(instructionBlocks, "Flow Obfuscation using Method Parameter List Changing", false);
+		this.applyInstructionPatches(instructionBlocks, I18n.t("Flow Obfuscation using Method Parameter List Changing"), false);
 	}
 
 	public void obfuscateStringConcat(
@@ -2166,7 +2167,7 @@ public class InstructionListNode extends StructureNode {
 		}
 
 		AbstractClassNode ownerClass = this.getClassNode();
-		AbstractClassNode resolvedClass = classProvider.getClassNode(ownerName, ownerClass.hasInnerClassOrdinal() ? ownerClass.getInnerClassOrdinal() : null, "in Reference Obfuscation");
+		AbstractClassNode resolvedClass = classProvider.getClassNode(ownerName, ownerClass.hasInnerClassOrdinal() ? ownerClass.getInnerClassOrdinal() : null, I18n.t("in Reference Obfuscation"));
 		MemberContext memberContext;
 		if (member.isWorkspaceNode() && !Options.useRefClassForWorkspaceNodes) {
 			memberContext = referencesBuilder.getOrCreateMemberContext(member, member.getClassNode());
@@ -2189,7 +2190,7 @@ public class InstructionListNode extends StructureNode {
 		Map<InstructionListNode, MethodAnalyzer> methodAnalyzerCache,
 		Random random
 	) {
-		String analysisContext = "analyzing the control flow of method '"
+		String analysisContext = I18n.t("analyzing the control flow of method '")
 			+ this.getMethodNode().toDeclarationWithParamNames()
 			+ "' in class "
 			+ this.getRawSourcePath()
@@ -2203,7 +2204,7 @@ public class InstructionListNode extends StructureNode {
 		try {
 			methodAnalyzer = this.getOrCreateMethodAnalyzerFromCache(methodAnalyzerCache, typeResolver, classHierarchy);
 		} catch (StackOverflowError stackOverflowError) {
-			throw new ZKMUnexpectedException("StackOverflowError trapped in '" + this.getParentString() + "' (1)", stackOverflowError);
+			throw new ZKMUnexpectedException(I18n.t("StackOverflowError trapped in '") + this.getParentString() + "' (1)", stackOverflowError);
 		}
 
 		int firstControlFlowLabelIndex = this.findFirstControlFlowLabel();
@@ -2775,7 +2776,7 @@ public class InstructionListNode extends StructureNode {
 										processedStringNodes.add(((StringReference)fieldNameReference).getStringNode());
 									}
 								} else {
-									errorMessage.set("Field inadequately resolved (C) - more than one possible match");
+									errorMessage.set(I18n.t("Field inadequately resolved (C) - more than one possible match"));
 									fullyResolved = false;
 								}
 							} else {
@@ -3396,7 +3397,7 @@ public class InstructionListNode extends StructureNode {
 
 		if (verbose) {
 			scriptContext.logMessage(
-				"Removed " + deadInstructionIndexes.length + " dead instructions from the method '" + this.getMethodNode().getDisplayName() + "' in class '" + this.getSourcePath() + "'"
+				I18n.t("Removed ") + deadInstructionIndexes.length + I18n.t(" dead instructions from the method '") + this.getMethodNode().getDisplayName() + "' in class '" + this.getSourcePath() + "'"
 			);
 		}
 
@@ -3596,7 +3597,7 @@ public class InstructionListNode extends StructureNode {
 				}
 			}
 
-			this.applyInstructionPatches(instructionBlocks, "String Encryption", isClinit);
+			this.applyInstructionPatches(instructionBlocks, I18n.t("String Encryption"), isClinit);
 			if (!isClinit) {
 				CodeAttribute codeAttribute = (CodeAttribute)this.getParent();
 				int originalMaxStack = codeAttribute.getMaxStack();
@@ -3885,7 +3886,7 @@ public class InstructionListNode extends StructureNode {
 				if (this.getByteCodeLength() > 65535) {
 					throw new ProcessingException(
 						reason
-							+ " : Bytecode length greater than "
+							+ I18n.t(" : Bytecode length greater than ")
 							+ '\uffff'
 							+ " in "
 							+ this.getParentString()
@@ -3955,9 +3956,9 @@ public class InstructionListNode extends StructureNode {
 						if (verbose) {
 							scriptContext.getWriter()
 								.println(
-									"\tSet up AutoReflection handling of method '"
+									I18n.t("\tSet up AutoReflection handling of method '")
 										+ new MethodSignature(pattern.getMethodSignature()).toString()
-										+ "' call in method '"
+										+ I18n.t("' call in method '")
 										+ invocation.getMethodLocation()
 										+ "' in class '"
 										+ invocation.getSourcePath()
@@ -3970,7 +3971,7 @@ public class InstructionListNode extends StructureNode {
 		}
 
 		if (reflectionHandled) {
-			this.applyPatchesWithoutStackCheck(instructionBlocks, "Auto Reflection Handling");
+			this.applyPatchesWithoutStackCheck(instructionBlocks, I18n.t("Auto Reflection Handling"));
 		}
 
 		return reflectionHandled;
@@ -4133,7 +4134,7 @@ public class InstructionListNode extends StructureNode {
 			try {
 				methodAnalyzer = this.getMethodAnalyzer(typeResolver, classHierarchy);
 			} catch (StackOverflowError stackOverflowError) {
-				throw new ZKMUnexpectedException("StackOverflowError trapped in '" + this.getParentString() + "' (7)", stackOverflowError);
+				throw new ZKMUnexpectedException(I18n.t("StackOverflowError trapped in '") + this.getParentString() + "' (7)", stackOverflowError);
 			}
 		}
 
@@ -4322,7 +4323,7 @@ public class InstructionListNode extends StructureNode {
 		if (this.getByteCodeLength() > 65535) {
 			throw new ProcessingException(
 				reason
-					+ " : Bytecode length greater than "
+					+ I18n.t(" : Bytecode length greater than ")
 					+ '\uffff'
 					+ " in "
 					+ this.getParentString()
@@ -4560,7 +4561,7 @@ public class InstructionListNode extends StructureNode {
 				}
 			}
 
-			this.applyInstructionPatches(instructionBlocks, "Integer Constant Encryption", isClinit);
+			this.applyInstructionPatches(instructionBlocks, I18n.t("Integer Constant Encryption"), isClinit);
 			if (!isClinit) {
 				CodeAttribute codeAttribute = (CodeAttribute)this.getParent();
 				int originalMaxStack = codeAttribute.getMaxStack();
@@ -4575,7 +4576,7 @@ public class InstructionListNode extends StructureNode {
 		if (this.getByteCodeLength() > 65535) {
 			throw new ProcessingException(
 				reason
-					+ " : Bytecode length greater than "
+					+ I18n.t(" : Bytecode length greater than ")
 					+ '\uffff'
 					+ " in "
 					+ this.getParentString()
@@ -4692,7 +4693,7 @@ public class InstructionListNode extends StructureNode {
 		try {
 			methodAnalyzer = this.getMethodAnalyzer(typeResolver, workspace);
 		} catch (StackOverflowError stackOverflowError) {
-			throw new ZKMUnexpectedException("StackOverflowError trapped in '" + this.getParentString() + "' (3)", stackOverflowError);
+			throw new ZKMUnexpectedException(I18n.t("StackOverflowError trapped in '") + this.getParentString() + "' (3)", stackOverflowError);
 		}
 
 		ArrayList<InstructionBlock> instructionBlocks = new ArrayList<>();
@@ -5095,7 +5096,7 @@ public class InstructionListNode extends StructureNode {
 					try {
 						LibraryClassNode libraryClassNode = classRepository.loadClassOrThrow(classInternalName);
 						if (libraryClassNode.findMethod(methodSignature) == null) {
-							errorMessage.set("Method not found in unopened class");
+							errorMessage.set(I18n.t("Method not found in unopened class"));
 							resolved = false;
 						}
 					} catch (FileException ignored) {
@@ -5191,7 +5192,7 @@ public class InstructionListNode extends StructureNode {
 					}
 
 					if (fieldTargetClassGraph.size() == 0 || fieldNameGraph.size() == 0 || fieldTargetClassGraph.size() > 1 && fieldNameGraph.size() > 1) {
-						errorMessage.set("UNRESOLVED : Field inadequately resolved (A)");
+						errorMessage.set(I18n.t("UNRESOLVED : Field inadequately resolved (A)"));
 						return false;
 					}
 
@@ -5222,7 +5223,7 @@ public class InstructionListNode extends StructureNode {
 					}
 
 					if (methodTargetClassGraph.size() == 0 || methodNameGraph.size() == 0 || parameterTypeGraph.size() == 0 || methodTargetClassGraph.size() > 1 && (methodNameGraph.size() > 1 || parameterTypeGraph.size() > 1)) {
-						errorMessage.set("UNRESOLVED : Method inadequately resolved (A).");
+						errorMessage.set(I18n.t("UNRESOLVED : Method inadequately resolved (A)."));
 						return false;
 					}
 
@@ -5257,7 +5258,7 @@ public class InstructionListNode extends StructureNode {
 						}
 
 						if (!defaultConstructorResolved) {
-							errorMessage.set("UNRESOLVED : Constructor inadequately resolved (A).");
+							errorMessage.set(I18n.t("UNRESOLVED : Constructor inadequately resolved (A)."));
 							return false;
 						}
 					} else if (reflectionPattern.isAllConstructorsCallType()) {
@@ -5277,7 +5278,7 @@ public class InstructionListNode extends StructureNode {
 					} else if (reflectionPattern.isSpecificConstructorCallType()) {
 						Set<Reference> specificConstructorParameterReferences = callTracker.getParameterReferences(0);
 						if (constructorClassReferences.size() != 1 && specificConstructorParameterReferences.size() != 1) {
-							errorMessage.set("UNRESOLVED : Constructor inadequately resolved (C).");
+							errorMessage.set(I18n.t("UNRESOLVED : Constructor inadequately resolved (C)."));
 							return false;
 						}
 
@@ -5318,7 +5319,7 @@ public class InstructionListNode extends StructureNode {
 						}
 
 						if (!specificConstructorResolved) {
-							errorMessage.set("UNRESOLVED : Constructor inadequately resolved (B).");
+							errorMessage.set(I18n.t("UNRESOLVED : Constructor inadequately resolved (B)."));
 							return false;
 						}
 					}
@@ -5355,7 +5356,7 @@ public class InstructionListNode extends StructureNode {
 
 					if (reflectionPattern.hasMethodNameParameter()) {
 						if (methodHandleClassGraph.size() == 0 || memberNameGraph.size() == 0 || memberTypeGraph.size() == 0 || methodHandleClassGraph.size() > 1 && (memberNameGraph.size() > 1 || memberTypeGraph.size() > 1)) {
-							errorMessage.set("UNRESOLVED : Method inadequately resolved (B).");
+							errorMessage.set(I18n.t("UNRESOLVED : Method inadequately resolved (B)."));
 							return false;
 						}
 
@@ -5365,7 +5366,7 @@ public class InstructionListNode extends StructureNode {
 						}
 					} else if (reflectionPattern.hasFieldNameParameter()) {
 						if (methodHandleClassGraph.size() == 0 || memberNameGraph.size() == 0 || methodHandleClassGraph.size() > 1 && memberNameGraph.size() > 1) {
-							errorMessage.set("UNRESOLVED : Field inadequately resolved (B)");
+							errorMessage.set(I18n.t("UNRESOLVED : Field inadequately resolved (B)"));
 							return false;
 						}
 
@@ -5506,7 +5507,7 @@ public class InstructionListNode extends StructureNode {
 					trackersByInstructionIndex.put(INTEGER_CACHE.valueOf(analysisEntry.getPriority()), methodCallTracker);
 				}
 			} catch (StackOverflowError stackOverflowError) {
-				throw new ZKMUnexpectedException("StackOverflowError trapped in '" + this.getParentString() + "' (2)", stackOverflowError);
+				throw new ZKMUnexpectedException(I18n.t("StackOverflowError trapped in '") + this.getParentString() + "' (2)", stackOverflowError);
 			} catch (ProcessingException processingException) {
 				processingErrorMessage = processingException.getMessage();
 			}
@@ -6601,7 +6602,7 @@ public class InstructionListNode extends StructureNode {
 				decryptionInstructions.add(markerLabel);
 				ArrayList<Integer> newVariableSlots = new ArrayList<>();
 				this.setMaxStack(changedMethod.getMaxStack());
-				this.insertInstructionsAtOffset(decryptionInstructions, 0, "Method Parameter List Changing", newVariableSlots);
+				this.insertInstructionsAtOffset(decryptionInstructions, 0, I18n.t("Method Parameter List Changing"), newVariableSlots);
 			}
 		} else {
 			long keyValue = keyOperand;
@@ -6629,7 +6630,7 @@ public class InstructionListNode extends StructureNode {
 			if (!instructionBlocks.isEmpty()) {
 				Collections.sort(instructionBlocks);
 				boolean offsetRecalculationDeferred = !movedVariableSlots.isEmpty();
-				this.applyInstructionPatches(instructionBlocks, "Method Parameter List Changing", offsetRecalculationDeferred);
+				this.applyInstructionPatches(instructionBlocks, I18n.t("Method Parameter List Changing"), offsetRecalculationDeferred);
 				parametersModified = true;
 			}
 
@@ -6680,7 +6681,7 @@ public class InstructionListNode extends StructureNode {
 		try {
 			methodAnalyzer = this.getMethodAnalyzer(typeResolver, classHierarchy);
 		} catch (StackOverflowError stackOverflowError) {
-			throw new ZKMUnexpectedException("StackOverflowError trapped in '" + this.getParentString() + "' (5)", stackOverflowError);
+			throw new ZKMUnexpectedException(I18n.t("StackOverflowError trapped in '") + this.getParentString() + "' (5)", stackOverflowError);
 		}
 
 		int firstControlFlowLabel = this.findFirstControlFlowLabel();
@@ -6777,7 +6778,7 @@ public class InstructionListNode extends StructureNode {
 		try {
 			methodAnalyzer = this.getMethodAnalyzer(typeResolver, workspace);
 		} catch (InvalidBytecodeException invalidBytecodeException) {
-			throw new ProcessingException("Corrupt bytecode in '" + this.getSourcePath() + "' <clinit> : " + invalidBytecodeException.getMessage());
+			throw new ProcessingException(I18n.t("Corrupt bytecode in '") + this.getSourcePath() + "' <clinit> : " + invalidBytecodeException.getMessage());
 		}
 
 		AtomicInt insertionLimitIndex = new AtomicInt();
@@ -6849,7 +6850,7 @@ public class InstructionListNode extends StructureNode {
 
 		ArrayList<InstructionBlock> instructionBlocks = new ArrayList<>();
 		this.insertObfuscationBlock(conditionInstructions, fieldWriteInsn, instructionBlocks, methodAnalyzer, Integer.MAX_VALUE, null, insertionLimitIndex.get(), safeInsertionPoints, random);
-		this.applyInstructionBlockPatches(instructionBlocks, "Flow Obfuscation", false, true);
+		this.applyInstructionBlockPatches(instructionBlocks, I18n.t("Flow Obfuscation"), false, true);
 	}
 
 	public void setModified(boolean modified) {
@@ -6870,7 +6871,7 @@ public class InstructionListNode extends StructureNode {
 				methodAnalyzer = this.createMethodAnalyzer(typeResolver, classHierarchy, unusedFlag);
 			} catch (MethodAnalyzerException ignoredMethodAnalyzer) {
 			} catch (StackOverflowError stackOverflowError) {
-				throw new ZKMUnexpectedException("StackOverflowError trapped in '" + this.getParentString() + "' (6)", stackOverflowError);
+				throw new ZKMUnexpectedException(I18n.t("StackOverflowError trapped in '") + this.getParentString() + "' (6)", stackOverflowError);
 			}
 		}
 
@@ -6893,7 +6894,7 @@ public class InstructionListNode extends StructureNode {
 			DebugUtils.assertTrue(
 				extraParameter.getParameterIndex() <= newParameterTypes.size(),
 				new String[]{
-					"Inconsistent parameters in method '" + lambdaTargetMethod.getSignature() + "' in class '" + lambdaTargetMethod.getSourcePath() + "' : " + extraParameter.getParameterIndex() + " : " + newParameterTypes.size()
+					I18n.t("Inconsistent parameters in method '") + lambdaTargetMethod.getSignature() + "' in class '" + lambdaTargetMethod.getSourcePath() + "' : " + extraParameter.getParameterIndex() + " : " + newParameterTypes.size()
 				}
 			);
 			newParameterTypes.add(extraParameter.getParameterIndex(), String.valueOf(extraParameter.getTypeChar()));

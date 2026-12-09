@@ -1,5 +1,6 @@
 package com.zelix.tools.renamer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.exceptions.ZKMUnexpectedException;
 import com.zelix.framework.AbstractClassNode;
@@ -144,7 +145,7 @@ public class FieldRenamer {
 	private List<AbstractClassNode> getSuperclassChain(String internalName) {
 		List<AbstractClassNode> superclasses = new ArrayList<>();
 		ClassProvider classProvider = this.workspace.getClassProvider();
-		String lookupContext = "Searching for superclasses of '" + internalName + "'";
+		String lookupContext = I18n.t("Searching for superclasses of '") + internalName + "'";
 		AbstractClassNode classNode = classProvider.getClassNode(internalName, lookupContext);
 
 		try {
@@ -156,7 +157,7 @@ public class FieldRenamer {
 				superclassName = superclassNode.getSuperclassName();
 			}
 		} catch (StackOverflowError stackOverflowError) {
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + " has corrupt inheritance hierarchy (D)", stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (D)"), stackOverflowError);
 		}
 
 		return superclasses;
@@ -293,9 +294,9 @@ public class FieldRenamer {
 											.logSpecialError(
 												"\""
 													+ newFieldSignature.toRemappedString(this.newToOldClassNameMap)
-													+ "\" is specified as a new field name in class \""
+													+ I18n.t("\" is specified as a new field name in class \"")
 													+ oldClassName
-													+ "\" but there is an existing field of that name which will not be renamed."
+													+ I18n.t("\" but there is an existing field of that name which will not be renamed.")
 											);
 										noConflictDetected = false;
 									}
@@ -511,7 +512,7 @@ public class FieldRenamer {
 					}
 				}
 
-				throw new ProcessingException("Cyclic dependency within : " + cyclicClassNames);
+				throw new ProcessingException(I18n.t("Cyclic dependency within : ") + cyclicClassNames);
 			}
 
 			if (this.changeLogContext != null) {

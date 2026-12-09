@@ -1,5 +1,6 @@
 package com.zelix.framework.constant;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.exceptions.ClasspathException;
@@ -624,7 +625,7 @@ public class ConstantPoolManager extends AbstractConstantPoolWriter {
 			}
 
 			if (++passCount > 3) {
-				throw new ClassParseFailedException(this.getOwnerSourcePath() + " :  Unknown problem validating constant pool (B).");
+				throw new ClassParseFailedException(this.getOwnerSourcePath() + I18n.t(" :  Unknown problem validating constant pool (B)."));
 			}
 		} while (retryRequired);
 	}
@@ -1314,15 +1315,15 @@ public class ConstantPoolManager extends AbstractConstantPoolWriter {
 				}
 			} catch (ClasspathException methodRefClasspathException) {
 				logger.warn(
-					"CLASSPATH WARNING:",
-					"Reference to method '"
+					I18n.t("CLASSPATH WARNING:"),
+					I18n.t("Reference to method '")
 						+ methodRef.toDisplayString()
-						+ "' couldn't be checked because couldn't find '"
+						+ I18n.t("' couldn't be checked because couldn't find '")
 						+ methodRefClasspathException.getClassName()
-						+ "'. Ensure appropriate classpath is set BEFORE classes are loaded. (1)"
+						+ I18n.t("'. Ensure appropriate classpath is set BEFORE classes are loaded. (1)")
 				);
 			} catch (FileException methodRefFileException) {
-				logger.warn("CLASSPATH WARNING:", "Reference to method '" + methodRef.toDisplayString() + "' couldn't be checked. (1) : " + methodRefFileException.getMessage());
+				logger.warn(I18n.t("CLASSPATH WARNING:"), I18n.t("Reference to method '") + methodRef.toDisplayString() + I18n.t("' couldn't be checked. (1) : ") + methodRefFileException.getMessage());
 			}
 		}
 
@@ -1337,15 +1338,15 @@ public class ConstantPoolManager extends AbstractConstantPoolWriter {
 				}
 			} catch (ClasspathException interfaceMethodRefClasspathException) {
 				logger.warn(
-					"CLASSPATH WARNING:",
-					"Reference to method '"
+					I18n.t("CLASSPATH WARNING:"),
+					I18n.t("Reference to method '")
 						+ interfaceMethodRef.toDisplayString()
-						+ "' couldn't be checked because couldn't find '"
+						+ I18n.t("' couldn't be checked because couldn't find '")
 						+ interfaceMethodRefClasspathException.getClassName()
-						+ "'. Ensure appropriate classpath is set BEFORE classes are loaded. (2)"
+						+ I18n.t("'. Ensure appropriate classpath is set BEFORE classes are loaded. (2)")
 				);
 			} catch (FileException interfaceMethodRefFileException) {
-				logger.warn("CLASSPATH WARNING:", "Reference to method '" + interfaceMethodRef.toDisplayString() + "' couldn't be checked. (2) : " + interfaceMethodRefFileException.getMessage());
+				logger.warn(I18n.t("CLASSPATH WARNING:"), I18n.t("Reference to method '") + interfaceMethodRef.toDisplayString() + I18n.t("' couldn't be checked. (2) : ") + interfaceMethodRefFileException.getMessage());
 			}
 		}
 	}

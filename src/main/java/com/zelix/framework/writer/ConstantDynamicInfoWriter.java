@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
@@ -45,7 +46,7 @@ public class ConstantDynamicInfoWriter extends BaseDynamicInfoWriter {
 				return null;
 			} else if (!(nameAndTypeEntry instanceof NameAndTypeWriter)) {
 				String invalidIndexMessage = this.constantPool.getOwnerSourcePath()
-					+ " : Invalid Constant Pool name and type index : "
+					+ I18n.t(" : Invalid Constant Pool name and type index : ")
 					+ super.nameAndTypeIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(nameAndTypeEntry.getTypeTag())
@@ -64,7 +65,7 @@ public class ConstantDynamicInfoWriter extends BaseDynamicInfoWriter {
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
 			String outOfRangeMessage = this.constantPool.getOwnerSourcePath()
-				+ " : Constant Pool index out of range : "
+				+ I18n.t(" : Constant Pool index out of range : ")
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

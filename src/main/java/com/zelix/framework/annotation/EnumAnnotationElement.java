@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.MissingMemberException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -45,11 +46,11 @@ public class EnumAnnotationElement extends AnnotationElementNode {
 				utf8References.put(this.valueNameUtf, this);
 			} else {
 				this.setValid(false);
-				this.setErrorMessage("Invalid component enum value constant index : " + valueConstantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+				this.setErrorMessage(I18n.t("Invalid component enum value constant index : ") + valueConstantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
 			}
 		} else {
 			this.setValid(false);
-			this.setErrorMessage("Invalid component enum name constant index : " + typeConstantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component enum name constant index : ") + typeConstantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
 		}
 	}
 
@@ -60,7 +61,7 @@ public class EnumAnnotationElement extends AnnotationElementNode {
 		if (elementInternalName != null) {
 			AbstractClassNode classNode = this.getClassNode();
 			Integer innerClassOrdinal = classNode.hasInnerClassOrdinal() ? classNode.getInnerClassOrdinal() : null;
-			this.enumClassNode = classProvider.getClassNode(elementInternalName, innerClassOrdinal, "analyzing annotations in class '" + this.getSourcePath() + "' (B)", phantomClassManager);
+			this.enumClassNode = classProvider.getClassNode(elementInternalName, innerClassOrdinal, I18n.t("analyzing annotations in class '") + this.getSourcePath() + "' (B)", phantomClassManager);
 		}
 
 		if (this.enumClassNode != null) {
@@ -69,13 +70,13 @@ public class EnumAnnotationElement extends AnnotationElementNode {
 				&& (!Options.ZKM_IGNORE_MISSING_MEMBERS || this.enumClassNode.isWorkspaceNode())
 				&& (phantomClassManager == null || !phantomClassManager.isFieldIgnored(this.enumClassNode, this.valueNameUtf.getValue(), this.typeUtf.getValue(), new AtomicReference<>()))) {
 				throw new MissingMemberException(
-					"Could not find field '"
+					I18n.t("Could not find field '")
 						+ TypeWriter.descriptorToHumanReadable(this.typeUtf.getValue())
 						+ " "
 						+ this.valueNameUtf.getValue()
 						+ "' in class '"
 						+ this.enumClassNode.getSourcePath()
-						+ "'. Please check the classpath and reopen your classes (C)."
+						+ I18n.t("'. Please check the classpath and reopen your classes (C).")
 				);
 			}
 		}

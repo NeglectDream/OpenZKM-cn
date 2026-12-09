@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.framework.wrappers.FieldNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -127,7 +128,7 @@ public abstract class AbstractXmlTagHandler implements XmlHandler {
 	@Override
 	public void handleCharacterData(String characterData, String tagName, List<Object> outputFragments) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (1)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (1)");
 		} else {
 			outputFragments.add(characterData);
 		}

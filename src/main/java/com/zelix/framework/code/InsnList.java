@@ -1,5 +1,6 @@
 package com.zelix.framework.code;
 
+import com.zelix.i18n.I18n;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
@@ -10,7 +11,7 @@ public class InsnList<E> implements List<E> {
 
 	public InsnList(List<E> list) {
 		if (list == null) {
-			throw new IllegalArgumentException("Null argument not allowed");
+			throw new IllegalArgumentException(I18n.t("Null argument not allowed"));
 		} else {
 			this.list = list;
 		}

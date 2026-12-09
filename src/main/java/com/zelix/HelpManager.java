@@ -1,5 +1,6 @@
 package com.zelix;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.ui.frames.HelpFrame;
 import com.zelix.utils.dataset.IntPair;
@@ -46,7 +47,7 @@ public class HelpManager {
 		}
 
 		try {
-			resourceBundle = ResourceBundle.getBundle(packagePath + "tooltip");
+			resourceBundle = ResourceBundle.getBundle(packagePath + "tooltip", I18n.locale());
 		} catch (Throwable ignored) {
 		}
 	}
@@ -90,8 +91,20 @@ public class HelpManager {
 	}
 
 	public static URL buildHelpUrl(String helpId, String anchor) {
+		String suffix = I18n.resourceSuffix();
+		URL url = INSTANCE.getClass().getResource(INSTANCE.buildHelpPath(suffix, helpId, anchor));
+		if (url == null && !suffix.isEmpty()) {
+			// 中文帮助页缺失时回退到英文原版
+			url = INSTANCE.getClass().getResource(INSTANCE.buildHelpPath("", helpId, anchor));
+		}
+
+		return url;
+	}
+
+	private String buildHelpPath(String languageSuffix, String helpId, String anchor) {
 		StringBuffer urlBuffer = new StringBuffer();
-		urlBuffer.append(INSTANCE.baseResourcePath);
+		urlBuffer.append(this.baseResourcePath);
+		urlBuffer.append(languageSuffix);
 		if (helpId != null && helpId.trim().length() > 0) {
 			urlBuffer.append(helpId.trim());
 			urlBuffer.append(".html");
@@ -102,7 +115,7 @@ public class HelpManager {
 			urlBuffer.append(anchor.trim());
 		}
 
-		return INSTANCE.getClass().getResource(urlBuffer.toString());
+		return urlBuffer.toString();
 	}
 
 	public static URL buildHelpUrlSimple(String helpId) {

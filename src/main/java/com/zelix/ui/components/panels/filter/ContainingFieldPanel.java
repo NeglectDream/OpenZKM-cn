@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AccessFlags;
 import com.zelix.ui.components.PlatformAdaptiveList;
 import com.zelix.ui.components.PlatformAdaptiveScrollPanel;
@@ -74,7 +75,7 @@ public class ContainingFieldPanel extends ContainingPanel implements ActionListe
 			String fieldNamePattern = this.nameField.getText().trim();
 			if (fieldNamePattern.length() == 0) {
 				this.nameField.setText(super.parameterModel.getFieldNamePattern());
-				CopyablePrompt.show(super.parentFrame, "Error", "Field name must be specified. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Field name must be specified. Field restored."));
 			} else {
 				super.parameterModel.setFieldNamePattern(fieldNamePattern);
 			}
@@ -82,7 +83,7 @@ public class ContainingFieldPanel extends ContainingPanel implements ActionListe
 			String fieldTypeDescriptor = this.typeField.getText().trim();
 			if (fieldTypeDescriptor.indexOf("*") != -1) {
 				this.typeField.setText(super.parameterModel.getFieldTypeDescriptor());
-				CopyablePrompt.show(super.parentFrame, "Error", "Field type cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Field type cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setFieldTypeDescriptor(fieldTypeDescriptor);
 			}
@@ -106,11 +107,11 @@ public class ContainingFieldPanel extends ContainingPanel implements ActionListe
 		this.modifierListModel = new DefaultListModel<>();
 		this.modifierList = new PlatformAdaptiveList<>(this.modifierListModel);
 		this.modifierList.setSelectionMode(2);
-		JLabel nameLabel = new JLabel("Name:", 2);
+		JLabel nameLabel = new JLabel(I18n.t("Name:"), 2);
 		this.nameField = new JTextField();
-		JLabel typeLabel = new JLabel("Type:", 2);
+		JLabel typeLabel = new JLabel(I18n.t("Type:"), 2);
 		this.typeField = new JTextField();
-		JLabel annotatedByLabel = new JLabel("Annotated by:", 2);
+		JLabel annotatedByLabel = new JLabel(I18n.t("Annotated by:"), 2);
 		this.annotatedByField = new JTextField();
 		super.hintLabel = new JLabel(" ");
 		this.add(this.accessModifierComboBox, "accessModifierComboBox");
@@ -123,7 +124,7 @@ public class ContainingFieldPanel extends ContainingPanel implements ActionListe
 		this.add(typeLabel, "typeLbl");
 		this.add(annotatedByLabel, "annotatedByLbl");
 		powerLayout.setProperties(layoutStyles);
-		this.accessModifierModel.addElement("<access not specified>");
+		this.accessModifierModel.addElement(I18n.t("<access not specified>"));
 		this.accessModifierModel.addElement("public");
 		this.accessModifierModel.addElement("protected");
 		this.accessModifierModel.addElement("private");
@@ -154,11 +155,11 @@ public class ContainingFieldPanel extends ContainingPanel implements ActionListe
 	public void focusGained(FocusEvent e) {
 		Object eventSource = e.getSource();
 		if (eventSource == this.nameField) {
-			super.hintLabel.setText("Enter name of the field. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter name of the field. May contain the \"*\" wildcard."));
 		} else if (eventSource == this.typeField) {
-			super.hintLabel.setText("Enter fully qualified class name or a primitive type. No wildcards.");
+			super.hintLabel.setText(I18n.t("Enter fully qualified class name or a primitive type. No wildcards."));
 		} else if (eventSource == this.annotatedByField) {
-			super.hintLabel.setText("Enter fully qualified class name. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter fully qualified class name. May contain the \"*\" wildcard."));
 		}
 	}
 

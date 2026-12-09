@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.MappingParserException;
 import com.zelix.klassmaster.changelogs.AbstractChangeLogContext;
 import com.zelix.klassmaster.changelogs.parser.context.ChangeLogContext;
@@ -70,9 +71,9 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 
 					if (changeLogInFile.isDirectory()) {
 						scriptContext.logFatalError(
-							"Input change log file cannot be a directory : \""
+							I18n.t("Input change log file cannot be a directory : \"")
 								+ this.getCommandName()
-								+ "\" statement at line "
+								+ I18n.t("\" statement at line ")
 								+ this.getLineNumber()
 								+ " : \""
 								+ changeLogInFile.getAbsolutePath()
@@ -82,7 +83,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 
 					String changeLogInAbsolutePath = changeLogInFile.getAbsolutePath();
 					String zkmLogFilePath = scriptContext.getLogFilePath();
-					this.checkFileNameClash(changeLogInAbsolutePath, zkmLogFilePath, "ZKM log", scriptContext);
+					this.checkFileNameClash(changeLogInAbsolutePath, zkmLogFilePath, I18n.t("ZKM log"), scriptContext);
 					String trimLogFilePath = scriptContext.getTrimLogFilePath();
 					this.checkFileNameClash(changeLogInAbsolutePath, trimLogFilePath, "trim log", scriptContext);
 					ChangeLogFileData changeLogFileData;
@@ -100,11 +101,11 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 						changeLogFileDataList.add(changeLogFileData);
 					} catch (IOException ioException) {
 						scriptContext.logFatalError(
-							"Change log file \""
+							I18n.t("Change log file \"")
 								+ changeLogInAbsolutePath
-								+ "\" could not be opened in \""
+								+ I18n.t("\" could not be opened in \"")
 								+ this.getCommandName()
-								+ "\" statement at line "
+								+ I18n.t("\" statement at line ")
 								+ this.getLineNumber()
 								+ " : "
 								+ ioException
@@ -125,7 +126,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 			String fileContent = FileUtils.readToString(new File(fileName));
 			return fileContent.indexOf("->") != -1 && fileContent.indexOf("=>") == -1;
 		} catch (IOException ignored) {
-			scriptContext.logSpecialError("Error reading file '" + fileName + "'");
+			scriptContext.logSpecialError(I18n.t("Error reading file '") + fileName + "'");
 			return false;
 		}
 	}
@@ -171,7 +172,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 	private void checkFileNameClash(String changeLogFileName, String otherFileName, String otherFileDescription, ScriptContext scriptContext) {
 		if (changeLogFileName.equals(otherFileName) || !FileUtils.IS_UNIX && changeLogFileName.equalsIgnoreCase(otherFileName)) {
 			scriptContext.logFatalError(
-				"Change log file \"" + changeLogFileName + "\" clashes with " + otherFileDescription + " file name in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber()
+				I18n.t("Change log file \"") + changeLogFileName + I18n.t("\" clashes with ") + otherFileDescription + I18n.t(" file name in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber()
 			);
 		}
 	}
@@ -181,20 +182,20 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 		String parameterName = parameter.getParameterName();
 		if (super.parameterValues.containsKey("changeLogFileIn") && parameterName.equals("looseChangeLogFileIn")) {
 			scriptContext.logError(
-				"\"changeLogFileIn\" and \"looseChangeLogFileIn\" appear in \""
+				I18n.t("\"changeLogFileIn\" and \"looseChangeLogFileIn\" appear in \"")
 					+ this.getCommandName()
-					+ "\" statement at line "
+					+ I18n.t("\" statement at line ")
 					+ this.getLineNumber()
-					+ ". They are mutually exclusive. Only \"changeLogFileIn\" will be used. (3)"
+					+ I18n.t(". They are mutually exclusive. Only \"changeLogFileIn\" will be used. (3)")
 			);
 			return false;
 		} else if (super.parameterValues.containsKey("looseChangeLogFileIn") && parameterName.equals("changeLogFileIn")) {
 			scriptContext.logError(
-				"\"looseChangeLogFileIn\" and \"changeLogFileIn\" appear in \""
+				I18n.t("\"looseChangeLogFileIn\" and \"changeLogFileIn\" appear in \"")
 					+ this.getCommandName()
-					+ "\" statement at line "
+					+ I18n.t("\" statement at line ")
 					+ this.getLineNumber()
-					+ ". They are mutually exclusive. Only \"looseChangeLogFileIn\" will be used. (4)"
+					+ I18n.t(". They are mutually exclusive. Only \"looseChangeLogFileIn\" will be used. (4)")
 			);
 			return false;
 		} else {
@@ -227,14 +228,14 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 	protected final void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) throws IOException {
 		Workspace workspace = scriptContext.getWorkspace();
 		if (!workspace.hasWorkspaceClasses()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " before opening classes");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" before opening classes"));
 		} else if (workspace.isEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with no classes opened");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with no classes opened"));
 		} else if (!workspace.isErrorEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with unusable classes : " + workspace.getError());
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with unusable classes : ") + workspace.getError());
 		} else if (!workspace.hasClasses()) {
 			scriptContext.logMessage(
-				"Only module-info.class classes opened. Statement \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " will have no effect."
+				I18n.t("Only module-info.class classes opened. Statement \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" will have no effect.")
 			);
 			return;
 		}
@@ -295,7 +296,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 			writer.println("\tkeepInnerClassInfo=" + keepInnerClassInfoText);
 		}
 
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "in parse of");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("in parse of"));
 		initialMessageCount = scriptContext.getMessageCount();
 		initialWarningCount = scriptContext.getWarningCount();
 		initialErrorCount = scriptContext.getErrorCount();
@@ -309,7 +310,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
 		if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
 			logger.fatalErrorWithDetails(
-				"FATAL ERROR:", "Serious Errors detected during execution of '" + this.getCommandName() + "' statement.", scriptContext.getSpecialErrorsAsString()
+				I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during execution of '") + this.getCommandName() + "' statement.", scriptContext.getSpecialErrorsAsString()
 			);
 		}
 	}
@@ -335,17 +336,17 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 			AtomicReference<String> errorMessageReference = new AtomicReference<>();
 			File tempFile = FileUtils.writeToTempFile(translation, errorMessageReference);
 			if (tempFile != null) {
-				scriptContext.logMessage("Mapping file '" + fileName + "' into " + CopyrightConstants.NAME + " format : '" + errorMessageReference.get() + "'");
+				scriptContext.logMessage(I18n.t("Mapping file '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + errorMessageReference.get() + "'");
 				return tempFile.getAbsolutePath();
 			}
 
-			scriptContext.logSpecialError("Error creating temporary file while translating '" + fileName + "' into " + CopyrightConstants.NAME + " format : '" + errorMessageReference.get() + "'");
+			scriptContext.logSpecialError(I18n.t("Error creating temporary file while translating '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + errorMessageReference.get() + "'");
 			translatedFilePath = fileName;
 		} catch (IOException ioException) {
-			scriptContext.logSpecialError("Error translating '" + fileName + "' into " + CopyrightConstants.NAME + " format : '" + ioException.getMessage() + "' (A)");
+			scriptContext.logSpecialError(I18n.t("Error translating '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + ioException.getMessage() + "' (A)");
 			return fileName;
 		} catch (MappingParserException mappingParserException) {
-			scriptContext.logSpecialError("Error translating '" + fileName + "' into " + CopyrightConstants.NAME + " format : '" + mappingParserException.getMessage() + "' (B)");
+			scriptContext.logSpecialError(I18n.t("Error translating '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + mappingParserException.getMessage() + "' (B)");
 			return fileName;
 		} finally {
 			try {
@@ -405,9 +406,9 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 
 				if (changeLogOutFile.isDirectory()) {
 					scriptContext.logFatalError(
-						"Change log file cannot be a directory : \""
+						I18n.t("Change log file cannot be a directory : \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
 							+ " : \""
 							+ changeLogOutFile.getAbsolutePath()
@@ -422,7 +423,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 
 				String changeLogOutAbsolutePath = changeLogOutFile.getAbsolutePath();
 				String zkmLogFilePath = scriptContext.getLogFilePath();
-				this.checkFileNameClash(changeLogOutAbsolutePath, zkmLogFilePath, "ZKM log", scriptContext);
+				this.checkFileNameClash(changeLogOutAbsolutePath, zkmLogFilePath, I18n.t("ZKM log"), scriptContext);
 				String trimLogFilePath = scriptContext.getTrimLogFilePath();
 				this.checkFileNameClash(changeLogOutAbsolutePath, trimLogFilePath, "trim log", scriptContext);
 				String encoding = AbstractChangeLogContext.getEncoding();
@@ -436,11 +437,11 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 				}
 			} catch (IOException ioException) {
 				scriptContext.logFatalError(
-					"Change log file \""
+					I18n.t("Change log file \"")
 						+ changeLogOutFile.getAbsolutePath()
-						+ "\" could not be opened in \""
+						+ I18n.t("\" could not be opened in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " : "
 						+ ioException

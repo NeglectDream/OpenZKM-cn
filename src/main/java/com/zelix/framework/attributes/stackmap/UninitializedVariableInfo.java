@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.stackmap;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.SettingFlag;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.instructions.LabelNode;
@@ -62,7 +63,7 @@ public class UninitializedVariableInfo extends VerificationTypeInfo implements I
 	@Override
 	protected void writeToStream(DataOutputStream dataOutputStream, Map<TypeWriter, TypeWriter> writerMap) throws IOException {
 		if (!this.isValid) {
-			DebugUtils.assertTrue(false, new String[]{"Invalid StackMap Entry in " + this.getBinaryName()});
+			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid StackMap Entry in ") + this.getBinaryName()});
 		}
 
 		dataOutputStream.writeByte(this.tag);

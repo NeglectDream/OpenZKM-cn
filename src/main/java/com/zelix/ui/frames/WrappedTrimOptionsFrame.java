@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -31,15 +32,15 @@ public class WrappedTrimOptionsFrame extends TrimOptionsFrame {
 
 	@Override
 	public void createButtons(String okButtonText, String okButtonToolTip) {
-		super.previousButton = new JButton("Previous");
+		super.previousButton = new JButton(I18n.t("Previous"));
 		super.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
 		super.okButton = new JButton(okButtonText);
 		super.okButton.setToolTipText(okButtonToolTip);
-		this.skipButton = new JButton("Skip");
+		this.skipButton = new JButton(I18n.t("Skip"));
 		this.skipButton.setToolTipText(HelpManager.getToolTip("SKIP_TO_NEXT"));
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 	}
 

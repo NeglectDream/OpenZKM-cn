@@ -1,0 +1,55 @@
+ - Classpath	 - 类路径
+ - Open Classes	 - 打开类
+ - Select a Folder	 - 选择文件夹
+ - Trim Exclusions	 - 裁剪排除项
+ already exists.	 已存在。
+" clashes with 	" 与以下内容冲突：
+<access not specified>	<未指定访问权限>
+Class 	类 
+Class not found.	找不到类。
+Could not change parameter list in method '	无法更改方法 ' 中的参数列表
+Could not create temporary file in '	无法在 ' 中创建临时文件
+Could not rename method '	无法重命名方法 '
+Could not update property '	无法更新属性 '
+Did not remap line numbers in class '	未重新映射类 ' 中的行号
+Does not support more complicated <n> syntax in '	不支持在 ' 中使用更复杂的 <n> 语法
+Filters not supported in ProGuard '	ProGuard ' 不支持过滤器
+Removed 	已移除 
+About	关于
+About 	关于 
+Add	添加
+Cancel	取消
+Change	更改
+Class	类
+Classpath	类路径
+Classpath...	类路径...
+Close	关闭
+Copy	复制
+Delete	删除
+Error	错误
+Exit	退出
+Export	导出
+Field	字段
+File	文件
+Help	帮助
+Import	导入
+Method	方法
+Modify	修改
+Next	下一步
+OK	确定
+Obfuscate...	混淆...
+Open	打开
+Open...	打开...
+Options	选项
+Package	包
+Paste	粘贴
+Previous	上一步
+Remove	移除
+Restore	还原
+Save	保存
+Skip	跳过
+Status	状态
+Test	测试
+Tools	工具
+Translate	转换
+Trim...	裁剪...

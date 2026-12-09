@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs.base;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -101,11 +102,11 @@ public abstract class BaseAddFilterDialog extends BaseDialog implements ActionLi
 		contentPane.setLayout(contentLayout);
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		this.setSize(Math.min(500, screenSize.width), Math.min(450, screenSize.height));
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		this.okButton.setToolTipText(HelpManager.getToolTip("PARAMETER_COMPLETE"));
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.okButton.addActionListener(this);
 		this.cancelButton.addActionListener(this);
@@ -118,7 +119,7 @@ public abstract class BaseAddFilterDialog extends BaseDialog implements ActionLi
 		contentPane.add(this.helpButton, "helpBtn");
 		this.tabbedPane = new JTabbedPane();
 		contentPane.add(this.tabbedPane, "tabbedPane");
-		JLabel parameterLabel = new JLabel("Parameter so far:");
+		JLabel parameterLabel = new JLabel(I18n.t("Parameter so far:"));
 		BorderedPanel displayPanel = new BorderedPanel(false);
 		this.initParamDisplay(displayPanel);
 		contentPane.add(parameterLabel, "paramLbl");
@@ -195,7 +196,7 @@ public abstract class BaseAddFilterDialog extends BaseDialog implements ActionLi
 			this.resultConsumer.accept(ruleString);
 			this.close();
 		} catch (ProcessingException processingException) {
-			new ScrollableMessagePrompt(this, "Error", "Error while parsing the whole exclude parameter", processingException.getMessage(), false, true);
+			new ScrollableMessagePrompt(this, I18n.t("Error"), I18n.t("Error while parsing the whole exclude parameter"), processingException.getMessage(), false, true);
 		}
 	}
 }

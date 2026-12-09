@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
 import com.zelix.klassmaster.script.base.ScriptNode;
@@ -24,7 +25,7 @@ public class ResetAccessedByReflectionStatement extends ScriptCommand {
 	@Override
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		PrintWriter writer = scriptContext.getWriter();
-		String logMessage = AbstractScriptNode.getTimestampPrefix() + " Resetting 'accessed by Reflection' set...";
+		String logMessage = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Resetting 'accessed by Reflection' set...");
 		writer.println(logMessage);
 		System.out.println(logMessage);
 		scriptContext.clearAccessedByReflection();

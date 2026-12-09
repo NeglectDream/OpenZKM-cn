@@ -1,5 +1,6 @@
 package com.zelix.framework.hierarchy;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -142,7 +143,7 @@ public class Inheritance {
 	) {
 		for (int i = 0; i < this.classArray.length; i++) {
 			AbstractClassNode classNode = this.classArray[i];
-			String context = "analyzing fields and methods in the inheritance hierarchy of class '" + classNode.getRawSourcePath() + "'";
+			String context = I18n.t("analyzing fields and methods in the inheritance hierarchy of class '") + classNode.getRawSourcePath() + "'";
 			this.collectHierarchyMembers(classNode, new ArrayList<>(), classGraph, new ArrayList<>(), fieldGraph, new ArrayList<>(), methodGraph, this.interfaceFields, this.interfaceMethods, context);
 		}
 	}

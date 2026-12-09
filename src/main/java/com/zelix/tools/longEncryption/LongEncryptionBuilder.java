@@ -1,5 +1,6 @@
 package com.zelix.tools.longEncryption;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.attributes.code.TryCatchBlockInfo;
@@ -216,7 +217,7 @@ public class LongEncryptionBuilder {
 				LocalVariableTable desDecryptLocalVariables = new LocalVariableTable(true, "(IJ)J", 14);
 				ArrayList<AbstractInsnNode> desDecryptInstructions = new ArrayList<>();
 				this.buildDesDecryptionWrapper(desDecryptLocalVariables, desDecryptInstructions, isArrayField, encodedLongsField, desDecryptTryCatchBlocks, cpEntries, cpManager, workspace, classProvider);
-				MethodNode desDecryptMethodNode = this.currentClassNode.createUniqueMethod("(IJ)J", desDecryptInstructions, 6, 14, 1, desDecryptLocalVariables, desDecryptTryCatchBlocks, "Long Constant Encryption", cpEntries, inheritance, workspace, 12);
+				MethodNode desDecryptMethodNode = this.currentClassNode.createUniqueMethod("(IJ)J", desDecryptInstructions, 6, 14, 1, desDecryptLocalVariables, desDecryptTryCatchBlocks, I18n.t("Long Constant Encryption"), cpEntries, inheritance, workspace, 12);
 				this.indyDecryptMethodWriter = this.currentClassNode.getOrCreateAnyMethodRef(desDecryptMethodNode, cpEntries);
 				if (useIndyCallSite) {
 					LocalVariableTable callSiteSetupLocalVariables = new LocalVariableTable(
@@ -233,7 +234,7 @@ public class LongEncryptionBuilder {
 							1,
 							callSiteSetupLocalVariables,
 							new TryCatchBlockInfo[0],
-							"Long Constant Encryption",
+							I18n.t("Long Constant Encryption"),
 							cpEntries,
 							inheritance,
 							workspace,
@@ -255,7 +256,7 @@ public class LongEncryptionBuilder {
 							1,
 							bootstrapLocalVariables,
 							bootstrapTryCatchBlocks,
-							"Long Constant Encryption",
+							I18n.t("Long Constant Encryption"),
 							cpEntries,
 							inheritance,
 							workspace,
@@ -278,7 +279,7 @@ public class LongEncryptionBuilder {
 				LocalVariableTable decryptLocalVariables = new LocalVariableTable(true, "(IJ)J", 4);
 				ArrayList<AbstractInsnNode> decryptInstructions = new ArrayList<>();
 				this.buildDecryptionWrapper(decryptLocalVariables, decryptInstructions, isArrayField, encodedLongsField, decryptTryCatchBlocks, cpEntries, cpManager, workspace, classProvider);
-				MethodNode decryptMethodNode = this.currentClassNode.createUniqueMethod("(IJ)J", decryptInstructions, 8, 4, 1, decryptLocalVariables, decryptTryCatchBlocks, "Long Constant Encryption", cpEntries, inheritance, workspace, 12);
+				MethodNode decryptMethodNode = this.currentClassNode.createUniqueMethod("(IJ)J", decryptInstructions, 8, 4, 1, decryptLocalVariables, decryptTryCatchBlocks, I18n.t("Long Constant Encryption"), cpEntries, inheritance, workspace, 12);
 				this.decryptionMethodWriter = this.currentClassNode.getOrCreateAnyMethodRef(decryptMethodNode, cpEntries);
 			} else {
 				this.globalXorKey = this.randomLongIterator.next();

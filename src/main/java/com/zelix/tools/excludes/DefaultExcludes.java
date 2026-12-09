@@ -1,5 +1,6 @@
 package com.zelix.tools.excludes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LexicalException;
 import com.zelix.exceptions.ParsingException;
 import com.zelix.framework.AbstractClassNode;
@@ -63,7 +64,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      *._<link>_Stub extends javax.rmi.CORBA.Stub and //RMI with iiop "
 		+ Options.lineSeparator
-		+ "      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop "
+		+ I18n.t("      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop ")
 		+ Options.lineSeparator
 		+ "      interface *.* implements java.rmi.Remote *(*) throws java.rmi.RemoteException +signatureClasses and //RMI "
 		+ Options.lineSeparator
@@ -83,9 +84,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      *.* readObjectNoData() throws java.io.ObjectStreamException and //Serialization "
 		+ Options.lineSeparator
-		+ "      *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization "
+		+ I18n.t("      *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization ")
 		+ Options.lineSeparator
-		+ "      *.* extends java.lang.Enum public * and     //enum "
+		+ I18n.t("      *.* extends java.lang.Enum public * and     //enum ")
 		+ Options.lineSeparator
 		+ "      *.* extends java.lang.Enum public values() and  //enum "
 		+ Options.lineSeparator
@@ -105,7 +106,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      *.* implements javax.ejb.EnterpriseBean public *(*) and          //EJB Bean "
 		+ Options.lineSeparator
-		+ "      *.*Key implements java.io.Serializable public * and              //EJB Primary Key "
+		+ I18n.t("      *.*Key implements java.io.Serializable public * and              //EJB Primary Key ")
 		+ Options.lineSeparator
 		+ "      @javax.ejb.Remote *.^*^ public *(*) and                       "
 		+ Options.lineSeparator
@@ -157,7 +158,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      @javax.xml.bind.annotation.XmlRootElement *.* public is<link>() and"
 		+ Options.lineSeparator
-		+ "      @javax.xml.bind.annotation.XmlRootElement *.* public set<link>(*) and"
+		+ I18n.t("      @javax.xml.bind.annotation.XmlRootElement *.* public set<link>(*) and")
 		+ Options.lineSeparator
 		+ "      *.<link>MBean and      //JMX"
 		+ Options.lineSeparator
@@ -217,15 +218,15 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		BufferedReader defaultExcludeReader;
 		try {
 			defaultExcludeReader = FileUtils.createBufferedReader(new File(defaultExcludePath), Options.ZKM_SCRIPT_ENCODING);
-			scriptContext.logRaw("Using '" + defaultExcludePath + "' for default exclusions", true);
+			scriptContext.logRaw(I18n.t("Using '") + defaultExcludePath + I18n.t("' for default exclusions"), true);
 		} catch (FileNotFoundException ignored) {
 			defaultExcludeReader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			fallbackUsed = true;
-			scriptContext.logRaw("Using internal default exclusions. File '" + defaultExcludePath + "' not found", true);
+			scriptContext.logRaw(I18n.t("Using internal default exclusions. File '") + defaultExcludePath + "' not found", true);
 		} catch (IOException ioException) {
 			defaultExcludeReader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			fallbackUsed = true;
-			scriptContext.logRaw("Using internal default exclusions. Error opening file '" + defaultExcludePath + "' : " + ioException, true);
+			scriptContext.logRaw(I18n.t("Using internal default exclusions. Error opening file '") + defaultExcludePath + "' : " + ioException, true);
 		}
 
 		try {
@@ -284,15 +285,15 @@ public class DefaultExcludes extends ModuleExcludesManager {
 	private static ExclusionInclusionStatement fallbackToDefaultExclusions(ScriptContext scriptContext, Throwable parseError) throws IOException {
 		if (parseError != null) {
 			String defaultExcludePath = scriptContext.getDefaultExcludePath();
-			System.err.println("\"" + defaultExcludePath + "\" had a parse error and will be ignored. See \"" + scriptContext.getLogFilePath() + "\" for more detail.");
+			System.err.println("\"" + defaultExcludePath + I18n.t("\" had a parse error and will be ignored. See \"") + scriptContext.getLogFilePath() + I18n.t("\" for more detail."));
 			scriptContext.logWarning(
 				"\""
 					+ defaultExcludePath
-					+ "\" had a parse error :"
+					+ I18n.t("\" had a parse error :")
 					+ Options.lineSeparator
 					+ parseError.getMessage()
 					+ Options.lineSeparator
-					+ "Will use the internal default exclude statement and ignore \""
+					+ I18n.t("Will use the internal default exclude statement and ignore \"")
 					+ defaultExcludePath
 					+ "\"."
 			);
@@ -381,7 +382,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 			if (distinctUnexclusionParams.size() > 0 && distinctExclusionParams.size() == 0) {
 				super.scriptContext
 					.logWarningInternal(
-						"An 'unexclude' statement can only operate on the results of an 'exclude' statement. No 'exclude' statement is in effect so the 'unexclude' statement will be ignored.",
+						I18n.t("An 'unexclude' statement can only operate on the results of an 'exclude' statement. No 'exclude' statement is in effect so the 'unexclude' statement will be ignored."),
 						true
 					);
 			} else {
@@ -397,9 +398,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				for (int unexclusionParamIndex = distinctUnexclusionParams.size() - 1; unexclusionParamIndex >= 0; unexclusionParamIndex--) {
 					RenameFilterParameter dedupedUnexclusionParam = distinctUnexclusionParams.elementAt(unexclusionParamIndex);
 					if (dedupedUnexclusionParam.isClassTarget() && dedupedUnexclusionParam.isLinkClass()) {
-						super.scriptContext.logWarningInternal("Parameter '" + dedupedUnexclusionParam + "' in 'unexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						super.scriptContext.logWarningInternal(I18n.t("Parameter '") + dedupedUnexclusionParam + I18n.t("' in 'unexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 					} else if (dedupedUnexclusionParam.isMethodTarget() && dedupedUnexclusionParam.hasLinkMethodNamePattern()) {
-						super.scriptContext.logWarningInternal("Parameter '" + dedupedUnexclusionParam + "' in 'unexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						super.scriptContext.logWarningInternal(I18n.t("Parameter '") + dedupedUnexclusionParam + I18n.t("' in 'unexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 					} else {
 						dedupedUnexclusionParam.applyRenameInclusion(this);
 					}
@@ -423,7 +424,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 			Collections.sort(distinctDefaultParams);
 			if (super.scriptContext.isVerbose() && distinctDefaultParams.size() > 0) {
-				super.logWriter.println("\tDefault exclusion parameters:");
+				super.logWriter.println(I18n.t("\tDefault exclusion parameters:"));
 
 				for (int defaultPrintIndex = distinctDefaultParams.size() - 1; defaultPrintIndex >= 0; defaultPrintIndex--) {
 					super.logWriter.println("\t\t\"" + distinctDefaultParams.elementAt(defaultPrintIndex) + "\"");
@@ -466,11 +467,11 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 			super.scriptContext
 				.logWarning(
-					"UNEXCLUDING field \""
+					I18n.t("UNEXCLUDING field \"")
 						+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 						+ "\" in class \""
 						+ ExcludeStatementManager.formatClassForDisplay(fieldNode.getOwnerClass(), this.workspace)
-						+ "\" for name obfuscation because \""
+						+ I18n.t("\" for name obfuscation because \"")
 						+ reason
 						+ "\""
 				);
@@ -488,7 +489,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 							+ "\" in class \""
 							+ ExcludeStatementManager.formatClassForDisplay(fieldNode.getOwnerClass(), this.workspace)
-							+ "\" for name obfuscation because of \""
+							+ I18n.t("\" for name obfuscation because of \"")
 							+ reason
 							+ "\""
 					);
@@ -608,7 +609,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				methodsWithoutBase.removeAll(baseMethods);
 				StringBuilder reasonBuilder = new StringBuilder();
 				if (baseMethods.size() > 1 || referencingFields != null && referencingFields.size() > 1) {
-					reasonBuilder.append("Complex property inter-relationships");
+					reasonBuilder.append(I18n.t("Complex property inter-relationships"));
 				}
 
 				if (firstExcludedField != null) {
@@ -616,7 +617,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						reasonBuilder.append(" and ");
 					}
 
-					reasonBuilder.append("Field '");
+					reasonBuilder.append(I18n.t("Field '"));
 					reasonBuilder.append(ExcludeStatementManager.formatFieldForDisplay(firstExcludedField, this));
 					reasonBuilder.append("' is excluded");
 				}
@@ -626,7 +627,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						reasonBuilder.append(" and ");
 					}
 
-					reasonBuilder.append("Method '");
+					reasonBuilder.append(I18n.t("Method '"));
 					reasonBuilder.append(ExcludeStatementManager.formatMethodForDisplay(excludedMethod, this));
 					reasonBuilder.append("' is excluded");
 				}
@@ -636,9 +637,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						reasonBuilder.append(" and ");
 					}
 
-					reasonBuilder.append("Method '");
+					reasonBuilder.append(I18n.t("Method '"));
 					reasonBuilder.append(ExcludeStatementManager.formatMethodForDisplay(nonWorkspaceMethod, this));
-					reasonBuilder.append("' is not opened for obfuscation");
+					reasonBuilder.append(I18n.t("' is not opened for obfuscation"));
 				}
 
 				if (reasonBuilder.length() > 0) {
@@ -653,7 +654,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 					super.scriptContext
 						.logWarning(
-							"Excluding method"
+							I18n.t("Excluding method")
 								+ (methodGroup.size() == 1 ? "" : "s")
 								+ " ["
 								+ formattedMethodNames
@@ -661,7 +662,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 								+ (referencingFields != null && referencingFields.size() == 1 ? "" : "s")
 								+ "["
 								+ formattedFieldNames
-								+ "] from name obfuscation due to \""
+								+ I18n.t("] from name obfuscation due to \"")
 								+ reason
 								+ "\""
 						);
@@ -725,7 +726,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 			for (int fieldIndex = 0; fieldIndex < renamedFields.size(); fieldIndex++) {
 				FieldNode renamedField = renamedFields.get(fieldIndex);
-				this.unexcludeFieldWithWarning(renamedField, "Input ChangeLog specifies a new name '" + changeLogContext.getNewFieldName(renamedField.getInternalName(), renamedField.getFieldSignature()) + "'", newNameMappings);
+				this.unexcludeFieldWithWarning(renamedField, I18n.t("Input ChangeLog specifies a new name '") + changeLogContext.getNewFieldName(renamedField.getInternalName(), renamedField.getFieldSignature()) + "'", newNameMappings);
 				if (fixedClassManager != null) {
 					fixedClassManager.recordFieldRename(renamedField, changeLogContext.getLogFileName());
 				}
@@ -738,7 +739,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 			this.processablePackages.put(packageName, packageName);
 			String binaryPackageName = GlobalUtils.internalToBinaryName(packageName);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println("\tUnexcluding package \"" + binaryPackageName + "\" for name obfuscation because of \"" + reason + "\"");
+				super.logWriter.println("\tUnexcluding package \"" + binaryPackageName + I18n.t("\" for name obfuscation because of \"") + reason + "\"");
 			}
 
 			String subPackagePrefix = packageName + "/";
@@ -751,7 +752,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					this.processablePackages.put(subPackageName, subPackageName);
 					if (super.scriptContext.isVerbose()) {
 						super.logWriter
-							.println("\tUnexcluding package \"" + GlobalUtils.internalToBinaryName(subPackageName) + "\" for name obfuscation because \"" + binaryPackageName + "\" has been unexcluded");
+							.println("\tUnexcluding package \"" + GlobalUtils.internalToBinaryName(subPackageName) + I18n.t("\" for name obfuscation because \"") + binaryPackageName + I18n.t("\" has been unexcluded"));
 					}
 				}
 			}
@@ -764,13 +765,13 @@ public class DefaultExcludes extends ModuleExcludesManager {
 			if (linkedClass != null) {
 				super.scriptContext
 					.logWarning(
-						"Class \""
+						I18n.t("Class \"")
 							+ this.formatClassForDisplay(classNode)
-							+ "\" already linked by a <link> exclusion to \""
+							+ I18n.t("\" already linked by a <link> exclusion to \"")
 							+ this.formatClassForDisplay(linkedClass)
 							+ "\" so \""
 							+ reason
-							+ "\" will have no impact on this class name."
+							+ I18n.t("\" will have no impact on this class name.")
 					);
 				return false;
 			}
@@ -779,7 +780,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		Object existingEntry = super.processableClasses.remove(classNode);
 		if (existingEntry != null) {
 			super.excludedClasses.put(classNode, classNode);
-			String warningMessage = "Excluding class \"" + this.formatClassForDisplay(classNode) + "\" from name obfuscation because of \"" + reason + "\"";
+			String warningMessage = I18n.t("Excluding class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" from name obfuscation because of \"") + reason + "\"";
 			if (warn) {
 				super.scriptContext.logWarning(warningMessage);
 			} else if (super.scriptContext.isVerbose() && super.logWriter != null) {
@@ -802,7 +803,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 			for (int classIndex = 0; classIndex < renamedClasses.size(); classIndex++) {
 				ClassNode renamedClass = renamedClasses.get(classIndex);
-				this.includeClassWithReason(renamedClass, "Input ChangeLog specifies a new name", true);
+				this.includeClassWithReason(renamedClass, I18n.t("Input ChangeLog specifies a new name"), true);
 				if (fixedClassManager != null) {
 					fixedClassManager.recordClassRename(renamedClass, changeLogContext.getLogFileName());
 				}
@@ -824,11 +825,11 @@ public class DefaultExcludes extends ModuleExcludesManager {
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 								+ "\" in class \""
 								+ ExcludeStatementManager.formatClassForDisplay(methodNode.getMethodOwner(), this.workspace)
-								+ "\" from name obfuscation because method \""
+								+ I18n.t("\" from name obfuscation because method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(otherMethodNode, this)
 								+ "\" in class \""
 								+ ExcludeStatementManager.formatClassForDisplay(otherMethodNode.getMethodOwner(), this.workspace)
-								+ "\" has been excluded (A)"
+								+ I18n.t("\" has been excluded (A)")
 						);
 				}
 			}
@@ -858,17 +859,17 @@ public class DefaultExcludes extends ModuleExcludesManager {
 			this.methodPrefixes.put(methodNode, previousPrefix);
 			super.scriptContext
 				.logWarning(
-					"Method \""
+					I18n.t("Method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 						+ "\" in class \""
 						+ ExcludeStatementManager.formatClassForDisplay(methodNode.getMethodOwner(), this.workspace)
-						+ "\" matched to more than one prefix : \""
+						+ I18n.t("\" matched to more than one prefix : \"")
 						+ namePrefix
 						+ "\", \""
 						+ previousPrefix
 						+ "\". Prefix \""
 						+ namePrefix
-						+ "\" will be ignored."
+						+ I18n.t("\" will be ignored.")
 				);
 		}
 
@@ -919,10 +920,10 @@ public class DefaultExcludes extends ModuleExcludesManager {
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 								+ "\" in class \""
 								+ ExcludeStatementManager.formatClassForDisplay(ownerClass, this.workspace)
-								+ "\" will be renamed to match field \""
+								+ I18n.t("\" will be renamed to match field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(matchedField, this)
 								+ "\""
-								+ (namePrefix.length() > 0 ? " with the prefix \"" + namePrefix + "\" retained" : "")
+								+ (namePrefix.length() > 0 ? I18n.t(" with the prefix \"") + namePrefix + "\" retained" : "")
 								+ " because of \""
 								+ reason
 								+ "\""
@@ -951,9 +952,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 				super.scriptContext
 					.logWarning(
-						"More than one field found in class \""
+						I18n.t("More than one field found in class \"")
 							+ ExcludeStatementManager.formatClassForDisplay(ownerClass, this.workspace)
-							+ "\" to match method \""
+							+ I18n.t("\" to match method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" due to '"
 							+ reason
@@ -976,9 +977,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" in class \""
 							+ ExcludeStatementManager.formatClassForDisplay(ownerClass, this.workspace)
-							+ "\" will be renamed with the prefix \""
+							+ I18n.t("\" will be renamed with the prefix \"")
 							+ namePrefix
-							+ "\" retained because of \""
+							+ I18n.t("\" retained because of \"")
 							+ reason
 							+ "\""
 					);
@@ -1082,9 +1083,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				KeyValuePair<MethodNode, Boolean> renamedPair = renamedMethodPairs.get(renamedPairIndex);
 				MethodNode renamedMethod = renamedPair.getKey();
 				if (renamedPair.getValue()) {
-					this.unexcludeMethodWithWarning(renamedMethod, "Input ChangeLog specifies a new name", newNameMappings);
+					this.unexcludeMethodWithWarning(renamedMethod, I18n.t("Input ChangeLog specifies a new name"), newNameMappings);
 				} else {
-					this.unexcludeMethodWithWarning(renamedMethod, "Input ChangeLog specifies name unchanged", newNameMappings);
+					this.unexcludeMethodWithWarning(renamedMethod, I18n.t("Input ChangeLog specifies name unchanged"), newNameMappings);
 				}
 
 				linkedMethodPairs.remove(renamedMethod);
@@ -1100,9 +1101,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				Boolean linkedNameChanged = linkedPair.getValue();
 				String linkedOwnerClassDisplay = ExcludeStatementManager.formatClassForDisplay(linkedSourceMethod.getMethodOwner(), this.workspace);
 				if (linkedNameChanged) {
-					this.unexcludeMethodWithWarning(linkedMethod, "Input ChangeLog specifies a new name for a linked method in class '" + linkedOwnerClassDisplay + "'", newNameMappings);
+					this.unexcludeMethodWithWarning(linkedMethod, I18n.t("Input ChangeLog specifies a new name for a linked method in class '") + linkedOwnerClassDisplay + "'", newNameMappings);
 				} else {
-					this.unexcludeMethodWithWarning(linkedMethod, "Input ChangeLog specifies name unchanged for linked method in class '" + linkedOwnerClassDisplay + "'", newNameMappings);
+					this.unexcludeMethodWithWarning(linkedMethod, I18n.t("Input ChangeLog specifies name unchanged for linked method in class '") + linkedOwnerClassDisplay + "'", newNameMappings);
 				}
 
 				if (fixedClassManager != null) {
@@ -1127,7 +1128,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 					for (AbstractMethodNode linkedReferencingMethod : fieldReferenceEntry.getValue()) {
 						if (linkedReferencingMethod.isWorkspaceNode() && this.isMethodExcluded((MethodNode)linkedReferencingMethod)) {
-							this.unexcludeMethodWithWarning((MethodNode)linkedReferencingMethod, "Input ChangeLog specifies a new name for a linked method in class '" + ownerClassDisplay + "'", newNameMappings);
+							this.unexcludeMethodWithWarning((MethodNode)linkedReferencingMethod, I18n.t("Input ChangeLog specifies a new name for a linked method in class '") + ownerClassDisplay + "'", newNameMappings);
 						}
 					}
 				}
@@ -1153,7 +1154,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 						for (AbstractMethodNode excludedGroupMethod : methodGroup) {
 							if (excludedGroupMethod.isWorkspaceNode() && this.isMethodExcluded((MethodNode)excludedGroupMethod)) {
-								this.unexcludeMethodWithWarning((MethodNode)excludedGroupMethod, "Input ChangeLog specifies a new name for a linked method in class '" + groupOwnerClassDisplay + "'", newNameMappings);
+								this.unexcludeMethodWithWarning((MethodNode)excludedGroupMethod, I18n.t("Input ChangeLog specifies a new name for a linked method in class '") + groupOwnerClassDisplay + "'", newNameMappings);
 								this.retainedPrefixMethods.removeGroup(excludedGroupMethod);
 							}
 						}
@@ -1178,11 +1179,11 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 					super.scriptContext
 						.logWarning(
-							"Prefix exclusion of method \""
+							I18n.t("Prefix exclusion of method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(prefixMethod, this)
 								+ "\" in class \""
 								+ binaryClassName
-								+ "\" may not be effective because method appears in input change log \""
+								+ I18n.t("\" may not be effective because method appears in input change log \"")
 								+ changeLogContext.getLogFileName()
 								+ "\" (2)"
 						);
@@ -1241,7 +1242,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(fieldNode.getOwnerClass())
-							+ "\" from name obfuscation because of \""
+							+ I18n.t("\" from name obfuscation because of \"")
 							+ reason
 							+ "\""
 					);
@@ -1271,7 +1272,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(methodNode.getMethodOwner())
-								+ "\" from name obfuscation because of \""
+								+ I18n.t("\" from name obfuscation because of \"")
 								+ reason
 								+ "\" (B)"
 						);
@@ -1315,11 +1316,11 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		if (super.excludedClasses.containsKey(classNode)) {
 			super.scriptContext
 				.logWarning(
-					"Class \""
+					I18n.t("Class \"")
 						+ ExcludeStatementManager.formatClassForDisplay(classNode, this.workspace)
-						+ "\" already subject to an exclusion so \""
+						+ I18n.t("\" already subject to an exclusion so \"")
 						+ reason
-						+ "\" will have no impact on this class."
+						+ I18n.t("\" will have no impact on this class.")
 				);
 		} else {
 			int prefixLength = namePrefix.length();
@@ -1371,15 +1372,15 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					} else if (previousLinkedClass != linkedClass) {
 						super.scriptContext
 							.logFatalError(
-								"Class \""
+								I18n.t("Class \"")
 									+ ExcludeStatementManager.formatClassForDisplay(classNode, this.workspace)
 									+ "\" matches \""
 									+ reason
-									+ "\" but it is also matched by another <link> exclusion parameter with"
+									+ I18n.t("\" but it is also matched by another <link> exclusion parameter with")
 									+ (((String)previousElement.getPrefix()).length() > 0 ? " prefix \"" + (String)previousElement.getPrefix() + "\" and" : "")
 									+ " suffix \""
 									+ nameSuffix
-									+ "\". Cannot satisfy both matches."
+									+ I18n.t("\". Cannot satisfy both matches.")
 							);
 					}
 				}
@@ -1388,14 +1389,14 @@ public class DefaultExcludes extends ModuleExcludesManager {
 			if (linkedClass == null) {
 				super.scriptContext
 					.logWarning(
-						"Class \""
+						I18n.t("Class \"")
 							+ ExcludeStatementManager.formatClassForDisplay(classNode, this.workspace)
 							+ "\" matches \""
 							+ reason
-							+ "\" but no class matching \""
+							+ I18n.t("\" but no class matching \"")
 							+ simpleName.substring(prefixLength, simpleName.length() - suffixLength)
-							+ "\" found in the same package"
-							+ (searchPaths.size() == 0 ? "." : " or in the search path.")
+							+ I18n.t("\" found in the same package")
+							+ (searchPaths.size() == 0 ? "." : I18n.t(" or in the search path."))
 					);
 			}
 
@@ -1408,9 +1409,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 									+ (prefixLength > 0 ? " prefix \"" + namePrefix + "\" and" : "")
 									+ " suffix \""
 									+ nameSuffix
-									+ "\" from renaming of class \""
+									+ I18n.t("\" from renaming of class \"")
 									+ this.formatClassForDisplay(classNode)
-									+ "\" from name obfuscation because of \""
+									+ I18n.t("\" from name obfuscation because of \"")
 									+ reason
 									+ "\"."
 							);
@@ -1420,13 +1421,13 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						.println(
 							"\tClass \""
 								+ this.formatClassForDisplay(classNode)
-								+ "\" will be renamed to match \""
+								+ I18n.t("\" will be renamed to match \"")
 								+ linkedClassBinaryName
 								+ "\" with the"
 								+ (prefixLength > 0 ? " prefix \"" + namePrefix + "\" and the" : "")
 								+ " suffix \""
 								+ nameSuffix
-								+ "\" retained because of \""
+								+ I18n.t("\" retained because of \"")
 								+ reason
 								+ "\""
 						);
@@ -1452,7 +1453,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		if (packageName.length() != 0 && this.excludedPackages.remove(packageName) != null) {
 			this.processablePackages.put(packageName, packageName);
 			String binaryPackageName = GlobalUtils.internalToBinaryName(packageName);
-			super.scriptContext.logWarning("UNEXCLUDING package \"" + binaryPackageName + "\" for name obfuscation because \"" + reason + "\"");
+			super.scriptContext.logWarning(I18n.t("UNEXCLUDING package \"") + binaryPackageName + I18n.t("\" for name obfuscation because \"") + reason + "\"");
 			if (fixedClassManager != null) {
 				fixedClassManager.recordPackageRename(packageName, changeLogContext.getLogFileName());
 			}
@@ -1468,7 +1469,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				if (otherPackageName.startsWith(packageName) && otherPackageName.charAt(packageName.length()) == '/' && this.excludedPackages.remove(otherPackageName) != null) {
 					this.processablePackages.put(otherPackageName, otherPackageName);
 					super.scriptContext
-						.logWarning("UNEXCLUDING package \"" + GlobalUtils.internalToBinaryName(otherPackageName) + "\" for name obfuscation because \"" + binaryPackageName + "\" has been unexcluded");
+						.logWarning(I18n.t("UNEXCLUDING package \"") + GlobalUtils.internalToBinaryName(otherPackageName) + I18n.t("\" for name obfuscation because \"") + binaryPackageName + I18n.t("\" has been unexcluded"));
 					if (fixedClassManager != null) {
 						fixedClassManager.recordPackageRename(packageName, changeLogContext.getLogFileName());
 					}
@@ -1489,7 +1490,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(methodNode.getMethodOwner())
-								+ "\" for name obfuscation because of \""
+								+ I18n.t("\" for name obfuscation because of \"")
 								+ reason
 								+ "\""
 						);
@@ -1515,7 +1516,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 			this.excludedPackages.put(packageName, packageName);
 			String binaryPackageName = GlobalUtils.internalToBinaryName(packageName);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println("\tExcluding package \"" + binaryPackageName + "\" from name obfuscation because of \"" + reason + "\"");
+				super.logWriter.println("\tExcluding package \"" + binaryPackageName + I18n.t("\" from name obfuscation because of \"") + reason + "\"");
 			}
 
 			int separatorIndex = packageName.lastIndexOf("/");
@@ -1526,7 +1527,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					this.excludedPackages.put(parentPackageName, parentPackageName);
 					if (super.scriptContext.isVerbose()) {
 						super.logWriter
-							.println("\tExcluding package \"" + GlobalUtils.internalToBinaryName(parentPackageName) + "\" from name obfuscation because \"" + binaryPackageName + "\" has been excluded");
+							.println("\tExcluding package \"" + GlobalUtils.internalToBinaryName(parentPackageName) + I18n.t("\" from name obfuscation because \"") + binaryPackageName + I18n.t("\" has been excluded"));
 					}
 				}
 
@@ -1542,11 +1543,11 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				this.processableMethods.put(methodNode, ownerClass);
 				super.scriptContext
 					.logWarning(
-						"UNEXCLUDING method \""
+						I18n.t("UNEXCLUDING method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(methodNode.getMethodOwner())
-							+ "\" for name obfuscation because \""
+							+ I18n.t("\" for name obfuscation because \"")
 							+ reason
 							+ "\""
 					);
@@ -1558,9 +1559,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (warn) {
-				super.scriptContext.logWarning("UNEXCLUDING class \"" + this.formatClassForDisplay(classNode) + "\" for name obfuscation because \"" + reason + "\"");
+				super.scriptContext.logWarning(I18n.t("UNEXCLUDING class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" for name obfuscation because \"") + reason + "\"");
 			} else if (super.scriptContext.isVerbose()) {
-				super.logWriter.println("\tUnexcluding class \"" + this.formatClassForDisplay(classNode) + "\" for name obfuscation because of \"" + reason + "\"");
+				super.logWriter.println("\tUnexcluding class \"" + this.formatClassForDisplay(classNode) + I18n.t("\" for name obfuscation because of \"") + reason + "\"");
 			}
 		}
 	}
@@ -1589,7 +1590,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 			for (int renamedPackageIndex = 0; renamedPackageIndex < renamedPackages.size(); renamedPackageIndex++) {
 				String renamedPackageName = renamedPackages.get(renamedPackageIndex);
-				this.unexcludePackageWithWarning(renamedPackageName, changeLogContext, fixedClassManager, "Input ChangeLog specifies a new name for package '" + GlobalUtils.internalToBinaryName(renamedPackageName) + "'", unchangedPackages);
+				this.unexcludePackageWithWarning(renamedPackageName, changeLogContext, fixedClassManager, I18n.t("Input ChangeLog specifies a new name for package '") + GlobalUtils.internalToBinaryName(renamedPackageName) + "'", unchangedPackages);
 			}
 		}
 	}

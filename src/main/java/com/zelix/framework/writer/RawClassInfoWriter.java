@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
 import com.zelix.framework.listener.ReferenceUpdateListener;
@@ -41,7 +42,7 @@ public class RawClassInfoWriter extends AbstractClassInfoWriter implements Write
 				return new ClassInfoWriter(this, (UTFStringWriter)nameUtf8Entry, utf8References);
 			} else {
 				String invalidIndexMessage = this.constantPool.getOwnerRawSourcePath()
-					+ " : Invalid Constant Pool name index : "
+					+ I18n.t(" : Invalid Constant Pool name index : ")
 					+ this.nameIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -50,7 +51,7 @@ public class RawClassInfoWriter extends AbstractClassInfoWriter implements Write
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
 			String outOfRangeMessage = this.constantPool.getOwnerRawSourcePath()
-				+ " : Constant Pool index out of range : "
+				+ I18n.t(" : Constant Pool index out of range : ")
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

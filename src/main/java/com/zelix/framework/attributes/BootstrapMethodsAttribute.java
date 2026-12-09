@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.analyzer.StringConcatAnalysis;
@@ -62,18 +63,18 @@ public class BootstrapMethodsAttribute extends AbstractAttributeNode {
 					if (!this.bootstrapMethods[entryIndex].isValid()) {
 						super.isParsedSuccessfully = false;
 						super.rawData = rawAttributeBytes;
-						printWriter.println("ERROR: " + this.getSourcePath() + " : " + this.getAttributeName() + " (C) " + this.bootstrapMethods[entryIndex].getErrorMessage());
+						printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + " (C) " + this.bootstrapMethods[entryIndex].getErrorMessage());
 					}
 				}
 			} else {
 				super.isParsedSuccessfully = false;
 				super.rawData = rawAttributeBytes;
-				printWriter.println("ERROR: " + this.getSourcePath() + " : " + this.getAttributeName() + " : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + " : length=" + this.length);
 			}
 		} catch (IOException ioException) {
 			super.isParsedSuccessfully = false;
 			super.rawData = rawAttributeBytes;
-			printWriter.println("ERROR: " + this.getSourcePath() + " : " + this.getAttributeName() + " is possibly corrupt : " + ioException);
+			printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + I18n.t(" is possibly corrupt : ") + ioException);
 		} finally {
 			bodyBuffer.close();
 		}
@@ -131,9 +132,9 @@ public class BootstrapMethodsAttribute extends AbstractAttributeNode {
 			return this.bootstrapMethods[index];
 		} else {
 			throw new IllegalArgumentException(
-				"Index out of bounds in '"
+				I18n.t("Index out of bounds in '")
 					+ this.getAttributesNode().getAttributeName()
-					+ "' attribute in class '"
+					+ I18n.t("' attribute in class '")
 					+ this.getSourcePath()
 					+ "' : "
 					+ index

@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.exclusion;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.ScriptNode;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
@@ -18,7 +19,7 @@ public class SingleRenameFilterParameter extends ExclusionInclusionStatement {
 
 	@Override
 	public String getCommandName() {
-		return "Single exclude parameter";
+		return I18n.t("Single exclude parameter");
 	}
 
 	@Override

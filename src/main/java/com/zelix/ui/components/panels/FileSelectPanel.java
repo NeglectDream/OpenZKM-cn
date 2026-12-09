@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.base.BasePanel;
 import com.zelix.ui.base.BasePrompt;
 import com.zelix.ui.components.DirectoryComboBox;
@@ -35,7 +36,7 @@ import javax.swing.JOptionPane;
 
 public class FileSelectPanel extends BasePanel implements FileSelectorComponent, PropertyChangeListener {
 	private static File defaultDirectory = new File(System.getProperty("user.dir"));
-	private static String defaultFolderName = "New Folder Name";
+	private static String defaultFolderName = I18n.t("New Folder Name");
 	public static String panelLayout = "midPoint=container.width/2;directoryComboBox.top=5;directoryComboBox.left=5;directoryComboBox.right=container.right-5;upFolderButton.top=directoryComboBox.bottom+5;upFolderButton.left=container.left+5;upFolderButton.right=midPoint-3;newFolderButton.top=directoryComboBox.bottom+5;newFolderButton.left=upFolderButton.right+5;newFolderButton.right=container.right-5;fileList.left=5;fileList.right=container.right-5;fileList.top=upFolderButton.bottom+10;fileList.bottom=container.bottom-lowerComponetsHeight;filesDisplay.top=fileList.bottom+10;filesDisplay.right=container.right-5;filterComboBox.left=5;filterComboBox.top=filesDisplay.bottom+5;filterComboBox.right=container.right-5;lowerComponetsHeight=filesDisplay.defaultHeight+filterComboBox.defaultHeight+20;";
 	public static String layoutWithoutFileNameLabel = "filesDisplay.left=5";
 	public static String layoutWithFileNameLabel = "filesDisplayLbl.left=5;filesDisplayLbl.centerY=filesDisplay.centerY;filesDisplay.left=filesDisplayLbl.right+1";
@@ -79,7 +80,7 @@ public class FileSelectPanel extends BasePanel implements FileSelectorComponent,
 
 	public int showOpenDialog(JFrame parent, String title) {
 		return this.showFileSelectDialog(
-			parent, title, "OK", this.multiSelection ? "Open selected files" : "Open selected file", "Cancel", "Cancel", "List files at this level", "Selected files"
+			parent, title, I18n.t("OK"), this.multiSelection ? I18n.t("Open selected files") : I18n.t("Open selected file"), I18n.t("Cancel"), I18n.t("Cancel"), I18n.t("List files at this level"), I18n.t("Selected files")
 		);
 	}
 
@@ -200,13 +201,13 @@ public class FileSelectPanel extends BasePanel implements FileSelectorComponent,
 	}
 
 	public int showSaveDialog(JFrame parent, String title) {
-		return this.showFileSelectDialog(parent, title, "Save", "Save file in current folder", "Cancel", "Cancel save", "Save in", null);
+		return this.showFileSelectDialog(parent, title, I18n.t("Save"), I18n.t("Save file in current folder"), I18n.t("Cancel"), I18n.t("Cancel save"), I18n.t("Save in"), null);
 	}
 
 	public void createNewFolder() {
 		String folderName = JOptionPane.showInputDialog(this, defaultFolderName, defaultFolderName, 3);
 		if (folderName != null && folderName.trim().length() > 0 && !this.directoryListView.createDirectory(folderName)) {
-			JOptionPane.showMessageDialog(this, "'" + folderName + "' could not be created", "Error", 0);
+			JOptionPane.showMessageDialog(this, "'" + folderName + I18n.t("' could not be created"), I18n.t("Error"), 0);
 		}
 	}
 
@@ -223,7 +224,7 @@ public class FileSelectPanel extends BasePanel implements FileSelectorComponent,
 		this.add(new PlatformAdaptiveScrollPanel(this.directoryListView), "fileList");
 		String layoutStyles = panelLayout;
 		if (fileNameInput) {
-			JLabel fileNameLabel = new JLabel("File name:");
+			JLabel fileNameLabel = new JLabel(I18n.t("File name:"));
 			this.add(fileNameLabel, "filesDisplayLbl");
 			layoutStyles = layoutStyles + layoutWithFileNameLabel;
 		} else {
@@ -384,7 +385,7 @@ public class FileSelectPanel extends BasePanel implements FileSelectorComponent,
 				this.setText(newFolderText);
 			}
 
-			this.setToolTipText("New Folder");
+			this.setToolTipText(I18n.t("New Folder"));
 		}
 
 		@Override

@@ -1,9 +1,10 @@
 package com.zelix.ui.filefilters;
 
+import com.zelix.i18n.I18n;
 import java.io.File;
 
 public class TextFile extends FileFilterBase {
-	private static String description = "Text files (*.txt)";
+	private static String description = I18n.t("Text files (*.txt)");
 
 	@Override
 	public boolean accept(File pathname) {

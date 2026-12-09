@@ -1,0 +1,2599 @@
+0	79	Parameter '
+1	74	\" statement at line 
+2	53	FILE ERROR:
+3	38	Class '
+4	33	ERROR:
+5	32	Method '
+6	26	FATAL ERROR:
+7	21	Method Parameter List Changing
+8	20	 : Illegal constant pool index in attribute : 
+9	20	' statement at line 
+10	18	File Error
+11	16	' could not be renamed to '
+12	16	Flow Obfuscation
+13	16	INFO:
+14	14	Old class name must not be null.
+15	13	' in  XML file '
+16	13	Character data outside of tag : '
+17	13	Method Parameter Obfuscation
+18	12	' couldn't be analyzed : '
+19	12	Attempt to use \"
+20	12	Reference Obfuscation
+21	11	' appears as a Flow Obfuscation 
+22	11	Error while executing \"
+23	11	String Encryption
+24	11	WARNING:
+25	10	 : Constant Pool index out of range : 
+26	10	Integer Constant Encryption
+27	9	'. Logs could not be fully merged. You must distribute this application as a whole. (1)
+28	9	Reference Obfuscation : Parameter '
+29	9	Remove Method Calls : Parameter '
+30	8	' are renamed to '
+31	8	' has a multi-release version '
+32	8	Auto Reflection Handling
+33	8	Auto Reflection Handling : Parameter '
+34	7	Auto Reflection Handling : AutoReflection hash is 
+35	7	Field '
+36	7	Fixed class '
+37	7	Unexpected structure (08) (
+38	7	\" appears more than once in \"
+39	7	\" from name obfuscation because of \"
+40	6	' could not be changed to '
+41	6	' could not have its parameter list changed to '
+42	6	' in this log is inconsistent with method '
+43	6	' statement cannot use the '<link>' syntax. It will be ignored.
+44	6	' which is referenced in class '
+45	6	Assert Failed: 
+46	6	Classpath changed
+47	6	Input change log '
+48	6	JAD file '
+49	6	Long Constant Encryption
+50	6	Method exclude parameter \"
+51	6	New class name must not be null.
+52	6	StackOverflowError trapped in '
+53	6	Unexpected Error (D). Please report the problem to bugs2
+54	6	\" for name obfuscation because \"
+55	6	\". Will be mapped to \"
+56	6	reporting corrupt inheritance hierarchy
+57	6	z_A7)hFy~+ma5RO2G`lj0?EBTZ{1s4oWd}-t3w(L8*v,xfDPHS@Vu&Y#6]$= <[.qKiJbn>M'U/cXkC;IQgrN:!ep9|
+58	5	 : Please adjust your 
+59	5	 is possibly corrupt : 
+60	5	 which is inconsistent with change log \"
+61	5	' appears more than once in '
+62	5	' because of parameter +\"
+63	5	' because of parameter -\"
+64	5	' given a new name by the input change log '
+65	5	Ambiguous save file reference in '
+66	5	Classpath Error
+67	5	Corrupt Data: '
+68	5	ERROR: Class '
+69	5	Error while determining classes with main methods : Class '
+70	5	Exception Obfuscation
+71	5	Existing serialized class '
+72	5	Invalid StackMap Entry in 
+73	5	Invalid XML file '
+74	5	Opened classes not useable
+75	5	Opened classes not useable for the reason shown below.
+76	5	Package '
+77	5	ProGuard '
+78	5	SERIOUS ERROR:
+79	5	The one String '
+80	5	\" is mapped to \"
+81	5	\" is remapped to \"
+82	5	\" referenced from any methods because of \"
+83	5	analyzing annotations in class '
+84	4	 : Bytecode length greater than 
+85	4	 before opening classes
+86	4	 but it is now incompatible. You must distribute this application as a whole. : 
+87	4	 out of range : 
+88	4	 with no classes opened
+89	4	' : Clashing new values '
+90	4	' because it does not match specified filter '
+91	4	' contains the class '
+92	4	' tag 'entity-name' attribute
+93	4	' while merging with '
+94	4	) that are annotated by a class matching \"
+95	4	);\n		} else {\n			this.trimOptions.add(
+96	4	)\" appears in class \"
+97	4	Annotated by:
+98	4	Build Helper
+99	4	CLASSPATH WARNING:
+100	4	Change log methods 
+101	4	Class exclude parameter \"
+102	4	Containing package
+103	4	Duplicate class '
+104	4	ERROR: 
+105	4	ERROR: Error while translating input from ProGuard to 
+106	4	Error reading or writing '
+107	4	Error while determining classes with main methods : '
+108	4	Lexical error while reading \"
+109	4	Method \"
+110	4	More than one method \"
+111	4	Name:
+112	4	No classes opened
+113	4	Parse error while reading \"
+114	4	Reference to method '
+115	4	Relationship specification file '
+116	4	Was expecting one of:
+117	4	Was expecting:
+118	4	ZKM log
+119	4	\" appears in class \"
+120	4	\" for more detail.
+121	4	\" for name obfuscation because of \"
+122	4	\" from Integer Constant Encryption because of \"
+123	4	\" from Long Constant Encryption because of \"
+124	4	\" from String Encryption because of \"
+125	4	\" while merging with \"
+126	4	\tDeleting unknown attribute '
+127	4	have new method parameter data
+128	4	have no new method parameter data
+129	4	have no return types
+130	4	have return types
+131	4	reporting corrupt inheritance heirarchy
+132	3	 : Invalid Constant Pool field index : 
+133	3	 : Invalid Constant Pool name and type index : 
+134	3	 : Invalid Constant Pool string index : 
+135	3	 : Invalid method name for reference kind 
+136	3	 will have no effect.
+137	3	 with unusable classes : 
+138	3	' : existing value is '
+139	3	' after field exclusions.  Both '
+140	3	' after method exclusions with a loose input change log.  Both '
+141	3	' attribute of tag '
+142	3	' because it has been excluded and the input change log is specified as loose. It will not be renamed.
+143	3	' because of annotation attribute exclusion for class '
+144	3	' but the corresponding method in class '
+145	3	' but the relationship could not be established because '
+146	3	' cannot match higher levels (e.g. containing class or package). The higher level specification will be ignored.
+147	3	' cannot use the '+signatureClasses' keyword. It will be ignored.
+148	3	' contains no matching method '
+149	3	' contains unknown attribute '
+150	3	' does not exist
+151	3	' for both methods.
+152	3	' from within method '
+153	3	' has invalid value '
+154	3	' has multiple methods '
+155	3	' is extraneous in file 
+156	3	' not found while 
+157	3	' not opened. It was specified as initialized after class '
+158	3	' tag 'class' attribute
+159	3	' which has not been opened.
+160	3	' will be used.
+161	3	'. The integrity of this attribute may be affected by obfuscation.
+162	3	'. The integrity of this attribute may be affected by obfuscation. Consider using the Trim function to delete it.
+163	3	'. Using mapping of '
+164	3	) with a name that matches \"
+165	3	)\" mapping clash in class \"
+166	3	. First occurrence will be used.
+167	3	Change log file \"
+168	3	Class \"
+169	3	Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)
+170	3	Classpath is: \"
+171	3	Couldn't open '
+172	3	Couldn't save '
+173	3	Couldn't save \"
+174	3	Couldn't update preverification in '
+175	3	ERROR: Module '
+176	3	Enter comma separated list of fully qualified class names. May not contain wildcards.
+177	3	Error reading method '
+178	3	Field name clash in class '
+179	3	File Error : Couldn't open file \"
+180	3	Filtering out path '
+181	3	INPUT CHANGE LOG ERROR:
+182	3	Input ChangeLog specifies a new name for a linked method in class '
+183	3	Invalid 'Module' attribute in class '
+184	3	Lexical error at line 
+185	3	Method name clash in class '
+186	3	No explicit specifications so ALL ignored by default
+187	3	Null argument not allowed
+188	3	Only module-info.class classes opened. Statement \"
+189	3	Only module-info.class files opened
+190	3	PREPROCESSOR ERROR: Invalid 'include' directive '
+191	3	Package name \"
+192	3	Referenced by invokedynamic
+193	3	Removing most local variables
+194	3	Removing most method parameters
+195	3	Retaining element in '
+196	3	The class '
+197	3	Unexpected error analyzing XML file '
+198	3	ZKM Script Helper
+199	3	\" for trim because of \"
+200	3	\" had a parse error :
+201	3	\" had a parse error and will be ignored. See \"
+202	3	\" mapping clash while merging with \"
+203	3	\". Cannot also map \"
+204	3	\". Default directory was '
+205	3	\tExcluding from exception obfuscation class \"
+206	3	looking for class '
+207	3	looking for superclass of '
+208	3	looking for the superclass of '
+209	3	vulnerable to brute force attack : Class mapping '
+210	2	     \tDefault name is 'defaultMethodParameterChangesExclude.txt'
+211	2	 (multi-release version 
+212	2	 :  Unknown problem validating constant pool (B).
+213	2	 : Invalid Constant Pool name index : 
+214	2	 : Invalid reference kind : 
+215	2	 Pool Entry #
+216	2	 by the input change log '
+217	2	 can process earlier bytecode but it requires a Java 8 (JDK 1.8) or better JVM to run. Your JVM is version '
+218	2	 for a linked method in the class '
+219	2	 for multi-release version 
+220	2	 has corrupt hierarchy (B)
+221	2	 has corrupt hierarchy (C)
+222	2	 has corrupt hierarchy (D)
+223	2	 has no flow obfuscation data.
+224	2	 name in class '
+225	2	 not assignment compatible with 
+226	2	 which will be given different names. The 
+227	2	 with SHA256 hash '
+228	2	 with line number 
+229	2	' Default directory was '
+230	2	' appears in the change log as a 
+231	2	' as an archive file. : 
+232	2	' because it is a fixed class.
+233	2	' because it now overrides a method in '
+234	2	' because of a name clash
+235	2	' because of a possible name clash
+236	2	' because of existing method '
+237	2	' both have the same multi-release version '
+238	2	' but it has been opened from more than one place : 
+239	2	' but it has no relevant structures.
+240	2	' but the actual hash was '
+241	2	' but the base class is not in an archive : '
+242	2	' but there is no corresponding field in 
+243	2	' but there is no corresponding method in 
+244	2	' but they are not inside the same JAR file. The multi-release version will be ignored. (A)
+245	2	' but they are not inside the same JAR file. The multi-release version will be ignored. (B)
+246	2	' by 'beans' tag default-destroy-method='
+247	2	' by 'beans' tag default-init-method='
+248	2	' command at line 
+249	2	' could not be found but it has been specified as able to be ignored. : '
+250	2	' couldn't be checked because couldn't find '
+251	2	' does not contain a method '
+252	2	' does not exist.
+253	2	' does not have a new method name '
+254	2	' doesn't exist or is a directory
+255	2	' entries with field name '
+256	2	' for more detail.
+257	2	' has a 'containedIn' clause which does not contain a method specification parameter. It will be ignored.
+258	2	' has a 'containedIn' clause which matches higher levels. The higher level specification will be ignored.
+259	2	' has a 'containedIn' clause which uses the '+signatureClasses' keyword. It will be ignored.
+260	2	' has a 'containedIn' clause which uses the '<link>' syntax. It will be ignored.
+261	2	' has been given a new fully qualified name by the input change log '
+262	2	' in 'accessedByReflection' statement cannot use the '<link>' syntax. It will be ignored.
+263	2	' in 'accessedByReflectionExclude' statement cannot use the '<link>' syntax. It will be ignored.
+264	2	' in 'ignoreMissingReferences' statement cannot use the '<link>' syntax. It will be ignored.
+265	2	' in 'obfuscateExceptionsExclude' statement cannot use the '<link>' syntax. It will be ignored.
+266	2	' in 'obfuscateExceptionsUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+267	2	' in 'obfuscateFlowExclude' statement cannot use the '<link>' syntax. It will be ignored.
+268	2	' in 'obfuscateFlowUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+269	2	' in 'trimExclude' statement cannot use the '<link>' syntax. It will be ignored.
+270	2	' in 'trimUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+271	2	' in 'unexclude' statement cannot use the '<link>' syntax. It will be ignored.
+272	2	' in this log but type '
+273	2	' in this log is inconsistent in nature with the equivalent field in '
+274	2	' is already dependent upon class '
+275	2	' is common, only 
+276	2	' is corrupt. Tag '
+277	2	' is mapped to new name '
+278	2	' is mapped to new parameter list '
+279	2	' is mapped to parameter list '
+280	2	' is not a directory.
+281	2	' is not a valid field signature
+282	2	' is not a valid method signature (1)
+283	2	' is not a valid method signature (2)
+284	2	' is not a valid method signature (3)
+285	2	' is not valid for the 'layout' object.
+286	2	' is used to access a 
+287	2	' is used to access two different 
+288	2	' map to new method name '
+289	2	' no longer appears in the opened classes and will be assumed to be no longer used.
+290	2	' not found in class '
+291	2	' not found or is directory. (1)
+292	2	' not opened. It was specified as falsely initialized after class '
+293	2	' not opened. It was specified as falsely initialized before class '
+294	2	' not opened. It was specified as initialized before class '
+295	2	' rather than a keep command.
+296	2	' should not be opened or '
+297	2	' specified in ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION String '
+298	2	' specifies invalid method signature '
+299	2	' statement found in '
+300	2	' statement is not a method exclusion parameter. It will be ignored.
+301	2	' statement. First value '
+302	2	' tag 'name' attribute
+303	2	' to new archive (A) : 
+304	2	' was specified as 'fixed' but it has had to be changed because class '
+305	2	' while processing class '
+306	2	' will not be encrypted because the method is called by the static initializer of a super class. (A)
+307	2	') {\n								this.jjstateSet[this.jjnewStateCnt++] = 2;\n							}\n							break;\n						case 2:\n							if (this.curChar == '
+308	2	'. As few as 
+309	2	'. Given that the prefix '
+310	2	'. It is unnecessary when using the plugin.
+311	2	'. The plugin MUST specify the JAR to be opened.
+312	2	'deriveGroupingsFromInputChangeLog' specified but 'groupings' statement present. 'groupings' statement will be ignored.
+313	2	'deriveGroupingsFromInputChangeLog' specified but input change log '
+314	2	'deriveGroupingsFromInputChangeLog' specified but there is no input change log.
+315	2	) that are contained within a class:
+316	2	) that are in a package that matches \"
+317	2	) that are not in a package
+318	2	) that have a name matching \"
+319	2	) that is annotated by a class matching \"
+320	2	) that is in a package that matches \"
+321	2	) that is not in a package
+322	2	.  First occurrence will be used.
+323	2	. All method entries in change logs being merged must have new method parameter data or no method entries can have new method parameter data.
+324	2	. All method entries in change logs being merged must have return types or no method entries can have return types.
+325	2	. Check <link> search paths. Code=
+326	2	. They will be ignored.
+327	2	. Try translating just the final lines of the stack trace.
+328	2	<Break in method call trace.>
+329	2	<None>
+330	2	<token of kind 12>
+331	2	<token of kind 7>
+332	2	API call warnings disabled.
+333	2	API calls detected that may not be handled automatically...
+334	2	All archive entries will have their last modified dates set to '
+335	2	All classes would be trimmed. You must change the trim exclusions to specify all application entry points.
+336	2	Also exclude the name of 
+337	2	Analyzing.  Please wait...
+338	2	Bad parameter '
+339	2	Bad type=
+340	2	Cannot UNexclude initialization value of field \"
+341	2	Cannot collapse package '
+342	2	Cannot invoke \"
+343	2	Class file '
+344	2	Class name '
+345	2	Class name \"
+346	2	Containing class
+347	2	Contains field '
+348	2	Contains method '
+349	2	Corrupt Data:  '
+350	2	Couldn't copy '
+351	2	Couldn't create '
+352	2	Couldn't encrypt Integer Constants in '
+353	2	Couldn't encrypt Strings in '
+354	2	Couldn't obfuscate references in '
+355	2	Couldn't open ZKM_LoadLog.txt : 
+356	2	Couldn't open ZKM_WarningLog.txt : 
+357	2	Couldn't open relationship file '
+358	2	Deleting unknown attribute '
+359	2	ERROR: Class name '
+360	2	ERROR: Default directory \"
+361	2	ERROR: Detected an 'open' statement in '
+362	2	ERROR: Method name clash name while merging with '
+363	2	ERROR: Second call to constructor of static lexer. You must use ReInit() to initialize the static variables.
+364	2	ERROR: Second call to constructor of static parser. 
+365	2	Encountered \"
+366	2	Enter fully qualified class name. May contain the \"*\" wildcard.
+367	2	Enter fully qualified class name. May not contain wildcards.
+368	2	Error analyzing '
+369	2	Error opening 
+370	2	Error reading XML file '
+371	2	Error reading file '
+372	2	Error reading or writing XML file '
+373	2	Error renaming 
+374	2	Error translating '
+375	2	Error while determining classes with main methods : 
+376	2	Error while executing \"<1>\" statement at line <2> while analysing '<0>' : \"
+377	2	Evaluation has expired : 
+378	2	Exclude the name of 
+379	2	Exclude the suffix \"
+380	2	Extends class name cannot contain wildcards. Field restored.
+381	2	Extends:
+382	2	Field exclude parameter \"
+383	2	File '
+384	2	File Error: Couldn't copy '
+385	2	File read error : 
+386	2	IOException on closing : 
+387	2	Implements class names cannot contain wildcards. Field restored.
+388	2	Implements:
+389	2	Incomplete classpath
+390	2	Index must be between 0 and 1 inclusive : 
+391	2	Inner class format retained and inner class '
+392	2	Input ChangeLog specifies a new name
+393	2	Insufficient Memory to open classes
+394	2	Integer Constant Encryption : Values in method '
+395	2	Invalid annotation type '
+396	2	Invalid classpath
+397	2	Invalid nested annotation : 
+398	2	Invalid type index : 
+399	2	JVM options: 
+400	2	Jad file '
+401	2	K in use. Changed by 
+402	2	Line '
+403	2	Log file \"
+404	2	Loop through catch
+405	2	Mapping clash while merging with \"
+406	2	Maximum memory is 
+407	2	Method could not be analyzed in class '
+408	2	Missing default method parameter changes exclude file name
+409	2	More than one candidate method found matching '
+410	2	More than one field \"
+411	2	More than one field with the name \"
+412	2	Move Down
+413	2	Move Up
+414	2	Multi-version class '
+415	2	Multiple ARETURNs
+416	2	Multiple components with the name '
+417	2	No directories or archives were selected
+418	2	No field method found matching '
+419	2	Not used                                             
+420	2	Obfuscating control flow
+421	2	Only the first 
+422	2	PREPROCESSOR ERROR:  include directory '
+423	2	Parallel processing active. 
+424	2	Possible \"getProperty\" call loop
+425	2	ProGuard negated class specification '!
+426	2	REDIRECTING System.out to '
+427	2	Reference Obfuscation : References in method '
+428	2	Referenced in '
+429	2	Referenced in bootstrap initialization
+430	2	Relationship file '
+431	2	Save ZKM Script File
+432	2	Skipping file '
+433	2	Source field is external: 
+434	2	Source is method: 
+435	2	Startup Error. (Check that ZKM.jar is in classpath) (1)
+436	2	Startup Error. (Check that ZKM.jar is in classpath) (2)
+437	2	Startup Error. (ZKM.jar not found where specified by classpath)
+438	2	TRIM MESSAGE:
+439	2	There are 
+440	2	UNEXCLUDING package \"
+441	2	Unexpected Error (A). Please report the problem to bugs2
+442	2	Unexpected Error (B). Please report the problem to bugs2
+443	2	Unexpected Error (C). Please report the problem to bugs2
+444	2	Unexpected Error (E). Please report the problem to bugs2
+445	2	Unexpected Error (G). Please report the problem to bugs2
+446	2	Unexpected error analyzing PROPERTIES file '
+447	2	Unexpected error analyzing YAML file '
+448	2	Unexpected error in exclude parameters. (3) See the log for more detail.
+449	2	Unqualified class names for classes '
+450	2	Unskipping file '
+451	2	WARNING: Detected a save statement in '
+452	2	WARNING: Different line number mapping in class '
+453	2	WARNING: Different versions of class '
+454	2	ZKM: Classpath is: \"
+455	2	ZKM: Unexpected Error (A). Please report the problem to bugs2
+456	2	ZKM: Unexpected Error (B). Please report the problem to bugs2
+457	2	ZKM: Unexpected Error (C). Please report the problem to bugs2
+458	2	ZKM: Unexpected Error (D). Please report the problem to bugs2
+459	2	ZKM: Unexpected Error (E). Please report the problem to bugs2
+460	2	ZKM: Unexpected Error (F). Please report the problem to bugs2
+461	2	\" are both mapped to \"
+462	2	\" because class is excluded from all String encryption.
+463	2	\" but no field types are present in log.
+464	2	\" could not be opened in \"
+465	2	\" has a contradictory combination of modifiers. The parameter will be ignored.
+466	2	\" has been excluded
+467	2	\" has been unexcluded
+468	2	\" has the invalid combination of modifiers : abstract and final. The parameter will be ignored.
+469	2	\" referenced from any methods
+470	2	\" retained because of \"
+471	2	\" should be remapped to \"
+472	2	\n   ERROR: Second call to the constructor of a static SimpleCharStream.\n       You must either use ReInit() or set the JavaCC option STATIC to false\n       during the generation of this class.
+473	2	\tEXcluded from Method Parameter Obfuscation \"
+474	2	\tEXcluding from possible 
+475	2	\tExcluding from exception obfuscation method \"
+476	2	\tExcluding from flow obfuscation method \"
+477	2	\tExcluding initialization value of field \"
+478	2	\tMatched for obfuscate references exclusion field \"
+479	2	\tMatched for obfuscate references exclusion method \"
+480	2	\tMatched for obfuscate references inclusion field \"
+481	2	\tMatched for obfuscate references inclusion method \"
+482	2	\tMatched for remove method calls exclusion method \"
+483	2	\tRemoving call to method '
+484	2	\tUNEXCLUDING initialization value of field \"
+485	2	analyzing fields and methods in the inheritance hierarchy of class '
+486	2	analyzing the annotations of class '
+487	2	analyzing the control flow of method '
+488	2	clashing mappings in between related interface sets
+489	2	compare two doubles on stack
+490	2	compare two floats on stack
+491	2	have no types
+492	2	in parse of
+493	2	java/lang/invoke/StringConcatFactory makeConcatWithConstants call in class '
+494	2	looking for method '
+495	2	no properties available
+496	2	push % from constant pool
+497	2	push % onto stack
+498	2	push address of next opcode then goto %
+499	2	push contents of field %
+500	2	s which will be given different names. The 
+501	2	specified in file \"
+502	2	vulnerable to brute force attack : Field mapping '
+503	2	vulnerable to brute force attack : Method mapping '
+504	1	\n							+ ((ArchiveNode)tripletEntry.getValue()).getModuleName()\n					);\n				}\n			}\n		}\n	}\n\n	private void writeDataClassEntries(String sectionHeader, PrintWriter printWriter, ClassNode dataClassNode, Map<ArchiveNode, ClassNode> archiveToDataClassNodeMap) {\n		if (dataClassNode != null || archiveToDataClassNodeMap.size() > 0) {\n			printWriter.println();\n			printWriter.println();\n			if (dataClassNode != null) {\n				printWriter.println(sectionHeader + 
+505	1	\n							+ ((ClassNode)triplet.getFirst()).getBinaryName()\n							+ 
+506	1	\n							+ ((ClassNode)triplet.getSecond()).getBinaryName()\n							+ 
+507	1	\n							+ ((ClassNode)triplet.getThird()).getBinaryName()\n							+ 
+508	1	\n							+ accessFlagsString\n							+ MethodSignature.formatRemappedType(entryNewSignature.getDescriptor(), newToOldClassNameMap)\n							+ 
+509	1	\n							+ accessFlagsString\n							+ MethodSignature.formatRemappedType(entryOldSignature.getDescriptor(), newToOldClassNameMap)\n							+ 
+510	1	\n							+ newFieldName\n							+ (entryFieldNode.isGeneratedMember() ? 
+511	1	\n						+ ((ClassNode)methodParameterChangeTriplet.getFirst()).getBinaryName()\n						+ 
+512	1	\n						+ ((ClassNode)methodParameterChangeTriplet.getSecond()).getBinaryName()\n						+ 
+513	1	\n						+ ((ClassNode)methodParameterChangeTriplet.getThird()).getBinaryName()\n				);\n			}\n\n			if (archiveToTripletMap.size() > 0) {\n				ArrayList<RenameProperty> tripletEntries = new ArrayList<>();\n\n				for (Entry<ArchiveNode, Triplet> archiveToTripletEntry : archiveToTripletMap.entrySet()) {\n					ArchiveNode archiveNode = archiveToTripletEntry.getKey();\n					tripletEntries.add(new RenameProperty(archiveNode.getModuleName(), archiveNode, archiveToTripletEntry.getValue()));\n				}\n\n				Collections.sort(tripletEntries);\n\n				for (RenameProperty tripletEntry : tripletEntries) {\n					Triplet triplet = (Triplet)tripletEntry.getExtra();\n					printWriter.println(\n						sectionHeader\n							+ 
+514	1	\n					);\n			}\n		} else if (this.keepParameterNames) {\n			this.obfuscateOptions.add(
+515	1	\n					);\n			} else {\n				this.obfuscateOptions\n					.add(\n						
+516	1	\n				);\n			}\n		} else {\n			this.obfuscateOptions.add(
+517	1	\n	);\n	byte[] MODERN_CLASS_TEMPLATE = GlobalUtils.baseNStringToByteArray(\n		
+518	1	             *.* @javafx.fxml.FXML * and //FXML
+519	1	             *.* @javax.annotation.PostConstructor *(*) and
+520	1	             *.* @javax.annotation.PreDestroy *(*) and
+521	1	             *.* @javax.persistence.Id * and                                     
+522	1	             *.* @javax.persistence.Id *(*) and                                  
+523	1	             *.* extends java.lang.Enum public * and     //enum 
+524	1	             *.* implements javax.servlet.Servlet and  //Servlets 
+525	1	             *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization 
+526	1	             *.* static final long serialVersionUID and              //Serialization 
+527	1	             *.*_Skel implements java.rmi.server.Skeleton and //RMI 
+528	1	             *.*_Stub extends java.rmi.server.RemoteStub and //RMI 
+529	1	             *.*_Stub extends javax.rmi.CORBA.Stub and //RMI with iiop 
+530	1	             *.*_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop 
+531	1	             @javax.ejb.MessageDriven *.*^ public *(*) and                       
+532	1	             @javax.ejb.Remote *.*^ public *(*) and                              
+533	1	             @javax.ejb.RemoteHome *.*^ public *(*) and                          
+534	1	             @javax.ejb.Stateful *.*^ public *(*) and                            
+535	1	             @javax.ejb.Stateless *.*^ public *(*) and                           
+536	1	             @javax.jws.WebService *.*^ @javax.jws.WebMethod public *(*) and     
+537	1	             @javax.persistence.Entity *.* @javax.persistence.Column * and       
+538	1	             @javax.persistence.Entity *.*^ public *(*) and                      
+539	1	             @javax.persistence.IdClass(value=*.*^) public *(*) and              
+540	1	             @javax.persistence.Table *.*^ public *(*) and                       
+541	1	             @javax.xml.bind.annotation.XmlRootElement *.* private * and       //JAXB
+542	1	             @javax.xml.bind.annotation.XmlRootElement *.* public get*() and 
+543	1	             @javax.xml.bind.annotation.XmlRootElement *.* public is*() and 
+544	1	             @javax.xml.bind.annotation.XmlRootElement *.* public set*(*) and
+545	1	             @javax.xml.bind.annotation.XmlType *.* * and             //JAXB
+546	1	             @javax.xml.bind.annotation.XmlType *.* public get*() and 
+547	1	             @javax.xml.bind.annotation.XmlType *.* public is*() and 
+548	1	             @javax.xml.bind.annotation.XmlType *.* public set*(*) and
+549	1	      *.* @javax.persistence.Id * and                               
+550	1	      *.* @javax.persistence.Id *(*) and                            
+551	1	      *.* @javax.xml.bind.annotation.XmlTransient public get<link>() and
+552	1	      *.* @javax.xml.bind.annotation.XmlTransient public is<link>() and
+553	1	      *.* @javax.xml.bind.annotation.XmlTransient public set<link>(*) and
+554	1	      *.* extends java.lang.Enum public * and     //enum 
+555	1	      *.* implements java.lang.annotation.Annotation public value() and 
+556	1	      *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization 
+557	1	      *.* static final long serialVersionUID and              //Serialization 
+558	1	      *.*Key implements java.io.Serializable public * and              //EJB Primary Key 
+559	1	      *.<link>_Stub extends java.rmi.server.RemoteStub and //RMI 
+560	1	      *._<link>_Stub extends javax.rmi.CORBA.Stub and //RMI with iiop 
+561	1	      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop 
+562	1	      @javax.ejb.MessageDriven *.*^ public *(*) and                 
+563	1	      @javax.ejb.Remote *.^*^ public *(*) and                       
+564	1	      @javax.ejb.RemoteHome *.^*^ public *(*) and                   
+565	1	      @javax.ejb.Stateful *.^*^ public *(*) and                     
+566	1	      @javax.ejb.Stateless *.^*^ public *(*) and                    
+567	1	      @javax.jws.WebService *.*^ @javax.jws.WebMethod *(*) and      
+568	1	      @javax.persistence.Entity *.* @javax.persistence.Column * and 
+569	1	      @javax.persistence.Entity *.^*^ public *(*) and               
+570	1	      @javax.persistence.IdClass(value=*.^*^) public *(*) and       
+571	1	      @javax.persistence.Table *.^*^ public *(*) and                
+572	1	      @javax.xml.bind.annotation.XmlRootElement *.* private * and //JAXB
+573	1	      @javax.xml.bind.annotation.XmlRootElement *.* public get<link>() and
+574	1	      @javax.xml.bind.annotation.XmlRootElement *.* public is<link>() and
+575	1	      @javax.xml.bind.annotation.XmlRootElement *.* public set<link>(*) and
+576	1	      @javax.xml.bind.annotation.XmlType *.* * and    //JAXB
+577	1	      @javax.xml.bind.annotation.XmlType *.* public get<link>() and
+578	1	      @javax.xml.bind.annotation.XmlType *.* public is<link>() and
+579	1	      @javax.xml.bind.annotation.XmlType *.* public set<link>(*) and
+580	1	     \tDefault name is 'ZKM_TrimLog.txt'
+581	1	     \tDefault name is 'defaultExclude.txt'
+582	1	     \tDefault name is 'defaultTrimExclude.txt'
+583	1	     \tDefaults to current working directory.
+584	1	     \tErrors will still be written to stderr.
+585	1	     \tRedirect stdout to the specified file. Redirects messages and warnings.
+586	1	     \tUse specified 'default exclusions' file.
+587	1	     \tUse specified 'default method parameter changes exclusions' file.
+588	1	     \tUse specified 'default method parameter obfuscation exclusions' file.
+589	1	     \tUse specified 'default trim exclusions' file.
+590	1	     \tUse specified directory for reading and writing files
+591	1	     \tUse specified log file. Default name is 'ZKM_log.txt'
+592	1	     \tUse specified trim log file.
+593	1	     \tthat have not be specified with an absolute path.
+594	1	   -p\tOnly parse the ZKM Script file (Don't execute it)
+595	1	   -v\tTurn on verbose mode
+596	1	   If all options and <scriptFileName> are missing then start in GUI mode.
+597	1	   a) the obfuscated bytecode that generated the stack trace
+598	1	   b) any supporting class libraries required to run the obfuscated bytecode
+599	1	   c) an archive containing java.lang.Object (eg. rt.jar)
+600	1	 'classpath' statement found in '
+601	1	 + ((ArchiveNode)dataClassEntry.getValue()).getModuleName());\n				}\n			}\n		}\n	}\n\n	private void writeModuleMappings(PrintWriter printWriter, Enumeration<ModuleInfoNode> moduleInfoEnumeration) {\n		if (moduleInfoEnumeration != null && moduleInfoEnumeration.hasMoreElements()) {\n			printWriter.println();\n			ArrayList<RenameProperty> moduleEntries = new ArrayList<>();\n\n			while (moduleInfoEnumeration.hasMoreElements()) {\n				ModuleInfoNode moduleInfoNode = moduleInfoEnumeration.nextElement();\n				moduleEntries.add(new RenameProperty(moduleInfoNode.getModuleName(), moduleInfoNode));\n			}\n\n			Collections.sort(moduleEntries);\n\n			for (RenameProperty moduleEntry : moduleEntries) {\n				printWriter.println(
+602	1	 + ((ClassNode)dataClassEntry.getExtra()).getBinaryName() + 
+603	1	 + GlobalUtils.internalToBinaryName(classInternalName) + 
+604	1	 + dataClassNode.getBinaryName());\n			}\n\n			if (archiveToDataClassNodeMap.size() > 0) {\n				ArrayList<RenameProperty> dataClassEntries = new ArrayList<>();\n\n				for (Entry<ArchiveNode, ClassNode> archiveToClassEntry : archiveToDataClassNodeMap.entrySet()) {\n					ArchiveNode archiveNode = archiveToClassEntry.getKey();\n					dataClassEntries.add(new RenameProperty(archiveNode.getModuleName(), archiveNode, archiveToClassEntry.getValue()));\n				}\n\n				Collections.sort(dataClassEntries);\n\n				for (RenameProperty dataClassEntry : dataClassEntries) {\n					printWriter.println(sectionHeader + 
+605	1	 + encodedEntry);\n					conditionToIndex.put(condition, this.integerCache.valueOf(entryCounter));\n					fieldDescriptorToIndex.put(
+606	1	 + encodedForwardEntry);\n				}\n\n				packageConditionToIndex.put(forwardPackageName, forwardCondition, this.integerCache.valueOf(entryCounter++));\n			}\n\n			if (controlFlowBuilder != null) {\n				for (int renameIndex = 0; renameIndex < renameProperties.length; renameIndex++) {\n					RenameProperty renameEntry = renameProperties[renameIndex];\n					String classInternalName = renameEntry.getName();\n					String memberPackageName = AbstractClassNode.getPackageName(classInternalName);\n					AbstractClassNode memberClassNode = (AbstractClassNode)renameEntry.getExtra();\n					PackageCondition packageCondition = controlFlowBuilder.getPackageCondition(memberClassNode);\n					if (packageCondition != null) {\n						Condition groupCondition = packageCondition.getGroupCondition();\n						if (groupCondition != null) {\n							Condition packageMemberCondition = packageCondition.getPackageCondition();\n							DebugUtils.assertNotNull(packageMemberCondition, 
+607	1	 + encodedForwardEntry);\n				} else {\n					printWriter.println(
+608	1	 + encodedMemberEntry);\n						}\n					}\n				}\n			}\n		}\n	}\n\n	private void writeLineNumberMappings(PrintWriter printWriter, String oldClassName, String newClassName, HierarchicalMultiMap<String, Integer, Integer> lineNumberMappings) {\n		if (lineNumberMappings != null && lineNumberMappings.size() > 0) {\n			printWriter.println(
+609	1	 + groupingOwnerName + ';', this.integerCache.valueOf(entryCounter));\n					entryCounter++;\n				}\n			}\n\n			ArrayList<KeyValuePair<String, Condition>> forwardEntries = new ArrayList<>();\n			MultiMap<String, Condition> packageLevelConditions = controlFlowBuilder.getPackageLevelConditions();\n			if (packageLevelConditions != null) {\n				Enumeration<String> packageNames = packageLevelConditions.keys();\n\n				while (packageNames.hasMoreElements()) {\n					String packageName = packageNames.nextElement();\n\n					for (Condition packageLevelCondition : packageLevelConditions.get(packageName)) {\n						forwardEntries.add(new KeyValuePair<>(packageName, packageLevelCondition));\n					}\n				}\n			}\n\n			ChangeLogsWriter.ConditionKeyPairComparator conditionKeyPairComparator = new ChangeLogsWriter.ConditionKeyPairComparator(this);\n			Collections.sort(forwardEntries, conditionKeyPairComparator);\n\n			for (KeyValuePair<String, Condition> forwardEntry : forwardEntries) {\n				String forwardPackageName = forwardEntry.getKey();\n				Condition forwardCondition = forwardEntry.getValue();\n				String forwardOwnerName = forwardCondition.getOwnerInternalName();\n				String mappedForwardOwnerName = GlobalUtils.getMappedOrDefault(forwardOwnerName, packageNameMap);\n				String forwardOwnerBinaryName = GlobalUtils.internalToBinaryName(forwardOwnerName);\n				String encodedForwardEntry = AbstractChangeLogContext.encodeFlowObfuscationCondition(forwardCondition, mappedForwardOwnerName, controlFlowBuilder.getRandom());\n				if (forwardPackageName.length() > 0) {\n					String forwardPackageBinaryName = GlobalUtils.internalToBinaryName(forwardPackageName);\n					printWriter.println(
+610	1	 + newPackageName.replace('/', '.'))\n			);\n		}\n	}\n\n	private void writeMethodMappings(\n		PrintWriter printWriter,\n		AbstractClassNode classNode,\n		String oldClassName,\n		String newClassName,\n		HashMap<String, String> newToOldClassNameMap,\n		DualKeyMap<String, MethodSignature, MethodSignature> newToOldMethodMappings,\n		Map<MethodNode, ParameterPattern> parameterPatterns,\n		Map<MethodNode, ChangedMethod> changedMethods,\n		Map<MethodNode, Long> methodParameterChangeMap,\n		ChangeLogContext changeLogContext\n	) {\n		printWriter.println(
+611	1	 + oldClassName);\n			MultiMap<Integer, Integer> classLineNumbers = lineNumberMappings.get(newClassName);\n			if (classLineNumbers != null) {\n				Enumeration<Integer> oldLineNumbers = classLineNumbers.keys();\n				PriorityEntry<?>[] priorityEntries = new PriorityEntry[classLineNumbers.size()];\n				int fillIndex = 0;\n\n				while (oldLineNumbers.hasMoreElements()) {\n					Integer oldLineNumber = oldLineNumbers.nextElement();\n					List<Integer> newLineNumbers = classLineNumbers.get(oldLineNumber);\n					priorityEntries[fillIndex++] = new PriorityEntry<>(oldLineNumber, newLineNumbers);\n				}\n\n				Arrays.sort(priorityEntries);\n\n				for (int entryIndex = 0; entryIndex < priorityEntries.length; entryIndex++) {\n					int priorityKey = priorityEntries[entryIndex].getPriority();\n					List<Integer> newLineNumberList = (List<Integer>)priorityEntries[entryIndex].getValue();\n					int lastIndex = newLineNumberList.size() - 1;\n					if (lastIndex > 0) {\n						Collections.sort(newLineNumberList);\n					}\n\n					StringBuffer lineBuffer = new StringBuffer();\n					lineBuffer.append(
+612	1	 + oldClassName);\n		Map<MethodSignature, MethodSignature> newToOldSignatures = newToOldMethodMappings.getGroup(newClassName);\n		int methodCount = classNode.getMethodCount();\n		if (methodCount > 0) {\n			HashMap<MethodSignature, MethodSignature> newToOldSignatureMap;\n			if (newToOldSignatures == null) {\n				newToOldSignatureMap = GlobalUtils.newHashMap(GlobalUtils.getInitialCapacity(methodCount));\n			} else {\n				newToOldSignatureMap = GlobalUtils.newHashMap(newToOldSignatures);\n			}\n\n			AbstractMethodNode[] methods = classNode.getMethods();\n			HashMap<MethodSignature, AbstractMethodNode> methodsByOldSignature = GlobalUtils.newHashMap(GlobalUtils.getInitialCapacity(methods.length));\n\n			for (int methodIndex = 0; methodIndex < methods.length; methodIndex++) {\n				AbstractMethodNode method = methods[methodIndex];\n				MethodSignature mappedOldSignature = newToOldMethodMappings.get(newClassName, method.getMethodSignature());\n				if (mappedOldSignature != null) {\n					methodsByOldSignature.put(mappedOldSignature, method);\n				} else if (method.isWorkspaceNode()) {\n					mappedOldSignature = method.getMethodSignature();\n					methodsByOldSignature.put(mappedOldSignature, method);\n					newToOldSignatureMap.put(mappedOldSignature, mappedOldSignature);\n				}\n			}\n\n			ArrayList<RenameProperty> methodNameEntries = new ArrayList<>(newToOldSignatureMap.size());\n\n			for (Entry<MethodSignature, MethodSignature> signatureEntry : newToOldSignatureMap.entrySet()) {\n				MethodSignature newSignature = signatureEntry.getKey();\n				MethodSignature oldSignature = signatureEntry.getValue();\n				AbstractMethodNode methodForOldSignature = methodsByOldSignature.get(oldSignature);\n				Boolean nameChanged;\n				if ((methodParameterChangeMap == null && parameterPatterns == null || !methodParameterChangeMap.containsKey(methodForOldSignature) && !parameterPatterns.containsKey(methodForOldSignature)) && oldSignature.equals(newSignature)) {\n					nameChanged = Boolean.FALSE;\n				} else {\n					nameChanged = Boolean.TRUE;\n				}\n\n				String signatureString = oldSignature.toSignatureString(newToOldClassNameMap);\n				methodNameEntries.add(new RenameProperty(signatureString, oldSignature, newSignature, nameChanged));\n			}\n\n			ChangeLogsWriter.RenamePropertyComparator renamePropertyComparator = new ChangeLogsWriter.RenamePropertyComparator(this);\n			Collections.sort(methodNameEntries, renamePropertyComparator);\n\n			for (int entryIndex = 0; entryIndex < methodNameEntries.size(); entryIndex++) {\n				RenameProperty methodEntry = methodNameEntries.get(entryIndex);\n				MethodSignature entryOldSignature = (MethodSignature)methodEntry.getValue();\n				MethodSignature entryNewSignature = (MethodSignature)methodEntry.getExtra();\n				AbstractMethodNode entryMethod = methodsByOldSignature.get(entryOldSignature);\n				String entryName = methodEntry.getName();\n				StringBuilder outputLine = new StringBuilder();\n				outputLine.append(
+613	1	 + oldSignature.toRemappedString(newToOldClassNameMap), oldSignature, newSignature, nameChanged);\n			}\n\n			Arrays.sort(fieldNameEntries);\n\n			for (int entryIndex = 0; entryIndex < fieldNameEntries.length; entryIndex++) {\n				FieldSignature entryOldSignature = (FieldSignature)fieldNameEntries[entryIndex].getValue();\n				FieldSignature entryNewSignature = (FieldSignature)fieldNameEntries[entryIndex].getExtra();\n				AbstractFieldNode entryFieldNode = fieldsByOldSignature.get(entryOldSignature);\n				String accessFlagsString;\n				if (entryFieldNode == null) {\n					accessFlagsString = 
+614	1	 - Field Include Parameter
+615	1	 - Method Include Parameter
+616	1	 - ProGuard Configuration Translate
+617	1	 - Reference Obfuscation Inclusions
+618	1	 - Select Java Bootstrap classes path
+619	1	 - Stack Trace Translate
+620	1	 - Stand Alone Stack Trace Translate Tool
+621	1	 : Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (A)
+622	1	 : Consider using ZKM Script 'accessedByReflection' statement to specify only those classes, fields and methods which are actually accessed by Reflection and for which the Reflection access has not been resolved by 
+623	1	 : ConstantPool length too large in class '
+624	1	 : Contents saved to \"
+625	1	 : Created special lookup class
+626	1	 : Created special lookup classes as 
+627	1	 : File is probably corrupt (A)
+628	1	 : File is probably corrupt (AB)
+629	1	 : File is probably corrupt (AD)
+630	1	 : File is probably corrupt (AF)
+631	1	 : File is probably corrupt (AH)
+632	1	 : File is probably corrupt (AJ)
+633	1	 : File is probably corrupt (AL)
+634	1	 : File is probably corrupt (AP)
+635	1	 : File is probably corrupt (AT)
+636	1	 : File is probably corrupt (C)
+637	1	 : File is probably corrupt (F)
+638	1	 : File is probably corrupt (H)
+639	1	 : File is probably corrupt (J)
+640	1	 : File is probably corrupt (L)
+641	1	 : File is probably corrupt (N)
+642	1	 : File is probably corrupt (P)
+643	1	 : File is probably corrupt (R)
+644	1	 : File is probably corrupt (T)
+645	1	 : File is probably corrupt (V)
+646	1	 : File is probably corrupt (X)
+647	1	 : File is probably corrupt (Z)
+648	1	 : File is probably corrupt. (F) : 
+649	1	 : IO error. File is probably corrupt (E)
+650	1	 : Illegal constant pool index in 'NestHost' attribute : 
+651	1	 : Illegal constant pool index in 'NestMembers' attribute : 
+652	1	 : Invalid 'NestMembers' attribute : 
+653	1	 : Invalid Class index in Exception Attribute
+654	1	 : Invalid Class index in Exception Entry : 
+655	1	 : Invalid Constant Pool UTF8 index : 
+656	1	 : Invalid Constant Pool class index : 
+657	1	 : Invalid Constant Pool descriptor index : 
+658	1	 : Invalid Constant Pool index (A)
+659	1	 : Invalid Constant Pool index (B)
+660	1	 : Invalid Constant Pool index (C)
+661	1	 : Invalid ConstantValue Attribute
+662	1	 : Invalid EnclosingMethod Attribute (A) : index=
+663	1	 : Invalid EnclosingMethod Attribute (B) : index=
+664	1	 : Invalid EnclosingMethod Attribute (C) : length=
+665	1	 : Invalid Field Descriptor
+666	1	 : Invalid InnerClasses Attribute (1)
+667	1	 : Invalid InnerClasses Attribute (2)
+668	1	 : Invalid InnerClasses Attribute (3)
+669	1	 : Invalid InnerClasses Attribute (5) : '
+670	1	 : Invalid LineNumberTable Attribute (A)
+671	1	 : Invalid LineNumberTable Attribute (B)
+672	1	 : Invalid LineNumberTable Attribute (C). Can be ignored.
+673	1	 : Invalid LineNumberTable Attribute (D). Could not be corrected!
+674	1	 : Invalid Method Descriptor
+675	1	 : Invalid Method or Field Descriptor (A)
+676	1	 : Invalid Signature Attribute
+677	1	 : Invalid StackMap attribute '
+678	1	 : Invalid StackMap attribute (A)
+679	1	 : Invalid StackMap attribute (C)
+680	1	 : Invalid StackMapTable attribute (B)
+681	1	 : Invalid attribute : 'NestHost' : 
+682	1	 : Invalid method descriptor : 
+683	1	 : Invalid type descriptor : '
+684	1	 : Original file is \"
+685	1	 : Please check if it is corrupt.
+686	1	 : Please check if the original is corrupt.
+687	1	 : SimpleCharStream3.GetImage();\n			if (curChar != '\n' && curChar != '\r') {\n				errorColumn++;\n			} else {\n				errorLine++;\n				errorColumn = 0;\n			}\n		}\n\n		if (!eofSeen) {\n			SimpleCharStream3.backup(1);\n			errorAfter = curPos <= 1 ? 
+688	1	 : SimpleCharStream3.GetImage();\n		}\n\n		throw new TokenMgrError(eofSeen, curLexState, errorLine, errorColumn, errorAfter, curChar, 0);\n	}\n\n	private static int jjMoveStringLiteralDfa0_1() {\n		return jjMoveNfa_1(0, 0);\n	}\n\n	private static final boolean jjCanMove_1(int highByte, int highIndex, int lowIndex, long highMask, long lowMask) {\n		switch (highByte) {\n			case 0:\n				return (jjbitVec0[lowIndex] & lowMask) != 0L;\n			default:\n				return (jjbitVec1[highIndex] & highMask) != 0L;\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa11_0(long old0, long active0, long old1, long active1) {\n		if (((active0 = active0 & old0) | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(9, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(10, active0, active1);\n				return 11;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active0 & 1152921504606846976L) != 0L) {\n						return jjStopAtPos(11, 60);\n					}\n					break;\n				case 'O':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 2L);\n				case 'a':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 4L);\n				case 'd':\n					if ((active0 & 2305843009213693952L) != 0L) {\n						return jjStartNfaWithStates_0(11, 61, 7);\n					}\n\n					return jjMoveStringLiteralDfa12_0(active0, Long.MIN_VALUE, active1, 0L);\n				case 'e':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 128L);\n				case 'f':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 64L);\n				case 'g':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 1L);\n				case 'i':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 32L);\n				case 'o':\n					if ((active0 & 576460752303423488L) != 0L) {\n						return jjStartNfaWithStates_0(11, 59, 6);\n					}\n					break;\n				case 's':\n					return jjMoveStringLiteralDfa12_0(active0, 4611686018427387904L, active1, 0L);\n				case 't':\n					return jjMoveStringLiteralDfa12_0(active0, 0L, active1, 24L);\n			}\n\n			return jjStartNfa_0(10, active0, active1);\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa16_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(14, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(15, 0L, active1);\n				return 16;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa17_0(active1, 32L);\n				case 'b':\n				case 'd':\n				case 'e':\n				case 'f':\n				default:\n					return jjStartNfa_0(15, 0L, active1);\n				case 'c':\n					return jjMoveStringLiteralDfa17_0(active1, 64L);\n				case 'g':\n					return jjMoveStringLiteralDfa17_0(active1, 24L);\n				case 'h':\n					return jjMoveStringLiteralDfa17_0(active1, 128L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa3_0(long old0, long active0, long old1, long active1) {\n		if (((active0 = active0 & old0) | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(1, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(2, active0, active1);\n				return 3;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa4_0(active0, 1407376494166016L, active1, 0L);\n				case 'b':\n					return jjMoveStringLiteralDfa4_0(active0, 1152921504606846976L, active1, 0L);\n				case 'c':\n					return jjMoveStringLiteralDfa4_0(active0, 2305847407260205056L, active1, 4L);\n				case 'd':\n					return jjMoveStringLiteralDfa4_0(active0, 137438953472L, active1, 0L);\n				case 'e':\n					if ((active0 & 134217728L) != 0L) {\n						return jjStartNfaWithStates_0(3, 27, 7);\n					} else {\n						if ((active0 & 268435456L) != 0L) {\n							return jjStartNfaWithStates_0(3, 28, 7);\n						}\n\n						return jjMoveStringLiteralDfa4_0(active0, 9007199254740992L, active1, 3L);\n					}\n				case 'f':\n				case 'g':\n				case 'j':\n				case 'p':\n				case 'q':\n				default:\n					return jjStartNfa_0(2, active0, active1);\n				case 'h':\n					return jjMoveStringLiteralDfa4_0(active0, 72057598332895232L, active1, 128L);\n				case 'i':\n					return jjMoveStringLiteralDfa4_0(active0, 36301063585792L, active1, 0L);\n				case 'k':\n					return jjMoveStringLiteralDfa4_0(active0, 576531121047601152L, active1, 0L);\n				case 'l':\n					return jjMoveStringLiteralDfa4_0(active0, 36037867989893120L, active1, 0L);\n				case 'm':\n					if ((active0 & 67108864L) != 0L) {\n						return jjStartNfaWithStates_0(3, 26, 7);\n					}\n\n					return jjMoveStringLiteralDfa4_0(active0, 68719476736L, active1, 0L);\n				case 'n':\n					return jjMoveStringLiteralDfa4_0(active0, 18014398509481984L, active1, 24L);\n				case 'o':\n					return jjMoveStringLiteralDfa4_0(active0, 288230376151711744L, active1, 32L);\n				case 'r':\n					return jjMoveStringLiteralDfa4_0(active0, 144132780261900288L, active1, 0L);\n				case 's':\n					return jjMoveStringLiteralDfa4_0(active0, 36507222016L, active1, 0L);\n				case 't':\n					return jjMoveStringLiteralDfa4_0(active0, 7318899150290944L, active1, 0L);\n				case 'u':\n					return jjMoveStringLiteralDfa4_0(active0, -9223369837831520256L, active1, 64L);\n				case 'v':\n					return jjMoveStringLiteralDfa4_0(active0, 140746078289920L, active1, 0L);\n				case 'w':\n					return jjMoveStringLiteralDfa4_0(active0, 4611686018427387904L, active1, 0L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa25_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(23, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(24, 0L, active1);\n				return 25;\n			}\n\n			switch (curChar) {\n				case 's':\n					return jjMoveStringLiteralDfa26_0(active1, 128L);\n				default:\n					return jjStartNfa_0(24, 0L, active1);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa14_0(long old1, long active1) {\n		if ((active1 = active1 & old1) == 0L) {\n			return jjStartNfa_0(12, 0L, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(13, 0L, active1);\n				return 14;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active1 & 4L) != 0L) {\n						return jjStopAtPos(14, 66);\n					}\n				default:\n					return jjStartNfa_0(13, 0L, active1);\n				case 'C':\n					return jjMoveStringLiteralDfa15_0(active1, 32L);\n				case 'a':\n					return jjMoveStringLiteralDfa15_0(active1, 24L);\n				case 'e':\n					return jjMoveStringLiteralDfa15_0(active1, 64L);\n				case 'r':\n					return jjMoveStringLiteralDfa15_0(active1, 128L);\n			}\n		}\n	}\n\n	private static void jjCheckNAdd(int state) {\n		if (jjrounds[state] != jjround) {\n			jjstateSet[jjnewStateCnt++] = state;\n			jjrounds[state] = jjround;\n		}\n	}\n\n	private static int jjStartNfaWithStates_0(int pos, int kind, int state) {\n		jjmatchedKind = kind;\n		jjmatchedPos = pos;\n\n		try {\n			curChar = SimpleCharStream3.readChar();\n		} catch (IOException ignored) {\n			return pos + 1;\n		}\n\n		return jjMoveNfa_0(state, pos + 1);\n	}\n\n	private static int jjMoveStringLiteralDfa13_0(long old0, long active0, long old1, long active1) {\n		long maskedActive0 = active0 & old0;\n		long unusedActive0Mask = active0 & old0;\n		if ((maskedActive0 | (active1 = active1 & old1)) == 0L) {\n			return jjStartNfa_0(11, old0, old1);\n		} else {\n			try {\n				curChar = SimpleCharStream3.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(12, 0L, active1);\n				return 13;\n			}\n\n			switch (curChar) {\n				case ':':\n					if ((active1 & 2L) != 0L) {\n						return jjStopAtPos(13, 65);\n					}\n					break;\n				case 'd':\n					if ((active1 & 1L) != 0L) {\n						return jjStartNfaWithStates_0(13, 64, 7);\n					}\n					break;\n				case 'e':\n					return jjMoveStringLiteralDfa14_0(active1, 128L);\n				case 'h':\n					return jjMoveStringLiteralDfa14_0(active1, 24L);\n				case 'n':\n					return jjMoveStringLiteralDfa14_0(active1, 32L);\n				case 'r':\n					return jjMoveStringLiteralDfa14_0(active1, 64L);\n				case 's':\n					return jjMoveStringLiteralDfa14_0(active1, 4L);\n			}\n\n			return jjStartNfa_0(12, 0L, active1);\n		}\n	}\n\n	public static void SkipLexicalActions(Token3 matchedToken) {\n	}\n\n	private static int jjMoveStringLiteralDfa1_0(long active0, long active1) {\n		try {\n			curChar = SimpleCharStream3.readChar();\n		} catch (IOException ignored) {\n			jjStopStringLiteralDfa_0(0, active0, active1);\n			return 1;\n		}\n\n		switch (curChar) {\n			case '*':\n				if ((active0 & 256L) != 0L) {\n					return jjStartNfaWithStates_0(1, 8, 0);\n				}\n			case '+':\n			case ',':\n			case '-':\n			case '.':\n			case '0':\n			case '1':\n			case '2':\n			case '3':\n			case '4':\n			case '5':\n			case '6':\n			case '7':\n			case '8':\n			case '9':\n			case ';':\n			case '<':\n			case '=':\n			case '?':\n			case '@':\n			case 'A':\n			case 'B':\n			case 'C':\n			case 'D':\n			case 'E':\n			case 'F':\n			case 'G':\n			case 'H':\n			case 'I':\n			case 'J':\n			case 'K':\n			case 'L':\n			case 'M':\n			case 'N':\n			case 'O':\n			case 'P':\n			case 'Q':\n			case 'R':\n			case 'S':\n			case 'T':\n			case 'U':\n			case 'V':\n			case 'W':\n			case 'X':\n			case 'Y':\n			case 'Z':\n			case '[':\n			case '\\':\n			case ']':\n			case '^':\n			case '_':\n			case '`':\n			case 'd':\n			case 'f':\n			case 'h':\n			case 'j':\n			case 'k':\n			case 'm':\n			case 'p':\n			case 'q':\n			case 's':\n			case 'v':\n			case 'w':\n			default:\n				break;\n			case '/':\n				if ((active0 & 64L) != 0L) {\n					return jjStopAtPos(1, 6);\n				}\n				break;\n			case ':':\n				if ((active0 & 65536L) != 0L) {\n					return jjStopAtPos(1, 16);\n				}\n				break;\n			case '>':\n				if ((active0 & 16777216L) != 0L) {\n					return jjStopAtPos(1, 24);\n				}\n				break;\n			case 'a':\n				return jjMoveStringLiteralDfa2_0(active0, -8646839813611192320L, active1, 1L);\n			case 'b':\n				return jjMoveStringLiteralDfa2_0(active0, 562949953421312L, active1, 64L);\n			case 'c':\n				return jjMoveStringLiteralDfa2_0(active0, 35184372088832L, active1, 0L);\n			case 'e':\n				return jjMoveStringLiteralDfa2_0(active0, 1224979107234709504L, active1, 128L);\n			case 'g':\n				return jjMoveStringLiteralDfa2_0(active0, 144115188075855872L, active1, 0L);\n			case 'i':\n				return jjMoveStringLiteralDfa2_0(active0, 36028819567542272L, active1, 26L);\n			case 'l':\n				return jjMoveStringLiteralDfa2_0(active0, 34359738368L, active1, 0L);\n			case 'n':\n				return jjMoveStringLiteralDfa2_0(active0, 297519050483826688L, active1, 0L);\n			case 'o':\n				return jjMoveStringLiteralDfa2_0(active0, 4612831778397224960L, active1, 0L);\n			case 'r':\n				return jjMoveStringLiteralDfa2_0(active0, 20407073518911488L, active1, 4L);\n			case 't':\n				return jjMoveStringLiteralDfa2_0(active0, 549755813888L, active1, 0L);\n			case 'u':\n				return jjMoveStringLiteralDfa2_0(active0, 274877906944L, active1, 32L);\n			case 'x':\n				return jjMoveStringLiteralDfa2_0(active0, 13194139533312L, active1, 0L);\n			case 'y':\n				return jjMoveStringLiteralDfa2_0(active0, 2310346608841064448L, active1, 0L);\n		}\n\n		return jjStartNfa_0(0, active0, active1);\n	}\n\n	private static int jjMoveNfa_4(int startState, int curPos) {\n		int startsAt = 0;\n		jjnewStateCnt = 3;\n		int stateIndex = 1;\n		jjstateSet[0] = startState;\n		int matchedKind = Integer.MAX_VALUE;\n\n		while (true) {\n			if (++jjround == Integer.MAX_VALUE) {\n				ReInitRounds();\n			}\n\n			if (curChar < '@') {\n				long lowCharMask = 1L << curChar;\n\n				do {\n					stateIndex--;\n					switch (jjstateSet[stateIndex]) {\n						case 0:\n							if ((-17179882497L & lowCharMask) != 0L) {\n								if (matchedKind > 74) {\n									matchedKind = 74;\n								}\n							} else if (curChar == '
+689	1	 : SimpleCharStream4.GetImage();\n			if (curChar != '\n' && curChar != '\r') {\n				errorColumn++;\n			} else {\n				errorLine++;\n				errorColumn = 0;\n			}\n		}\n\n		if (!EOFSeen) {\n			SimpleCharStream4.backup(1);\n			errorAfter = curPos <= 1 ? 
+690	1	 : Specified path was 
+691	1	 : Temporary copy of 
+692	1	 API warnings
+693	1	 AZZERT DISABLED! 
+694	1	 Any path marked with '
+695	1	 Cannot proceed to next step. Please adjust your 
+696	1	 Class Exclude Parameter
+697	1	 Class Suffix Exclude Parameter
+698	1	 Consider excluding the class from String Encryption. First 50 characters of original String are '
+699	1	 Default directory set to '
+700	1	 Exclude Parameter Type
+701	1	 Excluding from 'accessed by Reflection' set...
+702	1	 Executing command...
+703	1	 Field Exclude Parameter
+704	1	 Garbage collecting...
+705	1	 Include Parameter Type
+706	1	 Method Exclude Parameter
+707	1	 More than one matching JAR file for name '
+708	1	 Name Exclusions
+709	1	 Opening JAD files from file system...
+710	1	 Opening PROPERTIES files from file system...
+711	1	 Opening XML files from file system...
+712	1	 Opening YAML files from file system...
+713	1	 Opening classes...
+714	1	 Package Exclude Parameter
+715	1	 Parsing ZKM Script file \"
+716	1	 Parsing ZKM Script file...
+717	1	 Please check that you have specified the correct obfuscated bytecode.
+718	1	 Preliminary log file name is '
+719	1	 Preprocessing ZKM Script file \"
+720	1	 Preprocessing ZKM Script file...
+721	1	 Removing method calls...
+722	1	 Resetting 'accessed by Reflection' set...
+723	1	 Resetting class initialization order...
+724	1	 Resetting exception obfuscation exclusions...
+725	1	 Resetting exclusions...
+726	1	 Resetting existing serialized classes...
+727	1	 Resetting fixed classes...
+728	1	 Resetting flow obfuscation exclusions...
+729	1	 Resetting groupings...
+730	1	 Resetting ignore missing references...
+731	1	 Resetting integer constant encryption exclusions...
+732	1	 Resetting long encryption exclusions...
+733	1	 Resetting method parameter changing exclusions...
+734	1	 Resetting method parameter obfuscation exclusions...
+735	1	 Resetting obfuscate references...
+736	1	 Resetting remove method calls specifications...
+737	1	 Resetting string encryption exclusions...
+738	1	 Resetting trim exclusions...
+739	1	 Saving all classes into \"
+740	1	 Setting class initialization order...
+741	1	 Setting classpath
+742	1	 Setting exception obfuscation exclusions...
+743	1	 Setting exception obfuscation unexclusions...
+744	1	 Setting exclusions...
+745	1	 Setting existing serialized classes...
+746	1	 Setting fixed classes...
+747	1	 Setting flow obfuscation exclusions...
+748	1	 Setting flow obfuscation unexclusions...
+749	1	 Setting groupings...
+750	1	 Setting integer constant encryption exclusions...
+751	1	 Setting integer constant encryption unexclusions...
+752	1	 Setting long constant encryption exclusions...
+753	1	 Setting long constant encryption unexclusions...
+754	1	 Setting method parameter changes exclusions...
+755	1	 Setting method parameter changes inclusions...
+756	1	 Setting method parameter obfuscation exclusions...
+757	1	 Setting method parameter obfuscation inclusions...
+758	1	 Setting obfuscate reference exclusions...
+759	1	 Setting obfuscate reference inclusions...
+760	1	 Setting references to be ignored...
+761	1	 Setting remove method calls exclusions...
+762	1	 Setting remove method calls inclusions...
+763	1	 Setting string encryption exclusions...
+764	1	 Setting string encryption unexclusions...
+765	1	 Setting trim exclusions...
+766	1	 Setting trim unexclusions...
+767	1	 Setting unexclusions...
+768	1	 Specified path was '
+769	1	 Stack Trace Translate Tool is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM.
+770	1	 Terminating normally.
+771	1	 The classpath may be incorrect.
+772	1	 Treating input as ProGuard style input because 
+773	1	 Trim Class Exclude Parameter
+774	1	 Trim Exclude Parameter Type
+775	1	 Trim Field Exclude Parameter
+776	1	 Trim Method Exclude Parameter
+777	1	 WARNING: Prepending '@' to front of command line argument '
+778	1	 \"class name\" parameter
+779	1	 \"field name\" parameter
+780	1	 \"link class name\" parameter
+781	1	 \"link method name\" parameter
+782	1	 \"link search path\" parameter
+783	1	 \"method name\" parameter
+784	1	 \"package name\" parameter
+785	1	 aggressive method overloading. This can result in name clashes.
+786	1	 and will be parameter obfuscated.
+787	1	 as accessed by Reflection.
+788	1	 because file system \"
+789	1	 because of annotation attribute exclusion.
+790	1	 but could not be found. However, it must be referenced by '
+791	1	 but does not appear in the main part of the change log. (A)
+792	1	 but does not appear in the main part of the change log. (C)
+793	1	 but is no longer available. Another class had to be used.  You must distribute this application as a whole.
+794	1	 but it has been used in an earlier flow obfuscation pass. You have probably used the wrong input change log! Otherwise, you must distribute this application as a whole.
+795	1	 but it is no longer public. Another class had to be used. You must distribute this application as a whole.
+796	1	 but it is now an interface. Another class had to be used.  You must distribute this application as a whole.
+797	1	 but its entry in the main part of the change log is corrupt.
+798	1	 can't be translated to a hex digit
+799	1	 characters have to be guessed in class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)
+800	1	 characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)
+801	1	 characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)
+802	1	 characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)
+803	1	 characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)
+804	1	 characters have to be guessed in package or class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (C)
+805	1	 characters would have to be guessed in package name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)
+806	1	 cleared due to lack of memory...
+807	1	 command line options as shown below.
+808	1	 dead instructions from the method '
+809	1	 dependent upon initialization of '
+810	1	 detected during open!
+811	1	 detected during open.
+812	1	 doesn't specify a base save directory or archive name yet classes have been opened from the file system.
+813	1	 doesn't specify a base save directory or archive name yet not all JAD files given a specific save path.
+814	1	 doesn't specify a base save directory or archive name yet not all archives given a specific save path.
+815	1	 doesn't specify a base save directory or archive name yet not all opened XML files given a specific save path.
+816	1	 dominant class but it has no relevant structures.
+817	1	 exclusions. Error opening file '
+818	1	 field entries named \"
+819	1	 file name in \"
+820	1	 found more than once. File 
+821	1	 had a multi-release version integer '
+822	1	 has a multi-release version integer '
+823	1	 has an invalid multi-release version integer : '
+824	1	 has corrupt inheritance hierarchy (A)
+825	1	 has corrupt inheritance hierarchy (B)
+826	1	 has corrupt inheritance hierarchy (C)
+827	1	 has corrupt inheritance hierarchy (C) '
+828	1	 has corrupt inheritance hierarchy (D)
+829	1	 in this version : '
+830	1	 internal parser error (
+831	1	 is accessed by reflection in '
+832	1	 is mapped to by 
+833	1	 log file is '
+834	1	 log file name cannot be null
+835	1	 log file name cannot be the same as the Trim log file name. : 
+836	1	 lookup class but it is not in a suitable package. Another name will be used. You must distribute this application as a whole. : {
+837	1	 lookup class but that name is already used. Another name will be used. You must distribute this application as a whole.
+838	1	 lookup class but that name is already used. Another name will be used. You must distribute this application as a whole. (1)
+839	1	 module-info.class class
+840	1	 needs to be changed to '
+841	1	 or in the search path.
+842	1	 reported during ProGuard command translation.
+843	1	 requires a method specification.
+844	1	 requires java.security.MessageDigest to be in its runtime classpath. : \"
+845	1	 set but change log '
+846	1	 specifies a redundant path : '
+847	1	 specifies more than one base save directory or archive : '
+848	1	 times but there are no method return types to distinguish them.
+849	1	 to be changed.
+850	1	 translated stack traces are possible.
+851	1	 trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed.
+852	1	 warnings reported during ProGuard mapping file translation.
+853	1	 which is contradictory. So \"aggressiveMethodRenaming\" will be set to \"false\" instead.
+854	1	 which is inconsistent with the previous field entries. All field entries must have types or no field entries can have types.
+855	1	 which is inconsistent with the previous method entries. All method entries must have return types or no method entries can have return types.
+856	1	 which which has been changed to '
+857	1	 will be ignored.
+858	1	 will be saved to 
+859	1	 will clash in the current case insensitive environment. : 
+860	1	 with no preceding '-if' command. : '
+861	1	 with the SHA256 hash '
+862	1	 with the prefix \"
+863	1	 with unuseable classes : 
+864	1	 would clash in a case insensitive environment.
+865	1	' && !inQuotes) {\n						atArgStart = true;\n					}\n\n					if (currentChar != '
+866	1	' && matchedKind > 28) {\n								matchedKind = 28;\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else if (curChar < 128) {\n				long charMaskHigh = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 0:\n							matchedKind = 28;\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else {\n				int highByte = curChar >> '\b';\n				int highIndex = highByte >> 6;\n				long highMask = 1L << (highByte & 63);\n				int lowIndex = (curChar & 255) >> 6;\n				long lowMask = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 0:\n							if (jjCanMove_1(highByte, highIndex, lowIndex, highMask, lowMask) && matchedKind > 28) {\n								matchedKind = 28;\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			}\n\n			if (matchedKind != Integer.MAX_VALUE) {\n				jjmatchedKind = matchedKind;\n				jjmatchedPos = curPos;\n				matchedKind = Integer.MAX_VALUE;\n			}\n\n			curPos++;\n			stateSetIndex = jjnewStateCnt;\n			int previousStateCount = jjnewStateCnt;\n			jjnewStateCnt = stateSetStart;\n			if (previousStateCount == (stateSetStart = 3 - stateSetStart)) {\n				return curPos;\n			}\n\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				return curPos;\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa8_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(6, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(7, active0);\n				return 8;\n			}\n\n			switch (curChar) {\n				case 'i':\n					return jjMoveStringLiteralDfa9_0(active0, 33554432L);\n				default:\n					return jjStartNfa_0(7, active0);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa12_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(9, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(10, active0);\n				return 11;\n			}\n\n			switch (curChar) {\n				case 'o':\n					if ((active0 & 33554432L) != 0L) {\n						return jjStopAtPos(11, 25);\n					}\n				default:\n					return jjStartNfa_0(10, active0);\n			}\n		}\n	}\n\n	public static void SkipLexicalActions(Token4 matchedToken) {\n	}\n\n	private static int jjMoveStringLiteralDfa3_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(1, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(2, active0);\n				return 3;\n			}\n\n			switch (curChar) {\n				case 'i':\n					return jjMoveStringLiteralDfa4_0(active0, 25165824L);\n				case 'k':\n					return jjMoveStringLiteralDfa4_0(active0, 33554432L);\n				default:\n					return jjStartNfa_0(2, active0);\n			}\n		}\n	}\n\n	private static void jjCheckNAdd(int state) {\n		if (jjrounds[state] != jjround) {\n			jjstateSet[jjnewStateCnt++] = state;\n			jjrounds[state] = jjround;\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa2_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(0, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(1, active0);\n				return 2;\n			}\n\n			switch (curChar) {\n				case 'c':\n					return jjMoveStringLiteralDfa3_0(active0, 33554432L);\n				case 'l':\n					return jjMoveStringLiteralDfa3_0(active0, 16777216L);\n				case 'n':\n					return jjMoveStringLiteralDfa3_0(active0, 8388608L);\n				default:\n					return jjStartNfa_0(1, active0);\n			}\n		}\n	}\n\n	private static void ReInitRounds() {\n		jjround = -2147483647;\n		int i = 6;\n\n		while (i-- > 0) {\n			jjrounds[i] = Integer.MIN_VALUE;\n		}\n	}\n\n	private static final int jjStartNfa_0(int pos, long active0) {\n		return jjMoveNfa_0(jjStopStringLiteralDfa_0(pos, active0), pos + 1);\n	}\n\n	protected static Token4 jjFillToken() {\n		String literalImage = jjstrLiteralImages[jjmatchedKind];\n		String curTokenImage = literalImage == null ? SimpleCharStream4.GetImage() : literalImage;\n		int beginLine = SimpleCharStream4.getBeginLine();\n		int beginColumn = SimpleCharStream4.getBeginColumn();\n		int endLine = SimpleCharStream4.getEndLine();\n		int endColumn = SimpleCharStream4.getEndColumn();\n		Token4 token = Token4.newToken(jjmatchedKind, curTokenImage);\n		token.beginLine = beginLine;\n		token.endLine = endLine;\n		token.beginColumn = beginColumn;\n		token.endColumn = endColumn;\n		return token;\n	}\n\n	private static int jjMoveStringLiteralDfa5_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(3, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(4, active0);\n				return 5;\n			}\n\n			switch (curChar) {\n				case '>':\n					if ((active0 & 8388608L) != 0L) {\n						return jjStopAtPos(5, 23);\n					}\n				default:\n					return jjStartNfa_0(4, active0);\n				case 'g':\n					return jjMoveStringLiteralDfa6_0(active0, 33554432L);\n				case 'i':\n					return jjMoveStringLiteralDfa6_0(active0, 16777216L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa1_0(long active0) {\n		try {\n			curChar = SimpleCharStream4.readChar();\n		} catch (IOException ignored) {\n			jjStopStringLiteralDfa_0(0, active0);\n			return 1;\n		}\n\n		switch (curChar) {\n			case '*':\n				if ((active0 & 64L) != 0L) {\n					return jjStartNfaWithStates_0(1, 6, 0);\n				}\n				break;\n			case '/':\n				if ((active0 & 16L) != 0L) {\n					return jjStopAtPos(1, 4);\n				}\n				break;\n			case '>':\n				if ((active0 & 4194304L) != 0L) {\n					return jjStopAtPos(1, 22);\n				}\n				break;\n			case 'a':\n				return jjMoveStringLiteralDfa2_0(active0, 33554432L);\n			case 'c':\n				return jjMoveStringLiteralDfa2_0(active0, 16777216L);\n			case 'i':\n				return jjMoveStringLiteralDfa2_0(active0, 8388608L);\n		}\n\n		return jjStartNfa_0(0, active0);\n	}\n\n	private static int jjMoveNfa_0(int startState, int curPos) {\n		int stateSetStart = 0;\n		jjnewStateCnt = 6;\n		int stateSetIndex = 1;\n		jjstateSet[0] = startState;\n		int matchedKind = Integer.MAX_VALUE;\n\n		while (true) {\n			if (++jjround == Integer.MAX_VALUE) {\n				ReInitRounds();\n			}\n\n			if (curChar < '@') {\n				long charMaskLow = 1L << curChar;\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 0:\n							if (curChar == '*') {\n								jjstateSet[jjnewStateCnt++] = 1;\n							}\n							break;\n						case 1:\n							if ((-140737488355329L & charMaskLow) != 0L && matchedKind > 5) {\n								matchedKind = 5;\n							}\n							break;\n						case 2:\n							if (curChar == '*') {\n								jjstateSet[jjnewStateCnt++] = 0;\n							}\n							break;\n						case 3:\n							if ((287957766255919615L & charMaskLow) != 0L) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							} else if (curChar == '/') {\n								jjstateSet[jjnewStateCnt++] = 2;\n							}\n\n							if ((287948901175001088L & charMaskLow) != 0L) {\n								if (matchedKind > 29) {\n									matchedKind = 29;\n								}\n\n								jjCheckNAdd(4);\n							}\n							break;\n						case 4:\n							if ((287948901175001088L & charMaskLow) != 0L) {\n								if (matchedKind > 29) {\n									matchedKind = 29;\n								}\n\n								jjCheckNAdd(4);\n							}\n							break;\n						case 5:\n							if ((287957766255919615L & charMaskLow) != 0L) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else if (curChar < 128) {\n				long charMaskHigh = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 1:\n							if (matchedKind > 5) {\n								matchedKind = 5;\n							}\n						case 2:\n						case 4:\n						default:\n							break;\n						case 3:\n						case 5:\n							if ((-8646911290859585538L & charMaskHigh) != 0L) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else {\n				int highByte = curChar >> '\b';\n				int highIndex = highByte >> 6;\n				long highMask = 1L << (highByte & 63);\n				int lowIndex = (curChar & 255) >> 6;\n				long lowMask = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 1:\n							if (jjCanMove_0(highByte, highIndex, lowIndex, highMask, lowMask) && matchedKind > 5) {\n								matchedKind = 5;\n							}\n						case 2:\n						case 4:\n						default:\n							break;\n						case 3:\n						case 5:\n							if (jjCanMove_1(highByte, highIndex, lowIndex, highMask, lowMask)) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			}\n\n			if (matchedKind != Integer.MAX_VALUE) {\n				jjmatchedKind = matchedKind;\n				jjmatchedPos = curPos;\n				matchedKind = Integer.MAX_VALUE;\n			}\n\n			curPos++;\n			stateSetIndex = jjnewStateCnt;\n			int previousStateCount = jjnewStateCnt;\n			jjnewStateCnt = stateSetStart;\n			if (previousStateCount == (stateSetStart = 6 - stateSetStart)) {\n				return curPos;\n			}\n\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				return curPos;\n			}\n		}\n	}\n\n	public static Token4 getNextToken() {\n		Token4 specialToken = null;\n		int curPos = 0;\n\n		label129:\n		while (true) {\n			try {\n				curChar = SimpleCharStream4.BeginToken();\n			} catch (IOException ignoredBeginToken) {\n				jjmatchedKind = 0;\n				Token4 eofToken = jjFillToken();\n				eofToken.specialToken = specialToken;\n				return eofToken;\n			}\n\n			image = jjimage;\n			image.setLength(0);\n			jjimageLen = 0;\n\n			while (true) {\n				switch (curLexState) {\n					case 0:\n						try {\n							SimpleCharStream4.backup(0);\n\n							while (curChar <= ' ' && (4294971904L & 1L << curChar) != 0L) {\n								curChar = SimpleCharStream4.BeginToken();\n							}\n						} catch (IOException ignoredWhitespaceSkip) {\n							continue label129;\n						}\n\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_0();\n						break;\n					case 1:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_1();\n						if (jjmatchedPos == 0 && jjmatchedKind > 10) {\n							jjmatchedKind = 10;\n						}\n						break;\n					case 2:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_2();\n						if (jjmatchedPos == 0 && jjmatchedKind > 10) {\n							jjmatchedKind = 10;\n						}\n						break;\n					case 3:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_3();\n						if (jjmatchedPos == 0 && jjmatchedKind > 10) {\n							jjmatchedKind = 10;\n						}\n						break;\n					case 4:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_4();\n				}\n\n				if (jjmatchedKind == Integer.MAX_VALUE) {\n					break label129;\n				}\n\n				if (jjmatchedPos + 1 < curPos) {\n					SimpleCharStream4.backup(curPos - jjmatchedPos - 1);\n				}\n\n				if ((jjtoToken[jjmatchedKind >> 6] & 1L << (jjmatchedKind & 63)) != 0L) {\n					Token4 matchedToken = jjFillToken();\n					matchedToken.specialToken = specialToken;\n					if (jjnewLexState[jjmatchedKind] != -1) {\n						curLexState = jjnewLexState[jjmatchedKind];\n					}\n\n					return matchedToken;\n				}\n\n				if ((jjtoSkip[jjmatchedKind >> 6] & 1L << (jjmatchedKind & 63)) != 0L) {\n					if ((jjtoSpecial[jjmatchedKind >> 6] & 1L << (jjmatchedKind & 63)) != 0L) {\n						Token4 matchedSpecialToken = jjFillToken();\n						if (specialToken == null) {\n							specialToken = matchedSpecialToken;\n						} else {\n							matchedSpecialToken.specialToken = specialToken;\n							specialToken = specialToken.next = matchedSpecialToken;\n						}\n\n						SkipLexicalActions(matchedSpecialToken);\n					} else {\n						SkipLexicalActions(null);\n					}\n\n					if (jjnewLexState[jjmatchedKind] != -1) {\n						curLexState = jjnewLexState[jjmatchedKind];\n					}\n					break;\n				}\n\n				MoreLexicalActions();\n				if (jjnewLexState[jjmatchedKind] != -1) {\n					curLexState = jjnewLexState[jjmatchedKind];\n				}\n\n				curPos = 0;\n				jjmatchedKind = Integer.MAX_VALUE;\n\n				try {\n					curChar = SimpleCharStream4.readChar();\n				} catch (IOException ignoredReadChar) {\n					break label129;\n				}\n			}\n		}\n\n		int errorLine = SimpleCharStream4.getEndLine();\n		int errorColumn = SimpleCharStream4.getEndColumn();\n		String errorAfter = null;\n		boolean EOFSeen = false;\n\n		try {\n			SimpleCharStream4.readChar();\n			SimpleCharStream4.backup(1);\n		} catch (IOException ignoredEofProbe) {\n			EOFSeen = true;\n			errorAfter = curPos <= 1 ? 
+867	1	' + lineSeparator);\n				}\n\n				this.writeFieldMappings(printWriter, newToOldClassNameMap, newToOldFieldMappings, entryClassNode, displayOldClassName, entryNewClassName, fieldReferenceGraph, changeLogContext);\n				this.writeMethodMappings(printWriter, entryClassNode, displayOldClassName, entryNewClassName, newToOldClassNameMap, newToOldMethodMappings, parameterPatterns, changedMethods, methodParameterChangeMap, changeLogContext);\n				this.writeLineNumberMappings(printWriter, displayOldClassName, entryNewClassName, lineNumberMappings);\n			}\n\n			this.writeDataClassEntries(
+868	1	' : Duplicate 'export to' module names : 
+869	1	' : Duplicate 'open to' module names : 
+870	1	' : Duplicate class names : 
+871	1	' : Duplicate package names : 
+872	1	' : File is probably corrupt (AA)
+873	1	' : File is probably corrupt (AC)
+874	1	' : File is probably corrupt (AE)
+875	1	' : File is probably corrupt (AG)
+876	1	' : File is probably corrupt (AI)
+877	1	' : File is probably corrupt (AK)
+878	1	' : File is probably corrupt (AM)
+879	1	' : File is probably corrupt (AQ)
+880	1	' : File is probably corrupt (AU)
+881	1	' : File is probably corrupt (AV)
+882	1	' : File is probably corrupt (AW)
+883	1	' : File is probably corrupt (AX)
+884	1	' : File is probably corrupt (AY)
+885	1	' : File is probably corrupt (AZ)
+886	1	' : File is probably corrupt (B)
+887	1	' : File is probably corrupt (D)
+888	1	' : File is probably corrupt (I)
+889	1	' : File is probably corrupt (K)
+890	1	' : File is probably corrupt (M)
+891	1	' : File is probably corrupt (O)
+892	1	' : File is probably corrupt (Q)
+893	1	' : File is probably corrupt (S)
+894	1	' : File is probably corrupt (U)
+895	1	' : File is probably corrupt (W)
+896	1	' : File is probably corrupt (Y)
+897	1	' : Invalid SourceFile Attribute : 
+898	1	' : While examining class '
+899	1	' : While looking for class '
+900	1	' File error trying to access 
+901	1	' NOT saved unchanged in spite of 'ZKM_FIXED_TOTALLY_UNCHANGED' being set because : '
+902	1	' affected by a change in class grouping (A). You must distribute this application as a whole.
+903	1	' affected by a change in class grouping (B). You must distribute this application as a whole.
+904	1	' after package name changes. Did you specify inconsistent input change logs?
+905	1	' appears in Flow Obfuscation 
+906	1	' appears in the change log '
+907	1	' appears in the change log as not having its parameter list changed but it has not been excluded from parameter list changing. The method may have its parameter list changed because the change log is specified as loose. (A)
+908	1	' appears in the change log as not having its parameter list changed but it has not been excluded from parameter list changing. The method may have its parameter list changed because the change log is specified as loose. (B)
+909	1	' appears in the change log flow obfuscation data but has not been opened for obfuscation yet its flow obfuscation data is incomplete.  For incremental obfuscation, the flow data must be complete.
+910	1	' appears in the change log more than once but with different types.  You must distribute this application as a whole.
+911	1	' appears more than once in 'open' statement. Cannot resolve save reference. (A)
+912	1	' appears more than once in 'open' statement. Cannot resolve save reference. (B)
+913	1	' appears more than once in 'open' statement. Cannot resolve save reference. (C)
+914	1	' appears more than once in 'open' statement. Cannot resolve save reference. (D)
+915	1	' appears more than once in 'open' statement. Cannot resolve save reference. (E)
+916	1	' appears more than once in class '
+917	1	' appears more than once in inheritance hierarchy of class '
+918	1	' appears more than once.
+919	1	' appears to be corrupt. : Invalid max_locals=
+920	1	' appears to be invalid (1) : '
+921	1	' appears to be invalid (4) : '
+922	1	' appears to be invalid (5) : '
+923	1	' appears to be invalid (6) : '
+924	1	' appears to be invalid (7) : '
+925	1	' appears to be invalid (8) : '
+926	1	' appears to contain no change log data.
+927	1	' appears to have been signed. Signature data removed. You must re-sign AFTER obfuscation.
+928	1	' appears with '<fields>'. Field type ignored.
+929	1	' are both mapped to '
+930	1	' are both mapped to the same name '
+931	1	' as an archive file : 
+932	1	' as specified in 'include' directive '
+933	1	' as specified in input change log '
+934	1	' as specified in relationship file '
+935	1	' attribute in class '
+936	1	' attribute line in manifest file in '
+937	1	' attribute with value '
+938	1	' because '-dontshrink' specified.
+939	1	' because it has been excluded and the input change log is specified as loose. Its parameter list will not be changed.
+940	1	' because it has been excluded and the mapping of its package name has been changed. It will be renamed to '
+941	1	' because it has been excluded. It will be renamed to '
+942	1	' because its parameter list has been changed or obfuscated.
+943	1	' because its superpackage has been excluded. It will be renamed to '
+944	1	' because of a method '
+945	1	' because of a method signature clash.
+946	1	' because of a possible clash. (1)
+947	1	' because of a possible clash. (2)
+948	1	' because of a possible name clash. (1)
+949	1	' because of a possible name clash. (2)
+950	1	' because of existing synthetic method. You may need to distribute this application as a whole. (A)
+951	1	' because of symbolic references to method '
+952	1	' because return value may be used : 
+953	1	' because symbolic references to field '
+954	1	' because symbolic references to it appearing as '
+955	1	' because symbolic references to method '
+956	1	' because the mapping of its package name has been changed. It will be renamed to '
+957	1	' because the mapping of its superpackage has been changed. It will be renamed to '
+958	1	' both map to '
+959	1	' both mapped to '
+960	1	' but doesn't appear in the change log. Change log does not correspond to obfuscated bytecode.
+961	1	' but field type not present.
+962	1	' but input change log '
+963	1	' but it is no longer available within the corresponding group. You must distribute this application as a whole.
+964	1	' but its actual hash is '
+965	1	' by 'bean' tag default-destroy-method='
+966	1	' by 'bean' tag default-init-method='
+967	1	' by 'factory-method' attribute in '
+968	1	' call in method '
+969	1	' clause specifying package name '
+970	1	' command is not directly supported.
+971	1	' command is not supported.
+972	1	' command must not contain '
+973	1	' constant pool size exceeds 
+974	1	' contains ProGuard command '-injars'
+975	1	' contains method parameter change data but the 'methodParameterChanges' parameter of the 'obfuscate' statement is missing or is set to 'none'. The method parameter change data will be ignored because the change log is specified as loose.
+976	1	' contains no class mappings.
+977	1	' could be masked by references to field '
+978	1	' could not be analyzed (A). No action required.
+979	1	' could not be analyzed (B). Please report this message to bugs
+980	1	' could not be analyzed (C). No action required.
+981	1	' could not be analyzed (D)
+982	1	' could not be analyzed (E). No action required.
+983	1	' could not be analyzed (F). 
+984	1	' could not be analyzed (G). Consider excluding it from Flow and Exception Obfuscation.
+985	1	' could not be analyzed (H). Consider excluding it from Flow and Exception Obfuscation.
+986	1	' could not be analyzed (I). Consider excluding it from Flow and Exception Obfuscation.
+987	1	' could not be created
+988	1	' could not be flow obfuscated because class '
+989	1	' could not be found in classpath.
+990	1	' could not be found. It will not be used.
+991	1	' could not be matched. Change log does not correspond to obfuscated bytecode.
+992	1	' could not be parameter obfuscated as specified. You may need to distribute this application as a whole. (F)
+993	1	' could not be processed. (1)
+994	1	' could not be processed. (2)
+995	1	' could not have its parameter list obfuscated because it has been directly or indirectly excluded from Method Parameter Obfuscation and the input change log is specified as loose. Its parameter list will not be obfuscated. (A)
+996	1	' couldn't be checked. (1) : 
+997	1	' couldn't be checked. (2) : 
+998	1	' couldn't be recognized : 
+999	1	' does not appear in log '
+1000	1	' does not contain a 
+1001	1	' does not exist in the main body of the change log
+1002	1	' does not exist. (3)
+1003	1	' doesn't exist in value array (A)
+1004	1	' doesn't exist in value array (B)
+1005	1	' doesn't exist in value array (C)
+1006	1	' during Reference Obfuscation
+1007	1	' failed while preparing to savie class '
+1008	1	' field count exceeds 
+1009	1	' for String Encryption
+1010	1	' for default exclusions
+1011	1	' for default method parameter 
+1012	1	' for default trim exclusions
+1013	1	' for more detail. Any error message line numbers will refer to the content appearing two lines after the 'Expanded and preprocessed ProGuard style input' line.
+1014	1	' found more than once. File 
+1015	1	' has SHA256 hash '
+1016	1	' has a different 'Method Parameter List Changing' mapping than method '
+1017	1	' has a loop in its inheritance hierarchy : 
+1018	1	' has an invalid MIDlet-Jar-Size value of '
+1019	1	' has an invalid MIDlet-Jar-URL value of '
+1020	1	' has been changed to be an interface. No action required.
+1021	1	' has been opened and is 
+1022	1	' has inadequate parent. Cannot translate '
+1023	1	' has its ACC_VARARGS flag set yet it has no parameters. This could result in unpredictable behaviour so clearing ACC_VARARGS flag.
+1024	1	' has multiple field mappings for field '
+1025	1	' has multiple fields '
+1026	1	' has multiple fields named '
+1027	1	' has multiple method mappings for method '
+1028	1	' has no MIDlet-Jar-Size attribute
+1029	1	' has no MIDlet-Jar-URL attribute
+1030	1	' has no associated JAR file '
+1031	1	' has no relevant structures.
+1032	1	' has not been added to the container.
+1033	1	' has not been opened for obfuscation.
+1034	1	' headers in the JAD: '
+1035	1	' headers in the one manifest section: '
+1036	1	' in 'accessedByReflection' cannot use the '+signatureClasses' keyword. It will be ignored.
+1037	1	' in 'accessedByReflection' statement is not a class, field or method exclusion parameter. It will be ignored.
+1038	1	' in 'accessedByReflectionExclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1039	1	' in 'accessedByReflectionExclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1040	1	' in 'com/zelix/annotation/ZKMClassLevel'
+1041	1	' in 'encryptIntegerConstantsExclude' cannot use the '+' tag. The tag will be ignored.
+1042	1	' in 'encryptIntegerConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored.
+1043	1	' in 'encryptIntegerConstantsExclude' statement cannot use the '^' syntax. It will be ignored.
+1044	1	' in 'encryptIntegerConstantsExclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1045	1	' in 'encryptIntegerConstantsUnexclude' cannot use the '+' tag. The tag will be ignored.
+1046	1	' in 'encryptIntegerConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+1047	1	' in 'encryptIntegerConstantsUnexclude' statement cannot use the '^' syntax. It will be ignored.
+1048	1	' in 'encryptIntegerConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1049	1	' in 'encryptLongConstantsExclude' cannot use the '+' tag. The tag will be ignored.
+1050	1	' in 'encryptLongConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored.
+1051	1	' in 'encryptLongConstantsExclude' statement cannot use the '^' syntax. It will be ignored.
+1052	1	' in 'encryptLongConstantsExclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1053	1	' in 'encryptLongConstantsUnexclude' cannot use the '+' tag. The tag will be ignored.
+1054	1	' in 'encryptLongConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+1055	1	' in 'encryptLongConstantsUnexclude' statement cannot use the '^' syntax. It will be ignored.
+1056	1	' in 'encryptLongConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1057	1	' in 'existingSerializedClasses' cannot use the '+' tag. The tag will be ignored.
+1058	1	' in 'existingSerializedClasses' statement cannot use the '<link>' syntax. It will be ignored.
+1059	1	' in 'existingSerializedClasses' statement is not a class exclusion parameter. It will be ignored.
+1060	1	' in 'fixedClasses' statement cannot use the '+' tag. The tag will be ignored.
+1061	1	' in 'fixedClasses' statement cannot use the '<link>' syntax. It will be ignored.
+1062	1	' in 'fixedClasses' statement is not a class exclusion parameter. It will be ignored.
+1063	1	' in 'groupings' statement cannot use the '+' tag. The tag will be ignored.
+1064	1	' in 'groupings' statement cannot use the '<link>' syntax. It will be ignored.
+1065	1	' in 'groupings' statement is not a class exclusion parameter. It will be ignored.
+1066	1	' in 'ignoreMissingReferences' cannot use the '+signatureClasses' keyword. It will be ignored.
+1067	1	' in 'ignoreMissingReferences' specification of containing class will ignored. However, field specification will be effective.
+1068	1	' in 'ignoreMissingReferences' specification of containing class will ignored. However, method specification will be effective.
+1069	1	' in 'ignoreMissingReferences' statement cannot use the 'containing{...}' syntax. It will be ignored.
+1070	1	' in 'ignoreMissingReferences' statement cannot use the 'extends' syntax. It will be ignored.
+1071	1	' in 'ignoreMissingReferences' statement cannot use the 'implements' syntax. It will be ignored.
+1072	1	' in 'ignoreMissingReferences' statement cannot use the standalone annotation syntax. It will be ignored.
+1073	1	' in 'ignoreMissingReferences' statement is a 'package' level parameter. It will be ignored.
+1074	1	' in 'obfuscateExceptionsExclude' cannot use the '+' tag. The tag will be ignored.
+1075	1	' in 'obfuscateExceptionsExclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1076	1	' in 'obfuscateExceptionsExclude' statement cannot use the '^' syntax. It will be ignored.
+1077	1	' in 'obfuscateExceptionsExclude' statement is not a class or method exclusion parameter. It will be ignored.
+1078	1	' in 'obfuscateExceptionsUnexclude' cannot use the '+' tag. The tag will be ignored.
+1079	1	' in 'obfuscateExceptionsUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1080	1	' in 'obfuscateExceptionsUnexclude' statement cannot use the '^' syntax. It will be ignored.
+1081	1	' in 'obfuscateExceptionsUnexclude' statement is not a class or method exclusion parameter. It will be ignored.
+1082	1	' in 'obfuscateFlowExclude' cannot use the '+' tag. The tag will be ignored.
+1083	1	' in 'obfuscateFlowExclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1084	1	' in 'obfuscateFlowExclude' statement cannot use the '^' syntax. It will be ignored.
+1085	1	' in 'obfuscateFlowExclude' statement is not a class or method exclusion parameter. It will be ignored.
+1086	1	' in 'obfuscateFlowUnexclude' cannot use the '+' tag. The tag will be ignored.
+1087	1	' in 'obfuscateFlowUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1088	1	' in 'obfuscateFlowUnexclude' statement cannot use the '^' syntax. It will be ignored.
+1089	1	' in 'obfuscateFlowUnexclude' statement is not a class or method exclusion parameter. It will be ignored.
+1090	1	' in 'stringEncryptionExclude' cannot use the '+' tag. The tag will be ignored.
+1091	1	' in 'stringEncryptionExclude' statement cannot use the '<link>' syntax. It will be ignored.
+1092	1	' in 'stringEncryptionExclude' statement cannot use the '^' syntax. It will be ignored.
+1093	1	' in 'stringEncryptionExclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1094	1	' in 'stringEncryptionUnexclude' cannot use the '+' tag. The tag will be ignored.
+1095	1	' in 'stringEncryptionUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+1096	1	' in 'stringEncryptionUnexclude' statement cannot use the '^' syntax. It will be ignored.
+1097	1	' in 'stringEncryptionUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.
+1098	1	' in 'trimExclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1099	1	' in 'trimExclude' statement cannot use both the '<link>' and '+' syntax. It will be ignored.
+1100	1	' in 'trimExclude' statement is a 'package' level parameter. It will be ignored.
+1101	1	' in 'trimUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1102	1	' in 'trimUnexclude' statement is a 'package' level parameter. It will be ignored.
+1103	1	' in default 'trimExclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+1104	1	' in default 'trimExclude' cannot use the '<link>' syntax. It will be ignored.
+1105	1	' in default 'trimExclude' is a 'package' level parameter. It will be ignored.
+1106	1	' in the line '
+1107	1	' is an incompatible version. : 
+1108	1	' is associated with a Flow Obfuscation 
+1109	1	' is in the change log but NOT in the obfuscated bytecode classpath. The obfuscated bytecode classpath is incorrect or incomplete.
+1110	1	' is mapped to more than one new class name. : '
+1111	1	' is mapped to more than one new package name. : '
+1112	1	' is mapped to the same new signature.
+1113	1	' is no longer an interface.
+1114	1	' is not a Throwable. It will not be used.
+1115	1	' is not a directory
+1116	1	' is not a directory or does not exist : '
+1117	1	' is not a unique key
+1118	1	' is not a valid RHS property.
+1119	1	' is not a valid class file : '
+1120	1	' is not directly supported
+1121	1	' is not opened for obfuscation
+1122	1	' is not supported in '
+1123	1	' is not supported outside of a comma separated list in '
+1124	1	' is not valid for the 'container' object.
+1125	1	' is now an interface.
+1126	1	' is renamed to '
+1127	1	' is specified as having its parameters obfuscated but not having its name changed. This not supported. Has the change log been edited?
+1128	1	' is specified in a 'fixedClasses' statement.
+1129	1	' is specified to have no parameter list change but the corresponding method in class '
+1130	1	' is specified to have no parameter list change. Using a specification of no parameter list change for both methods.
+1131	1	' is then extended or implemented by '
+1132	1	' is used by the opened classes but it has not been opened.  Either '
+1133	1	' is used in Flow Obfuscation.
+1134	1	' is used to access both a resource and the class '
+1135	1	' line but it is not present in the main body of the change log.
+1136	1	' line but it is not present in the main body of the change log. (1)
+1137	1	' line but it is not present in the main body of the change log. (2)
+1138	1	' line but it is not present in the main body of the change log. (3)
+1139	1	' mapping clash while merging with '
+1140	1	' method count exceeds 
+1141	1	' must also be opened for obfuscation. (A)
+1142	1	' must also be opened for obfuscation. (B)
+1143	1	' must be excluded from obfuscation in class '
+1144	1	' must be excluded from obfuscation in the class '
+1145	1	' must be excluded from obfuscation in the classes '
+1146	1	' must be excluded from obfuscation.  Files names are '
+1147	1	' must be preceded by a blank line.
+1148	1	' no longer appears in the opened classes but its name mappings will be honored since the class was found in the classpath at '
+1149	1	' no longer requires the extra Method Parameter List Changing classes that are specified.
+1150	1	' not a recognized type.
+1151	1	' not already preverified
+1152	1	' not found in obfuscated bytecode classpath '
+1153	1	' not found in the change log or the obfuscated bytecode classpath.
+1154	1	' not found or is a directory. (2)
+1155	1	' not found while examining class '
+1156	1	' not found. Check the classpath option and reopen classes. (1)
+1157	1	' not found. Check the classpath option and reopen classes. (2)
+1158	1	' not found. Check the classpath option and reopen classes. (3)
+1159	1	' not found. Check the classpath option and reopen classes. (3a)
+1160	1	' not found. Check the classpath option and reopen classes. (4)
+1161	1	' not found. Class validation incomplete because classpath is incomplete or it has not been set BEFORE opening classes. You should correct the classpath and reopen classes.
+1162	1	' not in an archive. : '
+1163	1	' not matched to any class
+1164	1	' not matched to any file
+1165	1	' not opened. It was specified as initialized before 
+1166	1	' of tag 'beans' in  XML file '
+1167	1	' or its hierarchy matches method name '
+1168	1	' parameter but the package does not exist.  Another package will be used.
+1169	1	' parameter contains white space at 
+1170	1	' parameter does not exist.
+1171	1	' parameter in 'obfuscate' statement specifies package name '
+1172	1	' parameter is a directory.
+1173	1	' parameter is not a valid Java identifier and will not be used. (A)
+1174	1	' points into middle of an instruction : 
+1175	1	' preceded by negated filter with '
+1176	1	' saved unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set.
+1177	1	' saved with SHA256 hash '
+1178	1	' should have already been expanded : '
+1179	1	' skipped in more than one archive. Class '
+1180	1	' source name mapping clash while merging with '
+1181	1	' specified as a false dominant class but it is used in Flow Obfuscation.
+1182	1	' specified as dependent upon initialization of 
+1183	1	' specified in relationship file '
+1184	1	' specifies a class initializer method in the line '
+1185	1	' statement but it has not been opened for obfuscation. It will be ignored.
+1186	1	' statement is not a field or method exclusion parameter. It will be ignored.
+1187	1	' tag 'access' attribute
+1188	1	' tag 'argument' attribute
+1189	1	' tag 'name' attribute (A)
+1190	1	' tag 'name' attribute (B)
+1191	1	' tag 'persister' attribute
+1192	1	' tag 'property-ref' attribute
+1193	1	' tag 'sort' attribute
+1194	1	' tag 'type' attribute
+1195	1	' tag. Its contents will not be changed.
+1196	1	' that appear in '
+1197	1	' that could not be found and 2) that missing class was specified to be ignored and 3) the missing class could not be safely ignored in '
+1198	1	' that was not the first parameter of the statement : 
+1199	1	' to be public.
+1200	1	' to classpath as temporary file
+1201	1	' to classpath within temporary file '
+1202	1	' to classpath. Must be able to find java.lang.Object.
+1203	1	' to find special Method Parameter List Changing FALSE class initialization specifications.
+1204	1	' to find special Method Parameter List Changing class initialization specifications.
+1205	1	' to find special Method Parameter List Changing class to method initialization specifications.
+1206	1	' to make it valid ProGuard style input.
+1207	1	' to new archive (B) : 
+1208	1	' to new archive (C) : '
+1209	1	' to new archive (D) : 
+1210	1	' to new archive because the entry appears to be corrupt (A)
+1211	1	' to new archive because the entry appears to be corrupt (B)
+1212	1	' to not be final.
+1213	1	' to reflect method '
+1214	1	' was derived from the \"Class-Path\" attribute contained in the manifest of one or more JARs.
+1215	1	' was expected to be saved as 
+1216	1	' was expected to be saved with the SHA256 hash '
+1217	1	' was expected to have the SHA256 hash '
+1218	1	' was specified as 'fixed' but it has been given a new name by the input change log '
+1219	1	' was specified as 'fixed' but it has had to be changed because field '
+1220	1	' was specified as 'fixed' but it has had to be changed because method '
+1221	1	' which has been renamed to '
+1222	1	' which has not be opened.
+1223	1	' which has not been opened inside 
+1224	1	' which is not 9 or greater.
+1225	1	' which is not in format like 'void methodName(int[], mypackage.Class1)' (1).
+1226	1	' which is not in format like 'void methodName(int[], mypackage.Class1)' (2).
+1227	1	' which is renamed to '
+1228	1	' which will be used.
+1229	1	' while attempting the remove dead instructions : '
+1230	1	' while attempting to update local variable types : '
+1231	1	' while writing to '
+1232	1	' will be ignored because 1) it references class '
+1233	1	' will not be automatically added to the effective classpath.
+1234	1	' will not be encrypted because the method is called by the static initializer of a super class.
+1235	1	' will not be obfuscated because the containing class '
+1236	1	' will not be obfuscated because the method is called by the static initializer of a super class.
+1237	1	') {\n								jjstateSet[jjnewStateCnt++] = 2;\n							}\n							break;\n						case 1:\n							if (curChar == '
+1238	1	') {\n								jjstateSet[jjnewStateCnt++] = 2;\n							}\n							break;\n						case 2:\n							if (curChar == '
+1239	1	') {\n					inQuotes = !inQuotes;\n				}\n			}\n\n			String includeFileName = configText.substring(fileNameStart, fileNameEnd);\n			if (includeFileName.startsWith(
+1240	1	');\n			}\n\n			if (this.classNameDictionary != null && this.classNameDictionary.length() > 0) {\n				this.obfuscateOptions.add(
+1241	1	');\n			}\n\n			if (this.obfuscationDictionary != null && this.obfuscationDictionary.length() > 0) {\n				this.obfuscateOptions.add(
+1242	1	',\n		'@',\n		'^',\n		'*',\n		'(',\n		')',\n		'{',\n		'}',\n		'[',\n		']',\n		'<',\n		'>',\n		'?',\n		',',\n		'.',\n		'\t'\n	};\n	char[] unusedPunctuationChars = new char[]{'-', '_', '.'};\n	byte[] LEGACY_CLASS_TEMPLATE = GlobalUtils.baseNStringToByteArray(\n		
+1243	1	'.  However this change cannot be made because class '
+1244	1	'.  The class is renamed but the resource cannot be renamed. The class name must be excluded from obfuscation.
+1245	1	'. Attribute now empty.
+1246	1	'. Ensure appropriate classpath is set BEFORE classes are loaded. (1)
+1247	1	'. Ensure appropriate classpath is set BEFORE classes are loaded. (2)
+1248	1	'. However the descriptor of the 
+1249	1	'. Line not in format like 'mypackage.MyClass0 void methodName(int[], mypackage.Class1)' : '
+1250	1	'. Line numbers could not be included in mapping.
+1251	1	'. Logs could not be fully merged. You must distribute this application as a whole. (2)
+1252	1	'. Obfuscated bytecode classpath is incorrect.
+1253	1	'. Original String length 
+1254	1	'. Please check the classpath and reopen your classes (A).
+1255	1	'. Please check the classpath and reopen your classes (C).
+1256	1	'. The method was specified in relationship specification file '
+1257	1	'. The muti-release version will be ignored. (A)
+1258	1	'. The muti-release version will be ignored. (C)
+1259	1	'. The muti-release version will be ignored. (D)
+1260	1	'. The muti-release version will be ignored. (F)
+1261	1	'. There must be no gaps in the opened inheritance and implementation hierarchies. Either '
+1262	1	'. Using only the first entry encountered.
+1263	1	'. Will use the mapping of the method in class '
+1264	1	'. You may need to distribute this application as a whole. (B)
+1265	1	'. You may need to distribute this application as a whole. (C)
+1266	1	'. You may need to distribute this application as a whole. (E)
+1267	1	'. You may need to distribute this application as a whole. (G)
+1268	1	'. You may need to distribute this application as a whole. (H)
+1269	1	'. You must distribute this application as a whole.
+1270	1	':\n				return jjStartNfaWithStates_4(0, 27, 2);\n			default:\n				return jjMoveNfa_4(0, 0);\n		}\n	}\n\n	public static void ReInit(SimpleCharStream4 stream) {\n		jjnewStateCnt = 0;\n		jjmatchedPos = 0;\n		curLexState = defaultLexState;\n		input_stream = stream;\n		ReInitRounds();\n	}\n\n	private static int jjMoveStringLiteralDfa0_2() {\n		switch (curChar) {\n			case '*':\n				return jjMoveStringLiteralDfa1_2(256L);\n			default:\n				return 1;\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa9_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(7, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(8, active0);\n				return 9;\n			}\n\n			switch (curChar) {\n				case 'n':\n					return jjMoveStringLiteralDfa10_0(active0, 33554432L);\n				default:\n					return jjStartNfa_0(8, active0);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa10_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(8, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(9, active0);\n				return 10;\n			}\n\n			switch (curChar) {\n				case 'f':\n					return jjMoveStringLiteralDfa12_0(active0, 33554432L);\n				default:\n					return jjStartNfa_0(9, active0);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa4_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(2, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(3, active0);\n				return 4;\n			}\n\n			switch (curChar) {\n				case 'a':\n					return jjMoveStringLiteralDfa5_0(active0, 33554432L);\n				case 'n':\n					return jjMoveStringLiteralDfa5_0(active0, 16777216L);\n				case 't':\n					return jjMoveStringLiteralDfa5_0(active0, 8388608L);\n				default:\n					return jjStartNfa_0(3, active0);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa0_0() {\n		switch (curChar) {\n			case '\n':\n				return jjStopAtPos(0, 12);\n			case '\r':\n				return jjStopAtPos(0, 13);\n			case '
+1271	1	':\n				return this.jjStartNfaWithStates_2(0, 122, 2);\n			default:\n				return this.jjMoveNfa_2(0, 0);\n		}\n	}\n\n	private int jjMoveStringLiteralDfa27_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return this.jjStartNfa_0(25, 0L, old0);\n		} else {\n			try {\n				this.curChar = this.input_stream.readChar();\n			} catch (IOException ignored) {\n				this.jjStopStringLiteralDfa_0(26, 0L, active0);\n				return 27;\n			}\n\n			switch (this.curChar) {\n				case 'a':\n					return this.jjMoveStringLiteralDfa28_0(active0, 108086391056891904L);\n				case 'e':\n					return this.jjMoveStringLiteralDfa28_0(active0, 9007199254740992L);\n				case 'r':\n					return this.jjMoveStringLiteralDfa28_0(active0, 18014398509481984L);\n				case 's':\n					if ((active0 & 1125899906842624L) != 0L) {\n						return this.jjStopAtPos(27, 114);\n					}\n\n					if ((active0 & 2251799813685248L) != 0L) {\n						return this.jjStopAtPos(27, 115);\n					}\n					break;\n				case 'y':\n					if ((active0 & 4503599627370496L) != 0L) {\n						return this.jjStopAtPos(27, 116);\n					}\n			}\n\n			return this.jjStartNfa_0(26, 0L, active0);\n		}\n	}\n\n	private int jjMoveNfa_2(int startState, int curPos) {\n		int startsAt = 0;\n		this.jjnewStateCnt = 3;\n		int stateIndex = 1;\n		this.jjstateSet[0] = startState;\n		int kind = Integer.MAX_VALUE;\n\n		while (true) {\n			if (++this.jjround == Integer.MAX_VALUE) {\n				this.ReInitRounds();\n			}\n\n			if (this.curChar < '@') {\n				long charBitMask = 1L << this.curChar;\n\n				do {\n					stateIndex--;\n					switch (this.jjstateSet[stateIndex]) {\n						case 0:\n							if ((-17179882497L & charBitMask) != 0L) {\n								if (kind > 123) {\n									kind = 123;\n								}\n							} else if (this.curChar == '
+1272	1	';\n			}\n\n			boolean inQuotes = false;\n			boolean atArgStart = true;\n\n			while (argIndex < configLength && (!Character.isWhitespace(currentChar) || currentChar == ' ' && inQuotes)) {\n				if (currentChar == '
+1273	1	'False' relationship file '
+1274	1	'Fixed' class '
+1275	1	'ZKM_COPY_ARCHIVE_DIRECTORIES' command line option set to 'false'. No archive directories will not be copied.
+1276	1	'ZKM_DELETE_EMPTY_DIRECTORIES' command line option set to 'true'. Empty archive directories will not be copied.
+1277	1	'ZKM_TEST_HIERARCHY' command line option set to 'false'. The inheritance hierarchy will not be tested for gaps. Gaps in the inheritance hierarchy can cause problems in the Trim and Name Obfuscation functions.
+1278	1	'accessedByReflection' statement specifies
+1279	1	'accessedByReflectionExclude' statement leaves
+1280	1	'addLayoutComponent' constraint must be a name String
+1281	1	'deriveGroupingsFromInputChangeLog' specified but opened class '
+1282	1	'keepInnerClassInfo specified as '
+1283	1	)\n					);\n				}\n			}\n		}\n	}\n\n	public static class RenamePropertyComparator implements Comparator<RenameProperty> {\n		public final ChangeLogsWriter changeLogsWriter;\n\n		public RenamePropertyComparator(ChangeLogsWriter changeLogsWriter) {\n			this.changeLogsWriter = changeLogsWriter;\n		}\n\n		@Override\n		public int compare(RenameProperty o1, RenameProperty o2) {\n			return this.compareBySignature(o1, o2);\n		}\n\n		public int compareBySignature(RenameProperty property1, RenameProperty property2) {\n			String firstName = property1.getName();\n			String secondName = property2.getName();\n			String firstSignaturePart = firstName.substring(firstName.indexOf(
+1284	1	)\n					);\n				} else {\n					printWriter.println(\n						
+1285	1	) + 1);\n			String secondSignaturePart = secondName.substring(secondName.indexOf(
+1286	1	) > -1) {\n			pattern = pattern.replace(
+1287	1	) that are of type \"
+1288	1	) that contains fields or methods matching \"
+1289	1	) that have a name matching starting with \"
+1290	1	) that have any argument types
+1291	1	) that have arguments matching \"
+1292	1	) that have no arguments
+1293	1	) with a name that ends with \"
+1294	1	) with a name that starts with \"
+1295	1	)' is in the bytecode of class with original name '
+1296	1	)) {\n						if (token.length() > 1) {\n							if (valueBuffer.length() > 0) {\n								valueBuffer.append(' ');\n							}\n\n							valueBuffer.append(token.substring(0, token.length() - 1));\n						}\n\n						values.add(valueBuffer.toString());\n						break;\n					}\n\n					if (valueBuffer.length() > 0) {\n						valueBuffer.append(' ');\n					}\n\n					valueBuffer.append(token);\n				}\n			}\n		}\n	}\n\n	private String resolveParentDirectory(File baseDirectory, String filePath) {\n		return FileUtils.isRelativePath(filePath) ? new File(baseDirectory, filePath).getParentFile().getAbsolutePath() : new File(filePath).getParentFile().getAbsolutePath();\n	}\n\n	public void addIgnoreMissingRefPattern(String pattern) {\n		this.ignoreMissingRefPatterns.add(pattern);\n	}\n\n	public void setPackageNameDictionary(String fileName) {\n		fileName = fileName.trim();\n		if (this.packageNameDictionary != null && !this.packageNameDictionary.equals(fileName)) {\n			this.logWarning(
+1297	1	)) {\n					if (valueBuffer.length() > 0) {\n						values.add(valueBuffer.toString());\n						valueBuffer.setLength(0);\n					}\n				} else {\n					if (token.endsWith(
+1298	1	). The class file may be invalid : 
+1299	1	);\n							Integer memberIndex = packageConditionToIndex.get(memberPackageName, packageMemberCondition);\n							DebugUtils.assertNotNull(memberIndex, 
+1300	1	);\n							String encodedMemberEntry = AbstractChangeLogContext.encodeMemberClassData(groupIndex, memberIndex, mappedClassName, controlFlowBuilder.isDummyJumpClass(memberClassNode), controlFlowBuilder.isConditionalBlockClass(memberClassNode), controlFlowBuilder.getRandom());\n							printWriter.println(
+1301	1	);\n							String mappedClassName = GlobalUtils.getMappedOrDefault(classInternalName, packageNameMap);\n							Integer groupIndex = conditionToIndex.get(groupCondition);\n							DebugUtils.assertNotNull(groupIndex, 
+1302	1	);\n						MethodSignature newMethodSignature;\n						if (entryMethod.isParameterDescriptorChanged() && entryMethod.isParameterObfuscationMarked()) {\n							newMethodSignature = new MethodSignature(entryMethod.getName(), parameterPatternForChange.getDescriptor());\n						} else {\n							newMethodSignature = entryNewSignature;\n						}\n\n						outputLine.append(AbstractChangeLogContext.encodeParameterChangeData(parameterPatternForChange, parameterChangeData, newMethodSignature, newClassName));\n					}\n				} else {\n					outputLine.append(
+1303	1	);\n						ParameterPattern parameterPattern = parameterPatterns.get(entryMethod);\n						outputLine.append(AbstractMethodNode.formatNameWithParams(entryMethod.getName(), parameterPattern.getDescriptor()));\n					}\n\n					outputLine.append(
+1304	1	);\n						outputLine.append(\n							AbstractChangeLogContext.encodeSaltValues(changedMethod.getMethodSalt(), changedMethod.getMethodValue(), changedMethod.getRandomSaltValue(), changedMethod.getSaltSeed(), changedMethod.getKeySaltValue(), newClassName)\n						);\n					}\n				}\n\n				if (entryMethod.isGeneratedMember()) {\n					outputLine.append(' ');\n					outputLine.append(
+1305	1	);\n						}\n					}\n\n					if (lastIndex > 0) {\n						lineBuffer.append(
+1306	1	);\n					outputLine.append(entryMethod.formatNameAndParams(true));\n					if (entryMethod.isParameterObfuscationMarked()) {\n						outputLine.append('*');\n					}\n\n					if (methodParameterChangeMap != null && methodParameterChangeMap.containsKey(entryMethod)) {\n						Long parameterChangeData = methodParameterChangeMap.get(entryMethod);\n						ParameterPattern parameterPatternForChange = parameterPatterns.get(entryMethod);\n						outputLine.append(
+1307	1	);\n					}\n\n					lineBuffer.append(newLineNumberList.get(lastIndex).intValue());\n					printWriter.println(lineBuffer.toString());\n				}\n			}\n		}\n	}\n\n	private void writeTripletEntries(String sectionHeader, PrintWriter printWriter, Triplet methodParameterChangeTriplet, Map<ArchiveNode, Triplet> archiveToTripletMap) {\n		if (methodParameterChangeTriplet != null || archiveToTripletMap.size() > 0) {\n			printWriter.println();\n			printWriter.println();\n			if (methodParameterChangeTriplet != null) {\n				printWriter.println(\n					sectionHeader\n						+ 
+1308	1	);\n				outputLine.append(entryMethod.getAccessFlagsString());\n				outputLine.append(entryName);\n				if ((Boolean)methodEntry.isChanged()) {\n					if (entryMethod.isParameterDescriptorChanged() && entryMethod.isParameterObfuscationMarked() && parameterPatterns != null && parameterPatterns.containsKey(entryMethod)) {\n						outputLine.append(
+1309	1	);\n				}\n\n				if (Options.writeMethodChangeDetails && changedMethods != null) {\n					ChangedMethod changedMethod = changedMethods.get(entryMethod);\n					if (changedMethod != null) {\n						outputLine.append(' ');\n						outputLine.append(
+1310	1	);\n				}\n\n				printWriter.println(outputLine);\n			}\n		}\n	}\n\n	private void writeFlowObfuscationMappings(PrintWriter printWriter, HashMap<String, String> packageNameMap, ControlFlowBuilder controlFlowBuilder, RenameProperty[] renameProperties) {\n		if (controlFlowBuilder != null) {\n			int entryCounter = 0;\n			HashMap<Condition, Integer> conditionToIndex = GlobalUtils.newHashMap();\n			DualKeyMap<String, Condition, Integer> packageConditionToIndex = new DualKeyMap<>();\n			HashMap<String, Integer> fieldDescriptorToIndex = GlobalUtils.newHashMap();\n			List<Condition> groupingConditions = controlFlowBuilder.getGroupingConditions();\n			Collections.sort(groupingConditions);\n			if (groupingConditions != null && groupingConditions.size() > 0) {\n				printWriter.println();\n				printWriter.println();\n\n				for (Condition condition : groupingConditions) {\n					String groupingOwnerName = condition.getOwnerInternalName();\n					String mappedOwnerName = GlobalUtils.getMappedOrDefault(groupingOwnerName, packageNameMap);\n					String ownerBinaryName = GlobalUtils.internalToBinaryName(groupingOwnerName);\n					String encodedEntry = AbstractChangeLogContext.encodeFlowObfuscationCondition(condition, mappedOwnerName, controlFlowBuilder.getRandom());\n					printWriter.println(
+1311	1	);\n			}\n		}\n	}\n\n	private void writeFieldMappings(\n		PrintWriter printWriter,\n		HashMap<String, String> newToOldClassNameMap,\n		DualKeyMap<String, FieldSignature, FieldSignature> newToOldFieldMappings,\n		AbstractClassNode classNode,\n		String oldClassName,\n		String newClassName,\n		ReferenceGraph<AbstractClassNode, FieldSignature> fieldReferenceGraph,\n		ChangeLogContext changeLogContext\n	) {\n		printWriter.println(
+1312	1	);\n			}\n		} else {\n			this.obfuscateOptions.add(
+1313	1	);\n			} else {\n				this.obfuscateOptions\n					.add(
+1314	1	);\n		builder.append(Options.lineSeparator);\n		StringTokenizer tokenizer = new StringTokenizer(statementText);\n		if (tokenizer.hasMoreTokens() && tokenizer.nextToken().equals(statementName)) {\n			StringBuilder valueBuffer = new StringBuilder();\n\n			while (tokenizer.hasMoreTokens()) {\n				String token = tokenizer.nextToken();\n				if (token.equals(
+1315	1	);\n		if ((this.retainedAttributeFlags & LINE_NUMBER_TABLE_FLAG) == LINE_NUMBER_TABLE_FLAG) {\n			this.obfuscateOptions.add(
+1316	1	);\n		}\n	}\n\n	public void setDontShrink() {\n		this.dontShrink = true;\n	}\n\n	public void setApplyMapping(String fileName) {\n		fileName = fileName.trim();\n		if (this.applyMappingFile != null && !this.applyMappingFile.equals(fileName)) {\n			this.logWarning(
+1317	1	);\n		}\n\n		if ((this.retainedAttributeFlags & ANNOTATION_FLAGS) != ANNOTATION_FLAGS) {\n			this.trimOptions.add(
+1318	1	);\n		}\n\n		if ((this.retainedAttributeFlags & EXCEPTIONS_FLAG) == 0) {\n			this.trimOptions.add(
+1319	1	);\n		}\n\n		if ((this.retainedAttributeFlags & INNER_CLASS_INFO_FLAGS) == INNER_CLASS_INFO_FLAGS) {\n			this.obfuscateOptions.add(
+1320	1	);\n		}\n\n		if ((this.retainedAttributeFlags & LOCAL_VARIABLE_TABLE_FLAG) == LOCAL_VARIABLE_TABLE_FLAG) {\n			if (this.keepParameterNames) {\n				this.obfuscateOptions\n					.add(\n						
+1321	1	);\n		}\n\n		if ((this.retainedAttributeFlags & METHOD_PARAMETERS_FLAG) == 0) {\n			if (this.keepParameterNames) {\n				this.obfuscateOptions.add(
+1322	1	);\n		}\n\n		if ((this.retainedAttributeFlags & SIGNATURE_FLAG) == SIGNATURE_FLAG) {\n			if ((this.retainedAttributeFlags & GENERICS_INFO_FLAGS) != GENERICS_INFO_FLAGS) {\n				this.logMessage(\n					
+1323	1	);\n		}\n\n		if ((this.retainedAttributeFlags & SOURCE_FILE_FLAG) == 0) {\n			this.trimOptions.add(
+1324	1	);\n		}\n\n		if (fileName != null && fileName.length() > 0) {\n			this.classNameDictionary = fileName;\n		}\n	}\n\n	public void addMethodCallsExcludePattern(String pattern) {\n		this.methodCallsExcludePatterns.add(pattern);\n	}\n\n	public String getPrintSeedsFile() {\n		return this.printSeedsFile;\n	}\n\n	private void buildAttributeOptions() {\n		for (String attributePattern : this.attributePatterns) {\n			for (Entry<String, Integer> attributeEntry : AttributesNode.ATTRIBUTE_FLAG_BY_NAME.entrySet()) {\n				if (attributeEntry.getKey().matches(attributePattern)) {\n					this.retainedAttributeFlags = this.retainedAttributeFlags | attributeEntry.getValue();\n				}\n			}\n		}\n\n		if ((this.retainedAttributeFlags & DEPRECATED_FLAG) == DEPRECATED_FLAG) {\n			this.trimOptions.add(
+1325	1	);\n		}\n\n		if (fileName != null && fileName.length() > 0) {\n			this.packageNameDictionary = fileName;\n		}\n	}\n\n	public void setClassNameDictionary(String fileName) {\n		fileName = fileName.trim();\n		if (this.classNameDictionary != null && !this.classNameDictionary.equals(fileName)) {\n			this.logWarning(
+1326	1	);\n		}\n\n		this.applyMappingFile = fileName;\n	}\n\n	public void addTrimUnexcludePattern(String pattern) {\n		if (pattern.indexOf(
+1327	1	);\n		} else {\n			if ((this.retainedAttributeFlags & INNER_CLASSES_FLAG) == INNER_CLASSES_FLAG && (this.retainedAttributeFlags & ENCLOSING_METHOD_FLAG) != ENCLOSING_METHOD_FLAG) {\n				this.logWarning(
+1328	1	);\n\n					for (int lineIndex = 0; lineIndex < lastIndex; lineIndex++) {\n						lineBuffer.append(newLineNumberList.get(lineIndex).intValue());\n						if (lineIndex < lastIndex - 1) {\n							lineBuffer.append(
+1329	1	, alignmentWidth, this.obfuscateOptions, scriptBuilder);\n		}\n\n		appendQuotedValueLines(
+1330	1	, alignmentWidth, this.outputArchives, scriptBuilder);\n		return scriptBuilder.toString();\n	}\n\n	public void addOutputArchives(Set<String> archives) {\n		this.outputArchives.addAll(archives);\n	}\n\n	public String getPrintUsageFile() {\n		return this.printUsageFile;\n	}\n\n	private void parseAndAppendStatement(String statementName, String statementText, OrderedSet<String> values, StringBuilder builder) {\n		builder.append(Options.lineSeparator);\n		builder.append(
+1331	1	, printWriter, autoReflectDataClassNode, archiveToAutoReflectClassMap);\n			this.writeDataClassEntries(
+1332	1	, printWriter, methodParameterChangeTriplet, archiveToTripletMap);\n			this.writeFlowObfuscationMappings(printWriter, oldToNewClassNameMap, controlFlowBuilder, classRenameEntries);\n			printWriter.flush();\n		}\n	}\n\n	public static void writePackageMappings(PrintWriter printWriter, HashMap<String, String> packageNameMap) {\n		printWriter.println();\n		int packageCount = packageNameMap.size();\n		RenameProperty[] packageEntries = new RenameProperty[packageCount];\n		int entryIndex = 0;\n\n		for (String oldPackageName : packageNameMap.keySet()) {\n			packageEntries[entryIndex++] = new RenameProperty(oldPackageName, packageNameMap.get(oldPackageName), null);\n		}\n\n		Arrays.sort(packageEntries);\n\n		for (int packageIndex = 0; packageIndex < packageCount; packageIndex++) {\n			String newPackageName = (String)packageEntries[packageIndex].getValue();\n			printWriter.println(\n				
+1333	1	, printWriter, referenceDataClassNode, archiveToReferenceClassMap);\n			this.writeTripletEntries(
+1334	1	. All candidate 'intersection' classes in these groupings may be interfaces, non-public or excluded.
+1335	1	. All field entries in change logs being merged must have types or no field entries can have types.
+1336	1	. Cannot automatically update JAR size in JAD file.
+1337	1	. Check the classpath option and reopen classes. (1a)
+1338	1	. Encrypted String length 
+1339	1	. If you have specified a change log that needs to be parsable then it may cause unexpected problems.
+1340	1	. The \"autoReflectionHash\" parameter will be ignored.
+1341	1	. The \"autoReflectionPackage\" parameter will be ignored.
+1342	1	. The \"obfuscateReferencesPackage\" parameter will be ignored.
+1343	1	. The data from '
+1344	1	. The muti-release version will be ignored. (B)
+1345	1	. The muti-release version will be ignored. (E)
+1346	1	. They are mutually exclusive. Only \"changeLogFileIn\" will be used. (3)
+1347	1	. They are mutually exclusive. Only \"looseChangeLogFileIn\" will be used. (4)
+1348	1	. This is not supported so \"allClassesOpened\" will be set to \"true\".
+1349	1	. This is not supported so \"allowMethodParameterChanges\" will be set to \"false\".
+1350	1	. This is not supported so \"autoReflectionHandling\" will be set to \"none\".
+1351	1	. This is not supported so \"methodParameterChanges\" will be set to \"none\".
+1352	1	. This is not supported so \"obfuscateParameters\" will be set to \"none\".
+1353	1	. This is not supported so \"obfuscateReferences\" will be set to \"none\".
+1354	1	. Two 'extends' clauses : '
+1355	1	. Two 'implements' clauses : '
+1356	1	. You may need to distribute this application as a whole. (D)
+1357	1	. \"allClassesOpened\" will be set to \"true\".
+1358	1	// DO NOT EDIT THIS FILE. You need it to interpret exception stack traces.
+1359	1	//Ignoring 'trimUnexclude' statement found in '
+1360	1	//Using internal default script. '
+1361	1	1) Open a ProGuard configuration file or paste contents into upper area,
+1362	1	1) Select the change log file produced when the bytecode was obfuscated
+1363	1	2) Click on the <Translate> button,
+1364	1	2) Specify the obfuscated bytecode classpath which must include
+1365	1	3) Paste the stack trace into the area above
+1366	1	3) The translated ZKM Script will appear here.
+1367	1	4) Click on the <Translate> button
+1368	1	5) The translated stack trace will appear here
+1369	1	;\n				} else {\n					accessFlagsString = entryFieldNode.getAccessFlagsString();\n				}\n\n				String oldFieldName = entryOldSignature.getName();\n				String newFieldName = entryNewSignature.getName();\n				if ((Boolean)fieldNameEntries[entryIndex].isChanged()) {\n					printWriter.println(\n						
+1370	1	<All>
+1371	1	<Break in method call trace due to class initializer call.>
+1372	1	<Break in method call trace. Could be due to JIT compiler inlining of method.>
+1373	1	<n> syntax in '
+1374	1	<token of kind 10>
+1375	1	<token of kind 123>
+1376	1	<token of kind 211>
+1377	1	<token of kind 28>
+1378	1	<token of kind 5>
+1379	1	<token of kind 74>
+1380	1	<token of kind 8>
+1381	1	A 'encryptIntegerConstantsUnexclude' statement can only operate on the results of a 'encryptIntegerConstantsExclude' statement. No 'encryptIntegerConstantsExclude' statement is in effect so the 'encryptIntegerConstantsUnexclude' statement will be ignored.
+1382	1	A 'encryptLongConstantsUnexclude' statement can only operate on the results of a 'encryptLongConstantsExclude' statement. No 'encryptLongConstantsExclude' statement is in effect so the 'encryptLongConstantsUnexclude' statement will be ignored.
+1383	1	A 'stringEncryptionUnexclude' statement can only operate on the results of a 'stringEncryptionExclude' statement. No 'stringEncryptionExclude' statement is in effect so the 'stringEncryptionUnexclude' statement will be ignored.
+1384	1	A 'trimUnexclude' statement can only operate on the results of a 'trimExclude' statement. No 'trimExclude' statement is in effect so the 'trimUnexclude' statement will be ignored.
+1385	1	A file name for the change log must be entered
+1386	1	A file name for the input change log must be entered
+1387	1	ARCHIVE FILE ERROR:
+1388	1	Aggressive method overloading 
+1389	1	All elements in 'ZKM_EXTRA_XML_FILE_TYPES' System property must start with the '*' wildcard. : '
+1390	1	All files (\"*.*\")
+1391	1	Also exclude 
+1392	1	Also exclude references to 
+1393	1	Also rename the non-prefix part of the method name to match that of any corresponding field name in the class
+1394	1	An 'obfuscateFlowUnexclude' statement can only operate on the results of an 'obfuscateFlowExclude' statement. No 'obfuscateFlowExclude' statement is in effect so the 'obfuscateFlowUnexclude' statement will be ignored.
+1395	1	An 'obfuscateUnexceptionsExclude' statement can only operate on the results of an 'obfuscateExceptionsExclude' statement. No 'obfuscateExceptionsExclude' statement is in effect so the 'obfuscateExceptionsUnexclude' statement will be ignored.
+1396	1	An 'unexclude' statement can only operate on the results of an 'exclude' statement. No 'exclude' statement is in effect so the 'unexclude' statement will be ignored.
+1397	1	An abstract class cannot also be final
+1398	1	An abstract method cannot also be final
+1399	1	An abstract method cannot also be native
+1400	1	An abstract method cannot also be private
+1401	1	An abstract method cannot also be static
+1402	1	An abstract method cannot also be synchronized
+1403	1	An field cannot be final and volatile
+1404	1	An interface can only have Object as it's superclass
+1405	1	Analyze obfuscated bytecode (highly recommended)
+1406	1	Analyzing classes
+1407	1	Appears in DEAD code. Can be ignored.
+1408	1	Application entry point class:
+1409	1	Application type:
+1410	1	Archive level filters not supported in ProGuard '
+1411	1	Argument type must either be a single \"*\" or else cannot contain wildcards. Field restored.
+1412	1	Arguments:
+1413	1	Assert Not Null Failed: 
+1414	1	Auto Reflection Handling : Cannot perform autoReflection handling more than once on the same classes.
+1415	1	Auto Reflection Handling : No matching renamed classes, fields or methods so no processing required or done.
+1416	1	Auto Reflection Handling : No remaining unresolved Reflection API calls could be processed with the matching renamed classes, fields or methods. No processing done.
+1417	1	Auto Reflection Handling : No remaining unresolved Reflection API calls found so no processing required or done.
+1418	1	Auto Reflection Handling : There is an 'accessedByReflection' statement in effect so only classes, fields and methods specified by that statement are eligible for AutoReflection mapping.
+1419	1	Auto Reflection Handling : There is no 'accessedByReflection' statement in effect so all classes, fields and methods are by default eligible for AutoReflection mapping.
+1420	1	Auto Reflection Handling : Too many class, method and/or field name lookup mappings. : 
+1421	1	Auto Reflection Handling : UnsupportedEncodingException : 
+1422	1	Auto Reflection Handling : Will not perform automatic Reflection API handling because CLDC classes are present.
+1423	1	Auto Reflection Handling : Will not perform automatic Reflection API handling because no packages, classes, fields or methods have been renamed.
+1424	1	AutoReflection : A 
+1425	1	Bad offset : 
+1426	1	Base directory '
+1427	1	Both \"uniqueMethodNames\" and \"aggressiveMethodRenaming\" are set to \"true\" in \"
+1428	1	Broken string literal in '-include' in file '
+1429	1	Browser help
+1430	1	Bug demonstration only                                               
+1431	1	Build Helper - Classpath
+1432	1	Build Helper - Equivalent ZKM Script
+1433	1	Build Helper - Obfuscate Name Exclusions
+1434	1	Build Helper - Obfuscate Options
+1435	1	Build Helper - Open Classes
+1436	1	Build Helper - Reference Obfuscation Inclusions
+1437	1	Build Helper - Save Classes
+1438	1	Build Helper - Trim Exclusions
+1439	1	Build Helper - Trim Options
+1440	1	Build Helper...
+1441	1	Building special StackMapTable
+1442	1	Byte Order Mark byte array length not
+1443	1	Bytecode analysis exceeded maximum complexity threshold (A). 
+1444	1	Bytecode analysis exceeded maximum complexity threshold (B). 
+1445	1	Can't read from 
+1446	1	Can't write to 
+1447	1	Cancel save
+1448	1	Cannot UNexclude Integer constants in method \"
+1449	1	Cannot UNexclude Long constants in method \"
+1450	1	Cannot UNexclude String constants in method \"
+1451	1	Cannot UNexclude initialization String of field \"
+1452	1	Cannot add sibling to root
+1453	1	Cannot modify a class with multi-release versions : 
+1454	1	Cannot open 
+1455	1	Cannot open a class with signature polymorphic methods in this version : '
+1456	1	Cannot remove root
+1457	1	Cannot rename a class with multi-release versions : 
+1458	1	Cannot rename inner classes in this version : 
+1459	1	Cannot scramble line numbers for multi-release versions.  Line numbers for version '
+1460	1	Cannot specify same Object
+1461	1	Change log '
+1462	1	Change log fields 
+1463	1	Change log file :
+1464	1	Change log file cannot be a directory : \"
+1465	1	Change log file name 
+1466	1	Change log file name must not be null
+1467	1	Change logs
+1468	1	Checking Field: 
+1469	1	Clashing \"AutoReflectionClass:\" values for module '
+1470	1	Clashing \"AutoReflectionClass:\" values. \"
+1471	1	Clashing \"MethodParameterChangeClasses:\" values for module '
+1472	1	Clashing \"MethodParameterChangeClasses:\" values. \"{
+1473	1	Clashing \"ObfuscateReferencesClass:\" values for module '
+1474	1	Clashing \"ObfuscateReferencesClass:\" values. \"
+1475	1	Clashing new method names for attribute '
+1476	1	Class Open Errors
+1477	1	Class Open Warnings
+1478	1	Class Suffix
+1479	1	Class mapping '
+1480	1	Class members contain unknown attribute '
+1481	1	Class name cannot be blank
+1482	1	Class name clash after class exclusions.  Both '
+1483	1	Class name clash after package and class exclusions.  Both '
+1484	1	Class name must be specified. Field restored.
+1485	1	Class name must be unqualified. Enter package qualifiers in the \"Containing package\" panel. Field restored.
+1486	1	Class overwrite warning
+1487	1	Class suffix cannot contain wildcards. Field restored.
+1488	1	Class suffix must be specified. Field restored.
+1489	1	Classes contain unknown attribute '
+1490	1	Classes would be saved to the file system with clashing mixed case names. See warnings for details.
+1491	1	Classpath has been changed but the classes have not been reopened. You must reopen the classes. (A)
+1492	1	Classpath has been changed but the classes have not been reopened. You must reopen the classes. (B)
+1493	1	Classpath has been changed but the classes have not been reopened. You must reopen the classes. (D)
+1494	1	Classpath has been changed but the classes have not been reopened. You must reopen the classes. (E)
+1495	1	Classpath has been changed but the classes have not been reopened. You must reopen the classes. (H)
+1496	1	Closed object
+1497	1	Collection cannot be null
+1498	1	Complex property inter-relationships
+1499	1	Consider excluding it from 
+1500	1	Consider excluding it.
+1501	1	Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (B)
+1502	1	Consider using ZKM Script 'accessedByReflection' statement to specify only those classes, fields and methods which are actually accessed by Reflection and for which the Reflection access has not been resolved by 
+1503	1	Constraints could not be resolved while determining preferred size. '
+1504	1	Constraints could not be resolved: 
+1505	1	Containing class is a Record
+1506	1	Converted contents of '
+1507	1	Corrupt bytecode in '
+1508	1	Could NOT exclude class \"
+1509	1	Couldn't back up and recreate '
+1510	1	Couldn't create directory '
+1511	1	Couldn't determine property file name
+1512	1	Couldn't encrypt Long Constants in '
+1513	1	Couldn't encrypt Longs Constants in '
+1514	1	Couldn't fully process method '
+1515	1	Couldn't obfuscate control flow in some or all of the classes in the groupings 
+1516	1	Couldn't obfuscate control flow. All candidate 'intersection' classes may be interfaces, non-public or excluded.
+1517	1	Couldn't obfuscate flow in method '
+1518	1	Couldn't open 
+1519	1	Couldn't open 'false' relationship file '
+1520	1	Couldn't open ZKM_TrimLog.txt : 
+1521	1	Couldn't open ZKM_log.txt : 
+1522	1	Couldn't open or read \"
+1523	1	Couldn't write 
+1524	1	Couldn't write MANIFEST.MF to '
+1525	1	Create ArchiveNode for: 
+1526	1	Creation of directories '
+1527	1	Current folder being listed
+1528	1	Cyclic dependency within : 
+1529	1	Dead instruction at 
+1530	1	Default directory set to '
+1531	1	Default package is mapped to \"
+1532	1	Descriptor index does not point to a CONSTANT_Utf8 : 
+1533	1	Determined to be accessed by Reflection
+1534	1	Direct specification in Trim exclusion
+1535	1	Divider thickness must be >= 3 && <= 7
+1536	1	Don't change main class name:
+1537	1	Duplicate entry '
+1538	1	Duplicate field (1) '
+1539	1	Duplicate field (2) '
+1540	1	Duplicate field (3) '
+1541	1	Duplicate field name in class 
+1542	1	Duplicate method in class '
+1543	1	Duplicate method name in class 
+1544	1	Duplicate new class name. Both '
+1545	1	Duplicate package separator character
+1546	1	Duplicate unqualified archive names while attempting to save '
+1547	1	ERROR: Classes '
+1548	1	ERROR: Could not create default directory '
+1549	1	ERROR: Couldn't create preliminary log file '
+1550	1	ERROR: Error while attempting to create temporary file (A) : '
+1551	1	ERROR: Error while attempting to create temporary file (B) : '
+1552	1	ERROR: Method '
+1553	1	ERROR: Modules '
+1554	1	ERROR: Specified default directory '
+1555	1	ERROR: ZKM Evaluation has expired: 
+1556	1	ERROR:Invalid method parameter String '
+1557	1	Empty Queue
+1558	1	Empty file path \"
+1559	1	Encrypt Integer Constants:
+1560	1	Encrypt Long Constants:
+1561	1	Encrypt String literals:
+1562	1	Encrypting integer constants
+1563	1	Encrypting long constants
+1564	1	Encrypting strings
+1565	1	Enter a fully qualified class name. May contain the \"*\" wildcard.
+1566	1	Enter comma separated fully qualified class names or primitive types.
+1567	1	Enter fully qualified class name or a primitive type. No wildcards.
+1568	1	Enter fully qualified class name.  May contain the \"*\" wildcard.
+1569	1	Enter name of the class. May contain the \"*\" wildcard.
+1570	1	Enter name of the field. May contain the \"*\" wildcard.
+1571	1	Enter name of the method. May contain the \"*\" wildcard.
+1572	1	Enter name of the package. May contain the \"*\" wildcard.
+1573	1	Enter the class name suffix. No wildcards.
+1574	1	Error - No trim exclusion parameters
+1575	1	Error - No trim exclusion parameters exclude a class
+1576	1	Error creating temporary file while translating '
+1577	1	Error detected while setting classpath.
+1578	1	Error in using 'classpath' statement found in '
+1579	1	Error reading MANIFEST in '
+1580	1	Error reading ZKM_LoadLog.txt : 
+1581	1	Error reading ZKM_TrimLog.txt : 
+1582	1	Error reading ZKM_WarningLog.txt : 
+1583	1	Error reading or writing 
+1584	1	Error reading or writing INDEX.LIST file '
+1585	1	Error reading or writing service provider in '
+1586	1	Error reading service provider in '
+1587	1	Error while analyzing 'serialPersistentFields' in class '
+1588	1	Error while executing \"<1>\" statement at line <2> while analysing '<0>' : class '
+1589	1	Error while executing \"<1>\" statement at line <2> while analysing '<1>' : class '
+1590	1	Error while opening classes.
+1591	1	Error while parsing the whole exclude parameter
+1592	1	Error while setting existing serialized classes exclusions : 
+1593	1	Error while setting existing serialized classes exclusions : class '
+1594	1	Error while tracing field use : 
+1595	1	Error writing service provider 'META-INF/services/
+1596	1	Error: unknown opcode=
+1597	1	Errors detected during open...
+1598	1	Exception in 
+1599	1	Exception obfuscation:
+1600	1	Exclude class as well
+1601	1	Exclude class name as well
+1602	1	Exclude package as well
+1603	1	Exclude package name as well
+1604	1	Exclude package qualifiers:
+1605	1	Exclude references to 
+1606	1	Exclude the prefix \"
+1607	1	Excluding class \"
+1608	1	Excluding method
+1609	1	Excluding module \"
+1610	1	Expanding '-include' '
+1611	1	Extensible framework
+1612	1	Extra 'expectedFinal_SHA256' value '
+1613	1	Extra 'expectedInitial_SHA256' value '
+1614	1	Extra byte at the end of class file 
+1615	1	FATAL ERROR: 
+1616	1	FATAL ERROR: : 
+1617	1	FILE ERROR '
+1618	1	FILE ERROR (1) '
+1619	1	FILE ERROR (2) '
+1620	1	FILE ERROR (3)
+1621	1	FILE ERROR (4)
+1622	1	FILE ERROR (4) '
+1623	1	FILE ERROR: Error while attempting to open and read : '
+1624	1	FILE ERROR: Files not found
+1625	1	FILE SYSTEM
+1626	1	FXML file '
+1627	1	Failed to find deemed determining interface 
+1628	1	Field \"
+1629	1	Field inadequately resolved (C) - more than one possible match
+1630	1	Field is external : 
+1631	1	Field name must be specified. Field restored.
+1632	1	Field set more than once
+1633	1	Field type cannot contain wildcards. Field restored.
+1634	1	Fields in Interfaces must be public, static and final
+1635	1	File Error : 
+1636	1	File Error : UnsupportedEncodingException in \"
+1637	1	File error while processing '-include' of file '
+1638	1	File filters in ProGuard '-injars' command may be too complicated for translation : '
+1639	1	File name:
+1640	1	File path clash
+1641	1	File types to display
+1642	1	Filtering out nested archive '
+1643	1	Fixed classes will be saved completely unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set.
+1644	1	Flow Obfuscation : Bytecode length greater than 65535 in 
+1645	1	Flow Obfuscation setting in method '
+1646	1	Flow Obfuscation using Method Parameter List Changing
+1647	1	Folders, archives, 'jad' & 'xml' files
+1648	1	Gap in inheritance or implementation hierarchy.
+1649	1	Garbage Collect
+1650	1	Generated by 
+1651	1	Generating data classes..., call by 
+1652	1	Generic signature information removed from method '
+1653	1	Hash algorithm \"
+1654	1	I agree
+1655	1	I don't agree
+1656	1	IOException while closing JAD : '
+1657	1	IOException while reading JAD : '
+1658	1	IOException while writing JAD : '
+1659	1	If no Trim exclusion parameters can exclude a class then every class will be trimmed.
+1660	1	If there are no Trim exclusion parameters then every class will be trimmed.
+1661	1	In class 
+1662	1	Including method \"
+1663	1	Incompatible stack map change in class '
+1664	1	Inconsistent parameters in method '
+1665	1	Inconsistent stack heights 
+1666	1	Index out of bounds in '
+1667	1	Initial Helper Dialog
+1668	1	Initial classpath paths in error : 
+1669	1	Initial split percentage must be >= 0 && <= 100
+1670	1	Inner class information will not be removed from class '
+1671	1	Input ChangeLog specifies a new name '
+1672	1	Input ChangeLog specifies a new name for package '
+1673	1	Input ChangeLog specifies changed parameters
+1674	1	Input ChangeLog specifies name unchanged
+1675	1	Input ChangeLog specifies name unchanged for linked method in class '
+1676	1	Input ChangeLog specifies obfuscated parameters
+1677	1	Input change log file cannot be a directory : \"
+1678	1	Input change log file name must be provided
+1679	1	Insufficient Memory
+1680	1	Insufficient Memory (2)
+1681	1	Insufficient entries : 
+1682	1	Integer Constant Encryption : Cannot perform Integer Constant Encryption more than once on the same classes. Setting of the 'encryptIntegerConstants' parameter of the 'obfuscate' statement will be ignored.
+1683	1	Integer Constant Encryption can handle a maximumum of 65535 Integers. Number of Integers in class '
+1684	1	Invalid 'NestMembers' attribute in class '
+1685	1	Invalid 'collapsePackagesWithDefault' value '
+1686	1	Invalid INDEX.LIST (1)
+1687	1	Invalid INDEX.LIST (2)
+1688	1	Invalid INDEX.LIST file '
+1689	1	Invalid JAD attribute '
+1690	1	Invalid Java runtime version '
+1691	1	Invalid LocalVariableTable Attribute
+1692	1	Invalid LocalVariableTypeTable Attribute
+1693	1	Invalid MANIFEST in '
+1694	1	Invalid Manifest attribute '
+1695	1	Invalid MethodParameters nameEntry '
+1696	1	Invalid MicroEdition-Configuration '
+1697	1	Invalid StackMapTable frame type '
+1698	1	Invalid attribute : '
+1699	1	Invalid bootstrap method argument entry '
+1700	1	Invalid bootstrap method handle entry '
+1701	1	Invalid character '
+1702	1	Invalid classpath in \"
+1703	1	Invalid component constant index : 
+1704	1	Invalid component double constant index : 
+1705	1	Invalid component enum name constant index : 
+1706	1	Invalid component enum value constant index : 
+1707	1	Invalid component float constant index : 
+1708	1	Invalid component long constant index : 
+1709	1	Invalid component name index : 
+1710	1	Invalid component string class index : 
+1711	1	Invalid component string constant index : 
+1712	1	Invalid component value : 
+1713	1	Invalid default package name '
+1714	1	Invalid default value : 
+1715	1	Invalid index : 
+1716	1	Invalid justification
+1717	1	Invalid line in relationship specification file '
+1718	1	Invalid stack trace line '
+1719	1	Invalid syntax. Field type '
+1720	1	Invalid tag : 
+1721	1	Invalid variable type and action 
+1722	1	J2ME MIDlet
+1723	1	JAD FILE ERROR:
+1724	1	JAD file write error : 
+1725	1	K in use before garbage collection
+1726	1	K of memory free.
+1727	1	K of memory used.
+1728	1	Keep generics information:
+1729	1	Keep inner class information:
+1730	1	LEXICAL ERROR 
+1731	1	LOOP detected...
+1732	1	Leading package separator character
+1733	1	License No.:                                         
+1734	1	License Type:                                        
+1735	1	Line number '
+1736	1	Line number \"
+1737	1	Line number tables:
+1738	1	List files at this level
+1739	1	Local variable count greater than 65535 in 
+1740	1	Local variable tables:
+1741	1	Log file \"ZKM_log.txt\" could not be created, modified and read. : '
+1742	1	Long Constant Encryption : Cannot perform Long Constant Encryption more than once on the same classes. Setting of the 'encryptLongConstants' parameter of the 'obfuscate' statement will be ignored.
+1743	1	Long Constant Encryption can handle a maximumum of 65535 Longs. Number of Longs in class '
+1744	1	Looking for type '
+1745	1	Loop in it implementation hierarchy : 
+1746	1	Loop inside of '
+1747	1	MAX_RADIX is too small : 36 < 
+1748	1	MAX_RADIX is too small : 36 < 36
+1749	1	Mac OS
+1750	1	Mapping file '
+1751	1	Max Nesting Level Exceeded: 
+1752	1	Member '
+1753	1	Member exclude parameter \"
+1754	1	Method 'void 
+1755	1	Method Parameter : 
+1756	1	Method Parameter Changing's 
+1757	1	Method Parameter List Changing (A) : 
+1758	1	Method Parameter List Changing : 'methodParameterChanges' is not 'none' but no method parameter lists 
+1759	1	Method Parameter List Changing : Cannot allow method parameter changing more than once on the same classes. Setting of the 'methodParameterChanges' parameter of the 'obfuscate' statement will be ignored.
+1760	1	Method call not handled: '
+1761	1	Method call not internal: 
+1762	1	Method contain unknown attribute '
+1763	1	Method exclude parameter '<0>' in \"<1>\" statement at line <2> has a non-Throwable class in it's throws clause
+1764	1	Method may be corrupt (A)
+1765	1	Method may be corrupt (B)
+1766	1	Method may be corrupt (C)
+1767	1	Method name must be specified. Field restored.
+1768	1	Method parameter changes:
+1769	1	Method return types other than '***' are not supported in a method specification : '
+1770	1	Method was abstract or in an interface: 
+1771	1	Methods with the signature \"
+1772	1	Mismatched local variable counts: 
+1773	1	Missing 'files directory' name
+1774	1	Missing ZKM Script file name
+1775	1	Missing base save directory or archive name in '
+1776	1	Missing default exclude file name
+1777	1	Missing default trim exclude file name
+1778	1	Missing log file name
+1779	1	Missing outer class : 
+1780	1	Missing stdout redirect file name
+1781	1	Missing trim log file name
+1782	1	Mixed case class names:
+1783	1	Module '
+1784	1	More than one 'extends' clause annotation in class specification : '
+1785	1	More than one 'extends' clause in class specification : '
+1786	1	More than one 'implements' clause in class specification : '
+1787	1	More than one MANIFEST in '
+1788	1	More than one field found in class \"
+1789	1	More than one method in class '
+1790	1	More than one value for ProGuard '-classobfuscationdictionary'. '
+1791	1	More than one value for ProGuard '-printmapping'. '
+1792	1	More than one value for ProGuard '-printseeds'. '
+1793	1	More than one value for ProGuard '-printusage'. '
+1794	1	Multi-release classes found...
+1795	1	Multi-release modules found...
+1796	1	Multi-release versions of containing class
+1797	1	Multiple element positions possible at AALOAD : 
+1798	1	Multiple sources : 
+1799	1	Multiple versions of class 
+1800	1	Multiple versions of module '
+1801	1	Must be based upon the exact same array. : 
+1802	1	Must be positive 
+1803	1	Must produce a change log if scramble line numbers chosen
+1804	1	Must specify a base directory. Cannot translate '
+1805	1	Must specify a base save directory when processing JAD files. Cannot save to a base archive : '
+1806	1	NB: Some \"static\" fields 
+1807	1	NESTING TOO DEEP. 
+1808	1	NEW instruction not handled with : 
+1809	1	NOTE: None of the classes in the stack trace were found in the change log or no stack trace lines found. Is the correct change log selected?  Do the stack trace lines start with 'at'?
+1810	1	NOTE: Obfuscated bytecode not analyzed so there could be multiple possible methods for each trace line.
+1811	1	Name cannot be blank
+1812	1	Name index does not point to a CONSTANT_Utf8 : 
+1813	1	Need to generate 
+1814	1	Negated attribute in ProGuard not supported : '
+1815	1	New Folder
+1816	1	New Folder Name
+1817	1	New argument types array cannot be null
+1818	1	New class name cannot be null
+1819	1	New method name cannot be null
+1820	1	New return type cannot be null
+1821	1	New type name must not be null.
+1822	1	No '<clinit>' found.
+1823	1	No ARETURN
+1824	1	No Code attribute  found.
+1825	1	No class files were found in the selected directories or archives
+1826	1	No classes opened other than module-info.class so no classes, fields or methods were trimmed.
+1827	1	No classes opened. 
+1828	1	No classes other than module-info opened
+1829	1	No classes other than module-info opened. module-info classes are supported but they cannot be directly changed. Use the \"File | Open\" menu to also open your ordinary classes.
+1830	1	No classes, fields or methods were trimmed.
+1831	1	No classes, fields or methods would be trimmed.
+1832	1	No common package names : '
+1833	1	No contents for '-include' in file '
+1834	1	No file path specified
+1835	1	No license - Bug demonstration purposes only.                                                
+1836	1	No method found matching '
+1837	1	No path to java.lang.Object. (Note that current 'java.home' is '
+1838	1	No paths matched 
+1839	1	No source found
+1840	1	No source found 1):
+1841	1	No source found 2) : 
+1842	1	No trimExclude, methodParameterChangesInclude or methodParameterChangesExclude statements active and class name not obfuscated
+1843	1	No trimExclude, methodParameterChangesInclude or methodParameterChangesExclude statements active and method name not obfuscated
+1844	1	No value found
+1845	1	NoSuchFieldException in 
+1846	1	NoSuchMethodException in 
+1847	1	Node class needed for or interpret() not defined for 
+1848	1	Node class needed or interpret() not defined for 
+1849	1	Non-class files '
+1850	1	Non-extensible class library
+1851	1	Note that the ZKM Script language also allows you to specify the reference obfuscation
+1852	1	Null JAD file
+1853	1	Null String
+1854	1	Null node
+1855	1	Null output JAD file
+1856	1	Null return type in '
+1857	1	Null temporary file : '
+1858	1	Null zip outputstream '
+1859	1	Obfuscate control flow:
+1860	1	Obfuscated Bytecode Classpath
+1861	1	Obfuscated bytecode :
+1862	1	Obfuscating class names
+1863	1	Obfuscating field names
+1864	1	Obfuscating local variables
+1865	1	Obfuscating method names
+1866	1	Obfuscating method parameters
+1867	1	Old class name '
+1868	1	Old method name must not be null.
+1869	1	Old method return type must not be null.
+1870	1	Old package name '
+1871	1	Old package name must not be null.
+1872	1	Only Folders
+1873	1	Only an integer can be assigned to 'container.
+1874	1	Open Dialog Helper
+1875	1	Open a ProGuard configuration file or paste contents into here...
+1876	1	Open a ProGuard configuration file or paste contents into upper area.
+1877	1	Open selected file
+1878	1	Open selected files
+1879	1	OutOfMemoryError reading or writing '
+1880	1	Output change log file \"
+1881	1	Output generated and written to log.
+1882	1	Overriding Exception Obfuscation setting in class '
+1883	1	Overriding Exception Obfuscation setting in method '
+1884	1	Overriding Flow Obfuscation setting in class '
+1885	1	Overriding Method Parameter Changing's Flow Obfuscation setting in class '
+1886	1	PREPROCESSOR ERROR: 
+1887	1	PREPROCESSOR ERROR:  '
+1888	1	PREPROCESSOR ERROR: '
+1889	1	PREPROCESSOR ERROR: Could not find either '
+1890	1	PREPROCESSOR ERROR: Couldn't find file 
+1891	1	PREPROCESSOR ERROR: Missing 'include' within '
+1892	1	PREPROCESSOR ERROR: Missing closing '\"' in 'include' directive '
+1893	1	PREPROCESSOR ERROR: Missing opening '\"' in 'include' directive '
+1894	1	Package mapping conflict : 
+1895	1	Package mapping conflicts with class name exclusions : 
+1896	1	Package name in ProGuard '
+1897	1	Package name must be a simple package name. Field restored.
+1898	1	Package name must be entered. Field restored.
+1899	1	Package names were collapsed which may have caused invalid translation of the '
+1900	1	Packages will be saved to the file system with names that would clash in a case insensitive environment : 
+1901	1	Packages would be saved to the file system with clashing mixed case package names.
+1902	1	Packages would be saved to the file system with clashing names : 
+1903	1	Parameter Obfuscation : Cannot allow method parameter obfuscation more than once on the same classes. Setting of the 'obfuscateParameters' parameter of the 'obfuscate' statement will be ignored.
+1904	1	Parameter details must be added in ascending position order. 
+1905	1	Parameter so far:
+1906	1	Parse Error: Functions cannot take container properties as operands '
+1907	1	Parse error '
+1908	1	Parse error in 
+1909	1	Parse error. Only the first operand can be container relative : '
+1910	1	Parsing Input Change Log
+1911	1	Paste original stack trace here...
+1912	1	Performing heavy exception obfuscation
+1913	1	Performing light exception obfuscation
+1914	1	Performing remove method call analysis
+1915	1	Performing trim analysis
+1916	1	Possible invalid class '
+1917	1	Possible loop
+1918	1	Possible stack trace 
+1919	1	Prefix exclusion of method \"
+1920	1	Preparing class '
+1921	1	Prepending skipped archive
+1922	1	Prepending skipped class
+1923	1	Prepending unopened nested archive
+1924	1	ProGuard command '
+1925	1	ProGuard configuration file :
+1926	1	ProGuard configuration translate...
+1927	1	ProGuard keep modifier 'includedescriptorclasses' is not supported for fields in '
+1928	1	Problem with 
+1929	1	Put in NestedMultiMap: 
+1930	1	Queue size must be greater than 1 : 
+1931	1	Raw input
+1932	1	Recursive '-include' of file '
+1933	1	Reference Obfuscation : Cannot perform Reference Obfuscation more than once on the same classes.
+1934	1	Reference Obfuscation : ConstantPool length too large in class '
+1935	1	Reference Obfuscation : No matching references found so no processing required or done.
+1936	1	Reference Obfuscation : Too many references specified : 
+1937	1	Reference Obfuscation : Will not perform obfuscation of references because CLDC classes are present.
+1938	1	Remove Method Calls
+1939	1	Remove Method Calls : No methods matched for removal.
+1940	1	Removing inner class information
+1941	1	Removing line numbers
+1942	1	Removing local variables
+1943	1	Removing method parameters
+1944	1	Removing the processing specification annotation '
+1945	1	Reporting messages...
+1946	1	Retaining 'annotation' modifier on class 
+1947	1	Root node has no parent
+1948	1	Run Build Helper
+1949	1	Save all...
+1950	1	Save file in current folder
+1951	1	Save in
+1952	1	Scrambling line numbers
+1953	1	Searched for 'ZKMScript.txt' in : 
+1954	1	Searching for superclasses of '
+1955	1	Select Change Log
+1956	1	Select Input Change Log File
+1957	1	Select Output Change Log File
+1958	1	Select a ProGuard Configuration File
+1959	1	Select export destination
+1960	1	Select import file
+1961	1	Select the Change Log File
+1962	1	Select the exclude parameter type:
+1963	1	Select the include parameter type:
+1964	1	Select the trim exclude parameter type:
+1965	1	Selected Folders and Archives
+1966	1	Selected files
+1967	1	Self contained application or applet
+1968	1	Serious Error
+1969	1	Serious Errors detected during 
+1970	1	Serious Errors detected during execution of '
+1971	1	Serious Errors detected during obfuscation (A).
+1972	1	Serious Errors detected during obfuscation (B).
+1973	1	Serious Errors detected during obfuscation (C).
+1974	1	Serious Errors detected during obfuscation (D).
+1975	1	Serious Errors detected during obfuscation (E).
+1976	1	Serious Errors detected during obfuscation (F).
+1977	1	Serious Errors detected during obfuscation (G).
+1978	1	Set classpath and open classes
+1979	1	Setting initialization of class '
+1980	1	Setting initialization of method '
+1981	1	Single exclude parameter
+1982	1	Skipped class file '
+1983	1	Skipping class file '
+1984	1	Skipping nested archive '
+1985	1	Skipping path '
+1986	1	Some ProGuard options must appear as 
+1987	1	Some files will be saved to the same folder from which they were opened. Continue?
+1988	1	Some of these class names
+1989	1	Source is method parameter: 
+1990	1	Source object reference : 
+1991	1	Specified as accessed by Reflection
+1992	1	Specified as having a retained prefix
+1993	1	Split type must be SplitLayout.VERTICAL or SplitLayout.HORIZONTAL
+1994	1	SplitLayout Error - More than two Components added
+1995	1	SplitLayout Error - Unknown Component
+1996	1	Stack Trace translate...
+1997	1	Stack mismatch with types: 
+1998	1	Stack size greater than 65535 in 
+1999	1	Stack trace is null
+2000	1	Stack underflow : 
+2001	1	Stack underflow in dynamic method invocation : 
+2002	1	StackMap Type
+2003	1	StackOverflowError : Try increasing the thread stack size (-Xss) (A)
+2004	1	StackOverflowError : Try increasing the thread stack size (-Xss) (B) : '
+2005	1	Startup Error. (Check that ZKMTranslate.jar is in classpath) (1)
+2006	1	Startup Error. (Check that ZKMTranslate.jar is in classpath) (2)
+2007	1	Startup Error. (ZKMTranslate.jar not found where specified by classpath)
+2008	1	String Encryption 'enhanced' setting can handle a maximumum of 65535 Strings. Number of Strings in class '
+2009	1	String Encryption : Strings in method '
+2010	1	String too large in class '
+2011	1	String too large to be String encrypted in class '
+2012	1	String too long in class '
+2013	1	Suffix:
+2014	1	System property 'ZKM_PROGUARD_STYLE' is set to 'true'.
+2015	1	TRIM ERROR:
+2016	1	Temporary input file '
+2017	1	Test Trim Report...
+2018	1	Test trim report
+2019	1	Text files (*.txt)
+2020	1	The are no classes opened. Use the \"File | Open\" menu on the Browser window.
+2021	1	The are no classes other than module-info opened. Use the \"File | Open\" menu on the Browser window.
+2022	1	The are no classes other than module-info to obfuscate. Use the \"File | Open\" menu to open your classes.
+2023	1	The are no classes other than module-info to trim. Use the \"File | Open\" menu to open your classes.
+2024	1	The class already has a field with this name and type
+2025	1	The field '
+2026	1	The following errors were encounted...
+2027	1	The script will save some files to the same folder from which they were opened. Continue?
+2028	1	The specified array must contain unique objects.
+2029	1	There are modules that have packages in common but there is no one package that is common to them all : '
+2030	1	There are no classes to obfuscate. Use the \"File | Open\" menu to open your classes.
+2031	1	There are no classes to save. Use the \"File | Open\" menu to open your classes.
+2032	1	There are no classes to trim. Use the \"File | Open\" menu to open your classes.
+2033	1	These class names
+2034	1	These strings did not match an existing file.
+2035	1	This class has subclasses. It cannot be changed to an interface.
+2036	1	This class is implemented by other classes. It must remain an interface.
+2037	1	Throws class names cannot contain wildcards. Field restored.
+2038	1	Throws:
+2039	1	Translated ZKM Script will appear here...
+2040	1	Translated contents of '
+2041	1	Translated stack trace will appear here...
+2042	1	Tree error in 
+2043	1	Trim Report (ZKM_TrimLog.txt)...
+2044	1	Trim report
+2045	1	Trimming unused attributes
+2046	1	Trimming unused classes, fields and methods
+2047	1	Two 'Name' headers in the one manifest section.  Header '
+2048	1	Two methods with the signature \"
+2049	1	Type mismatch at dynamic method invocation : 
+2050	1	Type mismatch at method invocation : 
+2051	1	Type:
+2052	1	UNEXCLUDING class \"
+2053	1	UNEXCLUDING field \"
+2054	1	UNEXCLUDING method \"
+2055	1	UNEXPECTED NAME SOURCE
+2056	1	UNRESOLVED : Constructor inadequately resolved (A).
+2057	1	UNRESOLVED : Constructor inadequately resolved (B).
+2058	1	UNRESOLVED : Constructor inadequately resolved (C).
+2059	1	UNRESOLVED : Field inadequately resolved (A)
+2060	1	UNRESOLVED : Field inadequately resolved (B)
+2061	1	UNRESOLVED : Method inadequately resolved (A).
+2062	1	UNRESOLVED : Method inadequately resolved (B).
+2063	1	Unable to automatically handle Reflection calls after 
+2064	1	Unable to record '
+2065	1	Unexpected Error [B]. Please report the problem to bugs2
+2066	1	Unexpected Error [C]. Please report the problem to bugs2
+2067	1	Unexpected Error [D]. Please report the problem to bugs2
+2068	1	Unexpected Error [E]. Please report the problem to bugs2
+2069	1	Unexpected Error [G]. Please report the problem to bugs2
+2070	1	Unexpected error in exclude parameters. (1) See the log for more detail.
+2071	1	Unexpected error in obfuscateReferencesInclude parameters. (1) See the log for more detail.
+2072	1	Unexpected error while analyzing method '
+2073	1	Unexpected instruction : 
+2074	1	Unexpected null value (A) : 
+2075	1	Unexpected null value (B) : 
+2076	1	Unexpected structure (01) : '
+2077	1	Unexpected structure (02) : '
+2078	1	Unexpected structure (03) : '
+2079	1	Unexpected structure (04) : '
+2080	1	Unexpected structure (06) (
+2081	1	Unexpected structure (07) ('
+2082	1	Unexpected structure (09) mode=
+2083	1	Unexpected usage (A) : 
+2084	1	Unexpected usage (B) : 
+2085	1	Unexpected usage (C) : 
+2086	1	Unexpected usage (D) 
+2087	1	Unexpected usage (E) 
+2088	1	Unexpected usage (F) 
+2089	1	Unexpected usage (G) : 
+2090	1	Unexpected usage (H) 
+2091	1	Unexpected usage (catchEntryNodes) 
+2092	1	Unhandled reference kind : 
+2093	1	Unknown error : 
+2094	1	Unknown error reading '
+2095	1	Unknown object for '
+2096	1	Unskipping class file '
+2097	1	Unskipping nested archive '
+2098	1	Unskipping path '
+2099	1	Unterminated comment in '
+2100	1	Up one level
+2101	1	Usage: java -jar ZKM.jar [[-options] <scriptFileName>]
+2102	1	Usage: java com.zelix.ZKMChangeLogConvert <changeLogFileName> <outputFileName> [obfuscatedByteCodeClasspath]
+2103	1	Usage: java com.zelix.ZKMProGuardTranslate <proguardConfigFileName> <outputFileName>
+2104	1	Using '
+2105	1	Using internal default exclusions. Error opening file '
+2106	1	Using internal default exclusions. File '
+2107	1	Using internal default method parameter 
+2108	1	Using internal default trim exclusions. Error opening file '
+2109	1	Using internal default trim exclusions. File '
+2110	1	Variable Uninitialized : 
+2111	1	Variable count : 
+2112	1	WARNING: 
+2113	1	Waiting for garbage collection. Retry 
+2114	1	Where <scriptFileName> is name of ZKM Script file to execute (non-GUI mode).
+2115	1	Where the options are:
+2116	1	While parsing 
+2117	1	Will examine contents of file '
+2118	1	Will use the internal default exclude statement and ignore \"
+2119	1	Will use the internal default method parameter 
+2120	1	Will use the internal default trim statement and ignore \"
+2121	1	Windows NT
+2122	1	Windows XP
+2123	1	Would trim
+2124	1	Writing change log
+2125	1	Writing nested archive files
+2126	1	You elected to collapse packages but all packages excluded from being renamed.
+2127	1	You elected to collapse packages but no packages found to collapse.
+2128	1	You elected to obfuscate references but you have not specified any references to be obfuscate.
+2129	1	You have selected \"obfuscate references\".\nYou now need to specify which references to obfuscate.\nOtherwise your selection will have no affect.\nClick on the <Add> button.
+2130	1	ZKM ERROR (1): \"
+2131	1	ZKM ERROR (2): \"
+2132	1	ZKM ERROR (3): \"
+2133	1	ZKM ERROR (4): \"
+2134	1	ZKM ERROR (5): \"
+2135	1	ZKM Evaluation has expired: 
+2136	1	ZKM Overview
+2137	1	ZKM Script Helper - \"classpath\" Statement
+2138	1	ZKM Script Helper - \"exclude\" Statement
+2139	1	ZKM Script Helper - \"obfuscateReferencesInclude\" Statement
+2140	1	ZKM Script Helper - \"obfuscate\" Statement
+2141	1	ZKM Script Helper - \"open\" Statement
+2142	1	ZKM Script Helper - \"saveAll\" Statement
+2143	1	ZKM Script Helper - \"trimExclude\" Statement
+2144	1	ZKM Script Helper - \"trim\" Statement
+2145	1	ZKM Script Helper...
+2146	1	ZKM: Invalid classpath: '
+2147	1	ZKM: Invalid input JAR file name: '
+2148	1	ZKM: Invalid project directory name: '
+2149	1	ZKM: JAD file '
+2150	1	ZKM: Null JAD file.
+2151	1	ZKM: Null output JAR file.
+2152	1	ZKM: Startup Error. (Check that ZKM.jar is in classpath) (1)
+2153	1	ZKM: Startup Error. (Check that ZKM.jar is in classpath) (2)
+2154	1	ZKM: Startup Error. (ZKM.jar not found where specified by classpath)
+2155	1	Zelix KlassMaster Evaluation
+2156	1	\" : File is probably corrupt (G)
+2157	1	\" already linked by a <link> exclusion to \"
+2158	1	\" already mapped to \"
+2159	1	\" already subject to an exclusion so \"
+2160	1	\" and ends with \"
+2161	1	\" and the suffix \"
+2162	1	\" appears as the AutoReflection lookup class but it also appears as a new class name for the class '
+2163	1	\" appears as the Reference Obfuscation lookup class but it also appears as a new class name for the class '
+2164	1	\" appears more than once in class \"
+2165	1	\" appears more than once in log.
+2166	1	\" appears more than once.
+2167	1	\" appears to contain no change data
+2168	1	\" are both remapped to \"
+2169	1	\" are mapped to the different new method names \"
+2170	1	\" as fixed because of \"
+2171	1	\" as path to java.lang.Object (A)
+2172	1	\" as path to java.lang.Object (B)
+2173	1	\" as path to java.lang.Object (C)
+2174	1	\" as path to java.lang.Object (D)
+2175	1	\" as path to java.lang.Object (E)
+2176	1	\" as path to java.lang.Object (F)
+2177	1	\" because class is excluded from all Integer Constant Encryption.
+2178	1	\" because class is excluded from all Integer encryption.
+2179	1	\" because class is excluded from all Long Constant Encryption.
+2180	1	\" because class is excluded from all Long encryption.
+2181	1	\" because its name or the name of its containing class have been obfuscated.
+2182	1	\" because of the presence of a MethodParameters attribute.
+2183	1	\" but current version cannot handle remapping of default package.
+2184	1	\" but it is also matched by another <link> exclusion parameter with
+2185	1	\" but no class matching \"
+2186	1	\" but the package remapping is inconsistent with that of another class : \"
+2187	1	\" but there are no field types to allow the mappings to be distinguished.
+2188	1	\" but there are no method return types to allow the mappings to be distinguished.
+2189	1	\" but there is an existing field of that name which will not be renamed.
+2190	1	\" but there is no corresponding packge level remapping.
+2191	1	\" but this will result in a clash with excluded
+2192	1	\" but this will result in a clash with package \"
+2193	1	\" but this would result in \"
+2194	1	\" but this would result in a clash with class \"
+2195	1	\" contained in any methods
+2196	1	\" could not be created, modified and read. : '
+2197	1	\" could not be opened : 
+2198	1	\" couldn't be opened or written : 
+2199	1	\" couldn't be written or opened as an archive file : 
+2200	1	\" does not exist
+2201	1	\" does not exist or it is not a directory
+2202	1	\" does not exist. Specified path was 
+2203	1	\" does not exist. Specified path was '
+2204	1	\" doesn't end with \".class\"
+2205	1	\" found in the same package
+2206	1	\" from being renamed and link the non-prefix and non-suffix parts of the name in all classes:
+2207	1	\" from being renamed and link the non-suffix part of the name in all classes:
+2208	1	\" from being renamed in all methods:
+2209	1	\" from getting flow obfuscation fields because change log \"
+2210	1	\" from name obfuscation because \"
+2211	1	\" from name obfuscation because method \"
+2212	1	\" from renaming of class \"
+2213	1	\" has a \"+\" followed by a 
+2214	1	\" has been excluded (A)
+2215	1	\" has modifiers that are invalid for fields : 
+2216	1	\" has modifiers that are invalid for methods : 
+2217	1	\" has the invalid combination of modifiers : abstract and native. The parameter will be ignored.
+2218	1	\" has the invalid combination of modifiers : abstract and private. The parameter will be ignored.
+2219	1	\" has the invalid combination of modifiers : abstract and static. The parameter will be ignored.
+2220	1	\" has the invalid combination of modifiers : abstract and synchronized. The parameter will be ignored.
+2221	1	\" has the invalid combination of modifiers : final and volatile. The parameter will be ignored.
+2222	1	\" has the invalid combination of modifiers : interface and final. The parameter will be ignored.
+2223	1	\" in  XML file \"
+2224	1	\" in log but there are no field types to allow the mappings to be distinguished.
+2225	1	\" is case insensitive.
+2226	1	\" is negative in '
+2227	1	\" is not a directory
+2228	1	\" is not a valid 'default directory' name
+2229	1	\" is not a valid ZKM Script file name
+2230	1	\" is not a valid default exclude file name
+2231	1	\" is not a valid default method parameter changes exclude file name
+2232	1	\" is not a valid default method parameter obfuscation exclude file name
+2233	1	\" is not a valid default trim exclude file name
+2234	1	\" is not a valid log file name
+2235	1	\" is not a valid parameter
+2236	1	\" is not a valid stdout redirect file name
+2237	1	\" is not a valid trim log file name
+2238	1	\" is not preceded by a mapping for \"
+2239	1	\" is specified as a new class name but it clashes with an existing class that has not been opened.
+2240	1	\" is specified as a new field name in class \"
+2241	1	\" mapping clash in class \"
+2242	1	\" matched to more than one prefix : \"
+2243	1	\" may not be effective because method appears in input change log \"
+2244	1	\" parameters cannot specify a package exclusion. Package exclusion in \"
+2245	1	\" partial mapping clash (A) while merging with \"
+2246	1	\" partial mapping clash (B) while merging with \"
+2247	1	\" specified by \"ZKM_DEFAULT_DIR\" does not exist or it is not a directory
+2248	1	\" specified in \"autoReflectionHash\" parameter in \"
+2249	1	\" specifies that it does : \"
+2250	1	\" that has been renamed to \"
+2251	1	\" that will be also be renamed to \"
+2252	1	\" that will not be renamed.
+2253	1	\" there are no method return types to allow the mappings to be distinguished.
+2254	1	\" to match method \"
+2255	1	\" was used as an input change log.
+2256	1	\" were used as input change logs.
+2257	1	\" while \"allClassesOpened\" is set to \"false\" in \"
+2258	1	\" will be ignored.
+2259	1	\" will be renamed to match \"
+2260	1	\" will be renamed to match field \"
+2261	1	\" will be renamed with the prefix \"
+2262	1	\" will have no impact on this class name.
+2263	1	\" will have no impact on this class.
+2264	1	\". Cannot satisfy both matches.
+2265	1	\". Current version cannot handle remapping of default package name.
+2266	1	\". Parameter change data is different : '
+2267	1	\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated.
+2268	1	\". This could cause problems because some classes have been opened from the file system.
+2269	1	\". You must correct this error or preverify AFTER obfuscation. (A)
+2270	1	\". You must correct this error or preverify AFTER obfuscation. (B)
+2271	1	\". You must correct this error or preverify AFTER obfuscation. (C)
+2272	1	\"allClassesOpened\" is set to \"false\" but no \"changeLogFileIn\" is present in \"
+2273	1	\"allClassesOpened\" is set to \"false\" when \"looseChangeLogFileIn\" is present in \"
+2274	1	\"allowMethodParameterChanges\" is set to \"true\" while \"allClassesOpened\" is set to \"false\" in \"
+2275	1	\"allowMethodParameterChanges\" set to \"false\" but \"methodParameterChanges\" set to \"
+2276	1	\"allowMethodParameterChanges\" set to \"true\" but \"methodParameterChanges\" set to \"none\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated.
+2277	1	\"assumeRuntimeVersion\" must be numeric : \"
+2278	1	\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionHash\" has a value of \"
+2279	1	\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionPackage\" has a value of \"
+2280	1	\"autoReflectionHandling\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"
+2281	1	\"changeLogFileIn\" and \"looseChangeLogFileIn\" appear in \"
+2282	1	\"looseChangeLogFileIn\" and \"changeLogFileIn\" appear in \"
+2283	1	\"methodParameterChanges\" set to \"
+2284	1	\"obfuscateFlow\" is set to \"extraAggressive\" which is now deprecated because of JVM bugs.  It will be set to \"aggressive\" instead.
+2285	1	\"obfuscateParameters\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"
+2286	1	\"obfuscateReferences\" is set to \"none\" but \"obfuscateReferencesPackage\" has a value of \"
+2287	1	\"obfuscateReferences\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"
+2288	1	\tApplying exclusions specified by existingSerializedClasses statement
+2289	1	\tApplying exclusions specified by fixedClasses statement
+2290	1	\tApplying trim exclusions specified by existingSerializedClasses statement
+2291	1	\tApplying trim exclusions specified by fixedClasses statement
+2292	1	\tAuto Reflection Handling : Minimum reasonable AutoReflection object name length changed from 11 to 
+2293	1	\tAuto Reflection Handling hash algorithm changed from '
+2294	1	\tChanged parameter lists in class '
+2295	1	\tDefault exclusion parameters:
+2296	1	\tDefault method parameter 
+2297	1	\tDefault trim exclusion parameters:
+2298	1	\tException obfuscated method '
+2299	1	\tExcluding all Integer constants in method \"
+2300	1	\tExcluding all Long constants in method \"
+2301	1	\tExcluding all String constants in method \"
+2302	1	\tExcluding from Integer Constant Encryption class \"
+2303	1	\tExcluding from Long Constant Encryption class \"
+2304	1	\tExcluding from String Encryption class \"
+2305	1	\tExcluding from flow obfuscation class \"
+2306	1	\tExcluding from getting flow obfuscation fields class \"
+2307	1	\tExcluding initialization String of field \"
+2308	1	\tExisting Serialized classes parameters:
+2309	1	\tFixed classes parameters:
+2310	1	\tIncluded AutoReflection mapping for class '
+2311	1	\tIncluded AutoReflection mapping for field '
+2312	1	\tIncluded AutoReflection mapping for method '
+2313	1	\tInteger Constant Encryption Exclusion parameters:
+2314	1	\tInteger Constant Encryption Unexclusion parameters:
+2315	1	\tInteger Constant Encryption performed in class '
+2316	1	\tLong Constant Encryption Exclusion parameters:
+2317	1	\tLong Constant Encryption Unexclusion parameters:
+2318	1	\tLong Constant Encryption performed in class '
+2319	1	\tMatched as EXcluded from possible 
+2320	1	\tMatched as NOT accessed by Reflection class \"
+2321	1	\tMatched as NOT accessed by Reflection field \"
+2322	1	\tMatched as NOT accessed by Reflection method \"
+2323	1	\tMatched as accessed by Reflection class \"
+2324	1	\tMatched as accessed by Reflection field \"
+2325	1	\tMatched as accessed by Reflection method \"
+2326	1	\tMatched as excluded from possible method parameter changes \"
+2327	1	\tMatched as included for possible 
+2328	1	\tMatched as included for possible method parameter changes \"
+2329	1	\tMatched for remove method calls inclusion method \"
+2330	1	\tMatching for annotation attribute exclusion class \"
+2331	1	\tMaximum memory is 
+2332	1	\tMethod Parameter List Changing : Changed parameter lists in 
+2333	1	\tMethod Parameter Obfuscation : Obfuscated parameters in 
+2334	1	\tNB: Some \"static\" fields have been trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed.
+2335	1	\tNOT removing call to method '
+2336	1	\tObfuscate Exception Exclusion parameters:
+2337	1	\tObfuscate Exception Unexclusion parameters:
+2338	1	\tObfuscate Flow Exclusion parameters:
+2339	1	\tObfuscate Flow Unexclusion parameters:
+2340	1	\tObfuscated flow in method '
+2341	1	\tObfuscated flow using new method parameters in method '
+2342	1	\tObfuscated parameter lists in class '
+2343	1	\tObfuscated references in class '
+2344	1	\tReference Obfuscation : Obfuscated 
+2345	1	\tSet up AutoReflection handling of method '
+2346	1	\tString Encryption Exclusion parameters:
+2347	1	\tString Encryption Unexclusion parameters:
+2348	1	\tString Encryption performed in class '
+2349	1	\tTrim exclusion parameters:
+2350	1	\tTrim unexclusion parameters:
+2351	1	\tUNEXCLUDING all Integer constants in method \"
+2352	1	\tUNEXCLUDING all Long constants in method \"
+2353	1	\tUNEXCLUDING all String constants in method \"
+2354	1	\tUNEXCLUDING from Integer Constant Encryption all Integer constants referenced by methods of class \"
+2355	1	\tUNEXCLUDING from Integer Constant Encryption class \"
+2356	1	\tUNEXCLUDING from Integer Constant Encryption initialization values of all fields of class \"
+2357	1	\tUNEXCLUDING from Long Constant Encryption all long constants referenced by methods of class \"
+2358	1	\tUNEXCLUDING from Long Constant Encryption class \"
+2359	1	\tUNEXCLUDING from Long Constant Encryption initialization values of all fields of class \"
+2360	1	\tUNEXCLUDING from String Encryption all Strings referenced by methods of class \"
+2361	1	\tUNEXCLUDING from String Encryption class \"
+2362	1	\tUNEXCLUDING from String Encryption initialization Strings of all fields of class \"
+2363	1	\tUNEXCLUDING from exception obfuscation class \"
+2364	1	\tUNEXCLUDING from exception obfuscation method \"
+2365	1	\tUNEXCLUDING from flow obfuscation class \"
+2366	1	\tUNEXCLUDING from flow obfuscation method \"
+2367	1	\tUNEXCLUDING from getting flow obfuscation fields class \"
+2368	1	\tUNEXCLUDING initialization String of field \"
+2369	1	\tUnmatching for annotation attribute exclusion class \"
+2370	1	] from name obfuscation due to \"
+2371	1	add the two doubles on the stack
+2372	1	add the two floats on the stack
+2373	1	add the two ints on the stack
+2374	1	add the two longs on the stack
+2375	1	aggressively rename methods
+2376	1	analyzing enclosing method in class '
+2377	1	analyzing subclasses of '
+2378	1	any class containing a matching field
+2379	1	any class containing a matching method
+2380	1	any class that appears in the method arguments
+2381	1	any package containing a class containing a matching field
+2382	1	any package containing a class containing a matching method
+2383	1	any package containing a matching class
+2384	1	auto reflection handling
+2385	1	based upon the methods from which the references are made.
+2386	1	because it is called by class initializers in 
+2387	1	because it is called by the class initializer in 
+2388	1	bitwise AND of two ints
+2389	1	bitwise AND of two longs
+2390	1	bitwise OR of two ints
+2391	1	bitwise OR of two longs
+2392	1	bitwise XOR of two ints
+2393	1	bitwise XOR of two longs
+2394	1	catch ANY (finally)
+2395	1	clashing mappings in between related interfaces
+2396	1	clashing mappings in between related interfaces (1) : 
+2397	1	clashing mappings in between related interfaces (2) : 
+2398	1	collapse packages. Default name:
+2399	1	compare two longs on stack
+2400	1	convert double to float
+2401	1	convert double to int
+2402	1	convert double to long
+2403	1	convert float to double
+2404	1	convert float to int
+2405	1	convert float to long
+2406	1	convert int to byte
+2407	1	convert int to char
+2408	1	convert int to double
+2409	1	convert int to long
+2410	1	convert int to short
+2411	1	convert long to double
+2412	1	convert long to float
+2413	1	convert long to int
+2414	1	default method parameter changes exclude
+2415	1	default method parameter obfuscation exclude
+2416	1	default trim exclude
+2417	1	delete Deprecated attributes
+2418	1	delete Exception attributes
+2419	1	delete Source Debug Extension attributes
+2420	1	delete Source File attributes
+2421	1	delete annotation attributes
+2422	1	delete unknown attributes
+2423	1	divide two doubles
+2424	1	divide two floats
+2425	1	divide two ints
+2426	1	divide two longs
+2427	1	duplicate top 2 stack words
+2428	1	duplicate top 2 stack words & put 3 down
+2429	1	duplicate top 2 stack words & put 4 down
+2430	1	duplicate top stack word
+2431	1	duplicate top stack word & put 2 down
+2432	1	duplicate top stack word & put 3 down
+2433	1	enter monitor for objectref
+2434	1	exit monitor for objectref
+2435	1	flow obfuscate
+2436	1	given a new name
+2437	1	given changed parameters
+2438	1	goto % if int != 0
+2439	1	goto % if int < 0
+2440	1	goto % if int <= 0
+2441	1	goto % if int == 0
+2442	1	goto % if int > 0
+2443	1	goto % if int >= 0
+2444	1	goto % if int1 != int2
+2445	1	goto % if int1 < int2
+2446	1	goto % if int1 <= int2
+2447	1	goto % if int1 == int2
+2448	1	goto % if int1 > int2
+2449	1	goto % if int1 >= int2
+2450	1	goto % if objectref != null
+2451	1	goto % if objectref == null
+2452	1	goto % if ref1 != ref2
+2453	1	goto % if ref1 == ref2
+2454	1	has a return type
+2455	1	has no return type
+2456	1	has no type.
+2457	1	higherLevelExcludeChk.left = annotatedByLbl.left;higherLevelExcludeChk.top  = annotatedByLbl.bottom+5
+2458	1	if name not obfuscated
+2459	1	if only in archive
+2460	1	in Reference Obfuscation
+2461	1	increment local% by %
+2462	1	invoke % dynamically using %
+2463	1	invoke % with % operands
+2464	1	is objectref of class %?
+2465	1	java -jar ZKM.jar 
+2466	1	java/lang/invoke/MethodHandle or its subclasses
+2467	1	keep balanced locks
+2468	1	keep parameters if name not obfuscated
+2469	1	keep visible method parameters
+2470	1	keep visible parameters if name not obfuscated
+2471	1	logical shift int1 right by low 5 bits of int2
+2472	1	logical shift long right by low 6 bits of int
+2473	1	looking for an implemented interface of '
+2474	1	looking for an interface implemented by '
+2475	1	looking for array type
+2476	1	looking for class 'java/lang/invoke/MethodHandle' which is referenced in class '
+2477	1	looking for field '
+2478	1	looking for input change log classes
+2479	1	looking for interfaces implemented by '
+2480	1	looking implemented interface of '
+2481	1	modifies behaviour of next opcode. NB: has 2 formats
+2482	1	multiply two doubles
+2483	1	multiply two floats
+2484	1	multiply two ints
+2485	1	multiply two longs
+2486	1	negate an int
+2487	1	net affect of 'accessedByReflection' and 'accessedByReflectionExclude' statements specifies
+2488	1	new array of %
+2489	1	new array of % with % dimensions
+2490	1	obfuscate   changeLogFileOut=\"ChangeLog.txt\"
+2491	1	obfuscate method parameters
+2492	1	obfuscate references
+2493	1	open nested archives
+2494	1	parameter obfuscated but '
+2495	1	parameter obfuscated. Will be treated as 
+2496	1	pop a short into an array
+2497	1	pop double into local%
+2498	1	pop double into local0
+2499	1	pop double into local1
+2500	1	pop double into local2
+2501	1	pop double into local3
+2502	1	pop float into local%
+2503	1	pop float into local0
+2504	1	pop float into local1
+2505	1	pop float into local2
+2506	1	pop float into local3
+2507	1	pop int from stack into local%
+2508	1	pop int from stack into local0
+2509	1	pop int from stack into local1
+2510	1	pop int from stack into local2
+2511	1	pop int from stack into local3
+2512	1	pop into byte or boolean array
+2513	1	pop into char array
+2514	1	pop into double array
+2515	1	pop into float array
+2516	1	pop into int array
+2517	1	pop into long array
+2518	1	pop long from stack into local%
+2519	1	pop long from stack into local0
+2520	1	pop long from stack into local1
+2521	1	pop long from stack into local2
+2522	1	pop long from stack into local3
+2523	1	pop reference into array
+2524	1	pop reference into local%
+2525	1	pop reference into local0
+2526	1	pop reference into local1
+2527	1	pop reference into local2
+2528	1	pop reference into local3
+2529	1	produce a change log file:
+2530	1	public static main(java.lang.String[])
+2531	1	push -1 onto stack
+2532	1	push 0 onto stack
+2533	1	push 1 onto stack
+2534	1	push 2 onto stack
+2535	1	push 3 onto stack
+2536	1	push 4 onto stack
+2537	1	push 5 onto stack
+2538	1	push a reference to a new array of %
+2539	1	push a short from an array
+2540	1	push byte or boolean from array
+2541	1	push char from array
+2542	1	push double from array
+2543	1	push double from local%
+2544	1	push double from local0
+2545	1	push double from local1
+2546	1	push double from local2
+2547	1	push double from local3
+2548	1	push float from array
+2549	1	push float from local%
+2550	1	push float from local0
+2551	1	push float from local1
+2552	1	push float from local2
+2553	1	push float from local3
+2554	1	push int from array
+2555	1	push int from local%
+2556	1	push int from local0
+2557	1	push int from local1
+2558	1	push int from local2
+2559	1	push int from local3
+2560	1	push length of array
+2561	1	push long from array
+2562	1	push long from local%
+2563	1	push long from local0
+2564	1	push long from local1
+2565	1	push long from local2
+2566	1	push long from local3
+2567	1	push long or double % from constant pool
+2568	1	push null object reference
+2569	1	push reference from array
+2570	1	push reference from local%
+2571	1	push reference from local0
+2572	1	push reference from local1
+2573	1	push reference from local2
+2574	1	push reference from local3
+2575	1	push remainder of two doubles
+2576	1	push remainder of two floats
+2577	1	push remainder of two ints
+2578	1	push remainder of two longs
+2579	1	randomize obfuscation
+2580	1	return from subroutine. Use address in local%
+2581	1	return void from method
+2582	1	shift int1 left by low 5 bits of int2
+2583	1	shift int1 right by low 5 bits of int2
+2584	1	shift long left by low 6 bits of int
+2585	1	shift long right by low 6 bits of int
+2586	1	subtract double at stack top from double below it
+2587	1	subtract float at stack top from float below it
+2588	1	subtract int at stack top from int below it
+2589	1	subtract long at stack top from long below it
+2590	1	swap two stack words
+2591	1	the command line option '
+2592	1	the file system
+2593	1	the name of 
+2594	1	throw reference currently on stack
+2595	1	trim        deleteSourceFileAttributes=true
+2596	1	unknown lexical state
+2597	1	use input change log file:
+2598	1	yyyy.MM.dd HH:mm:ss

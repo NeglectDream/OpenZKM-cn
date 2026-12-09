@@ -1,5 +1,6 @@
 package com.zelix.ui.process;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -64,7 +65,7 @@ public class Trim {
 	}
 
 	public void showTrimOptionsFrame(String title, GUI gui, TrimConfig trimConfig, ZKMConsumer resultConsumer) {
-		new TrimOptionsFrame(title, "OK", HelpManager.getToolTip("PERFORM_TRIM"), gui, trimConfig, resultConsumer);
+		new TrimOptionsFrame(title, I18n.t("OK"), HelpManager.getToolTip("PERFORM_TRIM"), gui, trimConfig, resultConsumer);
 	}
 
 	public void showTrimExclusionsFrame() {
@@ -76,14 +77,14 @@ public class Trim {
 		} catch (ClasspathException classpathException) {
 			new CopyablePrompt(
 				this.gui,
-				"Classpath Error",
-				"Error while determining classes with main methods : Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Classpath Error"),
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
 			);
 		} catch (FileException fileException) {
-			new CopyablePrompt(this.gui, "File Error", "Error while determining classes with main methods : '" + fileException.getMessage() + "'");
+			new CopyablePrompt(this.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");
 		}
 
-		new TrimFrame(CopyrightConstants.NAME + " - Trim Exclusions", this.gui, mainClassEntries, this.ruleFilterConfig, this.workspace, this.trimConfig, this.scriptContext, trimExcludeListener);
+		new TrimFrame(CopyrightConstants.NAME + I18n.t(" - Trim Exclusions"), this.gui, mainClassEntries, this.ruleFilterConfig, this.workspace, this.trimConfig, this.scriptContext, trimExcludeListener);
 	}
 
 	public static class TrimExcludeListener extends OptionalConsumer {

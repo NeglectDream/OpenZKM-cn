@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.changelogs.parser;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ChangeLogsParserException;
 import com.zelix.exceptions.TokenMgrError3;
 import com.zelix.klassmaster.changelogs.parser.base.ChangeLogsNodeBase;
@@ -42,7 +43,7 @@ public class ChangeLogsParser implements ChangeLogsTokenList, ChangeLogsTokenCon
 
 	public ChangeLogsParser(Reader reader) {
 		if (initializedOnce) {
-			System.out.println("ERROR: Second call to constructor of static parser. ");
+			System.out.println(I18n.t("ERROR: Second call to constructor of static parser. "));
 			throw new Error();
 		} else {
 			initializedOnce = true;

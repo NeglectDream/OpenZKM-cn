@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.event.INotifier;
 import com.zelix.event.ResourceChangeDispatcher;
@@ -136,11 +137,11 @@ public abstract class BaseEditPanel extends BasePanel implements EditPanel, Reso
 		this.listSelectionListener = new EditPanelSelectListener(this);
 		this.modifierList.addListSelectionListener(this.listSelectionListener);
 		this.add(new PlatformAdaptiveScrollPanel(this.modifierList), "modifierLst");
-		this.changeButton = new JButton("Change");
+		this.changeButton = new JButton(I18n.t("Change"));
 		this.changeButton.setToolTipText(HelpManager.getToolTip("CHANGE_DESC"));
 		this.changeButton.addActionListener(actionForwardingListener);
 		this.add(this.changeButton, "chngBtn");
-		this.restoreButton = new JButton("Restore");
+		this.restoreButton = new JButton(I18n.t("Restore"));
 		this.restoreButton.setToolTipText(HelpManager.getToolTip("RESTORE_DESC"));
 		this.restoreButton.addActionListener(actionForwardingListener);
 		this.add(this.restoreButton, "undoBtn");
@@ -226,16 +227,16 @@ public abstract class BaseEditPanel extends BasePanel implements EditPanel, Reso
 		Component sourceComponent = (Component)event.getSource();
 		if (sourceComponent == this.changeButton) {
 			if (this.workspace.isClasspathChanged()) {
-				new CopyablePrompt(this.gui, "Classpath changed", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)");
+				new CopyablePrompt(this.gui, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)"));
 				return;
 			}
 
 			if (!this.workspace.isErrorEmpty()) {
 				new ErrorPrompt(
 					this.gui,
-					"Opened classes not useable",
-					"Opened classes not useable for the reason shown below.",
-					this.workspace.getError() + " : Please adjust your " + CopyrightConstants.NAME + " classpath or class file selections."
+					I18n.t("Opened classes not useable"),
+					I18n.t("Opened classes not useable for the reason shown below."),
+					this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
 				);
 				return;
 			}
@@ -263,16 +264,16 @@ public abstract class BaseEditPanel extends BasePanel implements EditPanel, Reso
 			GuiUtils.requestFocusInWindow(this.propertyEditField);
 		} else {
 			if (this.workspace.isClasspathChanged()) {
-				new CopyablePrompt(this.gui, "Classpath changed", "Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)");
+				new CopyablePrompt(this.gui, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)"));
 				return;
 			}
 
 			if (!this.workspace.isErrorEmpty()) {
 				new ErrorPrompt(
 					this.gui,
-					"Opened classes not useable",
-					"Opened classes not useable for the reason shown below.",
-					this.workspace.getError() + " : Please adjust your " + CopyrightConstants.NAME + " classpath or class file selections."
+					I18n.t("Opened classes not useable"),
+					I18n.t("Opened classes not useable for the reason shown below."),
+					this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
 				);
 				return;
 			}

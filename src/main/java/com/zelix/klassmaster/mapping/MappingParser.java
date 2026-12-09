@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.mapping;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.MappingParserException;
 import com.zelix.klassmaster.mapping.base.MappingNodeBase;
 import com.zelix.klassmaster.mapping.entry.MappingClassBlockNode;
@@ -52,7 +53,7 @@ public class MappingParser implements MappingConstants, MappingTokenConstants {
 
 	public MappingParser(Reader reader) {
 		if (initializedOnce) {
-			System.out.println("ERROR: Second call to constructor of static parser. ");
+			System.out.println(I18n.t("ERROR: Second call to constructor of static parser. "));
 			throw new Error();
 		} else {
 			initializedOnce = true;

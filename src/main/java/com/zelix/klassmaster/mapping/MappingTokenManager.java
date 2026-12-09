@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.mapping;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.MappingLexicalError;
 import com.zelix.klassmaster.mapping.javaccInterface.MappingTokenConstants;
 import java.io.IOException;
@@ -66,7 +67,7 @@ public class MappingTokenManager implements MappingTokenConstants {
 
 	public MappingTokenManager(SimpleCharStream4 stream) {
 		if (input_stream != null) {
-			throw new MappingLexicalError("ERROR: Second call to constructor of static lexer. You must use ReInit() to initialize the static variables.", 1);
+			throw new MappingLexicalError(I18n.t("ERROR: Second call to constructor of static lexer. You must use ReInit() to initialize the static variables."), 1);
 		} else {
 			input_stream = stream;
 		}

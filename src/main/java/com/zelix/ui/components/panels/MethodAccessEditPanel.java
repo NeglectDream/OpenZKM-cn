@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.EventRegistry;
 import com.zelix.exceptions.ValidationException;
 import com.zelix.framework.wrappers.MethodNode;
@@ -37,23 +38,23 @@ public class MethodAccessEditPanel extends BaseAccessEditPanel {
 	public void applyAccessFlags(int accessFlags) {
 		if ((accessFlags & 1024) != 0) {
 			if ((accessFlags & 2) != 0) {
-				throw new ValidationException("An abstract method cannot also be private");
+				throw new ValidationException(I18n.t("An abstract method cannot also be private"));
 			}
 
 			if ((accessFlags & 8) != 0) {
-				throw new ValidationException("An abstract method cannot also be static");
+				throw new ValidationException(I18n.t("An abstract method cannot also be static"));
 			}
 
 			if ((accessFlags & 16) != 0) {
-				throw new ValidationException("An abstract method cannot also be final");
+				throw new ValidationException(I18n.t("An abstract method cannot also be final"));
 			}
 
 			if ((accessFlags & 256) != 0) {
-				throw new ValidationException("An abstract method cannot also be native");
+				throw new ValidationException(I18n.t("An abstract method cannot also be native"));
 			}
 
 			if ((accessFlags & 32) != 0) {
-				throw new ValidationException("An abstract method cannot also be synchronized");
+				throw new ValidationException(I18n.t("An abstract method cannot also be synchronized"));
 			}
 		}
 

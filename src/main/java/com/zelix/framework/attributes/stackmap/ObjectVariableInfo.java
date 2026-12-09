@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.stackmap;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractStackMapAttribute;
 import com.zelix.framework.constant.ConstantPoolManager;
@@ -33,7 +34,7 @@ public class ObjectVariableInfo extends VerificationTypeInfo implements Referenc
 			classReferences.put(this.classInfo, this);
 		} else {
 			this.isValid = false;
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid StackMap attribute (C)");
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid StackMap attribute (C)"));
 		}
 	}
 
@@ -103,7 +104,7 @@ public class ObjectVariableInfo extends VerificationTypeInfo implements Referenc
 	@Override
 	protected void writeToStream(DataOutputStream dataOutputStream, Map<TypeWriter, TypeWriter> writerMap) throws IOException {
 		if (!this.isValid) {
-			DebugUtils.assertTrue(false, new String[]{"Invalid StackMap Entry in " + this.getBinaryName()});
+			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid StackMap Entry in ") + this.getBinaryName()});
 		}
 
 		dataOutputStream.writeByte(this.tag);

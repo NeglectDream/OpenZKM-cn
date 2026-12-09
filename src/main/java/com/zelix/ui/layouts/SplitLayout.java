@@ -1,5 +1,6 @@
 package com.zelix.ui.layouts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.components.panels.DraggablePanel;
 import java.awt.Component;
 import java.awt.Container;
@@ -24,7 +25,7 @@ public class SplitLayout implements LayoutManager2 {
 			this.splitType = 0;
 		} else {
 			if (splitType != 1) {
-				throw new IllegalArgumentException("Split type must be SplitLayout.VERTICAL or SplitLayout.HORIZONTAL");
+				throw new IllegalArgumentException(I18n.t("Split type must be SplitLayout.VERTICAL or SplitLayout.HORIZONTAL"));
 			}
 
 			this.splitType = 1;
@@ -36,10 +37,10 @@ public class SplitLayout implements LayoutManager2 {
 				this.dividerThickness = dividerThickness;
 				this.dragEnabled = dragEnabled;
 			} else {
-				throw new IllegalArgumentException("Divider thickness must be >= 3 && <= 7");
+				throw new IllegalArgumentException(I18n.t("Divider thickness must be >= 3 && <= 7"));
 			}
 		} else {
-			throw new IllegalArgumentException("Initial split percentage must be >= 0 && <= 100");
+			throw new IllegalArgumentException(I18n.t("Initial split percentage must be >= 0 && <= 100"));
 		}
 	}
 
@@ -61,7 +62,7 @@ public class SplitLayout implements LayoutManager2 {
 		} else if (this.firstComponent != component && this.secondComponent == null) {
 			this.secondComponent = component;
 		} else if (this.secondComponent == component) {
-			throw new IllegalArgumentException("SplitLayout Error - More than two Components added");
+			throw new IllegalArgumentException(I18n.t("SplitLayout Error - More than two Components added"));
 		}
 	}
 
@@ -157,7 +158,7 @@ public class SplitLayout implements LayoutManager2 {
 			this.firstComponent = null;
 		} else {
 			if (this.secondComponent != comp) {
-				throw new IllegalArgumentException("SplitLayout Error - Unknown Component");
+				throw new IllegalArgumentException(I18n.t("SplitLayout Error - Unknown Component"));
 			}
 
 			this.secondComponent = null;

@@ -1,5 +1,6 @@
 package com.zelix.framework.modules;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
@@ -22,7 +23,7 @@ public class ModuleProvidesNode extends StructureNode implements ReferenceUpdate
 		TypeWriter constantPoolEntry = parent.getConstantPoolEntry(interfaceIndex);
 		if (constantPoolEntry == null) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + interfaceIndex + " : File is probably corrupt (AF)"
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + interfaceIndex + I18n.t(" : File is probably corrupt (AF)")
 			);
 		} else if (!(constantPoolEntry instanceof ClassInfoWriter)) {
 			throw new ClassParseFailedException(
@@ -31,7 +32,7 @@ public class ModuleProvidesNode extends StructureNode implements ReferenceUpdate
 					+ interfaceIndex
 					+ " : '"
 					+ constantPoolEntry.getClass().getName()
-					+ "' : File is probably corrupt (AG)"
+					+ I18n.t("' : File is probably corrupt (AG)")
 			);
 		} else {
 			this.serviceInterface = (ClassInfoWriter)constantPoolEntry;
@@ -44,13 +45,13 @@ public class ModuleProvidesNode extends StructureNode implements ReferenceUpdate
 				constantPoolEntry = parent.getConstantPoolEntry(implementationIndex);
 				if (constantPoolEntry == null) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + implementationIndex + " : File is probably corrupt (AH)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + implementationIndex + I18n.t(" : File is probably corrupt (AH)")
 					);
 				}
 
 				if (!(constantPoolEntry instanceof ClassInfoWriter)) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + implementationIndex + " : '" + constantPoolEntry.getClass().getName() + "' : File is probably corrupt (AI)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + implementationIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AI)")
 					);
 				}
 

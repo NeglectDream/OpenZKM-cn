@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.commands;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.base.KeepCommand;
 import com.zelix.tools.proguardConfigurationTranslate.parser.QuotedStringNode;
@@ -28,7 +29,7 @@ public class KeepPackageNames extends KeepCommand {
 				}
 
 				if (separatorIndex > -1) {
-					scriptTranslator.logWarning("Package name in ProGuard '" + this.getProguardCommandName() + "' command must not contain '" + packageName.charAt(separatorIndex) + "' character : '" + packageName + "'");
+					scriptTranslator.logWarning(I18n.t("Package name in ProGuard '") + this.getProguardCommandName() + I18n.t("' command must not contain '") + packageName.charAt(separatorIndex) + "' character : '" + packageName + "'");
 				} else {
 					if (packageName.charAt(0) == '!') {
 						packageName = packageName.substring(1);

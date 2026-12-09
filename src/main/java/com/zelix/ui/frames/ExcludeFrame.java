@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.config.FilterConfig;
 import com.zelix.klassmaster.constant.CopyrightConstants;
@@ -224,31 +225,31 @@ public abstract class ExcludeFrame extends TaskPreparingFrame {
 				ruleString = "*.";
 			}
 
-			new AddPackageFilterDialog(this, CopyrightConstants.NAME + " Package Exclude Parameter", this.parseParameter(ruleString), 1, consumer);
+			new AddPackageFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Package Exclude Parameter"), this.parseParameter(ruleString), 1, consumer);
 		} else if (parameterType.equals("2")) {
 			if (ruleString == null) {
 				ruleString = "*.*";
 			}
 
-			new AddClassFilterDialog(this, CopyrightConstants.NAME + " Class Exclude Parameter", this.parseParameter(ruleString), 1, consumer);
+			new AddClassFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Class Exclude Parameter"), this.parseParameter(ruleString), 1, consumer);
 		} else if (parameterType.equals("3")) {
 			if (ruleString == null) {
 				ruleString = "*.* *";
 			}
 
-			new AddFieldFilterDialog(this, CopyrightConstants.NAME + " Field Exclude Parameter", this.parseParameter(ruleString), 1, consumer);
+			new AddFieldFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Field Exclude Parameter"), this.parseParameter(ruleString), 1, consumer);
 		} else if (parameterType.equals("4")) {
 			if (ruleString == null) {
 				ruleString = "*.* *(*)";
 			}
 
-			new AddMethodFilterDialog(this, CopyrightConstants.NAME + " Method Exclude Parameter", this.parseParameter(ruleString), 1, consumer);
+			new AddMethodFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Method Exclude Parameter"), this.parseParameter(ruleString), 1, consumer);
 		} else if (parameterType.equals("5")) {
 			if (ruleString == null) {
 				ruleString = "*.<link>X";
 			}
 
-			new AddClassSuffixFilterDialog(this, CopyrightConstants.NAME + " Class Suffix Exclude Parameter", this.parseParameter(ruleString), 1, consumer);
+			new AddClassSuffixFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Class Suffix Exclude Parameter"), this.parseParameter(ruleString), 1, consumer);
 		}
 	}
 
@@ -259,13 +260,13 @@ public abstract class ExcludeFrame extends TaskPreparingFrame {
 
 	@Override
 	public void addExtraComponents(PowerLayout layout, Container container) {
-		JLabel label = new JLabel("Exclude package qualifiers:");
+		JLabel label = new JLabel(I18n.t("Exclude package qualifiers:"));
 		container.add(label, "excludePackageNamesLbl");
 		this.excludedPackageModel = new DefaultComboBoxModel<>();
 		this.excludedPackageComboBox = new JComboBox<>(this.excludedPackageModel);
 		container.add(this.excludedPackageComboBox, "excludedPackageComboBox");
-		this.excludedPackageComboBox.addItem("<None>");
-		this.excludedPackageComboBox.addItem("<All>");
+		this.excludedPackageComboBox.addItem(I18n.t("<None>"));
+		this.excludedPackageComboBox.addItem(I18n.t("<All>"));
 		if (this.packageManager != null) {
 			List<String> packageNames = this.packageManager.getPackageNames();
 			Collections.sort(packageNames, CaseInsensitiveComparator.getInstance());
@@ -296,13 +297,13 @@ public abstract class ExcludeFrame extends TaskPreparingFrame {
 			this.excludedPackageComboBox.setEnabled(false);
 		}
 
-		this.addMainClassSelector(container, "Don't change main class name:", HelpManager.getToolTip("EXCLUDE_MAIN_CLASS_NAME_LIST"));
+		this.addMainClassSelector(container, I18n.t("Don't change main class name:"), HelpManager.getToolTip("EXCLUDE_MAIN_CLASS_NAME_LIST"));
 		this.excludedPackageComboBox.addItemListener(this);
 		this.excludedPackageComboBox.setToolTipText(HelpManager.getToolTip("EXCLUDE_PACKAGE_NAMES_LIST"));
 	}
 
 	@Override
 	public void showParameterTypeDialog(ZKMConsumer consumer) {
-		new ObfuscateNameExcludeDialog(this, CopyrightConstants.NAME + " Exclude Parameter Type", consumer);
+		new ObfuscateNameExcludeDialog(this, CopyrightConstants.NAME + I18n.t(" Exclude Parameter Type"), consumer);
 	}
 }

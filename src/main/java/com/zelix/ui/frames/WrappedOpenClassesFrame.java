@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.framework.tree.ArchiveNode;
 import com.zelix.framework.tree.ClasspathResource;
@@ -21,7 +22,7 @@ public class WrappedOpenClassesFrame extends OpenClassesFrame {
 
 	@Override
 	public void createButtons(PowerLayout powerLayout, String okButtonText, StringBuffer layoutConstraints, Container container) {
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
 		this.previousButton.addActionListener(this);
 		this.previousButton.addKeyListener(this);
@@ -31,12 +32,12 @@ public class WrappedOpenClassesFrame extends OpenClassesFrame {
 		super.okButton.addActionListener(this);
 		super.okButton.addKeyListener(this);
 		container.add(super.okButton, "okBtn");
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		super.cancelButton.addActionListener(this);
 		super.cancelButton.addKeyListener(this);
 		container.add(super.cancelButton, "cancelBtn");
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		super.helpButton.addActionListener(this);
 		super.helpButton.addKeyListener(this);

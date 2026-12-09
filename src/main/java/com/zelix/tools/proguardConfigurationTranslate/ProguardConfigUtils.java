@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.exceptions.ProguardConfigSyntaxException;
 import com.zelix.klassmaster.config.Options;
@@ -111,7 +112,7 @@ public class ProguardConfigUtils {
 					PrintWriter errorLogWriter = null;
 
 					try {
-						errorMessage = "ERROR: Error while translating input from ProGuard to " + CopyrightConstants.NAME + " format : '" + logThrowable.getMessage() + "' (B)";
+						errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '" + logThrowable.getMessage() + "' (B)";
 						errorLogWriter = new PrintWriter(new FileWriter(errorLogFile));
 						errorLogWriter.println(errorText);
 						errorLogWriter.println(errorMessage);
@@ -119,17 +120,17 @@ public class ProguardConfigUtils {
 							+ DebugUtils.LINE_SEPARATOR
 							+ "See '"
 							+ errorLogFile.getAbsolutePath()
-							+ "' for more detail. Any error message line numbers will refer to the content appearing two lines after the 'Expanded and preprocessed ProGuard style input' line.";
+							+ I18n.t("' for more detail. Any error message line numbers will refer to the content appearing two lines after the 'Expanded and preprocessed ProGuard style input' line.");
 						errorLogWriter.flush();
 					} catch (IOException ignoredLogWrite) {
-						errorMessage = "ERROR: Error while translating input from ProGuard to " + CopyrightConstants.NAME + " format : '" + logThrowable.getMessage() + "' (C)";
+						errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '" + logThrowable.getMessage() + "' (C)";
 					} finally {
 						if (errorLogWriter != null) {
 							errorLogWriter.close();
 						}
 					}
 				} else {
-					errorMessage = "ERROR: Error while translating input from ProGuard to " + CopyrightConstants.NAME + " format : '" + throwable.getMessage() + "' (D)";
+					errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '" + throwable.getMessage() + "' (D)";
 				}
 
 				errorText = errorMessage;
@@ -166,7 +167,7 @@ public class ProguardConfigUtils {
 
 			int fileNameStart = StringUtils.skipWhitespace(configText, includeIndex + 8);
 			if (fileNameStart == -1) {
-				throw new ProguardConfigSyntaxException("No contents for '-include' in file '" + includeStack.peek().getAbsolutePath() + "'");
+				throw new ProguardConfigSyntaxException(I18n.t("No contents for '-include' in file '") + includeStack.peek().getAbsolutePath() + "'");
 			}
 
 			int fileNameEnd = fileNameStart;
@@ -184,7 +185,7 @@ public class ProguardConfigUtils {
 			}
 
 			if (includeFileName.indexOf("\"") > -1) {
-				throw new ProguardConfigSyntaxException("Broken string literal in '-include' in file '" + includeStack.peek().getAbsolutePath() + "' : '" + includeFileName + "'");
+				throw new ProguardConfigSyntaxException(I18n.t("Broken string literal in '-include' in file '") + includeStack.peek().getAbsolutePath() + "' : '" + includeFileName + "'");
 			}
 
 			String includedContent = readAndExpandIncludes(includeFileName, userProperties, systemProperties, includeStack, fileContents, logWriter);
@@ -203,14 +204,14 @@ public class ProguardConfigUtils {
 	private static ProguardScriptTranslator buildScriptTranslator(File inputFile, PrintWriter logWriter, AtomicReference<Reader> readerRef, Properties userProperties) throws IOException {
 		OrderedMap<File, String> fileContents = new OrderedMap<>();
 		logWriter.println("");
-		logWriter.println("Temporary input file '" + inputFile.getAbsolutePath() + "' contents.");
+		logWriter.println(I18n.t("Temporary input file '") + inputFile.getAbsolutePath() + "' contents.");
 		logWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
 		logWriter.println(FileUtils.readToString(inputFile));
 		logWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
 		logWriter.println("");
 		String expandedConfigText = quoteOptionArguments(readAndExpandIncludes(inputFile.getAbsolutePath(), userProperties, System.getProperties(), new Stack<>(), fileContents, logWriter));
 		logWriter.println("");
-		logWriter.println("Expanded and preprocessed ProGuard style input. Any line numbers in error messages will refer to this content.");
+		logWriter.println(I18n.t("Expanded and preprocessed ProGuard style input. Any line numbers in error messages will refer to this content."));
 		logWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
 		logWriter.println(expandedConfigText.replace('~', FileUtils.PATH_SEPARATOR_CHAR));
 		logWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
@@ -292,7 +293,7 @@ public class ProguardConfigUtils {
 		boolean shouldExitOnError
 	) {
 		externalWriter.println("");
-		externalWriter.println("Raw input");
+		externalWriter.println(I18n.t("Raw input"));
 		externalWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
 
 		for (int i = 0; i < args.length; i++) {
@@ -319,7 +320,7 @@ public class ProguardConfigUtils {
 		AtomicReference<String> tempFileErrorRef = new AtomicReference<>();
 		File tempInputFile = FileUtils.writeToTempFile(configTextBuffer.toString(), tempFileErrorRef);
 		if (tempInputFile == null) {
-			String tempInputCreateError = "ERROR: Error while attempting to create temporary file (A) : '" + tempFileErrorRef.get() + "'.";
+			String tempInputCreateError = I18n.t("ERROR: Error while attempting to create temporary file (A) : '") + tempFileErrorRef.get() + "'.";
 			if (!shouldExitOnError) {
 				throw new RuntimeException(tempInputCreateError);
 			}
@@ -335,11 +336,11 @@ public class ProguardConfigUtils {
 		} catch (DebugAssertFailedException debugAssertFailure) {
 			throw debugAssertFailure;
 		} catch (Throwable translationException) {
-			String translationError = "ERROR: Error while translating input from ProGuard to " + CopyrightConstants.NAME + " format : '"
+			String translationError = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '"
 				+ (translationException.getMessage() != null ? translationException.getMessage() : translationException)
 				+ "' (A)'. See '"
 				+ logFileName
-				+ "' for more detail.";
+				+ I18n.t("' for more detail.");
 			if (!shouldExitOnError) {
 				throw new RuntimeException(translationError);
 			}
@@ -366,7 +367,7 @@ public class ProguardConfigUtils {
 		try {
 			scriptText = findAndReadScript(scriptFileRef, scriptDirectory, searchedDirs);
 		} catch (IOException scriptReadException) {
-			String scriptReadError = "FILE ERROR: Error while attempting to open and read : '"
+			String scriptReadError = I18n.t("FILE ERROR: Error while attempting to open and read : '")
 				+ (scriptFileRef.isNull() ? "ZKMScript.txt" : new File(scriptFileRef.get(), "ZKMScript.txt").getAbsolutePath())
 				+ "' : '"
 				+ scriptReadException.getMessage();
@@ -377,7 +378,7 @@ public class ProguardConfigUtils {
 			logErrorAndExit(scriptReadError, logFileName, externalWriter);
 		}
 
-		String searchedDirsMessage = "Searched for 'ZKMScript.txt' in : " + GlobalUtils.toQuotedString(searchedDirs);
+		String searchedDirsMessage = I18n.t("Searched for 'ZKMScript.txt' in : ") + GlobalUtils.toQuotedString(searchedDirs);
 		scriptTranslator.logMessage(searchedDirsMessage);
 		if (scriptText != null && scriptText.length() > 0) {
 			scriptTranslator.extractZKMStatements(scriptText, scriptFileRef.get());
@@ -391,7 +392,7 @@ public class ProguardConfigUtils {
 		tempFileErrorRef.set(null);
 		File tempOutputFile = FileUtils.writeToTempFile(generatedScript, tempFileErrorRef);
 		if (tempOutputFile == null) {
-			String tempOutputCreateError = "ERROR: Error while attempting to create temporary file (B) : '" + tempFileErrorRef.get() + "'.";
+			String tempOutputCreateError = I18n.t("ERROR: Error while attempting to create temporary file (B) : '") + tempFileErrorRef.get() + "'.";
 			if (!shouldExitOnError) {
 				throw new RuntimeException(tempOutputCreateError);
 			}
@@ -407,12 +408,12 @@ public class ProguardConfigUtils {
 		StringBuilder strippedContentBuffer = new StringBuilder();
 		BufferedReader fileReader = null;
 		File includeFile = new File(fileName);
-		logWriter.println("Expanding '-include' '" + includeFile.getAbsolutePath() + "'");
+		logWriter.println(I18n.t("Expanding '-include' '") + includeFile.getAbsolutePath() + "'");
 
 		try {
 			if (includeStack.search(includeFile) > -1) {
 				throw new ProguardConfigSyntaxException(
-					"Recursive '-include' of file '" + includeFile.getAbsolutePath() + "' in file '" + includeStack.peek().getAbsolutePath() + "'"
+					I18n.t("Recursive '-include' of file '") + includeFile.getAbsolutePath() + "' in file '" + includeStack.peek().getAbsolutePath() + "'"
 				);
 			}
 
@@ -422,7 +423,7 @@ public class ProguardConfigUtils {
 				fileReader = new BufferedReader(new FileReader(includeFile));
 			} catch (IOException fileOpenException) {
 				throw new ProguardConfigSyntaxException(
-					"File error while processing '-include' of file '"
+					I18n.t("File error while processing '-include' of file '")
 						+ includeFile.getAbsolutePath()
 						+ "'"
 						+ (includeStack.size() > 1 ? " in file '" + includeStack.peek(1).getAbsolutePath() + "'" : "")
@@ -487,7 +488,7 @@ public class ProguardConfigUtils {
 		}
 
 		System.err.println(message);
-		System.err.println("See '" + logFileName + "' for more detail.");
+		System.err.println("See '" + logFileName + I18n.t("' for more detail."));
 		System.exit(1);
 	}
 

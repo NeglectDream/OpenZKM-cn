@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.config.TrimConfig;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
@@ -93,14 +94,14 @@ public class TrimStatement extends ProcessStepStatement {
 		int initialSpecialErrorCount = scriptContext.getSpecialErrorCount();
 		Workspace workspace = scriptContext.getWorkspace();
 		if (!workspace.hasWorkspaceClasses()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " before opening classes");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" before opening classes"));
 		} else if (workspace.isEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with no classes opened");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with no classes opened"));
 		} else if (!workspace.isErrorEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with unusable classes : " + workspace.getError());
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with unusable classes : ") + workspace.getError());
 		} else if (!workspace.hasClasses()) {
 			scriptContext.logMessage(
-				"Only module-info.class classes opened. Statement \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " will have no effect."
+				I18n.t("Only module-info.class classes opened. Statement \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" will have no effect.")
 			);
 			return;
 		}
@@ -119,7 +120,7 @@ public class TrimStatement extends ProcessStepStatement {
 
 			trimLogWriter = new NoDuplicatePrintWriter(new FileWriter(trimLogFile), true);
 		} catch (IOException ioException) {
-			logger.error("ERROR:", "Couldn't open " + scriptContext.getTrimLogFilePath() + " : " + ioException.getClass().getName());
+			logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ") + scriptContext.getTrimLogFilePath() + " : " + ioException.getClass().getName());
 		}
 
 		String logMessage = AbstractScriptNode.getTimestampPrefix() + " " + this.getStepLabel() + "...";
@@ -152,7 +153,7 @@ public class TrimStatement extends ProcessStepStatement {
 
 		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
 		if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
-			logger.fatalErrorWithDetails("FATAL ERROR:", "Serious Errors detected during " + this.getCommandName(), scriptContext.getSpecialErrorsAsString());
+			logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during ") + this.getCommandName(), scriptContext.getSpecialErrorsAsString());
 		}
 	}
 

@@ -1,5 +1,6 @@
 package com.zelix.framework.wrappers;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -106,7 +107,7 @@ public class LibraryMethodNode extends AbstractMethodNode {
 						this.attributes[this.libraryCodeAttrIndex] = codeAttribute;
 					} catch (IOException ioException) {
 						throw new ProcessingException(
-							"Error reading method '" + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
+							I18n.t("Error reading method '") + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
 						);
 					}
 				} else {
@@ -138,7 +139,7 @@ public class LibraryMethodNode extends AbstractMethodNode {
 					codeAttribute = new CodeAttribute((RawCodeAttribute)this.attributes[this.libraryCodeAttrIndex]);
 				} catch (IOException ioException) {
 					throw new ProcessingException(
-						"Error reading method '" + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
+						I18n.t("Error reading method '") + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
 					);
 				}
 
@@ -167,7 +168,7 @@ public class LibraryMethodNode extends AbstractMethodNode {
 					this.attributes[this.libraryCodeAttrIndex] = codeAttribute;
 				} catch (IOException ioException) {
 					throw new ProcessingException(
-						"Error reading method '" + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
+						I18n.t("Error reading method '") + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
 					);
 				}
 			} else {

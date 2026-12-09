@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AccessFlags;
 import com.zelix.ui.components.PlatformAdaptiveList;
 import com.zelix.ui.components.PlatformAdaptiveScrollPanel;
@@ -48,7 +49,7 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 			String classNamePattern = this.nameField.getText().trim();
 			if (classNamePattern.length() == 0) {
 				this.nameField.setText(super.parameterModel.getClassNamePattern());
-				CopyablePrompt.show(super.parentFrame, "Error", "Class name must be specified. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Class name must be specified. Field restored."));
 			} else if (classNamePattern.indexOf(46) == -1 && classNamePattern.indexOf(47) == -1) {
 				if (classNamePattern.endsWith("^")) {
 					classNamePattern = classNamePattern.substring(0, classNamePattern.length() - 1).trim();
@@ -58,13 +59,13 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 				super.parameterModel.setClassNamePattern(classNamePattern);
 			} else {
 				this.nameField.setText(super.parameterModel.getClassNamePattern());
-				CopyablePrompt.show(super.parentFrame, "Error", "Class name must be unqualified. Enter package qualifiers in the \"Containing package\" panel. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Class name must be unqualified. Enter package qualifiers in the \"Containing package\" panel. Field restored."));
 			}
 		} else if (source == this.extendsField) {
 			String extendsClassName = this.extendsField.getText().trim();
 			if (extendsClassName.indexOf("*") != -1) {
 				this.extendsField.setText(super.parameterModel.getExtendsClassName());
-				CopyablePrompt.show(super.parentFrame, "Error", "Extends class name cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Extends class name cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setExtendsClassName(extendsClassName);
 			}
@@ -72,7 +73,7 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 			String implementsClassNames = this.implementsField.getText().trim();
 			if (implementsClassNames.indexOf("*") != -1) {
 				this.implementsField.setText(super.parameterModel.getImplementsClassNames());
-				CopyablePrompt.show(super.parentFrame, "Error", "Implements class names cannot contain wildcards. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Implements class names cannot contain wildcards. Field restored."));
 			} else {
 				super.parameterModel.setImplementsClassNames(implementsClassNames);
 			}
@@ -133,13 +134,13 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 		this.modifierListModel = new DefaultListModel<>();
 		this.modifierList = new PlatformAdaptiveList<>(this.modifierListModel);
 		this.modifierList.setSelectionMode(2);
-		JLabel nameLabel = new JLabel("Name:", 2);
+		JLabel nameLabel = new JLabel(I18n.t("Name:"), 2);
 		this.nameField = new JTextField();
-		JLabel extendsLabel = new JLabel("Extends:", 2);
+		JLabel extendsLabel = new JLabel(I18n.t("Extends:"), 2);
 		this.extendsField = new JTextField();
-		JLabel implementsLabel = new JLabel("Implements:", 2);
+		JLabel implementsLabel = new JLabel(I18n.t("Implements:"), 2);
 		this.implementsField = new JTextField();
-		JLabel annotatedByLabel = new JLabel("Annotated by:", 2);
+		JLabel annotatedByLabel = new JLabel(I18n.t("Annotated by:"), 2);
 		this.annotatedByField = new JTextField();
 		super.hintLabel = new JLabel(" ");
 		this.add(this.accessModifierComboBox, "accessModifierComboBox");
@@ -157,10 +158,10 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 		if (this.higherLevelExcludeEnabled) {
 			switch (super.parameterKind) {
 				case 1:
-					this.higherLevelExcludeCheckBox = new JCheckBox("Exclude class name as well", super.parameterModel.isClassNameRecursive());
+					this.higherLevelExcludeCheckBox = new JCheckBox(I18n.t("Exclude class name as well"), super.parameterModel.isClassNameRecursive());
 					break;
 				case 2:
-					this.higherLevelExcludeCheckBox = new JCheckBox("Exclude class as well", super.parameterModel.isClassNameRecursive());
+					this.higherLevelExcludeCheckBox = new JCheckBox(I18n.t("Exclude class as well"), super.parameterModel.isClassNameRecursive());
 			}
 
 			this.higherLevelExcludeCheckBox.addItemListener(this);
@@ -169,7 +170,7 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 		}
 
 		powerLayout.applyStyles(stylesBuffer.toString());
-		this.accessModifierModel.addElement("<access not specified>");
+		this.accessModifierModel.addElement(I18n.t("<access not specified>"));
 		this.accessModifierModel.addElement("public");
 		this.accessModifierModel.addElement("package");
 		this.modifierListModel.addElement("abstract");
@@ -199,13 +200,13 @@ public class ContainingClassPanel extends ContainingPanel implements ActionListe
 	public void focusGained(FocusEvent e) {
 		Object eventSource = e.getSource();
 		if (eventSource == this.nameField) {
-			super.hintLabel.setText("Enter name of the class. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter name of the class. May contain the \"*\" wildcard."));
 		} else if (eventSource == this.extendsField) {
-			super.hintLabel.setText("Enter fully qualified class name. May not contain wildcards.");
+			super.hintLabel.setText(I18n.t("Enter fully qualified class name. May not contain wildcards."));
 		} else if (eventSource == this.implementsField) {
-			super.hintLabel.setText("Enter comma separated list of fully qualified class names. May not contain wildcards.");
+			super.hintLabel.setText(I18n.t("Enter comma separated list of fully qualified class names. May not contain wildcards."));
 		} else if (eventSource == this.annotatedByField) {
-			super.hintLabel.setText("Enter fully qualified class name.  May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter fully qualified class name.  May contain the \"*\" wildcard."));
 		}
 	}
 

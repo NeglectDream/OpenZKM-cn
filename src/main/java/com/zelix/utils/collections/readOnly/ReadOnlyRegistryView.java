@@ -1,5 +1,6 @@
 package com.zelix.utils.collections.readOnly;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.GlobalUtils;
 import com.zelix.utils.collections.DualKeyMap;
 import java.util.Enumeration;
@@ -10,7 +11,7 @@ public class ReadOnlyRegistryView<I, K, V> {
 
 	public ReadOnlyRegistryView(DualKeyMap<I, K, V> wrappedRegistry) {
 		if (wrappedRegistry == null) {
-			throw new IllegalArgumentException("Null argument not allowed");
+			throw new IllegalArgumentException(I18n.t("Null argument not allowed"));
 		} else {
 			this.wrappedRegistry = wrappedRegistry;
 		}

@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools.obfuscate;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.config.FilterConfig;
 import com.zelix.klassmaster.config.ObfuscateConfig;
@@ -15,13 +16,13 @@ public class WrappedObfuscateOptionsFrame extends ObfuscateOptionsFrame {
 
 	@Override
 	public void createButtons(String okButtonToolTip) {
-		super.previousButton = new JButton("Previous");
+		super.previousButton = new JButton(I18n.t("Previous"));
 		super.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
-		super.okButton = new JButton("Next");
+		super.okButton = new JButton(I18n.t("Next"));
 		super.okButton.setToolTipText(okButtonToolTip);
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 	}
 }

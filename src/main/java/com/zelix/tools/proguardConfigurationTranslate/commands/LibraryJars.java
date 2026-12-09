@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.commands;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.base.KeepCommand;
 import com.zelix.tools.proguardConfigurationTranslate.parser.ClassPathEntryNode;
@@ -24,7 +25,7 @@ public class LibraryJars extends KeepCommand {
 			Set<String> jarPaths = classPathEntry.getJarPaths();
 			scriptTranslator.addClasspathEntries(jarPaths);
 			if (classPathEntry.hasFileFilters()) {
-				scriptTranslator.logWarning("Filters not supported in ProGuard '" + this.getProguardCommandName() + "' command : '" + classPathEntry.buildJarPathsAndFilters() + "'");
+				scriptTranslator.logWarning(I18n.t("Filters not supported in ProGuard '") + this.getProguardCommandName() + "' command : '" + classPathEntry.buildJarPathsAndFilters() + "'");
 			}
 		}
 	}

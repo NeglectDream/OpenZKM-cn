@@ -1,5 +1,6 @@
 package com.zelix.framework.writer.reflect;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.SymbolType;
 import com.zelix.framework.writer.base.AbstractMethodCallWriter;
 import java.util.ArrayList;
@@ -98,7 +99,7 @@ public class ReflectionMethodPattern {
 		if (this.parameters.size() > 0) {
 			ReflectionParameter lastParameter = this.parameters.get(this.parameters.size() - 1);
 			if (lastParameter.getParameterIndex() >= parameterIndex) {
-				throw new IllegalArgumentException("Parameter details must be added in ascending position order. " + lastParameter.getParameterIndex() + " > " + parameterIndex);
+				throw new IllegalArgumentException(I18n.t("Parameter details must be added in ascending position order. ") + lastParameter.getParameterIndex() + " > " + parameterIndex);
 			}
 		}
 

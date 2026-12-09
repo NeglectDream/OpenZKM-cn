@@ -1,5 +1,6 @@
 package com.zelix.framework.analyzer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.attributes.code.StackMapTableAttribute;
 import com.zelix.framework.attributes.stackmap.AbstractStackMapFrame;
 import com.zelix.framework.attributes.stackmap.AppendFrame;
@@ -104,7 +105,7 @@ public class StackMapTableAnalyzer {
 	}
 
 	public AbstractStackMapFrame[] buildMinimalStackMapTables(int maxLocals, StackMapTableAttribute stackMapAttribute, ConstantPoolManager constantPoolManager, Set<ClassInfoWriter> classInfoWriters, List<TypeWriter> utf8Strings) {
-		DebugUtils.assertTrue(maxLocals <= 20, new String[]{"Variable count : " + maxLocals + ">" + 20, this.instructionListNode.getSourcePath()});
+		DebugUtils.assertTrue(maxLocals <= 20, new String[]{I18n.t("Variable count : ") + maxLocals + ">" + 20, this.instructionListNode.getSourcePath()});
 		Integer[] labelIndexes = this.methodAnalyzer.getStackMapLabelIndexes();
 		AbstractStackMapFrame[] frameTables = new AbstractStackMapFrame[labelIndexes.length];
 		if (labelIndexes.length > 0 && this.frames.length > 0) {
@@ -244,7 +245,7 @@ public class StackMapTableAnalyzer {
 				DebugUtils.assertNotNullString(
 					frame,
 					new String[]{
-						"Dead instruction at ",
+						I18n.t("Dead instruction at "),
 						String.valueOf(labelInsnIndex),
 						" : '",
 						this.methodAnalyzing,

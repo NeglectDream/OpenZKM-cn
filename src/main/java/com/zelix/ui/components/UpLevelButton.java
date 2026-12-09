@@ -1,5 +1,6 @@
 package com.zelix.ui.components;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.utils.FileChooserUtils;
 import java.awt.Insets;
 import java.beans.PropertyChangeEvent;
@@ -18,7 +19,7 @@ public class UpLevelButton extends JButton implements FileSelectorComponent, Pro
 			this.setText(upText);
 		}
 
-		this.setToolTipText("Up one level");
+		this.setToolTipText(I18n.t("Up one level"));
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.exceptions.StacktraceAnalysisException;
@@ -46,22 +47,22 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 
 public class StacktraceTranslatorDialog extends BaseDialog implements ActionListener, ItemListener, KeyListener, MouseListener {
-	public static String selectChangeLogPrompt = "Select the Change Log File";
-	public static String instructionsText = "1) Select the change log file produced when the bytecode was obfuscated"
+	public static String selectChangeLogPrompt = I18n.t("Select the Change Log File");
+	public static String instructionsText = I18n.t("1) Select the change log file produced when the bytecode was obfuscated")
 		+ Options.lineSeparator
-		+ "2) Specify the obfuscated bytecode classpath which must include"
+		+ I18n.t("2) Specify the obfuscated bytecode classpath which must include")
 		+ Options.lineSeparator
-		+ "   a) the obfuscated bytecode that generated the stack trace"
+		+ I18n.t("   a) the obfuscated bytecode that generated the stack trace")
 		+ Options.lineSeparator
-		+ "   b) any supporting class libraries required to run the obfuscated bytecode"
+		+ I18n.t("   b) any supporting class libraries required to run the obfuscated bytecode")
 		+ Options.lineSeparator
-		+ "   c) an archive containing java.lang.Object (eg. rt.jar)"
+		+ I18n.t("   c) an archive containing java.lang.Object (eg. rt.jar)")
 		+ Options.lineSeparator
-		+ "3) Paste the stack trace into the area above"
+		+ I18n.t("3) Paste the stack trace into the area above")
 		+ Options.lineSeparator
-		+ "4) Click on the <Translate> button"
+		+ I18n.t("4) Click on the <Translate> button")
 		+ Options.lineSeparator
-		+ "5) The translated stack trace will appear here";
+		+ I18n.t("5) The translated stack trace will appear here");
 	public static String[] layoutStyles = new String[]{
 		"layout.minWidth=btnWidth*4",
 		"layout.width=550",
@@ -167,7 +168,7 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 
 	public void browseChangeLogFile() {
 		StacktraceTranslatorDialog.ChangeLogsListener changeLogsListener = new StacktraceTranslatorDialog.ChangeLogsListener(this);
-		new ChangeLogsListDialog(this, "Change logs", this.changeLogFiles, this.logFileNameField.getText().trim(), HelpManager.getToolTip("CHANGELOG_LIST"), "OK", "OK", this.uiConfig, changeLogsListener);
+		new ChangeLogsListDialog(this, I18n.t("Change logs"), this.changeLogFiles, this.logFileNameField.getText().trim(), HelpManager.getToolTip("CHANGELOG_LIST"), I18n.t("OK"), I18n.t("OK"), this.uiConfig, changeLogsListener);
 	}
 
 	public void setDefaultCursor() {
@@ -227,7 +228,7 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 		this.bytecodePathField = new JTextField();
 		this.bytecodePathField.setEditable(false);
 		this.bytecodePathField.setToolTipText(HelpManager.getToolTip("CLASSPATH_MSG_CHANGELOG_TRANSLATE"));
-		this.useBytecodeCheckBox = new JCheckBox("Analyze obfuscated bytecode (highly recommended)");
+		this.useBytecodeCheckBox = new JCheckBox(I18n.t("Analyze obfuscated bytecode (highly recommended)"));
 		this.useBytecodeCheckBox.setToolTipText(HelpManager.getToolTip("CLASSPATH_CHK_CHANGELOG_TRANSLATE"));
 		this.traceArea = new JTextArea();
 		Font baseFont = this.traceArea.getFont();
@@ -242,19 +243,19 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 		this.logBrowseButton.setToolTipText(HelpManager.getToolTip("BROWSE_CHANGELOG_TRANSLATE"));
 		this.bytecodePathBrowseButton = new JButton(". . .");
 		this.bytecodePathBrowseButton.setToolTipText(HelpManager.getToolTip("BROWSE_BYTECODE_CHANGELOG_TRANSLATE"));
-		this.traceAreaPasteButton = new JButton("Paste");
+		this.traceAreaPasteButton = new JButton(I18n.t("Paste"));
 		this.traceAreaPasteButton.setToolTipText(HelpManager.getToolTip("PASTE_CONTENTS"));
-		this.resultsAreaCopyButton = new JButton("Copy");
+		this.resultsAreaCopyButton = new JButton(I18n.t("Copy"));
 		this.resultsAreaCopyButton.setToolTipText(HelpManager.getToolTip("COPY_CHANGELOG_TRANSLATE"));
-		this.translateButton = new JButton("Translate");
+		this.translateButton = new JButton(I18n.t("Translate"));
 		this.translateButton.setToolTipText(HelpManager.getToolTip("TRANSLATE_CHANGELOG_TRANSLATE"));
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
-		JLabel logFileNameLabel = new JLabel("Change log file :");
+		JLabel logFileNameLabel = new JLabel(I18n.t("Change log file :"));
 		contentPane.add(this.logFileNameField, "logFileNameFld");
-		JLabel bytecodePathLabel = new JLabel("Obfuscated bytecode :");
+		JLabel bytecodePathLabel = new JLabel(I18n.t("Obfuscated bytecode :"));
 		contentPane.add(this.bytecodePathField, "bytecodePathFld");
 		contentPane.add(this.useBytecodeCheckBox, "useBytecodeChk");
 		BeveledPanel tracePanel = new BeveledPanel(false, true);
@@ -262,7 +263,7 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 		tracePanel.setLayout(traceLayout);
 		tracePanel.add(new PlatformAdaptiveScrollPanel(this.traceArea), "traceArea");
 		tracePanel.add(this.traceAreaPasteButton, "traceAreaPasteBtn");
-		JLabel traceAreaLabel = new JLabel("Paste original stack trace here...");
+		JLabel traceAreaLabel = new JLabel(I18n.t("Paste original stack trace here..."));
 		tracePanel.add(traceAreaLabel, "traceAreaLbl");
 		contentPane.add(tracePanel, "tracePnl");
 		BeveledPanel resultsPanel = new BeveledPanel(false, true);
@@ -270,7 +271,7 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 		resultsPanel.setLayout(resultsLayout);
 		resultsPanel.add(new PlatformAdaptiveScrollPanel(this.resultsArea), "resultsArea");
 		resultsPanel.add(this.resultsAreaCopyButton, "resultsAreaCopyBtn");
-		JLabel resultsAreaLabel = new JLabel("Translated stack trace will appear here...");
+		JLabel resultsAreaLabel = new JLabel(I18n.t("Translated stack trace will appear here..."));
 		resultsPanel.add(resultsAreaLabel, "resultsAreaLbl");
 		contentPane.add(resultsPanel, "resultsPnl");
 		this.statusPanel = new BorderedPanel(false);
@@ -345,7 +346,7 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 
 		StacktraceTranslatorDialog.TranslateStacktraceThread translateThread = new StacktraceTranslatorDialog.TranslateStacktraceThread(this);
 		this.resultsArea.setText("");
-		this.statusLabel.setText("Analyzing.  Please wait...");
+		this.statusLabel.setText(I18n.t("Analyzing.  Please wait..."));
 		this.setWaitCursor();
 		translateThread.start();
 	}
@@ -465,10 +466,10 @@ public class StacktraceTranslatorDialog extends BaseDialog implements ActionList
 		StacktraceTranslatorDialog.ClasspathListener classpathListener = new StacktraceTranslatorDialog.ClasspathListener(this);
 		new ObfuscatedBytecodeListDialog(
 			this,
-			"Obfuscated Bytecode Classpath",
+			I18n.t("Obfuscated Bytecode Classpath"),
 			this.classpathManager,
 			HelpManager.getToolTip("CLASSPATH_MSG_CHANGELOG_TRANSLATE"),
-			"OK",
+			I18n.t("OK"),
 			HelpManager.getToolTip("BROWSE_BYTECODE_OK_CHANGELOG_TRANSLATE"),
 			this.uiConfig,
 			classpathListener

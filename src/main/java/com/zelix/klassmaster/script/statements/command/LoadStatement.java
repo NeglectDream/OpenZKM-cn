@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.LoadTypes;
 import com.zelix.framework.tree.ArchiveNode;
 import com.zelix.framework.tree.ClasspathResource;
@@ -68,7 +69,7 @@ public class LoadStatement extends ScriptCommand {
 			AtomicReference<String> errorMessage = new AtomicReference<>();
 			List<String> matchedPaths = FileUtils.findFilesByPath(normalizedPath, scriptContext.getDefaultDirectory(), errorMessage, true);
 			if (!errorMessage.isNull()) {
-				scriptContext.logWarning(errorMessage.get() + " : Specified path was " + loadType.getPrefix() + "\"" + path + "\". Default directory was '" + scriptContext.getDefaultDirectory() + "'");
+				scriptContext.logWarning(errorMessage.get() + I18n.t(" : Specified path was ") + loadType.getPrefix() + "\"" + path + I18n.t("\". Default directory was '") + scriptContext.getDefaultDirectory() + "'");
 			}
 
 			if (matchedPaths.size() > 0) {
@@ -76,7 +77,7 @@ public class LoadStatement extends ScriptCommand {
 					resolvedPaths.put(matchedPath, normalizedPath);
 				}
 			} else {
-				scriptContext.logWarning("No paths matched " + loadType.getPrefix() + "\"" + path + "\". Default directory was '" + scriptContext.getDefaultDirectory() + "'");
+				scriptContext.logWarning(I18n.t("No paths matched ") + loadType.getPrefix() + "\"" + path + I18n.t("\". Default directory was '") + scriptContext.getDefaultDirectory() + "'");
 			}
 		} else if (normalizedPath.endsWith("*")) {
 			String pathPrefix = normalizedPath.substring(0, normalizedPath.length() - 1);
@@ -96,16 +97,16 @@ public class LoadStatement extends ScriptCommand {
 					resolvedPaths.put(subdirectory, normalizedPath);
 				}
 			} else if (pathFile.exists()) {
-				scriptContext.logFatalError("\"" + pathFile.getAbsolutePath() + "\" is not a directory");
+				scriptContext.logFatalError("\"" + pathFile.getAbsolutePath() + I18n.t("\" is not a directory"));
 			} else {
 				scriptContext.logFatalError(
 					"\""
 						+ pathFile.getAbsolutePath()
-						+ "\" does not exist"
+						+ I18n.t("\" does not exist")
 						+ (normalizedPath.endsWith("**") ? ". '**' not supported." : "")
-						+ " Specified path was '"
+						+ I18n.t(" Specified path was '")
 						+ path
-						+ "' Default directory was '"
+						+ I18n.t("' Default directory was '")
 						+ scriptContext.getDefaultDirectory()
 						+ "'. (1)"
 				);
@@ -114,7 +115,7 @@ public class LoadStatement extends ScriptCommand {
 			switch (loadType) {
 				case TOP_LEVEL:
 					scriptContext.logFatalError(
-						"\"" + pathFile.getAbsolutePath() + "\" does not exist. Specified path was '" + path + "' Default directory was '" + scriptContext.getDefaultDirectory() + "'. (2)"
+						"\"" + pathFile.getAbsolutePath() + I18n.t("\" does not exist. Specified path was '") + path + I18n.t("' Default directory was '") + scriptContext.getDefaultDirectory() + "'. (2)"
 					);
 					break;
 				case SKIP:
@@ -122,11 +123,11 @@ public class LoadStatement extends ScriptCommand {
 					scriptContext.logWarning(
 						"\""
 							+ pathFile.getAbsolutePath()
-							+ "\" does not exist. Specified path was "
+							+ I18n.t("\" does not exist. Specified path was ")
 							+ loadType.getPrefix()
 							+ "\""
 							+ path
-							+ "\". Default directory was '"
+							+ I18n.t("\". Default directory was '")
 							+ scriptContext.getDefaultDirectory()
 							+ "'. (2)"
 					);
@@ -166,7 +167,7 @@ public class LoadStatement extends ScriptCommand {
 					} else {
 						String normalizedSkipPath = StringUtils.replace(pathText.replace('\\', '/'), "!/", "!");
 						if (!normalizedSkipPath.equals(pathText)) {
-							scriptContext.logMessage("-\"" + pathText + "\" changed to -\"" + normalizedSkipPath + "\" in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + ".");
+							scriptContext.logMessage("-\"" + pathText + "\" changed to -\"" + normalizedSkipPath + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
 						}
 
 						this.addPathToSet(normalizedSkipPath, complexSkipPaths, scriptContext);
@@ -177,7 +178,7 @@ public class LoadStatement extends ScriptCommand {
 					} else {
 						String normalizedUnskipPath = StringUtils.replace(pathText.replace('\\', '/'), "!/", "!");
 						if (!normalizedUnskipPath.equals(pathText)) {
-							scriptContext.logMessage("+\"" + pathText + "\" changed to +\"" + normalizedUnskipPath + "\" in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + ".");
+							scriptContext.logMessage("+\"" + pathText + "\" changed to +\"" + normalizedUnskipPath + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
 						}
 
 						this.addPathToSet(normalizedUnskipPath, complexUnskipPaths, scriptContext);
@@ -195,13 +196,13 @@ public class LoadStatement extends ScriptCommand {
 					String existingInitialHash = expectedInitialHashes.get(expectedInitialHashes.size() - 1);
 					if (existingInitialHash != null) {
 						scriptContext.logWarning(
-							"Extra 'expectedInitial_SHA256' value '"
+							I18n.t("Extra 'expectedInitial_SHA256' value '")
 								+ loadParameter.getValue(0)
 								+ "' in '"
 								+ this.getCommandName()
-								+ "' statement. First value '"
+								+ I18n.t("' statement. First value '")
 								+ existingInitialHash
-								+ "' will be used."
+								+ I18n.t("' will be used.")
 						);
 					} else {
 						expectedInitialHashes.set(expectedInitialHashes.size() - 1, loadParameter.getValue(0));
@@ -210,13 +211,13 @@ public class LoadStatement extends ScriptCommand {
 					String existingFinalHash = expectedFinalHashes.get(expectedFinalHashes.size() - 1);
 					if (existingFinalHash != null) {
 						scriptContext.logWarning(
-							"Extra 'expectedFinal_SHA256' value '"
+							I18n.t("Extra 'expectedFinal_SHA256' value '")
 								+ loadParameter.getValue(0)
 								+ "' in '"
 								+ this.getCommandName()
-								+ "' statement. First value '"
+								+ I18n.t("' statement. First value '")
 								+ existingFinalHash
-								+ "' will be used."
+								+ I18n.t("' will be used.")
 						);
 					} else {
 						expectedFinalHashes.set(expectedFinalHashes.size() - 1, loadParameter.getValue(0));
@@ -263,21 +264,21 @@ public class LoadStatement extends ScriptCommand {
 		try {
 			String actualHash = new SHA256Utils(file.getAbsolutePath()).getHexDigest().toLowerCase();
 			if (!expectedHash.equals(actualHash)) {
-				scriptContext.logFatalError("File '" + file.getAbsolutePath() + "' was expected to have the SHA256 hash '" + expectedHash + "' but its actual hash is '" + actualHash + "'");
+				scriptContext.logFatalError(I18n.t("File '") + file.getAbsolutePath() + I18n.t("' was expected to have the SHA256 hash '") + expectedHash + I18n.t("' but its actual hash is '") + actualHash + "'");
 			}
 		} catch (NoSuchAlgorithmException noSuchAlgorithmException) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' couldn't be analyzed : '" + noSuchAlgorithmException + "' (3)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + noSuchAlgorithmException + "' (3)");
 		} catch (IOException ioException) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' couldn't be analyzed : '" + ioException + "' (4)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + ioException + "' (4)");
 		}
 	}
 
 	private void addPathToSet(String path, Set<String> pathSet, ScriptContext scriptContext) {
 		if (path.length() == 0) {
-			scriptContext.logFatalError("Empty file path \"" + path + "\" in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + ".");
+			scriptContext.logFatalError(I18n.t("Empty file path \"") + path + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
 		} else if (!pathSet.add(path)) {
 			scriptContext.logWarning(
-				"\"" + path + "\" appears more than once in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + ". First occurrence will be used."
+				"\"" + path + I18n.t("\" appears more than once in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(". First occurrence will be used.")
 			);
 		}
 	}
@@ -287,14 +288,14 @@ public class LoadStatement extends ScriptCommand {
 			for (int simpleSkipIndex = 0; simpleSkipIndex < this.simpleSkipPatterns.size(); simpleSkipIndex++) {
 				String simpleSkipPattern = this.simpleSkipPatterns.get(simpleSkipIndex);
 				if (!usedSkipPatterns.contains(simpleSkipPattern)) {
-					this.logUnmatchedPatternWarning(simpleSkipPattern, "Skip", logger);
+					this.logUnmatchedPatternWarning(simpleSkipPattern, I18n.t("Skip"), logger);
 				}
 			}
 
 			for (int complexSkipIndex = 0; complexSkipIndex < this.complexSkipPatterns.size(); complexSkipIndex++) {
 				String complexSkipPattern = this.complexSkipPatterns.get(complexSkipIndex);
 				if (!usedSkipPatterns.contains(complexSkipPattern)) {
-					this.logUnmatchedPatternWarning(complexSkipPattern, "Skip", logger);
+					this.logUnmatchedPatternWarning(complexSkipPattern, I18n.t("Skip"), logger);
 				}
 			}
 		}
@@ -330,9 +331,9 @@ public class LoadStatement extends ScriptCommand {
 		try {
 			return new SHA256Utils(file.getAbsolutePath()).getHexDigest().toLowerCase();
 		} catch (NoSuchAlgorithmException noSuchAlgorithmException) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' couldn't be analyzed : '" + noSuchAlgorithmException + "' (1)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + noSuchAlgorithmException + "' (1)");
 		} catch (IOException ioException) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' couldn't be analyzed : '" + ioException + "' (2)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' couldn't be analyzed : '") + ioException + "' (2)");
 		}
 
 		return null;
@@ -351,7 +352,7 @@ public class LoadStatement extends ScriptCommand {
 		PrintWriter warningWriter = new PrintWriter(warningBuffer);
 		PrintWriter infoWriter = new PrintWriter(infoBuffer);
 		String timestampPrefix = AbstractScriptNode.getTimestampPrefix();
-		String openingMessage = timestampPrefix + " Opening classes...";
+		String openingMessage = timestampPrefix + I18n.t(" Opening classes...");
 		writer.println(openingMessage);
 		System.out.println(openingMessage);
 		HashMap<String, ArchiveNode> archiveCache = GlobalUtils.newHashMap(27);
@@ -394,18 +395,18 @@ public class LoadStatement extends ScriptCommand {
 		propertiesResources.toArray(propertiesResourceArray);
 		this.logUnusedPatterns(usedSkipPatterns, usedUnskipPatterns, logger);
 		if (scriptContext.isVerbose()) {
-			this.logFileSystemResources(jadResourceArray, timestampPrefix + " Opening JAD files from file system...", writer);
-			this.logFileSystemResources(xmlResourceArray, timestampPrefix + " Opening XML files from file system...", writer);
+			this.logFileSystemResources(jadResourceArray, timestampPrefix + I18n.t(" Opening JAD files from file system..."), writer);
+			this.logFileSystemResources(xmlResourceArray, timestampPrefix + I18n.t(" Opening XML files from file system..."), writer);
 			if (yamlResourceArray.length > 0) {
-				this.logFileSystemResources(yamlResourceArray, timestampPrefix + " Opening YAML files from file system...", writer);
+				this.logFileSystemResources(yamlResourceArray, timestampPrefix + I18n.t(" Opening YAML files from file system..."), writer);
 			}
 
 			if (propertiesResourceArray.length > 0) {
-				this.logFileSystemResources(propertiesResourceArray, timestampPrefix + " Opening PROPERTIES files from file system...", writer);
+				this.logFileSystemResources(propertiesResourceArray, timestampPrefix + I18n.t(" Opening PROPERTIES files from file system..."), writer);
 			}
 		}
 
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "in parse of");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("in parse of"));
 		initialMessageCount = scriptContext.getMessageCount();
 		initialWarningCount = scriptContext.getWarningCount();
 		initialErrorCount = scriptContext.getErrorCount();
@@ -446,20 +447,20 @@ public class LoadStatement extends ScriptCommand {
 		System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + "Opened " + openedClassCount + (openedClassCount > 1 ? " classes" : " class"));
 		if (errorText.length() > 0) {
 			int errorLineCount = StringUtils.countOccurrences(errorText, Options.lineSeparator);
-			writer.println("Errors detected during open...");
+			writer.println(I18n.t("Errors detected during open..."));
 			writer.println(errorText);
-			System.err.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + errorLineCount + (errorLineCount > 1 ? " errors" : " error") + " detected during open!");
+			System.err.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + errorLineCount + (errorLineCount > 1 ? " errors" : " error") + I18n.t(" detected during open!"));
 		}
 
 		if (apiWarningCounter.get() > 0) {
 			if (Options.ZKM_REFLECTION_WARNINGS) {
 				int apiWarningCount = apiWarningCounter.get();
-				writer.println("API calls detected that may not be handled automatically...");
+				writer.println(I18n.t("API calls detected that may not be handled automatically..."));
 				writer.println(warningText);
-				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + apiWarningCount + (apiWarningCount > 1 ? " API warnings" : " warning") + " detected during open.");
+				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + apiWarningCount + (apiWarningCount > 1 ? I18n.t(" API warnings") : " warning") + I18n.t(" detected during open."));
 			} else {
-				writer.println("API call warnings disabled.");
-				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + "API call warnings disabled.");
+				writer.println(I18n.t("API call warnings disabled."));
+				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + I18n.t("API call warnings disabled."));
 			}
 		}
 
@@ -490,7 +491,7 @@ public class LoadStatement extends ScriptCommand {
 		AbstractLogger logger
 	) {
 		if (!file.exists()) {
-			scriptContext.logFatalError("'" + file.getAbsolutePath() + "' does not exist. (3)");
+			scriptContext.logFatalError("'" + file.getAbsolutePath() + I18n.t("' does not exist. (3)"));
 		} else if (file.isFile() && !file.isDirectory()) {
 			String expectedInitialHash = fileConfig.getExpectedInitialHash();
 			if (expectedInitialHash != null) {
@@ -504,7 +505,7 @@ public class LoadStatement extends ScriptCommand {
 			} else {
 				if (Options.ZKM_REPRODUCIBLE_RANDOM && !Options.ZKM_USE_PARALLEL && scriptContext.isVerbose()) {
 					String sha256Hash = this.calculateSha256(file, scriptContext);
-					scriptContext.getWriter().println("\tFile '" + file.getAbsolutePath() + "' has SHA256 hash '" + sha256Hash + "'");
+					scriptContext.getWriter().println("\tFile '" + file.getAbsolutePath() + I18n.t("' has SHA256 hash '") + sha256Hash + "'");
 				}
 
 				boolean archiveDetected = false;
@@ -512,7 +513,7 @@ public class LoadStatement extends ScriptCommand {
 				try {
 					archiveDetected = FileUtils.isArchive(file);
 				} catch (IOException archiveCheckException) {
-					scriptContext.logFatalError("FILE ERROR '" + file.getAbsolutePath() + "' : " + archiveCheckException);
+					scriptContext.logFatalError(I18n.t("FILE ERROR '") + file.getAbsolutePath() + "' : " + archiveCheckException);
 				}
 
 				if (archiveDetected) {
@@ -521,10 +522,10 @@ public class LoadStatement extends ScriptCommand {
 					try {
 						tempFile = FileUtils.copyToManagedTempFile(file);
 					} catch (IOException tempFileException) {
-						scriptContext.logFatalError("Could not create temporary file in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : " + tempFileException + " (1)");
+						scriptContext.logFatalError(I18n.t("Could not create temporary file in '") + TempFileManager.TEMP_DIRECTORY_PATH + "' : " + tempFileException + " (1)");
 					}
 
-					DebugUtils.assertNotNull(tempFile, "Null temporary file : '" + TempFileManager.TEMP_DIRECTORY_PATH + "'");
+					DebugUtils.assertNotNull(tempFile, I18n.t("Null temporary file : '") + TempFileManager.TEMP_DIRECTORY_PATH + "'");
 					ArchiveUtils.processArchive(
 						tempFile,
 						allClassResources,
@@ -556,7 +557,7 @@ public class LoadStatement extends ScriptCommand {
 				} else if (FileUtils.isPropertiesFile(path)) {
 					propertiesResources.add(new ClasspathResource(expectedFinalHash, file));
 				} else {
-					scriptContext.logFatalError("File '" + file.getAbsolutePath() + "' not a recognized type.");
+					scriptContext.logFatalError(I18n.t("File '") + file.getAbsolutePath() + I18n.t("' not a recognized type."));
 				}
 			}
 		} else if (!file.isFile() && file.isDirectory()) {
@@ -570,13 +571,13 @@ public class LoadStatement extends ScriptCommand {
 						scriptContext.setClassesLoaded(true);
 					} else {
 						logger.message(
-							"INFO:", "Filtering out path '" + classFile.getAbsolutePath() + "' because it does not match specified filter '" + pathFilter.getDefinition() + "' (B)"
+							I18n.t("INFO:"), I18n.t("Filtering out path '") + classFile.getAbsolutePath() + I18n.t("' because it does not match specified filter '") + pathFilter.getDefinition() + "' (B)"
 						);
 					}
 				}
 			}
 		} else {
-			scriptContext.logFatalError("'" + file.getPath() + "' couldn't be recognized : " + file.isDirectory() + " : " + file.isFile());
+			scriptContext.logFatalError("'" + file.getPath() + I18n.t("' couldn't be recognized : ") + file.isDirectory() + " : " + file.isFile());
 		}
 	}
 
@@ -630,14 +631,14 @@ public class LoadStatement extends ScriptCommand {
 			PathConfig pathConfig = configEntry.getValue();
 			PathFilter pathFilter = pathConfig.getFilter();
 			if (!FileUtils.isArchiveExtension(path) && !file.isDirectory() && !pathFilter.matches(path)) {
-				logger.message("INFO:", "Filtering out path '" + path + "' because it does not match specified filter '" + pathFilter.getDefinition() + "' (A)");
+				logger.message(I18n.t("INFO:"), I18n.t("Filtering out path '") + path + I18n.t("' because it does not match specified filter '") + pathFilter.getDefinition() + "' (A)");
 			} else {
 				boolean pathSkipped = false;
 				if (skipPatternsByPath.containsKey(path)) {
-					logger.message("INFO:", "Skipping path '" + path + "' because of parameter -\"" + skipPatternsByPath.get(path) + "\" (A)");
+					logger.message(I18n.t("INFO:"), I18n.t("Skipping path '") + path + I18n.t("' because of parameter -\"") + skipPatternsByPath.get(path) + "\" (A)");
 					usedSkipPatterns.add(path);
 					if (unskipPatternsByPath.containsKey(path)) {
-						logger.message("INFO:", "Unskipping path '" + path + "' because of parameter +\"" + unskipPatternsByPath.get(path) + "\" (A)");
+						logger.message(I18n.t("INFO:"), I18n.t("Unskipping path '") + path + I18n.t("' because of parameter +\"") + unskipPatternsByPath.get(path) + "\" (A)");
 						usedUnskipPatterns.add(path);
 					} else {
 						pathSkipped = true;
@@ -656,7 +657,7 @@ public class LoadStatement extends ScriptCommand {
 			try {
 				skippedClassesZipWriter.close();
 			} catch (IOException closeException) {
-				logger.fatal("FILE ERROR:", closeException.toString());
+				logger.fatal(I18n.t("FILE ERROR:"), closeException.toString());
 			}
 		}
 
@@ -665,9 +666,9 @@ public class LoadStatement extends ScriptCommand {
 
 	private void logUnmatchedPatternWarning(String pattern, String clauseName, AbstractLogger logger) {
 		if (pattern.toLowerCase().endsWith(".class")) {
-			logger.warn("WARNING:", clauseName + " clause '" + pattern + "' not matched to any class");
+			logger.warn(I18n.t("WARNING:"), clauseName + " clause '" + pattern + I18n.t("' not matched to any class"));
 		} else {
-			logger.warn("WARNING:", clauseName + " clause '" + pattern + "' not matched to any file");
+			logger.warn(I18n.t("WARNING:"), clauseName + " clause '" + pattern + I18n.t("' not matched to any file"));
 		}
 	}
 }

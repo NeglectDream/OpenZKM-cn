@@ -1,5 +1,6 @@
 package com.zelix.tools.renamer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractMethodNode;
 import com.zelix.framework.code.MethodMapping;
@@ -170,7 +171,7 @@ public class MethodRenamer {
 			DebugUtils.assertTrue(
 				false,
 				new String[]{
-					"Duplicate method name in class "
+					I18n.t("Duplicate method name in class ")
 						+ GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(classInternalName, this.classNameMappings))
 						+ ". Both '"
 						+ originalSignature.toSignatureString(this.classNameMappings)
@@ -414,7 +415,7 @@ public class MethodRenamer {
 				this.changeLogContext.removeProcessedMethodMapping(interfaceInternalName, signature);
 				this.changeLogContext
 					.logWarning(
-						"Could not rename method '"
+						I18n.t("Could not rename method '")
 							+ signature.getSignature(this.classNameMappings)
 							+ "' to '"
 							+ flaggedMethodSignature.getName()
@@ -464,25 +465,25 @@ public class MethodRenamer {
 					if (hierarchyNode.isWorkspaceClass()) {
 						this.changeLogContext
 							.logWarning(
-								"Method '"
+								I18n.t("Method '")
 									+ methodNode.getSignature()
 									+ "' in class '"
 									+ classNode.getClassNameBinary()
-									+ "' could not be renamed to '"
+									+ I18n.t("' could not be renamed to '")
 									+ newSignature.getName()
-									+ "' because of a possible name clash. (1)"
+									+ I18n.t("' because of a possible name clash. (1)")
 							);
 						this.changeLogContext.removeProcessedMethodMapping(classInternalName, originalSignature);
 					} else {
 						this.changeLogContext
 							.logSpecialError(
-								"Method '"
+								I18n.t("Method '")
 									+ methodNode.getSignature()
 									+ "' in class '"
 									+ classNode.getClassNameBinary()
-									+ "' could not be renamed to '"
+									+ I18n.t("' could not be renamed to '")
 									+ newSignature.getName()
-									+ "' because of a possible name clash. (2)"
+									+ I18n.t("' because of a possible name clash. (2)")
 							);
 						this.changeLogContext.removeProcessedMethodMapping(classInternalName, originalSignature);
 					}
@@ -500,13 +501,13 @@ public class MethodRenamer {
 				if (hierarchyNode.isWorkspaceClass()) {
 					this.changeLogContext
 						.logWarning(
-							"Method '"
+							I18n.t("Method '")
 								+ methodNode.getSignature()
 								+ "' in class '"
 								+ classNode.getClassNameBinary()
-								+ "' could not be renamed to '"
+								+ I18n.t("' could not be renamed to '")
 								+ newSignature.getName()
-								+ "' because of a name clash"
+								+ I18n.t("' because of a name clash")
 								+ clashDescription
 								+ ". (3)"
 						);
@@ -514,13 +515,13 @@ public class MethodRenamer {
 				} else {
 					this.changeLogContext
 						.logSpecialError(
-							"Method '"
+							I18n.t("Method '")
 								+ methodNode.getSignature()
 								+ "' in class '"
 								+ classNode.getClassNameBinary()
-								+ "' could not be renamed to '"
+								+ I18n.t("' could not be renamed to '")
 								+ newSignature.getName()
-								+ "' because of a possible name clash"
+								+ I18n.t("' because of a possible name clash")
 								+ clashDescription
 								+ ". (4)"
 						);
@@ -567,15 +568,15 @@ public class MethodRenamer {
 					String mappedClassName = GlobalUtils.getMappedOrDefault(classInternalName, this.classNameMappings);
 					this.changeLogContext
 						.logWarning(
-							"Method '"
+							I18n.t("Method '")
 								+ originalSignature.getSignature(this.classNameMappings)
 								+ "' in class '"
 								+ GlobalUtils.internalToBinaryName(mappedClassName)
-								+ "' could not be renamed to '"
+								+ I18n.t("' could not be renamed to '")
 								+ flaggedMethodSignature.getName()
-								+ "' because it now overrides a method in '"
+								+ I18n.t("' because it now overrides a method in '")
 								+ implementationClass.getClassNameBinary()
-								+ "' which has not been opened."
+								+ I18n.t("' which has not been opened.")
 						);
 					this.changeLogContext.removeProcessedMethodMapping(classInternalName, originalSignature);
 				}
@@ -627,7 +628,7 @@ public class MethodRenamer {
 				if (agreedNewSignature == null) {
 					agreedNewSignature = implementationNewSignature;
 				} else if (!implementationNewSignature.equals(agreedNewSignature)) {
-					this.logInterfaceRenameFailure(implementations, signature, "clashing mappings in between related interfaces");
+					this.logInterfaceRenameFailure(implementations, signature, I18n.t("clashing mappings in between related interfaces"));
 					agreedNewSignature = null;
 					break;
 				}
@@ -637,7 +638,7 @@ public class MethodRenamer {
 		if (agreedNewSignature != null) {
 			AtomicReference<AbstractMethodKey> clashingMethodRef = new AtomicReference<>();
 			if (!this.hierarchy.checkGroupMethodChange(implementationsRef, agreedNewSignature, signature, clashingMethodRef)) {
-				this.logInterfaceRenameFailure(implementations, signature, "clashing mappings in between related interface sets");
+				this.logInterfaceRenameFailure(implementations, signature, I18n.t("clashing mappings in between related interface sets"));
 			}
 		}
 	}

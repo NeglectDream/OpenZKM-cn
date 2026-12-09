@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.ui.base.BaseEscapableDialog;
 import com.zelix.ui.components.PlatformAdaptiveScrollPanel;
@@ -60,9 +61,9 @@ public class ErrorPrompt extends BaseEscapableDialog {
 			GuiUtils.setHtmlText(this.messagePane, details);
 			contentPane.add(this.messageLabel, "msgLbl");
 			contentPane.add(new PlatformAdaptiveScrollPanel(this.messagePane), "msgPane");
-			this.okButton = new JButton("OK");
+			this.okButton = new JButton(I18n.t("OK"));
 			contentPane.add(this.okButton, "okBtn");
-			this.copyButton = new JButton("Copy");
+			this.copyButton = new JButton(I18n.t("Copy"));
 			contentPane.add(this.copyButton, "copyBtn");
 			this.copyButton.setToolTipText(HelpManager.getToolTip("COPY_TEXT"));
 			rootLayout.setProperties(layoutProperties);

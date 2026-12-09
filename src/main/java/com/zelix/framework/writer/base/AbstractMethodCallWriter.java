@@ -1,5 +1,6 @@
 package com.zelix.framework.writer.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.SymbolType;
 import com.zelix.exceptions.MissingMemberException;
 import com.zelix.framework.AbstractClassNode;
@@ -501,7 +502,7 @@ public abstract class AbstractMethodCallWriter extends MemberTypeWriter {
 		Integer ownerInnerClassOrdinal = ownerClassNode.hasInnerClassOrdinal() ? ownerClassNode.getInnerClassOrdinal() : null;
 		if (MethodSignature.isHandleMethod(ownerName, methodName, workspace) && this.getOwnerClassNode().isJava7OrNewer()) {
 			LibraryClassNode ownerLibraryClassNode = (LibraryClassNode)classProvider.getClassNode(
-				ownerName, ownerInnerClassOrdinal, "looking for class '" + ownerName + "' which is referenced in class '" + this.getOwnerRawSourcePath() + "'"
+				ownerName, ownerInnerClassOrdinal, I18n.t("looking for class '") + ownerName + I18n.t("' which is referenced in class '") + this.getOwnerRawSourcePath() + "'"
 			);
 			return ownerLibraryClassNode.getOrCreateStubMethod(methodSignature);
 		} else {
@@ -511,11 +512,11 @@ public abstract class AbstractMethodCallWriter extends MemberTypeWriter {
 				currentOwnerName = "java/lang/Object";
 			}
 
-			String lookupMessage = "looking for method '"
+			String lookupMessage = I18n.t("looking for method '")
 				+ methodSignature.toSignatureString(null)
 				+ "' in class '"
 				+ GlobalUtils.internalToBinaryName(ownerName)
-				+ "' which is referenced in class '"
+				+ I18n.t("' which is referenced in class '")
 				+ this.getOwnerRawSourcePath()
 				+ "'";
 			AbstractClassNode currentClassNode = classProvider.getClassNode(currentOwnerName, ownerInnerClassOrdinal, lookupMessage, phantomClassManager);
@@ -648,26 +649,26 @@ public abstract class AbstractMethodCallWriter extends MemberTypeWriter {
 				if ((!Options.ZKM_IGNORE_MISSING_MEMBERS || ownerClassNode.isWorkspaceNode())
 					&& (phantomClassManager == null || !phantomClassManager.isMethodIgnored(ownerClassNode, this.getName(), this.getDescriptor(), searchedClassNameRef))) {
 					throw new MissingMemberException(
-						"Could not find method '"
+						I18n.t("Could not find method '")
 							+ methodSignature.toFullHumanReadableString()
 							+ "' in class '"
 							+ ownerClassNode.getSourcePath()
 							+ "' ("
 							+ ownerClassNode.getBinaryName()
-							+ ") or in its hierarchy. Such a reference occurs in class '"
+							+ I18n.t(") or in its hierarchy. Such a reference occurs in class '")
 							+ this.getOwnerSourcePath()
-							+ "'. Please check the classpath and reopen your classes (A)."
+							+ I18n.t("'. Please check the classpath and reopen your classes (A).")
 					);
 				}
 
 				if (!searchedClassNameRef.isNull() && phantomClassManager != null) {
 					phantomClassManager.getScriptContext()
 						.logMessageInternal(
-							"Method '"
+							I18n.t("Method '")
 								+ methodSignature.toFullHumanReadableString()
 								+ "' in class '"
 								+ ownerClassNode.getBinaryName()
-								+ "' could not be found but it has been specified as able to be ignored. : '"
+								+ I18n.t("' could not be found but it has been specified as able to be ignored. : '")
 								+ searchedClassNameRef.get()
 								+ "'",
 							true

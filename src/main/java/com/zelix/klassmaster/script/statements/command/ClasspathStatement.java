@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.constant.SystemConstants;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
@@ -43,29 +44,29 @@ public class ClasspathStatement extends ScriptCommand {
 							scriptContext.logFatalError(
 								"'"
 									+ this.getCommandName()
-									+ "' statement at line "
+									+ I18n.t("' statement at line ")
 									+ this.getLineNumber()
-									+ " has a multi-release version integer '"
+									+ I18n.t(" has a multi-release version integer '")
 									+ versionText
-									+ "' which is not 9 or greater."
+									+ I18n.t("' which is not 9 or greater.")
 							);
 						} else {
 							this.multiReleaseVersion = parsedVersion;
 						}
 					} catch (NumberFormatException ignored) {
 						scriptContext.logFatalError(
-							"'" + this.getCommandName() + "' statement at line " + this.getLineNumber() + " has an invalid multi-release version integer : '" + versionText + "'d."
+							"'" + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + I18n.t(" has an invalid multi-release version integer : '") + versionText + "'d."
 						);
 					}
 				} else {
 					scriptContext.logFatalError(
 						"'"
 							+ this.getCommandName()
-							+ "' statement at line "
+							+ I18n.t("' statement at line ")
 							+ this.getLineNumber()
-							+ " had a multi-release version integer '"
+							+ I18n.t(" had a multi-release version integer '")
 							+ versionText
-							+ "' that was not the first parameter of the statement : "
+							+ I18n.t("' that was not the first parameter of the statement : ")
 							+ i
 							+ "."
 					);
@@ -76,11 +77,11 @@ public class ClasspathStatement extends ScriptCommand {
 					scriptContext.logWarning(
 						"\""
 							+ classpathEntry
-							+ "\" appears more than once in \""
+							+ I18n.t("\" appears more than once in \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ ". First occurrence will be used."
+							+ I18n.t(". First occurrence will be used.")
 					);
 				} else {
 					this.classpathEntries.add(classpathEntry);
@@ -115,15 +116,15 @@ public class ClasspathStatement extends ScriptCommand {
 		}
 
 		String classpath = classpathBuffer.toString();
-		String logMessage = AbstractScriptNode.getTimestampPrefix() + " Setting classpath" + (this.multiReleaseVersion == null ? "" : " for multi-release version " + this.multiReleaseVersion);
+		String logMessage = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Setting classpath") + (this.multiReleaseVersion == null ? "" : I18n.t(" for multi-release version ") + this.multiReleaseVersion);
 		System.out.println(logMessage + "...");
 		AtomicReference<String> normalizedClasspathRef = new AtomicReference<>();
 		AtomicReference<String> invalidPathMessageRef = new AtomicReference<>();
 		boolean classpathNormalized = ClasspathManager.normalizeAndExpandClasspath(classpath, scriptContext.getDefaultDirectory(), normalizedClasspathRef, logger, invalidPathMessageRef);
 		classpath = normalizedClasspathRef.get();
 		if (!classpathNormalized) {
-			scriptContext.logError("Invalid classpath in \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " : " + invalidPathMessageRef.get());
-			System.err.println(StringUtils.repeat(AbstractScriptNode.getTimestampPrefix().length() + 1, 32) + "Error detected while setting classpath.");
+			scriptContext.logError(I18n.t("Invalid classpath in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + " : " + invalidPathMessageRef.get());
+			System.err.println(StringUtils.repeat(AbstractScriptNode.getTimestampPrefix().length() + 1, 32) + I18n.t("Error detected while setting classpath."));
 		}
 
 		String oldClasspath = classpathManager.getRawClasspath();
@@ -132,9 +133,9 @@ public class ClasspathStatement extends ScriptCommand {
 		AtomicReference<String> jrtFsRef = new AtomicReference<>();
 		if (classpathManager.initializeBootClasspath(jrtFsRef, legacyBootCpRef)) {
 			if (!jrtFsRef.isNull()) {
-				writer.println(AbstractScriptNode.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + "\" as path to java.lang.Object (E)");
+				writer.println(AbstractScriptNode.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (E)"));
 			} else if (!legacyBootCpRef.isNull()) {
-				writer.println(AbstractScriptNode.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + "\" as path to java.lang.Object (F)");
+				writer.println(AbstractScriptNode.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (F)"));
 			}
 		}
 
@@ -144,7 +145,7 @@ public class ClasspathStatement extends ScriptCommand {
 		legacyBootCpRef.setNull();
 		if (!classpathManager.initializeBootClasspath(jrtFsRef, legacyBootCpRef)) {
 			scriptContext.logFatalError(
-				"Could not find java.lang.Object : '"
+				I18n.t("Could not find java.lang.Object : '")
 					+ newClasspath
 					+ "' : java.home='"
 					+ SystemConstants.javaHome
@@ -160,12 +161,12 @@ public class ClasspathStatement extends ScriptCommand {
 			);
 		} else if (!legacyBootCpRef.isNull()) {
 			String legacyBootCp = legacyBootCpRef.get();
-			writer.println("\tAdding '" + legacyBootCp + "' to classpath. Must be able to find java.lang.Object.");
+			writer.println("\tAdding '" + legacyBootCp + I18n.t("' to classpath. Must be able to find java.lang.Object."));
 		}
 
 		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
 		if (scriptContext.isVerbose()) {
-			writer.println("\tChanging classpath" + (this.multiReleaseVersion == null ? "" : " for multi-release version " + this.multiReleaseVersion) + "...");
+			writer.println("\tChanging classpath" + (this.multiReleaseVersion == null ? "" : I18n.t(" for multi-release version ") + this.multiReleaseVersion) + "...");
 			writer.println("\tfrom\t\"" + oldClasspath + "\"");
 			writer.println("\tto\t\"" + classpathManager.getResolvedClasspath() + "\"");
 		}

@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml.pattern;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.FileException;
 import com.zelix.framework.writer.base.TypeWriter;
 import com.zelix.logging.AbstractLogger;
@@ -48,7 +49,7 @@ public class JavaFXMethodMatcher implements MethodPattern {
 
 					return true;
 				} catch (FileException eventLookupException) {
-					this.logger.fatal("FATAL ERROR:", eventLookupException.getMessage());
+					this.logger.fatal(I18n.t("FATAL ERROR:"), eventLookupException.getMessage());
 				}
 			} else if (parameterCount == 3) {
 				String firstParameterDescriptor = parameterDescriptors.get(0);
@@ -73,7 +74,7 @@ public class JavaFXMethodMatcher implements MethodPattern {
 
 					return true;
 				} catch (FileException observableValueLookupException) {
-					this.logger.fatal("FATAL ERROR:", observableValueLookupException.getMessage());
+					this.logger.fatal(I18n.t("FATAL ERROR:"), observableValueLookupException.getMessage());
 				}
 			}
 

@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -91,7 +92,7 @@ public abstract class TaskPreparingFrame extends StatementListFrame implements I
 		this.mainClassModel = new DefaultComboBoxModel<>();
 		this.mainClassComboBox = new JComboBox<>(this.mainClassModel);
 		container.add(this.mainClassComboBox, "mainClassComboBox");
-		this.mainClassComboBox.addItem("<None>");
+		this.mainClassComboBox.addItem(I18n.t("<None>"));
 		if (this.mainClassEntries != null && this.mainClassEntries.size() != 0) {
 			for (int i = 0; i < this.mainClassEntries.size(); i++) {
 				this.mainClassComboBox.addItem(this.mainClassEntries.get(i));
@@ -121,13 +122,13 @@ public abstract class TaskPreparingFrame extends StatementListFrame implements I
 		BeveledPanel extraPanel = new BeveledPanel(false, true);
 		PowerLayout extraLayout = new PowerLayout(extraPanel);
 		extraPanel.setLayout(extraLayout);
-		extraPanel.add(new JLabel("Application type:"), "applicationTypeLbl");
+		extraPanel.add(new JLabel(I18n.t("Application type:")), "applicationTypeLbl");
 		this.applicationTypeModel = new DefaultComboBoxModel<>();
 		this.applicationTypeComboBox = new JComboBox<>(this.applicationTypeModel);
-		this.applicationTypeComboBox.addItem("Non-extensible class library");
-		this.applicationTypeComboBox.addItem("Extensible framework");
+		this.applicationTypeComboBox.addItem(I18n.t("Non-extensible class library"));
+		this.applicationTypeComboBox.addItem(I18n.t("Extensible framework"));
 		this.applicationTypeComboBox.addItem("J2ME MIDlet");
-		this.applicationTypeComboBox.addItem("Self contained application or applet");
+		this.applicationTypeComboBox.addItem(I18n.t("Self contained application or applet"));
 		extraPanel.add(this.applicationTypeComboBox, "applicationTypeComboBox");
 		this.applicationTypeComboBox.setToolTipText(HelpManager.getToolTip("EXCLUSION_APPLICATION_TYPE"));
 		Enumeration<String> ruleStringEnumeration = this.selfContainedParams.keysEnumeration();

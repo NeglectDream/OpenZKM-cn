@@ -1,5 +1,6 @@
 package com.zelix.utils;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.manifest.ManifestFile;
 import com.zelix.framework.tree.ArchiveNode;
@@ -162,7 +163,7 @@ public class ArchiveUtils {
 				}
 
 				if (false) {
-					System.out.println("Create ArchiveNode for: " + archivePath);
+					System.out.println(I18n.t("Create ArchiveNode for: ") + archivePath);
 					System.out.println(" - parent: " + (parentArchiveNode != null ? parentArchiveNode.getFullPath() : "null"));
 					System.out.println(" - tempFilePath: " + node.getFilePath()
 							+ ", relativePath: " + node.getRelativePath()
@@ -186,7 +187,7 @@ public class ArchiveUtils {
 			if (!skipPatterns.isEmpty() && parentArchiveNode != null) {
 				if (!isPathMatchedByFilter(archivePath, (PathFilter)pathFilter)) {
 					logger.message(
-						"INFO:", "Filtering out nested archive '" + archivePath + "' because it does not match specified filter '" + ((PathFilter)pathFilter).getDefinition() + "' (C)"
+						I18n.t("INFO:"), I18n.t("Filtering out nested archive '") + archivePath + I18n.t("' because it does not match specified filter '") + ((PathFilter)pathFilter).getDefinition() + "' (C)"
 					);
 					return;
 				}
@@ -196,13 +197,13 @@ public class ArchiveUtils {
 				boolean archiveSkipped = checkIfPathIsSkipped(archivePath, skipPatterns, unskipPatterns, archiveSkipPatternRef, archiveUnskipPatternRef);
 				if (!archiveSkipPatternRef.isNull()) {
 					String archiveSkipPattern = archiveSkipPatternRef.get();
-					logger.message("INFO:", "Skipping nested archive '" + archivePath + "' because of parameter -\"" + archiveSkipPattern + "\"");
+					logger.message(I18n.t("INFO:"), I18n.t("Skipping nested archive '") + archivePath + I18n.t("' because of parameter -\"") + archiveSkipPattern + "\"");
 					outUsedSkipPatterns.add(archiveSkipPattern);
 				}
 
 				if (!archiveUnskipPatternRef.isNull()) {
 					String archiveUnskipPattern = archiveUnskipPatternRef.get();
-					logger.message("INFO:", "Unskipping nested archive '" + archivePath + "' because of parameter +\"" + archiveUnskipPattern + "\"");
+					logger.message(I18n.t("INFO:"), I18n.t("Unskipping nested archive '") + archivePath + I18n.t("' because of parameter +\"") + archiveUnskipPattern + "\"");
 					outUsedUnskipPatterns.add(archiveUnskipPattern);
 				}
 
@@ -230,12 +231,12 @@ public class ArchiveUtils {
 							if (!classSkipPatternRef.isNull()) {
 								String classSkipPattern = classSkipPatternRef.get();
 								outUsedSkipPatterns.add(classSkipPattern);
-								logger.message("INFO:", "Skipping class file '" + entryFullPath + "' because of parameter -\"" + classSkipPattern + "\"");
+								logger.message(I18n.t("INFO:"), I18n.t("Skipping class file '") + entryFullPath + I18n.t("' because of parameter -\"") + classSkipPattern + "\"");
 							}
 
 							if (!classUnskipPatternRef.isNull()) {
 								String classUnskipPattern = classUnskipPatternRef.get();
-								logger.message("INFO:", "Unskipping class file '" + entryFullPath + "' because of parameter +\"" + classUnskipPattern + "\"");
+								logger.message(I18n.t("INFO:"), I18n.t("Unskipping class file '") + entryFullPath + I18n.t("' because of parameter +\"") + classUnskipPattern + "\"");
 								outUsedUnskipPatterns.add(classUnskipPattern);
 							}
 
@@ -246,19 +247,19 @@ public class ArchiveUtils {
 										new ZipEntryWriter(skippedClassesZipWriter.getStream(), ze.getName(), false, zipFile.getInputStream(ze), (int)ze.getSize()).writeEntry();
 									} catch (IOException skippedClassWriteException) {
 										StringBuffer writeErrorMessage = new StringBuffer();
-										writeErrorMessage.append("Could not write to \"" + skippedClassesZipWriter.getTempFilePath() + "\" : ");
+										writeErrorMessage.append(I18n.t("Could not write to \"") + skippedClassesZipWriter.getTempFilePath() + "\" : ");
 										writeErrorMessage.append(skippedClassWriteException.getMessage());
 										writeErrorMessage.append(" (1)");
-										logger.fatal("FILE ERROR:", writeErrorMessage.toString());
+										logger.fatal(I18n.t("FILE ERROR:"), writeErrorMessage.toString());
 									}
 								} else {
 									logger.warn(
-										"WARNING:",
-										"Skipped class file '"
+										I18n.t("WARNING:"),
+										I18n.t("Skipped class file '")
 											+ ze.getName()
-											+ "' skipped in more than one archive. Class '"
+											+ I18n.t("' skipped in more than one archive. Class '")
 											+ entryFullPath
-											+ "' will not be automatically added to the effective classpath."
+											+ I18n.t("' will not be automatically added to the effective classpath.")
 									);
 								}
 							} else {
@@ -276,12 +277,12 @@ public class ArchiveUtils {
 									outUsedSkipPatterns.add(xmlSkipPattern);
 								}
 
-								logger.message("INFO:", "Skipping file '" + entryFullPath + "' because of parameter -\"" + xmlSkipPattern + "\"");
+								logger.message(I18n.t("INFO:"), I18n.t("Skipping file '") + entryFullPath + I18n.t("' because of parameter -\"") + xmlSkipPattern + "\"");
 							}
 
 							if (!xmlUnskipPatternRef.isNull()) {
 								String xmlUnskipPattern = xmlUnskipPatternRef.get();
-								logger.message("INFO:", "Unskipping file '" + entryFullPath + "' because of parameter +\"" + xmlUnskipPattern + "\"");
+								logger.message(I18n.t("INFO:"), I18n.t("Unskipping file '") + entryFullPath + I18n.t("' because of parameter +\"") + xmlUnskipPattern + "\"");
 								outUsedUnskipPatterns.add(xmlUnskipPattern);
 							}
 
@@ -294,7 +295,7 @@ public class ArchiveUtils {
 							try {
 								nestedArchive = FileUtils.isNestedArchive(zipFile, ze);
 							} catch (IOException nestedArchiveCheckException) {
-								logger.error("FILE ERROR:", "File Error : " + nestedArchiveCheckException);
+								logger.error(I18n.t("FILE ERROR:"), I18n.t("File Error : ") + nestedArchiveCheckException);
 							}
 
 							if (nestedArchive) {
@@ -310,7 +311,7 @@ public class ArchiveUtils {
 								if (manifestEntry == null) {
 									manifestEntry = ze;
 								} else {
-									logger.error("FILE ERROR:", "More than one MANIFEST in '" + entryPath + "' : '" + manifestEntry.getName() + "' '" + ze.getName() + "'");
+									logger.error(I18n.t("FILE ERROR:"), I18n.t("More than one MANIFEST in '") + entryPath + "' : '" + manifestEntry.getName() + "' '" + ze.getName() + "'");
 								}
 							}
 						} else {
@@ -323,12 +324,12 @@ public class ArchiveUtils {
 									outUsedSkipPatterns.add(resourceSkipPattern);
 								}
 
-								logger.message("INFO:", "Skipping file '" + entryFullPath + "' because of parameter -\"" + resourceSkipPattern + "\"");
+								logger.message(I18n.t("INFO:"), I18n.t("Skipping file '") + entryFullPath + I18n.t("' because of parameter -\"") + resourceSkipPattern + "\"");
 							}
 
 							if (!resourceUnskipPatternRef.isNull()) {
 								String resourceUnskipPattern = resourceUnskipPatternRef.get();
-								logger.message("INFO:", "Unskipping file '" + entryFullPath + "' because of parameter +\"" + resourceUnskipPattern + "\"");
+								logger.message(I18n.t("INFO:"), I18n.t("Unskipping file '") + entryFullPath + I18n.t("' because of parameter +\"") + resourceUnskipPattern + "\"");
 								outUsedUnskipPatterns.add(resourceUnskipPattern);
 							}
 
@@ -343,7 +344,7 @@ public class ArchiveUtils {
 					} else {
 						outFilteredPathResources.add(new ClasspathResource(zipFile, ze, node));
 						logger.message(
-							"INFO:", "Filtering out path '" + entryFullPath + "' because it does not match specified filter '" + ((PathFilter)pathFilter).getDefinition() + "' (D)"
+							I18n.t("INFO:"), I18n.t("Filtering out path '") + entryFullPath + I18n.t("' because it does not match specified filter '") + ((PathFilter)pathFilter).getDefinition() + "' (D)"
 						);
 					}
 				}
@@ -354,9 +355,9 @@ public class ArchiveUtils {
 					ManifestFile manifestFile = new ManifestFile(zipFile, manifestEntry);
 					node.setManifest(manifestFile);
 				} catch (ZKMException manifestException) {
-					logger.fatal("FILE ERROR:", "Invalid MANIFEST in '" + entryPath + "' : " + manifestException.getMessage());
+					logger.fatal(I18n.t("FILE ERROR:"), I18n.t("Invalid MANIFEST in '") + entryPath + "' : " + manifestException.getMessage());
 				} catch (IOException manifestReadException) {
-					logger.fatal("FILE ERROR:", "Error reading MANIFEST in '" + entryPath + "' : " + manifestReadException);
+					logger.fatal(I18n.t("FILE ERROR:"), I18n.t("Error reading MANIFEST in '") + entryPath + "' : " + manifestReadException);
 				}
 			}
 
@@ -366,23 +367,23 @@ public class ArchiveUtils {
 		} catch (ZipException zipException) {
 			archiveCache.remove(archivePath);
 			StringBuffer zipErrorMessage = new StringBuffer();
-			zipErrorMessage.append("\"" + archivePath + "\" couldn't be written or opened as an archive file : ");
+			zipErrorMessage.append("\"" + archivePath + I18n.t("\" couldn't be written or opened as an archive file : "));
 			if (!archivePath.equals(entryPath)) {
 				zipErrorMessage.append(" \"" + entryPath + "\" : ");
 			}
 
 			zipErrorMessage.append(zipException.getMessage());
-			logger.warn("ARCHIVE FILE ERROR:", zipErrorMessage.toString());
+			logger.warn(I18n.t("ARCHIVE FILE ERROR:"), zipErrorMessage.toString());
 		} catch (IOException archiveIoException) {
 			archiveCache.remove(archivePath);
 			StringBuffer ioErrorMessage = new StringBuffer();
-			ioErrorMessage.append("\"" + archivePath + "\" couldn't be opened or written : ");
+			ioErrorMessage.append("\"" + archivePath + I18n.t("\" couldn't be opened or written : "));
 			if (!archivePath.equals(entryPath)) {
 				ioErrorMessage.append("\"" + entryPath + "\" : ");
 			}
 
 			ioErrorMessage.append(archiveIoException.getMessage());
-			logger.fatal("FILE ERROR:", ioErrorMessage.toString());
+			logger.fatal(I18n.t("FILE ERROR:"), ioErrorMessage.toString());
 		}
 
 		for (int i = 0; i < nestedArchiveEntries.size(); i++) {

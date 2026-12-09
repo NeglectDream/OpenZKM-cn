@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.utils.GlobalUtils;
 import com.zelix.utils.StringUtils;
@@ -36,7 +37,7 @@ public class PropertyFileParser {
 						if (!internalName.endsWith(";") && internalName.indexOf("[") == -1 && internalName.indexOf(".") == -1 && internalName.indexOf("<") == -1 && internalName.indexOf(">") == -1) {
 							ClassNode classNode = ClassHierarchyNode.getWorkspaceClassNode(internalName);
 							if (classNode != null) {
-								classNameToArchivePathMap.put(classNode, "Referenced in '" + archivePath + "'");
+								classNameToArchivePathMap.put(classNode, I18n.t("Referenced in '") + archivePath + "'");
 							}
 						}
 					}

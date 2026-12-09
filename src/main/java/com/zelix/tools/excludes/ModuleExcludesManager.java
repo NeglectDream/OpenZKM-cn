@@ -1,5 +1,6 @@
 package com.zelix.tools.excludes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.modules.ModuleInfoNode;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
@@ -35,7 +36,7 @@ public abstract class ModuleExcludesManager extends InclusionExclusionManager {
 		if (this.processableModules.contains(module)) {
 			this.processableModules.remove(module);
 			this.excludedModules.add(module);
-			String message = "Excluding module \"" + module.getModuleName() + "\" from name obfuscation because of \"" + reason + "\"";
+			String message = I18n.t("Excluding module \"") + module.getModuleName() + I18n.t("\" from name obfuscation because of \"") + reason + "\"";
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				super.logWriter.println("\t" + message);
 			}

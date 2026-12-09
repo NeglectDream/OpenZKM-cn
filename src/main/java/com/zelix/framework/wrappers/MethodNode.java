@@ -1,5 +1,6 @@
 package com.zelix.framework.wrappers;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.ChangeListener;
 import com.zelix.event.INotifier;
 import com.zelix.exceptions.ProcessingException;
@@ -145,7 +146,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 			if (this.attributes[attributeIndex] instanceof AbstractAnnotationsAttributeNode
 				&& ((AbstractAnnotationsAttributeNode)this.attributes[attributeIndex]).getAnnotationByType("java/lang/invoke/MethodHandle$PolymorphicSignature", false) != null) {
 				throw new ProcessingException(
-					"Cannot open a class with signature polymorphic methods in this version : '"
+					I18n.t("Cannot open a class with signature polymorphic methods in this version : '")
 						+ this.getMethodOwner().getRawSourcePath()
 						+ "' : '"
 						+ this.getDisplayName()
@@ -161,7 +162,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 		if (this.parameterDescriptors != null && TypeWriter.descriptorToHumanReadable(this.descriptor, true) != null) {
 			this.setValid(true);
 		} else {
-			logWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid Method Descriptor");
+			logWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid Method Descriptor"));
 			this.setValid(false);
 		}
 
@@ -315,7 +316,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 					if (scriptContext.isVerbose()) {
 						scriptContext.getWriter()
 							.println(
-								"Overriding Exception Obfuscation setting in method '"
+								I18n.t("Overriding Exception Obfuscation setting in method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(this, true, classHierarchy)
 									+ "' in class '"
 									+ ExcludeStatementManager.getFormattedClassSignature(this.getMethodOwner(), classHierarchy, true)
@@ -385,11 +386,11 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 				if (this.attributes[retainedAttributeIndex] instanceof SignatureAttribute) {
 					if (scriptContext.isVerbose()) {
 						scriptContext.logMessage(
-							"Generic signature information removed from method '"
+							I18n.t("Generic signature information removed from method '")
 								+ this.getSignature()
 								+ "' in class '"
 								+ this.getMethodOwner().getClassName()
-								+ "' because its parameter list has been changed or obfuscated."
+								+ I18n.t("' because its parameter list has been changed or obfuscated.")
 						);
 					}
 				} else {
@@ -695,17 +696,17 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 								changeLogChangeApplied = false;
 								changeLogContext.removeExtraParameters(baseMethod);
 								changeLogContext.logWarning(
-									"Method '"
+									I18n.t("Method '")
 										+ this.getSignature()
 										+ "' in class '"
 										+ this.getClassNameBinary()
-										+ "' could not be changed to '"
+										+ I18n.t("' could not be changed to '")
 										+ newMethodKey
-										+ "' because of existing method '"
+										+ I18n.t("' because of existing method '")
 										+ referencingMethod.getSignature()
 										+ "' in class '"
 										+ referencingMethod.getClassNameBinary()
-										+ "'. You may need to distribute this application as a whole. (C)"
+										+ I18n.t("'. You may need to distribute this application as a whole. (C)")
 								);
 							} else {
 								if (referencingMethod.isPrivate() || referencingMethod.isStatic()) {
@@ -718,19 +719,19 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 										changeLogChangeApplied = false;
 										changeLogContext.removeExtraParameters(baseMethod);
 										changeLogContext.logWarning(
-											"Method '"
+											I18n.t("Method '")
 												+ this.getSignature()
 												+ "' in class '"
 												+ this.getClassNameBinary()
-												+ "' could not be changed to '"
+												+ I18n.t("' could not be changed to '")
 												+ newMethodKey
-												+ "' because of existing method '"
+												+ I18n.t("' because of existing method '")
 												+ referencingMethod.getSignature()
 												+ "' in class '"
 												+ referencingMethod.getClassNameBinary()
 												+ "'"
-												+ (!referencingMethod.isNameChanged() && !referencingMethod.isDescriptorChanged() ? "" : " which which has been changed to '" + referencingMethod.getMethodSignature() + "'")
-												+ ". You may need to distribute this application as a whole. (D)"
+												+ (!referencingMethod.isNameChanged() && !referencingMethod.isDescriptorChanged() ? "" : I18n.t(" which which has been changed to '") + referencingMethod.getMethodSignature() + "'")
+												+ I18n.t(". You may need to distribute this application as a whole. (D)")
 										);
 									}
 								}
@@ -741,19 +742,19 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 								changeLogChangeApplied = false;
 								changeLogContext.removeExtraParameters(baseMethod);
 								changeLogContext.logWarning(
-									"Method '"
+									I18n.t("Method '")
 										+ this.getSignature()
 										+ "' in class '"
 										+ this.getClassNameBinary()
-										+ "' could not be changed to '"
+										+ I18n.t("' could not be changed to '")
 										+ newMethodKey
-										+ "' because of symbolic references to method '"
+										+ I18n.t("' because of symbolic references to method '")
 										+ referencingMethod.getSignature()
 										+ "' in class '"
 										+ this.getClassNameBinary()
-										+ "' that appear in '"
+										+ I18n.t("' that appear in '")
 										+ referencingClass.getClassNameBinary()
-										+ "'. You may need to distribute this application as a whole. (E)"
+										+ I18n.t("'. You may need to distribute this application as a whole. (E)")
 								);
 							}
 						}
@@ -948,7 +949,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 		if (this.codeAttrIndex != -1) {
 			((CodeAttribute)this.attributes[this.codeAttrIndex]).collectSerialPersistentFields(serialFields, workspace);
 		} else {
-			throw new ProcessingException("No Code attribute  found.");
+			throw new ProcessingException(I18n.t("No Code attribute  found."));
 		}
 	}
 
@@ -1016,11 +1017,11 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 							} else {
 								String ownerClassDisplay = ExcludeStatementManager.formatClassForDisplay(workspaceClassNode, defaultExcludes);
 								changeLogContext.logWarning(
-									"Method '"
+									I18n.t("Method '")
 										+ this.toDeclarationStringSimple(false)
 										+ "' in class '"
 										+ ownerClassDisplay
-										+ "' could not be parameter obfuscated as specified. You may need to distribute this application as a whole. (F)"
+										+ I18n.t("' could not be parameter obfuscated as specified. You may need to distribute this application as a whole. (F)")
 								);
 							}
 						}
@@ -1052,13 +1053,13 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 
 								changeLogContext.removeProcessedMethodMapping(declaringClassInternalName, oldMethodSignature);
 								changeLogContext.logWarning(
-									"Method '"
+									I18n.t("Method '")
 										+ this.toDeclarationStringSimple(false)
 										+ "' in class '"
 										+ declaringClassDisplay
-										+ "' could not be renamed to '"
+										+ I18n.t("' could not be renamed to '")
 										+ newMethodName
-										+ "' because symbolic references to method '"
+										+ I18n.t("' because symbolic references to method '")
 										+ existingMethodClassDisplay
 										+ "."
 										+ originalMethodName
@@ -1066,7 +1067,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 										+ referencingClassDisplay
 										+ "."
 										+ newMethodName
-										+ "'. You may need to distribute this application as a whole. (B)"
+										+ I18n.t("'. You may need to distribute this application as a whole. (B)")
 								);
 							}
 						}
@@ -1161,8 +1162,8 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 						scriptContext.getWriter()
 							.println(
 								"Overriding "
-									+ (isParameterChanging ? "Method Parameter Changing's " : "")
-									+ "Flow Obfuscation setting in method '"
+									+ (isParameterChanging ? I18n.t("Method Parameter Changing's ") : "")
+									+ I18n.t("Flow Obfuscation setting in method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(this, true, classHierarchy)
 									+ "' in class '"
 									+ ExcludeStatementManager.getFormattedClassSignature(this.getMethodOwner(), classHierarchy, true)

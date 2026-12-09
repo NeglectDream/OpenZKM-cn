@@ -1,5 +1,6 @@
 package com.zelix.tools.excludes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
@@ -27,7 +28,7 @@ public abstract class AbstractFixedClassManager extends AbstractClassExcludeMana
 		this.fixedClasses.add(classNode);
 		boolean classRemoved = this.removeProcessableClass(classNode, classNode);
 		if (super.scriptContext.isVerbose()) {
-			super.logWriter.println("\tMatching class \"" + this.formatClassForDisplay(classNode) + "\" as fixed because of \"" + reason + "\"");
+			super.logWriter.println("\tMatching class \"" + this.formatClassForDisplay(classNode) + I18n.t("\" as fixed because of \"") + reason + "\"");
 		}
 
 		return classRemoved;

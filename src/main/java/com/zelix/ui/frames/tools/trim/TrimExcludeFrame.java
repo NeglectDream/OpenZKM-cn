@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools.trim;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.config.RuleFilterConfig;
 import com.zelix.klassmaster.config.TrimConfig;
@@ -122,7 +123,7 @@ public abstract class TrimExcludeFrame extends TaskPreparingFrame {
 	@Override
 	public boolean validateParameters() {
 		if (super.paramMap.size() == 0) {
-			new CopyablePrompt(this, "Error - No trim exclusion parameters", "If there are no Trim exclusion parameters then every class will be trimmed.");
+			new CopyablePrompt(this, I18n.t("Error - No trim exclusion parameters"), I18n.t("If there are no Trim exclusion parameters then every class will be trimmed."));
 			return false;
 		} else {
 			boolean classExcluded = false;
@@ -139,7 +140,7 @@ public abstract class TrimExcludeFrame extends TaskPreparingFrame {
 				return true;
 			} else {
 				new CopyablePrompt(
-					this, "Error - No trim exclusion parameters exclude a class", "If no Trim exclusion parameters can exclude a class then every class will be trimmed."
+					this, I18n.t("Error - No trim exclusion parameters exclude a class"), I18n.t("If no Trim exclusion parameters can exclude a class then every class will be trimmed.")
 				);
 				return false;
 			}
@@ -154,19 +155,19 @@ public abstract class TrimExcludeFrame extends TaskPreparingFrame {
 				ruleString = "*.*";
 			}
 
-			new AddClassFilterDialog(this, CopyrightConstants.NAME + " Trim Class Exclude Parameter", this.parseParameter(ruleString), 2, consumer);
+			new AddClassFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Trim Class Exclude Parameter"), this.parseParameter(ruleString), 2, consumer);
 		} else if (targetTypeString.equals("3")) {
 			if (ruleString == null) {
 				ruleString = "*.* *";
 			}
 
-			new AddFieldFilterDialog(this, CopyrightConstants.NAME + " Trim Field Exclude Parameter", this.parseParameter(ruleString), 2, consumer);
+			new AddFieldFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Trim Field Exclude Parameter"), this.parseParameter(ruleString), 2, consumer);
 		} else if (targetTypeString.equals("4")) {
 			if (ruleString == null) {
 				ruleString = "*.* *(*)";
 			}
 
-			new AddMethodFilterDialog(this, CopyrightConstants.NAME + " Trim Method Exclude Parameter", this.parseParameter(ruleString), 2, consumer);
+			new AddMethodFilterDialog(this, CopyrightConstants.NAME + I18n.t(" Trim Method Exclude Parameter"), this.parseParameter(ruleString), 2, consumer);
 		}
 	}
 
@@ -177,11 +178,11 @@ public abstract class TrimExcludeFrame extends TaskPreparingFrame {
 
 	@Override
 	public void addExtraComponents(PowerLayout layout, Container container) {
-		this.addMainClassSelector(container, "Application entry point class:", HelpManager.getToolTip("TRIM_EXCLUDE_MAIN_CLASS_LIST"));
+		this.addMainClassSelector(container, I18n.t("Application entry point class:"), HelpManager.getToolTip("TRIM_EXCLUDE_MAIN_CLASS_LIST"));
 	}
 
 	@Override
 	public void showParameterTypeDialog(ZKMConsumer consumer) {
-		new AddElementsDialog(this, CopyrightConstants.NAME + " Trim Exclude Parameter Type", consumer);
+		new AddElementsDialog(this, CopyrightConstants.NAME + I18n.t(" Trim Exclude Parameter Type"), consumer);
 	}
 }

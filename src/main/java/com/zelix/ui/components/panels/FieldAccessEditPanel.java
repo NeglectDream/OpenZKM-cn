@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.EventRegistry;
 import com.zelix.exceptions.ValidationException;
 import com.zelix.framework.wrappers.FieldNode;
@@ -38,13 +39,13 @@ public class FieldAccessEditPanel extends BaseAccessEditPanel {
 	@Override
 	public void applyAccessFlags(int accessFlags) {
 		if ((accessFlags & 16) != 0 && (accessFlags & 64) != 0) {
-			throw new ValidationException("An field cannot be final and volatile");
+			throw new ValidationException(I18n.t("An field cannot be final and volatile"));
 		} else if (!super.memberNode.getClassNode().isInterface() || (accessFlags & 8) != 0 && (accessFlags & 16) != 0 && (accessFlags & 1) != 0) {
 			synchronized (super.workspace) {
 				super.memberNode.setAccessFlags(accessFlags);
 			}
 		} else {
-			throw new ValidationException("Fields in Interfaces must be public, static and final");
+			throw new ValidationException(I18n.t("Fields in Interfaces must be public, static and final"));
 		}
 	}
 

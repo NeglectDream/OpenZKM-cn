@@ -1,5 +1,6 @@
 package com.zelix.utils.io;
 
+import com.zelix.i18n.I18n;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class DirectoryScanner {
 		if (directoryPath != null) {
 			File directoryFile = new File(directoryPath);
 			if (!directoryFile.exists() && !directoryFile.mkdirs()) {
-				throw new IOException("Couldn't create directory '" + directoryPath + "'");
+				throw new IOException(I18n.t("Couldn't create directory '") + directoryPath + "'");
 			}
 		}
 	}

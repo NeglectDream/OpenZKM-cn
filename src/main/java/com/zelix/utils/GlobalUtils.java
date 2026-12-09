@@ -1,5 +1,6 @@
 package com.zelix.utils;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.reference.ReferenceGraph;
 import com.zelix.framework.writer.base.TypeWriter;
 import com.zelix.klassmaster.config.Options;
@@ -595,7 +596,7 @@ public class GlobalUtils {
 
 	public static String longToBaseN(long value, char[] alphabet) {
 		if (value < 0L) {
-			throw new IllegalArgumentException("Must be positive " + value);
+			throw new IllegalArgumentException(I18n.t("Must be positive ") + value);
 		} else if (value == 0L) {
 			return String.valueOf(alphabet[0]);
 		} else {
@@ -675,7 +676,7 @@ public class GlobalUtils {
 			case 15:
 				return "F";
 			default:
-				throw new RuntimeException(value + " can't be translated to a hex digit");
+				throw new RuntimeException(value + I18n.t(" can't be translated to a hex digit"));
 		}
 	}
 
@@ -1029,7 +1030,7 @@ public class GlobalUtils {
 
 		for (E element : array) {
 			if (!set.add(element)) {
-				throw new IllegalArgumentException("The specified array must contain unique objects.");
+				throw new IllegalArgumentException(I18n.t("The specified array must contain unique objects."));
 			}
 		}
 
@@ -1771,7 +1772,7 @@ public class GlobalUtils {
 	}
 
 	public static byte[] baseNStringToByteArray(String text, int radix) {
-		DebugUtils.assertTrue(radix <= 36, new String[]{"MAX_RADIX is too small : 36 < " + radix});
+		DebugUtils.assertTrue(radix <= 36, new String[]{I18n.t("MAX_RADIX is too small : 36 < ") + radix});
 		int length = text.length();
 		byte[] array = new byte[length / 2];
 		int byteIndex = 0;

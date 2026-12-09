@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.stackmap;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.analyzer.StackFrameType;
 import com.zelix.framework.attributes.code.StackMapTableAttribute;
@@ -162,7 +163,7 @@ public abstract class AbstractStackMapFrame extends AbstractStackMapEntry {
 		} else if (frameType >= 252 && frameType <= 254) {
 			frame = new AppendFrame(frameType, stackMapAttribute, buf, elementsByOffset, classReferences, printWriter, previousOffset, primitiveTypeCache, objectTypeCache);
 		} else {
-			DebugUtils.assertTrue(false, new String[]{"Invalid StackMapTable frame type '" + frameType + "' in '" + stackMapAttribute.getParentName() + "'"});
+			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid StackMapTable frame type '") + frameType + "' in '" + stackMapAttribute.getParentName() + "'"});
 		}
 
 		return frame;

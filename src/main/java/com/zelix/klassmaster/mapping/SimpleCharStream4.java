@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.mapping;
 
+import com.zelix.i18n.I18n;
 import java.io.IOException;
 import java.io.Reader;
 
@@ -27,7 +28,7 @@ public class SimpleCharStream4 {
 	public SimpleCharStream4(Reader dstream, int startline, int startcolumn, int buffersize) {
 		if (inputStream != null) {
 			throw new Error(
-				"\n   ERROR: Second call to the constructor of a static SimpleCharStream.\n       You must either use ReInit() or set the JavaCC option STATIC to false\n       during the generation of this class."
+				I18n.t("\n   ERROR: Second call to the constructor of a static SimpleCharStream.\n       You must either use ReInit() or set the JavaCC option STATIC to false\n       during the generation of this class.")
 			);
 		} else {
 			inputStream = dstream;

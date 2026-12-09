@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.debug;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AttributesNode;
 import com.zelix.framework.ClearingFlag;
 import com.zelix.framework.StructureNode;
@@ -48,7 +49,7 @@ public class LineNumberTableAttribute extends AttributesNode implements SimpleRe
 				}
 			} else {
 				this.isParsedSuccessfully = false;
-				printWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid LineNumberTable Attribute (B)");
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid LineNumberTable Attribute (B)"));
 				this.rawData = new byte[this.length];
 				this.rawData[0] = (byte)(this.entryCount >>> 8 & 0xFF);
 				this.rawData[1] = (byte)(this.entryCount >>> 0 & 0xFF);
@@ -56,7 +57,7 @@ public class LineNumberTableAttribute extends AttributesNode implements SimpleRe
 			}
 		} else {
 			this.isParsedSuccessfully = false;
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid LineNumberTable Attribute (A)");
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid LineNumberTable Attribute (A)"));
 			this.rawData = new byte[this.length];
 			buf.read(this.rawData);
 		}

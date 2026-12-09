@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.klassmaster.constant.CopyrightConstants;
 import com.zelix.repository.ClasspathManager;
@@ -98,9 +99,9 @@ public class SelectBootstrapRuntimePrompt extends BasePrompt implements ActionLi
 		contentPane.add(this.fileSelectPanel, "fileSelector");
 		this.fileSelectPanel.addKeyListener(this);
 		this.fileSelectPanel.addPropertyChangeListener(this);
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		contentPane.add(this.okButton, "okBtn");
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		contentPane.add(this.cancelButton, "cancelBtn");
 		this.okButton.addActionListener(this);
 		this.cancelButton.addActionListener(this);

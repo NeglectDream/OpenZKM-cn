@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.debug;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractLocalVariableTableAttribute;
 import com.zelix.framework.listener.SimpleReferenceListener;
@@ -22,7 +23,7 @@ public class LocalVariableTypeTableAttribute extends AbstractLocalVariableTableA
 		PrintWriter printWriter,
 		MultiMap<Integer, IGraphElement> elementsByOffset
 	) throws IOException {
-		super(parent, nameIndex, attributeName, buf, methodLocalVariableTable, utf8References, printWriter, elementsByOffset, "Invalid LocalVariableTypeTable Attribute");
+		super(parent, nameIndex, attributeName, buf, methodLocalVariableTable, utf8References, printWriter, elementsByOffset, I18n.t("Invalid LocalVariableTypeTable Attribute"));
 	}
 
 	@Override

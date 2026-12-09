@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.EventRegistry;
 import com.zelix.event.INotifier;
 import com.zelix.event.ResourceChangeDispatcher;
@@ -71,7 +72,7 @@ public class ConstantEditPanel extends BasePanel implements ResourceChangedListe
 		PowerLayout panelLayout = new PowerLayout(this);
 		this.setLayout(panelLayout);
 		this.existingValue = this.constantNode.getDisplayValue();
-		String entryDetailsText = this.constantNode.getTypeName() + " Pool Entry #" + ((TypeWriter)this.constantNode).getTag();
+		String entryDetailsText = this.constantNode.getTypeName() + I18n.t(" Pool Entry #") + ((TypeWriter)this.constantNode).getTag();
 		this.entryDetailsLabel = new JLabel(entryDetailsText);
 		this.add(this.entryDetailsLabel, "entryDetailsLbl");
 		this.existingValueLabel = new JLabel(this.existingValue);
@@ -81,11 +82,11 @@ public class ConstantEditPanel extends BasePanel implements ResourceChangedListe
 		this.propertyEditField.getDocument().addDocumentListener(new ConstantEditPanel.InputListener(this));
 		this.add(this.propertyEditField, "propertyEditFld");
 		this.propertyEditField.setEnabled(Options.ENABLE_PATCHES);
-		this.changeButton = new JButton("Change");
+		this.changeButton = new JButton(I18n.t("Change"));
 		this.changeButton.setEnabled(Options.ENABLE_PATCHES);
 		this.changeButton.addActionListener(actionForwardingListener);
 		this.add(this.changeButton, "chngBtn");
-		this.restoreButton = new JButton("Restore");
+		this.restoreButton = new JButton(I18n.t("Restore"));
 		this.restoreButton.addActionListener(actionForwardingListener);
 		this.restoreButton.setEnabled(Options.ENABLE_PATCHES);
 		this.add(this.restoreButton, "undoBtn");
@@ -95,7 +96,7 @@ public class ConstantEditPanel extends BasePanel implements ResourceChangedListe
 	@Override
 	public void onChanged(INotifier notifier, Object changeCode, Object changedObject, Object unused) {
 		this.existingValue = this.constantNode.getDisplayValue();
-		String entryDetailsText = this.constantNode.getTypeName() + " Pool Entry #" + ((TypeWriter)this.constantNode).getTag();
+		String entryDetailsText = this.constantNode.getTypeName() + I18n.t(" Pool Entry #") + ((TypeWriter)this.constantNode).getTag();
 		this.entryDetailsLabel.setText(entryDetailsText);
 		this.existingValueLabel.setText(this.existingValue);
 		this.propertyEditField.setText(this.existingValue);
@@ -139,7 +140,7 @@ public class ConstantEditPanel extends BasePanel implements ResourceChangedListe
 					GuiUtils.requestFocusInWindow(this.propertyEditField);
 				}
 			} catch (ValidationException validationException) {
-				new CopyablePrompt(this.parentFrame, "Error", validationException.getMessage());
+				new CopyablePrompt(this.parentFrame, I18n.t("Error"), validationException.getMessage());
 			}
 		}
 	}

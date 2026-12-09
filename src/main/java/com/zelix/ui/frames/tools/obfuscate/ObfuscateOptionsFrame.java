@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools.obfuscate;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.enums.MixCaseType;
 import com.zelix.klassmaster.config.FilterConfig;
@@ -118,85 +119,85 @@ public class ObfuscateOptionsFrame extends BaseChangeLogInputFrame {
 
 	@Override
 	public void buildLayout(StringBuffer layoutProperties) {
-		JLabel obfuscateFlowLabel = new JLabel("Obfuscate control flow:");
+		JLabel obfuscateFlowLabel = new JLabel(I18n.t("Obfuscate control flow:"));
 		this.obfuscateControlFlowModel = new DefaultComboBoxModel<>();
 		this.obfuscateControlFlow = new JComboBox<>(this.obfuscateControlFlowModel);
 		this.obfuscateControlFlowModel.addElement("none");
 		this.obfuscateControlFlowModel.addElement("light");
 		this.obfuscateControlFlowModel.addElement("normal");
 		this.obfuscateControlFlowModel.addElement("aggressive");
-		JLabel encryptStringLiteralsLabel = new JLabel("Encrypt String literals:");
+		JLabel encryptStringLiteralsLabel = new JLabel(I18n.t("Encrypt String literals:"));
 		this.encryptStringLiteralsModel = new DefaultComboBoxModel<>();
 		this.encryptStringLiterals = new JComboBox<>(this.encryptStringLiteralsModel);
 		this.encryptStringLiteralsModel.addElement("none");
 		this.encryptStringLiteralsModel.addElement("normal");
 		this.encryptStringLiteralsModel.addElement("aggressive");
-		this.encryptStringLiteralsModel.addElement("flow obfuscate");
+		this.encryptStringLiteralsModel.addElement(I18n.t("flow obfuscate"));
 		this.encryptStringLiteralsModel.addElement("enhanced");
-		JLabel encryptIntegerConstantsLabel = new JLabel("Encrypt Integer Constants:");
+		JLabel encryptIntegerConstantsLabel = new JLabel(I18n.t("Encrypt Integer Constants:"));
 		this.encryptIntegerConstantsModel = new DefaultComboBoxModel<>();
 		this.encryptIntegerConstants = new JComboBox<>(this.encryptIntegerConstantsModel);
 		this.encryptIntegerConstantsModel.addElement("none");
 		this.encryptIntegerConstantsModel.addElement("normal");
 		this.encryptIntegerConstantsModel.addElement("aggressive");
-		JLabel encryptLongConstantsLabel = new JLabel("Encrypt Long Constants:");
+		JLabel encryptLongConstantsLabel = new JLabel(I18n.t("Encrypt Long Constants:"));
 		this.encryptLongConstantsModel = new DefaultComboBoxModel<>();
 		this.encryptLongConstants = new JComboBox<>(this.encryptLongConstantsModel);
 		this.encryptLongConstantsModel.addElement("none");
 		this.encryptLongConstantsModel.addElement("normal");
-		JLabel mixedCaseClassNamesLabel = new JLabel("Mixed case class names:");
+		JLabel mixedCaseClassNamesLabel = new JLabel(I18n.t("Mixed case class names:"));
 		this.mixedCaseClassNamesModel = new DefaultComboBoxModel<>();
 		this.mixedCaseClassNames = new JComboBox<>(this.mixedCaseClassNamesModel);
 		this.mixedCaseClassNamesModel.addElement("true");
 		this.mixedCaseClassNamesModel.addElement("false");
-		this.mixedCaseClassNamesModel.addElement("if only in archive");
-		this.collapsePackagesCheckBox = new JCheckBox("collapse packages. Default name:", false);
+		this.mixedCaseClassNamesModel.addElement(I18n.t("if only in archive"));
+		this.collapsePackagesCheckBox = new JCheckBox(I18n.t("collapse packages. Default name:"), false);
 		this.collapsePackagesText = new JTextField();
-		this.aggressivelyRenameMethods = new JCheckBox("aggressively rename methods", false);
-		this.randomizeObfuscation = new JCheckBox("randomize obfuscation", false);
-		JLabel keepInnerClassInformationLabel = new JLabel("Keep inner class information:");
+		this.aggressivelyRenameMethods = new JCheckBox(I18n.t("aggressively rename methods"), false);
+		this.randomizeObfuscation = new JCheckBox(I18n.t("randomize obfuscation"), false);
+		JLabel keepInnerClassInformationLabel = new JLabel(I18n.t("Keep inner class information:"));
 		super.keepInnerClassInformationModel = new DefaultComboBoxModel<>();
 		super.keepInnerClassInformation = new JComboBox<>(super.keepInnerClassInformationModel);
 		super.keepInnerClassInformationModel.addElement("true");
 		super.keepInnerClassInformationModel.addElement("false");
-		super.keepInnerClassInformationModel.addElement("if name not obfuscated");
-		JLabel keepGenericsInformationLabel = new JLabel("Keep generics information:");
+		super.keepInnerClassInformationModel.addElement(I18n.t("if name not obfuscated"));
+		JLabel keepGenericsInformationLabel = new JLabel(I18n.t("Keep generics information:"));
 		this.keepGenericsInformationModel = new DefaultComboBoxModel<>();
 		this.keepGenericsInformation = new JComboBox<>(this.keepGenericsInformationModel);
 		this.keepGenericsInformationModel.addElement("true");
 		this.keepGenericsInformationModel.addElement("false");
-		JLabel localVariableTablesLabel = new JLabel("Local variable tables:");
+		JLabel localVariableTablesLabel = new JLabel(I18n.t("Local variable tables:"));
 		this.localVariableTablesModel = new DefaultComboBoxModel<>();
 		this.localVariableTables = new JComboBox<>(this.localVariableTablesModel);
 		this.localVariableTablesModel.addElement("delete");
 		this.localVariableTablesModel.addElement("keep");
 		this.localVariableTablesModel.addElement("obfuscate");
-		this.localVariableTablesModel.addElement("keep visible method parameters");
-		this.localVariableTablesModel.addElement("keep visible parameters if name not obfuscated");
-		this.localVariableTablesModel.addElement("keep parameters if name not obfuscated");
-		JLabel lineNumberTablesLabel = new JLabel("Line number tables:");
+		this.localVariableTablesModel.addElement(I18n.t("keep visible method parameters"));
+		this.localVariableTablesModel.addElement(I18n.t("keep visible parameters if name not obfuscated"));
+		this.localVariableTablesModel.addElement(I18n.t("keep parameters if name not obfuscated"));
+		JLabel lineNumberTablesLabel = new JLabel(I18n.t("Line number tables:"));
 		this.lineNumberTablesModel = new DefaultComboBoxModel<>();
 		this.lineNumberTables = new JComboBox<>(this.lineNumberTablesModel);
 		this.lineNumberTablesModel.addElement("delete");
 		this.lineNumberTablesModel.addElement("scramble");
 		this.lineNumberTablesModel.addElement("keep");
-		JLabel exceptionObfuscationLabel = new JLabel("Exception obfuscation:");
+		JLabel exceptionObfuscationLabel = new JLabel(I18n.t("Exception obfuscation:"));
 		this.exceptionObfuscationModel = new DefaultComboBoxModel<>();
 		this.exceptionObfuscation = new JComboBox<>(this.exceptionObfuscationModel);
 		this.exceptionObfuscationModel.addElement("none");
 		this.exceptionObfuscationModel.addElement("light");
 		this.exceptionObfuscationModel.addElement("heavy");
-		super.obfuscateReferencesCheckBox = new JCheckBox("obfuscate references", true);
-		JLabel methodParameterChangesLabel = new JLabel("Method parameter changes:");
+		super.obfuscateReferencesCheckBox = new JCheckBox(I18n.t("obfuscate references"), true);
+		JLabel methodParameterChangesLabel = new JLabel(I18n.t("Method parameter changes:"));
 		super.methodParameterChangesModel = new DefaultComboBoxModel<>();
 		super.methodParameterChanges = new JComboBox<>(super.methodParameterChangesModel);
 		super.methodParameterChangesModel.addElement("none");
 		super.methodParameterChangesModel.addElement("normal");
 		super.methodParameterChangesModel.addElement("random");
 		super.methodParameterChangesModel.addElement("flowObfuscate");
-		super.obfuscateMethodParameters = new JCheckBox("obfuscate method parameters", true);
-		super.autoReflectionHandling = new JCheckBox("auto reflection handling", true);
-		this.keepBalancedLocks = new JCheckBox("keep balanced locks", false);
+		super.obfuscateMethodParameters = new JCheckBox(I18n.t("obfuscate method parameters"), true);
+		super.autoReflectionHandling = new JCheckBox(I18n.t("auto reflection handling"), true);
+		this.keepBalancedLocks = new JCheckBox(I18n.t("keep balanced locks"), false);
 		this.preverify = new JCheckBox("preverify", true);
 		ObfuscateOptionsFrame.CollapsePackagesListener collapsePackagesListener = new ObfuscateOptionsFrame.CollapsePackagesListener(this);
 		this.collapsePackagesCheckBox.addItemListener(collapsePackagesListener);
@@ -257,7 +258,7 @@ public class ObfuscateOptionsFrame extends BaseChangeLogInputFrame {
 			AtomicReference<String> validationError = new AtomicReference<>();
 			String normalizedPackageName = PackageManager.normalizePackageName(enteredPackageName, validationError);
 			if (!validationError.isNull()) {
-				new CopyablePrompt(this, "Error", "Invalid default package name '" + enteredPackageName + "' : \"" + validationError.get() + "\"");
+				new CopyablePrompt(this, I18n.t("Error"), I18n.t("Invalid default package name '") + enteredPackageName + "' : \"" + validationError.get() + "\"");
 				GuiUtils.requestFocusInWindow(this.collapsePackagesText);
 				return false;
 			}
@@ -266,7 +267,7 @@ public class ObfuscateOptionsFrame extends BaseChangeLogInputFrame {
 		}
 
 		if (this.lineNumberTables.getSelectedItem().equals("scramble") && !super.produceChangeLogFileCheckBox.isSelected()) {
-			new CopyablePrompt(this, "Error", "Must produce a change log if scramble line numbers chosen");
+			new CopyablePrompt(this, I18n.t("Error"), I18n.t("Must produce a change log if scramble line numbers chosen"));
 			GuiUtils.requestFocusInWindow(super.produceChangeLogFileCheckBox);
 			return false;
 		} else {

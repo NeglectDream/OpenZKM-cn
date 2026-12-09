@@ -1,5 +1,6 @@
 package com.zelix.tools.parameterChanger;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.MixCaseType;
 import com.zelix.event.EventRegistry;
 import com.zelix.exceptions.ProcessingException;
@@ -337,17 +338,17 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 				if (existingBaseMethodKey != null) {
 					if (!existingBaseMethodKey.equals(existingKey)) {
 						changeLogContext.logError(
-							"Method '"
+							I18n.t("Method '")
 								+ existingMethod.getOriginalNameWithParams()
 								+ "' in class '"
 								+ existingMethod.getClassNameBinary()
-								+ "' has a different 'Method Parameter List Changing' mapping than method '"
+								+ I18n.t("' has a different 'Method Parameter List Changing' mapping than method '")
 								+ existingBaseMethod.getOriginalNameWithParams()
 								+ "' in class '"
 								+ existingBaseMethod.getClassNameBinary()
-								+ "'. Will use the mapping of the method in class '"
+								+ I18n.t("'. Will use the mapping of the method in class '")
 								+ existingBaseMethod.getClassNameBinary()
-								+ "'. You must distribute this application as a whole."
+								+ I18n.t("'. You must distribute this application as a whole.")
 						);
 					}
 
@@ -594,7 +595,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 			classNode.setMinorVersion(minorVersion);
 			return classNode;
 		} catch (IOException ioException) {
-			throw new ProcessingException("Method Parameter List Changing (A) : " + ioException.getMessage(), ioException);
+			throw new ProcessingException(I18n.t("Method Parameter List Changing (A) : ") + ioException.getMessage(), ioException);
 		}
 	}
 
@@ -684,7 +685,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 		ClassProvider classProvider
 	) {
 		ArrayList<TypeWriter> typeWriters = new ArrayList<>();
-		MethodNode staticInitializer = fallbackClass.getOrCreateStaticInitializer(typeWriters, workspace, "Method Parameter List Changing", 5);
+		MethodNode staticInitializer = fallbackClass.getOrCreateStaticInitializer(typeWriters, workspace, I18n.t("Method Parameter List Changing"), 5);
 		boolean java5OrNewer = fallbackClass.isJava5OrNewer();
 		ConstantPoolManager constantPoolManager = fallbackClass.getConstantPoolManager();
 		AtomicReference<TryCatchBlockInfo[]> exceptionHandlers = new AtomicReference<>();
@@ -728,20 +729,20 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 		ArrayList<AbstractInsnNode> saltPairInstructions = new ArrayList<>();
 		this.appendGeneratedMethodCalls(fallbackClass, decrypterInterface, simpleLongClass, saltPairVariableTable, saltPairInitMethods, saltPairInstructions, constantPoolManager, typeWriters, workspace, classProvider);
 		fallbackClass.appendEntriesToConstantPool(typeWriters);
-		defaultConstructor.insertInstructionsAtOffset(ctorInstructions, ctorAdditionalLocals.get(), ctorRequiredStack.get(), 2, "Method Parameter List Changing", new ArrayList<>());
+		defaultConstructor.insertInstructionsAtOffset(ctorInstructions, ctorAdditionalLocals.get(), ctorRequiredStack.get(), 2, I18n.t("Method Parameter List Changing"), new ArrayList<>());
 		if (!exceptionHandlers.isNull()) {
 			defaultConstructor.setExceptionEntries(exceptionHandlers.get());
 		}
 
-		staticInitializer.insertInstructionsAtOffset(clinitInstructions, clinitAdditionalLocals.get(), clinitRequiredStack.get(), 0, "Method Parameter List Changing", new ArrayList<>());
+		staticInitializer.insertInstructionsAtOffset(clinitInstructions, clinitAdditionalLocals.get(), clinitRequiredStack.get(), 0, I18n.t("Method Parameter List Changing"), new ArrayList<>());
 		if (!exceptionHandlers.isNull()) {
 			staticInitializer.setExceptionEntries(exceptionHandlers.get());
 		}
 
-		decryptMethod.applyInstructionBlock(decryptBlock, decryptBlockMaxStack.get(), decryptBlockMaxLocals.get(), "Method Parameter List Changing");
-		permutationMethod.applyInstructionBlock(permutationBlock, permutationBlockMaxStack.get(), permutationBlockMaxLocals.get(), "Method Parameter List Changing");
-		saltPermutationMethod.insertInstructionsAtOffset(saltPermutationInstructions, 1, 1, 0, "Method Parameter List Changing", new ArrayList<>());
-		saltPairMethod.insertInstructionsAtOffset(saltPairInstructions, 1, 1, 0, "Method Parameter List Changing", new ArrayList<>());
+		decryptMethod.applyInstructionBlock(decryptBlock, decryptBlockMaxStack.get(), decryptBlockMaxLocals.get(), I18n.t("Method Parameter List Changing"));
+		permutationMethod.applyInstructionBlock(permutationBlock, permutationBlockMaxStack.get(), permutationBlockMaxLocals.get(), I18n.t("Method Parameter List Changing"));
+		saltPermutationMethod.insertInstructionsAtOffset(saltPermutationInstructions, 1, 1, 0, I18n.t("Method Parameter List Changing"), new ArrayList<>());
+		saltPairMethod.insertInstructionsAtOffset(saltPairInstructions, 1, 1, 0, I18n.t("Method Parameter List Changing"), new ArrayList<>());
 	}
 
 	public boolean hasMpcClassTriplets() {
@@ -1052,7 +1053,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 		Inheritance inheritance
 	) {
 		ArrayList<TypeWriter> typeWriters = new ArrayList<>();
-		MethodNode staticInitializer = simpleLongClass.getOrCreateStaticInitializer(typeWriters, workspace, "Method Parameter List Changing", 5);
+		MethodNode staticInitializer = simpleLongClass.getOrCreateStaticInitializer(typeWriters, workspace, I18n.t("Method Parameter List Changing"), 5);
 		boolean java5OrNewer = simpleLongClass.isJava5OrNewer();
 		ConstantPoolManager constantPoolManager = simpleLongClass.getConstantPoolManager();
 		List<ExceptionCallEntry> simpleLongInitEntries = this.buildSimpleLongInitEntries(decrypterConstants, simpleLongClass, constantPoolManager, typeWriters, workspace, classProvider, java5OrNewer);
@@ -1078,13 +1079,13 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 		AtomicInt initBlockRequiredStack = new AtomicInt();
 		this.buildSimpleLongInitBlock(simpleLongClass, fallbackClass, initBlockVariableTable, initBlockInstructions, bitPermutationRef, constantPoolManager, typeWriters, extraCallInitAdditionalLocals, extraCallInitRequiredStack, workspace, classProvider, java5OrNewer);
 		simpleLongClass.appendEntriesToConstantPool(typeWriters);
-		staticInitializer.insertInstructionsAtOffset(clinitInstructions, clinitAdditionalLocals.get(), clinitRequiredStack.get(), 0, "Method Parameter List Changing", new ArrayList<>());
+		staticInitializer.insertInstructionsAtOffset(clinitInstructions, clinitAdditionalLocals.get(), clinitRequiredStack.get(), 0, I18n.t("Method Parameter List Changing"), new ArrayList<>());
 		if (!exceptionHandlers.isNull()) {
 			staticInitializer.setExceptionEntries(exceptionHandlers.get());
 		}
 
-		extraCallInitEntryMethod.insertInstructionsAtOffset(extraCallInitInstructions, extraCallInitAdditionalLocals.get(), extraCallInitRequiredStack.get(), 0, "Method Parameter List Changing", new ArrayList<>());
-		initBlockMethod.insertInstructionsAtOffset(initBlockInstructions, initBlockAdditionalLocals.get(), initBlockRequiredStack.get(), 0, "Method Parameter List Changing", new ArrayList<>());
+		extraCallInitEntryMethod.insertInstructionsAtOffset(extraCallInitInstructions, extraCallInitAdditionalLocals.get(), extraCallInitRequiredStack.get(), 0, I18n.t("Method Parameter List Changing"), new ArrayList<>());
+		initBlockMethod.insertInstructionsAtOffset(initBlockInstructions, initBlockAdditionalLocals.get(), initBlockRequiredStack.get(), 0, I18n.t("Method Parameter List Changing"), new ArrayList<>());
 	}
 
 	public boolean shouldEncryptStringsInMethod(MethodNode method) {
@@ -1479,7 +1480,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 				}
 
 				if (staticInitializer == null && (hasNonClinitMethods || desStringClasses.contains(classNode) || integerEncryptClasses.contains(classNode) || longEncryptClasses.contains(classNode))) {
-					staticInitializer = classNode.getOrCreateStaticInitializer(this.workspace, "Method Parameter List Changing", 5);
+					staticInitializer = classNode.getOrCreateStaticInitializer(this.workspace, I18n.t("Method Parameter List Changing"), 5);
 				}
 
 				ChangedMethod clinitChangedMethod = null;
@@ -1557,7 +1558,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							}
 						}
 					} else {
-						this.changeLogContext.logMessage("Module '" + moduleName + "' no longer requires the extra Method Parameter List Changing classes that are specified.");
+						this.changeLogContext.logMessage(I18n.t("Module '") + moduleName + I18n.t("' no longer requires the extra Method Parameter List Changing classes that are specified."));
 					}
 				}
 			}
@@ -1649,7 +1650,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 				this.mixedCaseClassNames,
 				this.uniqueClassNames,
 				this.randomizeObfuscation,
-				"Method Parameter List Changing",
+				I18n.t("Method Parameter List Changing"),
 				this.overrideNames,
 				this.classRepository,
 				this.scriptContext
@@ -1791,11 +1792,11 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 					if (this.scriptContext.isVerbose()) {
 						this.scriptContext
 							.logRaw(
-								"Setting initialization of method '"
+								I18n.t("Setting initialization of method '")
 									+ relationshipFileMethod.getOriginalNameWithParams()
 									+ "' in class '"
 									+ relationshipFileMethod.getClassNameBinary()
-									+ "' as specified in relationship file '"
+									+ I18n.t("' as specified in relationship file '")
 									+ Options.classToMethodInitSpecFile
 									+ "'.",
 								true
@@ -1804,13 +1805,13 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 				} else {
 					this.scriptContext
 						.logError(
-							"Method '"
+							I18n.t("Method '")
 								+ relationshipFileMethod.getOriginalNameWithParams()
 								+ "' in class '"
 								+ relationshipFileMethod.getClassNameBinary()
-								+ "' specified in relationship file '"
+								+ I18n.t("' specified in relationship file '")
 								+ Options.classToMethodInitSpecFile
-								+ "' but it has no relevant structures."
+								+ I18n.t("' but it has no relevant structures.")
 						);
 				}
 			}
@@ -1889,13 +1890,13 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 					if (reportErrors) {
 						this.scriptContext
 							.logError(
-								"Class '"
+								I18n.t("Class '")
 									+ dependentClassNode.getClassNameBinary()
-									+ "' specified as dependent upon initialization of "
+									+ I18n.t("' specified as dependent upon initialization of ")
 									+ dominantClassNode.getClassNameBinary()
 									+ "' but '"
 									+ dependentClassNode.getClassNameBinary()
-									+ "' is used in Flow Obfuscation."
+									+ I18n.t("' is used in Flow Obfuscation.")
 							);
 					}
 
@@ -1917,11 +1918,11 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 						if (specificationSource != null && this.scriptContext.isVerbose()) {
 							this.scriptContext
 								.logRaw(
-									"Setting initialization of class '"
+									I18n.t("Setting initialization of class '")
 										+ dependentClassNode.getClassNameBinary()
 										+ " as"
 										+ (falseDependency ? " FALSELY" : "")
-										+ " dependent upon initialization of '"
+										+ I18n.t(" dependent upon initialization of '")
 										+ dominantClassNode.getClassNameBinary()
 										+ "' because '"
 										+ specificationSource
@@ -1935,30 +1936,30 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							if (dependentChangedMethod.hasInitDependency()) {
 								this.scriptContext
 									.logError(
-										"Class '"
+										I18n.t("Class '")
 											+ dependentClassNode.getClassNameBinary()
 											+ "' specified as a"
 											+ (falseDependency ? " FALSE" : "")
 											+ " dependent on '"
 											+ dominantClassNode.getClassNameBinary()
-											+ "' but the relationship could not be established because '"
+											+ I18n.t("' but the relationship could not be established because '")
 											+ dependentClassNode.getClassNameBinary()
-											+ "' is already dependent upon class '"
+											+ I18n.t("' is already dependent upon class '")
 											+ dependentChangedMethod.getInitDependency().getMethodNode().getClassNameBinary()
 											+ "'."
 									);
 							} else {
 								this.scriptContext
 									.logError(
-										"Class '"
+										I18n.t("Class '")
 											+ dependentClassNode.getClassNameBinary()
 											+ "' specified as a"
 											+ (falseDependency ? " FALSE" : "")
 											+ " dependent on '"
 											+ dominantClassNode.getClassNameBinary()
-											+ "' but the relationship could not be established because '"
+											+ I18n.t("' but the relationship could not be established because '")
 											+ dependentClassNode.getClassNameBinary()
-											+ "' is already dependent upon class '"
+											+ I18n.t("' is already dependent upon class '")
 											+ dependentChangedMethod.getFalseInitDependency().getMethodNode().getClassNameBinary()
 											+ "'."
 									);
@@ -1969,35 +1970,35 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 					if (reportErrors && !dependencyEstablished && !alreadyDependent) {
 						this.scriptContext
 							.logError(
-								"Class '"
+								I18n.t("Class '")
 									+ dependentClassNode.getClassNameBinary()
 									+ "' specified as a"
 									+ (falseDependency ? " FALSE" : "")
 									+ " dependent on '"
 									+ dominantClassNode.getClassNameBinary()
-									+ "' but the relationship could not be established because '"
+									+ I18n.t("' but the relationship could not be established because '")
 									+ dependentClassNode.getClassNameBinary()
-									+ "' has no relevant structures."
+									+ I18n.t("' has no relevant structures.")
 							);
 					}
 				} else if (reportErrors) {
 					this.scriptContext
 						.logError(
-							"Class '"
+							I18n.t("Class '")
 								+ dependentClassNode.getClassNameBinary()
 								+ "' specified as a"
 								+ (falseDependency ? " FALSE" : "")
 								+ " dependent on '"
 								+ dominantClassNode.getClassNameBinary()
-								+ "' but it has no relevant structures."
+								+ I18n.t("' but it has no relevant structures.")
 						);
 				}
 			} else if (reportErrors) {
 				this.scriptContext
-					.logError("Class '" + dominantClassNode.getClassNameBinary() + "' specified as a" + (falseDependency ? " FALSE" : "") + " dominant class but it has no relevant structures.");
+					.logError(I18n.t("Class '") + dominantClassNode.getClassNameBinary() + "' specified as a" + (falseDependency ? " FALSE" : "") + I18n.t(" dominant class but it has no relevant structures."));
 			}
 		} else if (reportErrors) {
-			this.scriptContext.logError("Class '" + dominantClassNode.getClassNameBinary() + "' specified as a false dominant class but it is used in Flow Obfuscation.");
+			this.scriptContext.logError(I18n.t("Class '") + dominantClassNode.getClassNameBinary() + I18n.t("' specified as a false dominant class but it is used in Flow Obfuscation."));
 		}
 	}
 
@@ -2047,13 +2048,13 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 			File initSpecFile = new File(Options.classInitSpecFile);
 			if (initSpecFile.exists() && !initSpecFile.isDirectory()) {
 				if (this.scriptContext.isVerbose()) {
-					this.scriptContext.logRaw("Reading '" + initSpecFile + "' to find special Method Parameter List Changing class initialization specifications.", true);
+					this.scriptContext.logRaw("Reading '" + initSpecFile + I18n.t("' to find special Method Parameter List Changing class initialization specifications."), true);
 				}
 
 				try (FileReader initSpecReader = new FileReader(initSpecFile)) {
 					Properties initSpecProperties = new Properties();
 					initSpecProperties.load(initSpecReader);
-					String initSpecSource = "specified in file \"" + initSpecFile.getAbsolutePath() + "\"";
+					String initSpecSource = I18n.t("specified in file \"") + initSpecFile.getAbsolutePath() + "\"";
 
 					for (String dependentClassName : initSpecProperties.stringPropertyNames()) {
 						String dependentInternalName = GlobalUtils.getMappedOrDefault(GlobalUtils.binaryToInternalName(dependentClassName.trim()), this.classNameToInternalNameMap);
@@ -2064,24 +2065,24 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 						if (prerequisiteHierarchyNode == null) {
 							this.scriptContext
 								.logError(
-									"Class '" + prerequisiteClassName + "' not opened. It was specified as initialized before class '" + dependentClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (1)"
+									I18n.t("Class '") + prerequisiteClassName + I18n.t("' not opened. It was specified as initialized before class '") + dependentClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (1)"
 								);
 						} else if (!prerequisiteHierarchyNode.isWorkspaceClass()) {
 							this.scriptContext
 								.logError(
-									"Class '" + prerequisiteClassName + "' not opened. It was specified as initialized before class '" + dependentClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (2)"
+									I18n.t("Class '") + prerequisiteClassName + I18n.t("' not opened. It was specified as initialized before class '") + dependentClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (2)"
 								);
 						} else {
 							ClassHierarchyNode dependentHierarchyNode = ClassHierarchyNode.getNodeByInternalName(dependentInternalName);
 							if (dependentHierarchyNode == null) {
 								this.scriptContext
 									.logError(
-										"Class '" + dependentClassName + "' not opened. It was specified as initialized after class '" + prerequisiteClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (3)"
+										I18n.t("Class '") + dependentClassName + I18n.t("' not opened. It was specified as initialized after class '") + prerequisiteClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (3)"
 									);
 							} else if (!dependentHierarchyNode.isWorkspaceClass()) {
 								this.scriptContext
 									.logError(
-										"Class '" + dependentClassName + "' not opened. It was specified as initialized after class '" + prerequisiteClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (4)"
+										I18n.t("Class '") + dependentClassName + I18n.t("' not opened. It was specified as initialized after class '") + prerequisiteClassName + "' in file '" + initSpecFile.getAbsolutePath() + "'. (4)"
 									);
 							} else {
 								this.addClassInitDependency(prerequisiteHierarchyNode, dependentHierarchyNode, changedMethodByClassNode, initSpecSource, true);
@@ -2090,10 +2091,10 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 					}
 
 				} catch (IOException initSpecIoException) {
-					this.scriptContext.logFatalError("Couldn't open relationship file '" + initSpecFile.getAbsolutePath() + "'. : " + initSpecIoException + "' (1)");
+					this.scriptContext.logFatalError(I18n.t("Couldn't open relationship file '") + initSpecFile.getAbsolutePath() + "'. : " + initSpecIoException + "' (1)");
 				}
 			} else {
-				this.scriptContext.logFatalError("Relationship file '" + initSpecFile.getAbsolutePath() + "' not found or is directory. (1)");
+				this.scriptContext.logFatalError(I18n.t("Relationship file '") + initSpecFile.getAbsolutePath() + I18n.t("' not found or is directory. (1)"));
 			}
 		}
 
@@ -2101,13 +2102,13 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 			File falseInitSpecFile = new File(Options.falseClassInitSpecFile);
 			if (falseInitSpecFile.exists() && !falseInitSpecFile.isDirectory()) {
 				if (this.scriptContext.isVerbose()) {
-					this.scriptContext.logRaw("Reading '" + falseInitSpecFile + "' to find special Method Parameter List Changing FALSE class initialization specifications.", true);
+					this.scriptContext.logRaw("Reading '" + falseInitSpecFile + I18n.t("' to find special Method Parameter List Changing FALSE class initialization specifications."), true);
 				}
 
 				try (FileReader falseInitSpecReader = new FileReader(falseInitSpecFile)) {
 					Properties falseInitSpecProperties = new Properties();
 					falseInitSpecProperties.load(falseInitSpecReader);
-					String falseInitSpecSource = "specified in file \"" + falseInitSpecFile.getAbsolutePath() + "\"";
+					String falseInitSpecSource = I18n.t("specified in file \"") + falseInitSpecFile.getAbsolutePath() + "\"";
 
 					for (String falseDependentClassName : falseInitSpecProperties.stringPropertyNames()) {
 						String falseDependentInternalName = GlobalUtils.getMappedOrDefault(GlobalUtils.binaryToInternalName(falseDependentClassName.trim()), this.classNameToInternalNameMap);
@@ -2118,9 +2119,9 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 						if (falsePrerequisiteHierarchyNode == null) {
 							this.scriptContext
 								.logError(
-									"Class '"
+									I18n.t("Class '")
 										+ falsePrerequisiteClassName
-										+ "' not opened. It was specified as falsely initialized before class '"
+										+ I18n.t("' not opened. It was specified as falsely initialized before class '")
 										+ falseDependentClassName
 										+ "' in file '"
 										+ falseInitSpecFile.getAbsolutePath()
@@ -2129,9 +2130,9 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 						} else if (!falsePrerequisiteHierarchyNode.isWorkspaceClass()) {
 							this.scriptContext
 								.logError(
-									"Class '"
+									I18n.t("Class '")
 										+ falsePrerequisiteClassName
-										+ "' not opened. It was specified as falsely initialized before class '"
+										+ I18n.t("' not opened. It was specified as falsely initialized before class '")
 										+ falseDependentClassName
 										+ "' in file '"
 										+ falseInitSpecFile.getAbsolutePath()
@@ -2142,9 +2143,9 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							if (falseDependentHierarchyNode == null) {
 								this.scriptContext
 									.logError(
-										"Class '"
+										I18n.t("Class '")
 											+ falseDependentClassName
-											+ "' not opened. It was specified as falsely initialized after class '"
+											+ I18n.t("' not opened. It was specified as falsely initialized after class '")
 											+ falsePrerequisiteClassName
 											+ "' in file '"
 											+ falseInitSpecFile.getAbsolutePath()
@@ -2153,9 +2154,9 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							} else if (!falseDependentHierarchyNode.isWorkspaceClass()) {
 								this.scriptContext
 									.logError(
-										"Class '"
+										I18n.t("Class '")
 											+ falseDependentClassName
-											+ "' not opened. It was specified as falsely initialized after class '"
+											+ I18n.t("' not opened. It was specified as falsely initialized after class '")
 											+ falsePrerequisiteClassName
 											+ "' in file '"
 											+ falseInitSpecFile.getAbsolutePath()
@@ -2167,10 +2168,10 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 						}
 					}
 				} catch (IOException falseInitSpecIoException) {
-					this.scriptContext.logFatalError("Couldn't open 'false' relationship file '" + falseInitSpecFile.getAbsolutePath() + "'. : " + falseInitSpecIoException + "' (1)");
+					this.scriptContext.logFatalError(I18n.t("Couldn't open 'false' relationship file '") + falseInitSpecFile.getAbsolutePath() + "'. : " + falseInitSpecIoException + "' (1)");
 				}
 			} else {
-				this.scriptContext.logFatalError("'False' relationship file '" + falseInitSpecFile.getAbsolutePath() + "' not found or is directory. (1)");
+				this.scriptContext.logFatalError(I18n.t("'False' relationship file '") + falseInitSpecFile.getAbsolutePath() + I18n.t("' not found or is directory. (1)"));
 			}
 		}
 
@@ -2361,7 +2362,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 			File specFile = new File(Options.classToMethodInitSpecFile);
 			if (specFile.exists() && !specFile.isDirectory()) {
 				if (this.scriptContext.isVerbose()) {
-					this.scriptContext.logRaw("Reading '" + specFile + "' to find special Method Parameter List Changing class to method initialization specifications.", true);
+					this.scriptContext.logRaw("Reading '" + specFile + I18n.t("' to find special Method Parameter List Changing class to method initialization specifications."), true);
 				}
 
 				try (BufferedReader reader = new BufferedReader(new FileReader(specFile))) {
@@ -2377,9 +2378,9 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							if (separatorIndex == -1 || separatorIndex >= line.length() - 3) {
 								this.scriptContext
 									.logFatalError(
-										"Invalid line in relationship specification file '"
+										I18n.t("Invalid line in relationship specification file '")
 											+ specFile.getAbsolutePath()
-											+ "'. Line not in format like 'mypackage.MyClass0 void methodName(int[], mypackage.Class1)' : '"
+											+ I18n.t("'. Line not in format like 'mypackage.MyClass0 void methodName(int[], mypackage.Class1)' : '")
 											+ line
 											+ "' (1)"
 									);
@@ -2391,7 +2392,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 								GlobalUtils.getMappedOrDefault(GlobalUtils.binaryToInternalName(className), this.classNameToInternalNameMap)
 							);
 							if (classHierarchyNode == null || !classHierarchyNode.isWorkspaceClass()) {
-								this.scriptContext.logFatalError("Relationship specification file '" + specFile.getAbsolutePath() + "' specifies class '" + className + "' which has not been opened.");
+								this.scriptContext.logFatalError(I18n.t("Relationship specification file '") + specFile.getAbsolutePath() + "' specifies class '" + className + I18n.t("' which has not been opened."));
 							}
 
 							ClassNode declaringClassNode = (ClassNode)classHierarchyNode.getClassNode();
@@ -2400,11 +2401,11 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							if (openParenIndex < 1 || closeParenIndex == -1 || closeParenIndex != methodSpec.length() - 1) {
 								this.scriptContext
 									.logFatalError(
-										"Relationship specification file '"
+										I18n.t("Relationship specification file '")
 											+ specFile.getAbsolutePath()
-											+ "' specifies invalid method signature '"
+											+ I18n.t("' specifies invalid method signature '")
 											+ methodSpec
-											+ "' which is not in format like 'void methodName(int[], mypackage.Class1)' (1)."
+											+ I18n.t("' which is not in format like 'void methodName(int[], mypackage.Class1)' (1).")
 									);
 							}
 
@@ -2413,11 +2414,11 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							if (nameSeparatorIndex < 1 || nameSeparatorIndex == returnTypeAndName.length() - 1) {
 								this.scriptContext
 									.logFatalError(
-										"Relationship specification file '"
+										I18n.t("Relationship specification file '")
 											+ specFile.getAbsolutePath()
-											+ "' specifies invalid method signature '"
+											+ I18n.t("' specifies invalid method signature '")
 											+ methodSpec
-											+ "' which is not in format like 'void methodName(int[], mypackage.Class1)' (2)."
+											+ I18n.t("' which is not in format like 'void methodName(int[], mypackage.Class1)' (2).")
 									);
 							}
 
@@ -2427,7 +2428,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							MethodSignature methodSignature = new MethodSignature(methodName, parametersDescriptor, returnTypeDescriptor);
 							if (methodSignature.isStaticInitializer()) {
 								this.scriptContext
-									.logFatalError("Relationship specification file '" + specFile.getAbsolutePath() + "' specifies a class initializer method in the line '" + line + "'.");
+									.logFatalError(I18n.t("Relationship specification file '") + specFile.getAbsolutePath() + I18n.t("' specifies a class initializer method in the line '") + line + "'.");
 							}
 
 							MethodSignature resolvedSignature = GlobalUtils.getFromRegistryOrDefault(declaringClassNode, methodSignature, this.methodRegistryView);
@@ -2435,13 +2436,13 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 							if (methodNode == null) {
 								this.scriptContext
 									.logFatalError(
-										"Method '"
+										I18n.t("Method '")
 											+ methodSignature
-											+ "' not found in class '"
+											+ I18n.t("' not found in class '")
 											+ className
-											+ "'. The method was specified in relationship specification file '"
+											+ I18n.t("'. The method was specified in relationship specification file '")
 											+ specFile.getAbsolutePath()
-											+ "' in the line '"
+											+ I18n.t("' in the line '")
 											+ line
 											+ "'."
 									);
@@ -2451,10 +2452,10 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 						}
 					}
 				} catch (IOException ioException) {
-					this.scriptContext.logFatalError("Couldn't open relationship file '" + specFile.getAbsolutePath() + "'. : " + ioException + "' (2)");
+					this.scriptContext.logFatalError(I18n.t("Couldn't open relationship file '") + specFile.getAbsolutePath() + "'. : " + ioException + "' (2)");
 				}
 			} else {
-				this.scriptContext.logFatalError("Relationship file '" + specFile.getAbsolutePath() + "' not found or is a directory. (2)");
+				this.scriptContext.logFatalError(I18n.t("Relationship file '") + specFile.getAbsolutePath() + I18n.t("' not found or is a directory. (2)"));
 			}
 		}
 	}
@@ -2663,7 +2664,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 				archivesByTriplet.put(archiveToTripletEntry.getValue(), archiveNode);
 			}
 
-			String logMessage = InjectedClassManager.logCreatedTripletClasses("Method Parameter List Changing", archivesByTriplet, decrypterClassTriplets);
+			String logMessage = InjectedClassManager.logCreatedTripletClasses(I18n.t("Method Parameter List Changing"), archivesByTriplet, decrypterClassTriplets);
 			writer.print(logMessage);
 		}
 
@@ -2674,7 +2675,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 			if (!saltValuesByClass.isEmpty()) {
 				for (Entry<ClassNode, long[]> saltValuesEntry : saltValuesByClass.entrySet()) {
 					ClassNode classNodeWithoutInit = saltValuesEntry.getKey();
-					MethodNode staticInitializer = classNodeWithoutInit.getOrCreateStaticInitializer(this.workspace, "Method Parameter List Changing", 5);
+					MethodNode staticInitializer = classNodeWithoutInit.getOrCreateStaticInitializer(this.workspace, I18n.t("Method Parameter List Changing"), 5);
 					unreferencedMethodsByClass.put(classNodeWithoutInit, staticInitializer);
 					saltValuesByMethod.put(staticInitializer, saltValuesEntry.getValue());
 					if (!this.classToMpcClassTripletMap.containsKey(classNodeWithoutInit)) {
@@ -3078,7 +3079,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 
 		for (int classNameIndex = 0; classNameIndex < 3; classNameIndex++) {
 			String validatedClassName = InjectedClassManager.validateUserConfiguredName(
-				"MethodParameterChangeClasses:", (String)classNames.getByIndex(classNameIndex), null, null, "Method Parameter List Changing", allowedPackages, this.changeLogContext, classNameToInternalNameMap
+				"MethodParameterChangeClasses:", (String)classNames.getByIndex(classNameIndex), null, null, I18n.t("Method Parameter List Changing"), allowedPackages, this.changeLogContext, classNameToInternalNameMap
 			);
 			if (validatedClassName == null) {
 				return null;

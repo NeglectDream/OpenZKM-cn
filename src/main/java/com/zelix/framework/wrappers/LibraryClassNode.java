@@ -1,5 +1,6 @@
 package com.zelix.framework.wrappers;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
@@ -121,15 +122,15 @@ public class LibraryClassNode extends AbstractClassNode {
 			this.initializeInnerClassNode();
 			this.constantPoolWriter.duplicateAndRemapConstants(utf8References, nameAndTypeReferences, stringReferences, intReferences, longReferences, classReferences, memberReferences, dynamicCallReferences);
 		} catch (IOException ioException) {
-			throw new ProcessingException(classpathResource.getFullPath() + " : " + ioException + " : File is probably corrupt (F)");
+			throw new ProcessingException(classpathResource.getFullPath() + " : " + ioException + I18n.t(" : File is probably corrupt (F)"));
 		} catch (ClassParseFailedException classParseException) {
-			throw new ProcessingException(classpathResource.getFullPath() + " : \"" + classParseException.getMessage() + "\" : File is probably corrupt (G)");
+			throw new ProcessingException(classpathResource.getFullPath() + " : \"" + classParseException.getMessage() + I18n.t("\" : File is probably corrupt (G)"));
 		} finally {
 			if (dataBuffer != null) {
 				try {
 					dataBuffer.close();
 				} catch (IOException closeException) {
-					throw new ProcessingException("IOException on closing : " + classpathResource.getFullPath() + " : " + closeException);
+					throw new ProcessingException(I18n.t("IOException on closing : ") + classpathResource.getFullPath() + " : " + closeException);
 				}
 			}
 		}

@@ -1,5 +1,6 @@
 package com.zelix.tools.renamer.method;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractMethodNode;
 import com.zelix.framework.signature.AbstractMethodKey;
@@ -371,7 +372,7 @@ public abstract class AbstractMethodNameGenerator {
 						DebugUtils.assertTrue(
 							false,
 							new String[]{
-								"Unable to record '"
+								I18n.t("Unable to record '")
 									+ pendingChange.getOldSignature()
 									+ "'->'"
 									+ pendingChange.getNewSignature()

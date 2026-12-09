@@ -1,5 +1,6 @@
 package com.zelix.tools.parameterChanger.salt;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -261,7 +262,7 @@ public class SaltManager {
 
 		do {
 			DebugUtils.assertTrue(
-				!remainingEntries.isEmpty(), new String[]{"Insufficient entries : " + this.primaryEntries.size() + " : " + methodCount + " : " + entryPairs.size() + " : " + this.pendingEntries.size()}
+				!remainingEntries.isEmpty(), new String[]{I18n.t("Insufficient entries : ") + this.primaryEntries.size() + " : " + methodCount + " : " + entryPairs.size() + " : " + this.pendingEntries.size()}
 			);
 			int randomIndex = this.random.nextInt(remainingEntries.size());
 			SaltEntry pickedEntry = remainingEntries.remove(randomIndex);

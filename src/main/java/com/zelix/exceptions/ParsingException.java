@@ -1,5 +1,6 @@
 package com.zelix.exceptions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.klassmaster.constant.CopyrightConstants;
 import com.zelix.klassmaster.script.ZKMScriptToken;
@@ -178,7 +179,7 @@ public class ParsingException extends RuntimeException implements ZKMScriptToken
 			String afterText = this.currentToken.image;
 			ZKMScriptToken tokenCursor = this.currentToken.next;
 			StringBuilder parseContextBuffer = new StringBuilder();
-			parseContextBuffer.append("While parsing " + this.tokenImages[this.statementKind] + " statement");
+			parseContextBuffer.append(I18n.t("While parsing ") + this.tokenImages[this.statementKind] + " statement");
 			String tokenDescription = this.currentToken.getDescription();
 			if (tokenDescription.length() > 0) {
 				parseContextBuffer.append(tokenDescription);
@@ -211,9 +212,9 @@ public class ParsingException extends RuntimeException implements ZKMScriptToken
 				+ "."
 				+ this.lineSeparator;
 			if (this.expectedTokenSequences.length == 1) {
-				messageBuffer = messageBuffer + "Was expecting:" + this.lineSeparator + "    ";
+				messageBuffer = messageBuffer + I18n.t("Was expecting:") + this.lineSeparator + "    ";
 			} else {
-				messageBuffer = messageBuffer + "Was expecting one of:" + this.lineSeparator + "    ";
+				messageBuffer = messageBuffer + I18n.t("Was expecting one of:") + this.lineSeparator + "    ";
 			}
 
 			messageBuffer = messageBuffer + expectedText;

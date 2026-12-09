@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.commands.If;
 import com.zelix.tools.proguardConfigurationTranslate.parser.ClassPattern;
@@ -129,12 +130,12 @@ public abstract class BasePatternCommand extends KeepCommand {
 							}
 						} else {
 							scriptTranslator.logWarning(
-								"Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "' : '" + firstPattern + "'. (A)"
+								I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "' : '" + firstPattern + "'. (A)"
 							);
 						}
 					} else {
 						scriptTranslator.logWarning(
-							"Does not support more complicated <n> syntax in '"
+							I18n.t("Does not support more complicated <n> syntax in '")
 								+ this.getProguardCommandName()
 								+ "' at line "
 								+ this.getLineNumber()
@@ -146,10 +147,10 @@ public abstract class BasePatternCommand extends KeepCommand {
 						);
 					}
 				} else {
-					scriptTranslator.logWarning("<n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + " with no preceding '-if' command. : '" + classSpec + "'. (B)");
+					scriptTranslator.logWarning(I18n.t("<n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + I18n.t(" with no preceding '-if' command. : '") + classSpec + "'. (B)");
 				}
 			} else {
-				scriptTranslator.logWarning("Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "'. (C)");
+				scriptTranslator.logWarning(I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "'. (C)");
 			}
 		}
 
@@ -158,7 +159,7 @@ public abstract class BasePatternCommand extends KeepCommand {
 			String classAnnotation = classSpecification.getClassAnnotation();
 			if (linkSubstituted) {
 				scriptTranslator.logWarning(
-					"Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classAnnotation + "' : '" + classSpec + "'. (D)"
+					I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classAnnotation + "' : '" + classSpec + "'. (D)"
 				);
 			}
 
@@ -168,7 +169,7 @@ public abstract class BasePatternCommand extends KeepCommand {
 		if (this.annotationClause != null) {
 			if (linkSubstituted) {
 				scriptTranslator.logWarning(
-					"Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + this.annotationClause + "' : '" + classSpec + "'. (E)"
+					I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + this.annotationClause + "' : '" + classSpec + "'. (E)"
 				);
 			}
 
@@ -179,7 +180,7 @@ public abstract class BasePatternCommand extends KeepCommand {
 			String classModifiers = classSpecification.getClassModifiers();
 			if (linkSubstituted) {
 				scriptTranslator.logWarning(
-					"Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "' : '" + classModifiers + "'. (F)"
+					I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "' : '" + classModifiers + "'. (F)"
 				);
 			} else {
 				specBuffer.append(classModifiers);
@@ -189,7 +190,7 @@ public abstract class BasePatternCommand extends KeepCommand {
 		if (this.modifiersClause != null) {
 			if (linkSubstituted) {
 				scriptTranslator.logWarning(
-					"Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "' : '" + this.modifiersClause + "'. (G)"
+					I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "' : '" + this.modifiersClause + "'. (G)"
 				);
 			} else {
 				specBuffer.append(this.modifiersClause);
@@ -209,7 +210,7 @@ public abstract class BasePatternCommand extends KeepCommand {
 		int memberSpecCount = this.memberSpecs.size();
 		if (this.usesContainingClause() && memberSpecCount > 0 || ifMemberSpecCount > 0) {
 			if (linkSubstituted) {
-				scriptTranslator.logWarning("Does not support more complicated <n> syntax in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "'. (H)");
+				scriptTranslator.logWarning(I18n.t("Does not support more complicated <n> syntax in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + ". : '" + classSpec + "'. (H)");
 			} else {
 				specBuffer.append(" containing {");
 				if (memberSpecCount > 1) {
@@ -242,11 +243,11 @@ public abstract class BasePatternCommand extends KeepCommand {
 		if (this.inheritanceClause != null) {
 			if (ifExtendsFound && this.inheritanceClause.indexOf("extends ") > -1) {
 				scriptTranslator.logWarning(
-					"Does not support more complicated <n> syntax in '"
+					I18n.t("Does not support more complicated <n> syntax in '")
 						+ this.getProguardCommandName()
 						+ "' at line "
 						+ this.getLineNumber()
-						+ ". Two 'extends' clauses : '"
+						+ I18n.t(". Two 'extends' clauses : '")
 						+ this.inheritanceClause
 						+ "' : '"
 						+ classSpec
@@ -254,11 +255,11 @@ public abstract class BasePatternCommand extends KeepCommand {
 				);
 			} else if (ifImplementsFound && this.inheritanceClause.indexOf("implements ") > -1) {
 				scriptTranslator.logWarning(
-					"Does not support more complicated <n> syntax in '"
+					I18n.t("Does not support more complicated <n> syntax in '")
 						+ this.getProguardCommandName()
 						+ "' at line "
 						+ this.getLineNumber()
-						+ ". Two 'implements' clauses : '"
+						+ I18n.t(". Two 'implements' clauses : '")
 						+ this.inheritanceClause
 						+ "' : '"
 						+ classSpec

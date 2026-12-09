@@ -1,5 +1,6 @@
 package com.zelix.ui.process;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.framework.tree.ArchiveNode;
@@ -14,7 +15,7 @@ import com.zelix.utils.references.AtomicReference;
 import java.util.Set;
 
 public class OpenDialogHelper {
-	public static String dialogTitle = "Open Dialog Helper";
+	public static String dialogTitle = I18n.t("Open Dialog Helper");
 	private GUI gui;
 	private UIConfig uiConfig;
 	private ClasspathResource[] openResources;
@@ -47,14 +48,14 @@ public class OpenDialogHelper {
 	private void showClasspathDialog(ClasspathManager classpathManager) {
 		OpenDialogHelper.ClasspathFileListListener classpathFileListListener = new OpenDialogHelper.ClasspathFileListListener(this);
 		new ClasspathFileListDialog(
-			this.gui, dialogTitle + " - Classpath", classpathManager, HelpManager.getToolTip("CLASSPATH_MSG"), "Next", HelpManager.getToolTip("OK_PROCEED"), this.uiConfig, classpathFileListListener
+			this.gui, dialogTitle + I18n.t(" - Classpath"), classpathManager, HelpManager.getToolTip("CLASSPATH_MSG"), I18n.t("Next"), HelpManager.getToolTip("OK_PROCEED"), this.uiConfig, classpathFileListListener
 		);
 	}
 
 	private void showOpenClassesFrame(ClasspathResource[] openResources) {
 		OpenDialogHelper.OpenClassesFrameListener openClassesFrameListener = new OpenDialogHelper.OpenClassesFrameListener(this);
 		this.gui.setEnabled(false);
-		new WrappedOpenClassesFrame(this.gui, dialogTitle + " - Open Classes", "OK", true, this.uiConfig.getLastRunningPath(), this.uiConfig.getOpenNestedArchives(), null, openClassesFrameListener);
+		new WrappedOpenClassesFrame(this.gui, dialogTitle + I18n.t(" - Open Classes"), I18n.t("OK"), true, this.uiConfig.getLastRunningPath(), this.uiConfig.getOpenNestedArchives(), null, openClassesFrameListener);
 	}
 
 	private void openClasses() {

@@ -1,5 +1,6 @@
 package com.zelix;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.AbstractBootstrap;
 import com.zelix.utils.FileUtils;
 import com.zelix.utils.references.AtomicReference;
@@ -51,7 +52,7 @@ public class ZKM_PG_Task extends Task {
 
 	public void execute() {
 		if (this.configurationFile == null && this.config.length() == 0) {
-			throw new BuildException("Missing or empty ProGuard configuration");
+			throw new BuildException(I18n.t("Missing or empty ProGuard configuration"));
 		} else {
 			try {
 				String proguardConfigPath;

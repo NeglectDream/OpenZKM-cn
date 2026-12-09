@@ -1,5 +1,6 @@
 package com.zelix.tools.string;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.attributes.code.TryCatchBlockInfo;
 import com.zelix.framework.code.JumpType;
@@ -506,7 +507,7 @@ public class StringEncryptionBuilder {
 					DebugUtils.assertTrue(
 						false,
 						new String[]{
-							"String too large in class '"
+							I18n.t("String too large in class '")
 								+ this.targetClassNode.getSourcePath()
 								+ "' : "
 								+ offendingString.length()
@@ -2425,7 +2426,7 @@ public class StringEncryptionBuilder {
 					.getOrCreateAnyMethodRef(
 						this.targetClassNode
 							.createUniqueMethod(
-								"([B)Ljava/lang/String;", base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], "String Encryption", cpEntries, inheritance, workspace, 1
+								"([B)Ljava/lang/String;", base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], I18n.t("String Encryption"), cpEntries, inheritance, workspace, 1
 							),
 						cpEntries
 					);
@@ -2468,7 +2469,7 @@ public class StringEncryptionBuilder {
 				this.decryptorMethodRef = this.targetClassNode
 					.getOrCreateAnyMethodRef(
 						this.targetClassNode
-							.createUniqueMethod("(IJ)Ljava/lang/String;", desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, "String Encryption", cpEntries, inheritance, workspace, 1),
+							.createUniqueMethod("(IJ)Ljava/lang/String;", desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, I18n.t("String Encryption"), cpEntries, inheritance, workspace, 1),
 						cpEntries
 					);
 				if (useIndyBootstrap) {
@@ -2488,7 +2489,7 @@ public class StringEncryptionBuilder {
 									1,
 									indyBootstrapLocals,
 									new TryCatchBlockInfo[0],
-									"String Encryption",
+									I18n.t("String Encryption"),
 									cpEntries,
 									inheritance,
 									workspace,
@@ -2519,7 +2520,7 @@ public class StringEncryptionBuilder {
 											1,
 											callSiteBootstrapLocals,
 											callSiteTryCatch,
-											"String Encryption",
+											I18n.t("String Encryption"),
 											cpEntries,
 											inheritance,
 											workspace,
@@ -2544,7 +2545,7 @@ public class StringEncryptionBuilder {
 					.getOrCreateClassMethodRef(
 						this.targetClassNode
 							.createUniqueMethod(
-								"(Ljava/lang/String;)[C", encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], "String Encryption", cpEntries, inheritance, workspace, 1
+								"(Ljava/lang/String;)[C", encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], I18n.t("String Encryption"), cpEntries, inheritance, workspace, 1
 							),
 						cpEntries
 					);
@@ -2584,7 +2585,7 @@ public class StringEncryptionBuilder {
 				this.decoderMethodRef = this.targetClassNode
 					.getOrCreateClassMethodRef(
 						this.targetClassNode
-							.createUniqueMethod(decoderDescriptor, decoderInsns, 7, 2, 1, decoderLocals, new TryCatchBlockInfo[0], "String Encryption", cpEntries, inheritance, workspace, 1),
+							.createUniqueMethod(decoderDescriptor, decoderInsns, 7, 2, 1, decoderLocals, new TryCatchBlockInfo[0], I18n.t("String Encryption"), cpEntries, inheritance, workspace, 1),
 						cpEntries
 					);
 			}
@@ -2618,7 +2619,7 @@ public class StringEncryptionBuilder {
 				this.decryptorMethodRef = this.targetClassNode
 					.getOrCreateAnyMethodRef(
 						this.targetClassNode
-							.createUniqueMethod(threadLocalDecryptorDescriptor, threadLocalDecryptorInsns, 5, decryptorLocalCapacity, 1, threadLocalDecryptorLocals, new TryCatchBlockInfo[0], "String Encryption", cpEntries, inheritance, workspace, 1),
+							.createUniqueMethod(threadLocalDecryptorDescriptor, threadLocalDecryptorInsns, 5, decryptorLocalCapacity, 1, threadLocalDecryptorLocals, new TryCatchBlockInfo[0], I18n.t("String Encryption"), cpEntries, inheritance, workspace, 1),
 						cpEntries
 					);
 			}

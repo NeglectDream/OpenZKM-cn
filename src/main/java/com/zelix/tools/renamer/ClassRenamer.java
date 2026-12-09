@@ -1,5 +1,6 @@
 package com.zelix.tools.renamer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.wrappers.ClassNode;
@@ -239,7 +240,7 @@ public abstract class ClassRenamer {
 			String superClassInternalName = superClassNode.getInternalName();
 			if (this.classNodesByInternalName.get(superClassInternalName) == null) {
 				throw new ProcessingException(
-					"Missing outer class : " + GlobalUtils.internalToBinaryName(superClassInternalName) + "' for '" + GlobalUtils.internalToBinaryName(className) + "'"
+					I18n.t("Missing outer class : ") + GlobalUtils.internalToBinaryName(superClassInternalName) + "' for '" + GlobalUtils.internalToBinaryName(className) + "'"
 				);
 			}
 
@@ -301,9 +302,9 @@ public abstract class ClassRenamer {
 						AtomicInt clashCode = new AtomicInt(0);
 						if (!this.validateDerivedName(className, candidateNewName, true, classNode.isFromFilesystem(), clashCode)) {
 							throw new ProcessingException(
-								"Error renaming "
+								I18n.t("Error renaming ")
 									+ node.getClassNodeIfWorkspace().getSourcePath()
-									+ ". Check <link> search paths. Code="
+									+ I18n.t(". Check <link> search paths. Code=")
 									+ clashCode.get()
 									+ " : "
 									+ namePrefix
@@ -330,9 +331,9 @@ public abstract class ClassRenamer {
 					AtomicInt clashCodeFromLinkedRename = new AtomicInt(0);
 					if (!this.validateDerivedName(className, candidateNewNameFromLinkedRename, true, classNode.isFromFilesystem(), clashCodeFromLinkedRename)) {
 						throw new ProcessingException(
-							"Error renaming "
+							I18n.t("Error renaming ")
 								+ node.getClassNodeIfWorkspace().getSourcePath()
-								+ ". Check <link> search paths. Code="
+								+ I18n.t(". Check <link> search paths. Code=")
 								+ clashCodeFromLinkedRename.get()
 								+ " : "
 								+ namePrefix

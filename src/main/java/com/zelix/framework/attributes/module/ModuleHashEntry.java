@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
@@ -21,11 +22,11 @@ public class ModuleHashEntry extends StructureNode {
 		TypeWriter moduleNameConstant = parent.getConstantPoolEntry(moduleNameIndex);
 		if (moduleNameConstant == null) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleNameIndex + " : File is probably corrupt (T)"
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleNameIndex + I18n.t(" : File is probably corrupt (T)")
 			);
 		} else if (!(moduleNameConstant instanceof ModuleNameWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameConstant.getClass().getName() + "' : File is probably corrupt (U)"
+				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameConstant.getClass().getName() + I18n.t("' : File is probably corrupt (U)")
 			);
 		} else {
 			this.moduleNameWriter = (ModuleNameWriter)moduleNameConstant;

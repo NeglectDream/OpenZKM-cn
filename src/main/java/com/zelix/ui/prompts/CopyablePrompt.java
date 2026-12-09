@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.ui.base.BaseEscapableDialog;
 import com.zelix.ui.layouts.PowerLayout;
@@ -41,9 +42,9 @@ public class CopyablePrompt extends BaseEscapableDialog implements ClipboardOwne
 		contentPane.setLayout(rootLayout);
 		this.messageLabel = new JLabel(message.trim(), 0);
 		contentPane.add(this.messageLabel, "msgLbl");
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		contentPane.add(this.okButton, "okBtn");
-		this.copyButton = new JButton("Copy");
+		this.copyButton = new JButton(I18n.t("Copy"));
 		contentPane.add(this.copyButton, "copyBtn");
 		this.copyButton.setToolTipText(HelpManager.getToolTip("COPY_TEXT"));
 		if (frame == null) {

@@ -1,5 +1,6 @@
 package com.zelix.tools.renamer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.klassmaster.changelogs.parser.context.ChangeLogContext;
@@ -73,7 +74,7 @@ public class ClassStruct {
 						if (newClassNameNode != null && !newClassNameNode.isWorkspaceClass()) {
 							this.changeLogContext
 								.logWarning(
-									"\"" + GlobalUtils.internalToBinaryName(newClassName) + "\" is specified as a new class name but it clashes with an existing class that has not been opened."
+									"\"" + GlobalUtils.internalToBinaryName(newClassName) + I18n.t("\" is specified as a new class name but it clashes with an existing class that has not been opened.")
 								);
 						}
 					} else {
@@ -84,13 +85,13 @@ public class ClassStruct {
 						String clashingPackageName = invertedPackageRenameMap.get(newClassName).get(0);
 						this.changeLogContext
 							.logFatalError(
-								"Class \""
+								I18n.t("Class \"")
 									+ GlobalUtils.internalToBinaryName(oldClassName)
-									+ "\" is mapped to \""
+									+ I18n.t("\" is mapped to \"")
 									+ GlobalUtils.internalToBinaryName(newClassName)
-									+ "\" but this will result in a clash with package \""
+									+ I18n.t("\" but this will result in a clash with package \"")
 									+ GlobalUtils.internalToBinaryName(clashingPackageName)
-									+ "\" that has been renamed to \""
+									+ I18n.t("\" that has been renamed to \"")
 									+ GlobalUtils.internalToBinaryName(newClassName)
 									+ "\""
 							);
@@ -105,15 +106,15 @@ public class ClassStruct {
 							String newClassMarker = !this.changeLogContext.hasOldClass(candidateClassName) ? " new" : "";
 							this.changeLogContext
 								.logFatalError(
-									"Class \""
+									I18n.t("Class \"")
 										+ GlobalUtils.internalToBinaryName(oldClassName)
-										+ "\" is mapped to \""
+										+ I18n.t("\" is mapped to \"")
 										+ GlobalUtils.internalToBinaryName(newClassName)
-										+ "\" but this will result in a clash with excluded"
+										+ I18n.t("\" but this will result in a clash with excluded")
 										+ newClassMarker
 										+ " class \""
 										+ GlobalUtils.internalToBinaryName(candidateClassName)
-										+ "\" that will be also be renamed to \""
+										+ I18n.t("\" that will be also be renamed to \"")
 										+ GlobalUtils.internalToBinaryName(newClassName)
 										+ "\""
 								);

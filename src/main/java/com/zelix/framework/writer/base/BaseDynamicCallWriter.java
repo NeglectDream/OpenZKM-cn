@@ -1,5 +1,6 @@
 package com.zelix.framework.writer.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -129,7 +130,7 @@ public abstract class BaseDynamicCallWriter extends BaseDynamicWriter implements
 				workspaceClassRefs.add(arrayElementClassNode);
 			}
 		} else {
-			DebugUtils.assertTrue(false, new String[]{"Invalid tag : " + this.getTypeTag() + " '" + this.getOwnerSourcePath() + "'"});
+			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid tag : ") + this.getTypeTag() + " '" + this.getOwnerSourcePath() + "'"});
 		}
 
 		AbstractClassNode ownerClassNode = this.getOwnerClassNode();

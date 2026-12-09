@@ -1,5 +1,6 @@
 package com.zelix.utils;
 
+import com.zelix.i18n.I18n;
 import java.io.StringWriter;
 import java.util.StringTokenizer;
 
@@ -44,7 +45,7 @@ public class StringUtils {
 				builder.append(str);
 				break;
 			default:
-				throw new IllegalArgumentException("Invalid justification");
+				throw new IllegalArgumentException(I18n.t("Invalid justification"));
 		}
 
 		return builder.toString().substring(0, width);
@@ -226,7 +227,7 @@ public class StringUtils {
 
 	public static String replace(String str, String target, String replacement) {
 		if (str == null) {
-			throw new IllegalArgumentException("Null String");
+			throw new IllegalArgumentException(I18n.t("Null String"));
 		} else {
 			int stringLength = str.length();
 			StringWriter writer = new StringWriter(stringLength);

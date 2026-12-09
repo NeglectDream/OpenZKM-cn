@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -399,7 +400,7 @@ public class KotlinMetadataNode extends AnnotationNode {
 		String elementInternalName = AbstractClassNode.getArrayElementInternalName(super.typeDescUtf.getValue(), arrayDepthHolder);
 		super.arrayDepth = arrayDepthHolder.get();
 		if (elementInternalName != null) {
-			super.typeClass = classProvider.getClassNode(elementInternalName, "analyzing annotations in class '" + this.getSourcePath() + "' (C)", phantomClassManager);
+			super.typeClass = classProvider.getClassNode(elementInternalName, I18n.t("analyzing annotations in class '") + this.getSourcePath() + "' (C)", phantomClassManager);
 		}
 
 		for (int i = 0; i < super.paramCount; i++) {

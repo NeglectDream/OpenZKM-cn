@@ -1,5 +1,6 @@
 package com.zelix.utils.collections.readOnly;
 
+import com.zelix.i18n.I18n;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Set;
@@ -9,7 +10,7 @@ public class ReadOnlySet<E> implements Set<E> {
 
 	public ReadOnlySet(Set<E> delegate) {
 		if (delegate == null) {
-			throw new IllegalArgumentException("Null argument not allowed");
+			throw new IllegalArgumentException(I18n.t("Null argument not allowed"));
 		} else {
 			this.delegate = delegate;
 		}

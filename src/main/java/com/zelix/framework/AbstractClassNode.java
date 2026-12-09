@@ -1,5 +1,6 @@
 package com.zelix.framework;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.exceptions.FileException;
 import com.zelix.exceptions.LookupException;
@@ -314,7 +315,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 
 		while (superclassName != null) {
 			superclassNames.add(superclassName);
-			String contextMarker = "looking for the superclass of '" + currentClass.getRawSourcePath() + "'";
+			String contextMarker = I18n.t("looking for the superclass of '") + currentClass.getRawSourcePath() + "'";
 			currentClass = classProvider.getClassNode(superclassName, currentInnerClassOrdinal, contextMarker);
 			String inheritanceError;
 			if (Options.ZKM_TEST_HIERARCHY && previousClass != null && (inheritanceError = ClassHierarchyNode.validateInheritanceLink(previousClass, currentClass, 1)) != null) {
@@ -331,7 +332,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 
 				if (!seenClassNames.add(superclassName)) {
 					throw new LookupException(
-						"Class '" + currentClass.getRawSourcePath() + "' appears more than once in inheritance hierarchy of class '" + this.getRawSourcePath() + "'"
+						I18n.t("Class '") + currentClass.getRawSourcePath() + I18n.t("' appears more than once in inheritance hierarchy of class '") + this.getRawSourcePath() + "'"
 					);
 				}
 			}
@@ -645,7 +646,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 		for (currentInnerClassOrdinal = innerClassOrdinal; processedCount < frontierCount; frontierCount = interfaceNames.size()) {
 			for (int interfaceIndex = processedCount; interfaceIndex < frontierCount; interfaceIndex++) {
 				String currentInterfaceName = interfaceNames.get(interfaceIndex);
-				String interfaceLookupContext = "looking for an interface implemented by '" + this.getRawSourcePath() + "'";
+				String interfaceLookupContext = I18n.t("looking for an interface implemented by '") + this.getRawSourcePath() + "'";
 				AbstractClassNode interfaceNode = classProvider.getClassNode(currentInterfaceName, currentInnerClassOrdinal, interfaceLookupContext);
 				currentInnerClassOrdinal = interfaceNode.hasInnerClassOrdinal() ? interfaceNode.getInnerClassOrdinal() : innerClassOrdinal;
 				String inheritanceError;
@@ -667,7 +668,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 
 		String superclassName = this.getSuperclassName();
 		if (superclassName != null) {
-			String superclassLookupContext = "looking for the superclass of '" + this.getRawSourcePath() + "'";
+			String superclassLookupContext = I18n.t("looking for the superclass of '") + this.getRawSourcePath() + "'";
 			AbstractClassNode superclassNode = classProvider.getClassNode(superclassName, currentInnerClassOrdinal, superclassLookupContext);
 			if (superclassNode.hasInnerClassOrdinal()) {
 				superclassNode.getInnerClassOrdinal();
@@ -694,7 +695,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 	public void resolveClassHierarchyTypes(int thisClassIndex, int superClassIndex, int[] interfaceIndexes, MultiMap<ClassInfoWriter, ReferenceUpdateListener> classReferences) {
 		TypeWriter thisClassEntry = this.getConstantPoolEntry(thisClassIndex);
 		if (!(thisClassEntry instanceof AbstractClassInfoWriter)) {
-			throw new ClassParseFailedException(this.getRawSourcePath() + " : Invalid Constant Pool index (A)");
+			throw new ClassParseFailedException(this.getRawSourcePath() + I18n.t(" : Invalid Constant Pool index (A)"));
 		} else {
 			this.thisClassWriter = (AbstractClassInfoWriter)thisClassEntry;
 			this.internalName = this.thisClassWriter.getInternalName();
@@ -708,7 +709,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 				TypeWriter superClassEntry = this.getConstantPoolEntry(superClassIndex);
 				if (!(superClassEntry instanceof AbstractClassInfoWriter)) {
 					if (!this.getInternalName().equals("java/lang/Object")) {
-						throw new ClassParseFailedException(this.getRawSourcePath() + " : Invalid Constant Pool index (B)");
+						throw new ClassParseFailedException(this.getRawSourcePath() + I18n.t(" : Invalid Constant Pool index (B)"));
 					}
 				} else {
 					this.superClassWriter = (AbstractClassInfoWriter)superClassEntry;
@@ -723,7 +724,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 			for (int i = 0; i < this.interfacesCount; i++) {
 				TypeWriter interfaceEntry = this.getConstantPoolEntry(interfaceIndexes[i]);
 				if (!(interfaceEntry instanceof AbstractClassInfoWriter)) {
-					throw new ClassParseFailedException(this.getRawSourcePath() + " : Invalid Constant Pool index (C)");
+					throw new ClassParseFailedException(this.getRawSourcePath() + I18n.t(" : Invalid Constant Pool index (C)"));
 				}
 
 				this.interfaceWriters[i] = (AbstractClassInfoWriter)interfaceEntry;
@@ -1039,7 +1040,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 		HashMap<MethodSignature, AbstractClassNode> methodOwners;
 		if (!ownInternalName.equals("java/lang/Object") && !this.isModule() && integrityVerified) {
 			String superclassName = this.getSuperclassName();
-			String superclassLookupContext = "looking for superclass of '" + this.getRawSourcePath() + "'";
+			String superclassLookupContext = I18n.t("looking for superclass of '") + this.getRawSourcePath() + "'";
 			methodOwners = GlobalUtils.newHashMap(hierarchy.getOrLoadClassMethodMap(superclassName, integrityResult, scriptContext, random, superclassLookupContext));
 		} else {
 			methodOwners = GlobalUtils.newHashMap();
@@ -1049,7 +1050,7 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 
 		for (int interfaceIndex = 0; interfaceIndex < this.interfacesCount; interfaceIndex++) {
 			String interfaceName = this.getInterfaceName(interfaceIndex);
-			String interfaceLookupContext = "looking implemented interface of '" + this.getRawSourcePath() + "'";
+			String interfaceLookupContext = I18n.t("looking implemented interface of '") + this.getRawSourcePath() + "'";
 			Map<MethodSignature, AbstractClassNode> interfaceMethodMap = hierarchy.getOrLoadClassMethodMap(interfaceName, integrityResult, scriptContext, random, interfaceLookupContext);
 			interfaceMethodMaps.add(interfaceMethodMap);
 		}
@@ -1157,12 +1158,12 @@ public abstract class AbstractClassNode extends StructureNode implements Types, 
 	public void readClassHeader(ByteDataBuffer dataBuffer) throws IOException {
 		int magicNumber = dataBuffer.readInt();
 		if (magicNumber != 0xCAFEBABE) {
-			throw new ClassParseFailedException("'" + this.getRawSourcePath() + "' is not a valid class file : '" + Integer.toHexString(magicNumber) + "'");
+			throw new ClassParseFailedException("'" + this.getRawSourcePath() + I18n.t("' is not a valid class file : '") + Integer.toHexString(magicNumber) + "'");
 		} else {
 			this.minorVersion = dataBuffer.readUnsignedShort();
 			this.majorVersion = dataBuffer.readUnsignedShort();
 			if (this.majorVersion < 45 || this.majorVersion == 45 && this.minorVersion < 3) {
-				throw new ClassParseFailedException("'" + this.getRawSourcePath() + "' is an incompatible version. : " + this.majorVersion + "." + this.minorVersion);
+				throw new ClassParseFailedException("'" + this.getRawSourcePath() + I18n.t("' is an incompatible version. : ") + this.majorVersion + "." + this.minorVersion);
 			}
 		}
 	}

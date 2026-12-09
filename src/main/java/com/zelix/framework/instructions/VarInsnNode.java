@@ -1,5 +1,6 @@
 package com.zelix.framework.instructions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.analyzer.AnalyzeStackDebugContext;
 import com.zelix.framework.analyzer.FrameNode;
 import com.zelix.framework.analyzer.LocalsInitializationState;
@@ -820,7 +821,7 @@ public class VarInsnNode extends AbstractInsnNode {
 				}
 				break;
 			default:
-				DebugUtils.assertTrue(false, new String[]{"Invalid variable type and action " + this.operationType});
+				DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid variable type and action ") + this.operationType});
 				updatedFrame = null;
 		}
 

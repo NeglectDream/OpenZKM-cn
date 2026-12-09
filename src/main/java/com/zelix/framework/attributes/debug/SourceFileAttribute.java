@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.debug;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AttributesNode;
 import com.zelix.framework.StructureNode;
@@ -40,9 +41,9 @@ public class SourceFileAttribute extends AttributesNode implements SimpleReferen
 	public void setSourceFileName(TypeWriter sourceFileNameWriter) {
 		if (!(sourceFileNameWriter instanceof UTFStringWriter)) {
 			throw new ClassParseFailedException(
-				"Class name '"
+				I18n.t("Class name '")
 					+ this.getInternalName()
-					+ "' : Invalid SourceFile Attribute : "
+					+ I18n.t("' : Invalid SourceFile Attribute : ")
 					+ (sourceFileNameWriter != null ? sourceFileNameWriter.getTypeTag() + " " + sourceFileNameWriter.getTag() + " " + sourceFileNameWriter.getClass().getName() : "")
 			);
 		} else {

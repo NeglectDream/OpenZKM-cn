@@ -1,0 +1,175 @@
+FILE ERROR:
+Flow Obfuscation
+Method Parameter Obfuscation
+'. Logs could not be fully merged. You must distribute this application as a whole. (1)
+JAD file '
+New class name must not be null.
+ which is inconsistent with change log \"
+Exception Obfuscation
+Opened classes not useable for the reason shown below.
+' contains the class '
+Annotated by:
+Change log methods 
+Error while determining classes with main methods : '
+\" while merging with \"
+have return types
+ with unusable classes : 
+' after method exclusions with a loose input change log.  Both '
+' from within method '
+' tag 'class' attribute
+) with a name that matches \"
+Classpath is: \"
+ERROR: Module '
+Filtering out path '
+Invalid 'Module' attribute in class '
+Only module-info.class files opened
+Unexpected error analyzing XML file '
+looking for the superclass of '
+ by the input change log '
+ has corrupt hierarchy (C)
+ with line number 
+' because it now overrides a method in '
+' but the base class is not in an archive : '
+' couldn't be checked because couldn't find '
+' has a 'containedIn' clause which does not contain a method specification parameter. It will be ignored.
+' in 'trimExclude' statement cannot use the '<link>' syntax. It will be ignored.
+' is corrupt. Tag '
+' is not a valid method signature (1)
+' not found or is directory. (1)
+' specifies invalid method signature '
+' was specified as 'fixed' but it has had to be changed because class '
+) that are in a package that matches \"
+.  First occurrence will be used.
+. Try translating just the final lines of the stack trace.
+Bad type=
+Cannot collapse package '
+Containing class
+Couldn't create '
+Deleting unknown attribute '
+Encountered \"
+Error analyzing '
+Error reading XML file '
+Error while executing \"<1>\" statement at line <2> while analysing '<0>' : \"
+Invalid classpath
+Invalid type index : 
+Method could not be analyzed in class '
+Not used                                             
+Source field is external: 
+Unexpected Error (A). Please report the problem to bugs2
+Unqualified class names for classes '
+ZKM: Unexpected Error (C). Please report the problem to bugs2
+\" has been excluded
+\" should be remapped to \"
+\tExcluding initialization value of field \"
+\tRemoving call to method '
+analyzing the annotations of class '
+in parse of
+no properties available
+vulnerable to brute force attack : Field mapping '
+\n							+ newFieldName\n							+ (entryFieldNode.isGeneratedMember() ? 
+\n					);\n			} else {\n				this.obfuscateOptions\n					.add(\n						
+             *.* @javax.annotation.PreDestroy *(*) and
+             *.* implements javax.servlet.Servlet and  //Servlets 
+             *.*_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop 
+             @javax.jws.WebService *.*^ @javax.jws.WebMethod public *(*) and     
+             @javax.xml.bind.annotation.XmlRootElement *.* public get*() and 
+      *.* @javax.persistence.Id * and                               
+      *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization 
+      @javax.ejb.Remote *.^*^ public *(*) and                       
+      @javax.persistence.IdClass(value=*.^*^) public *(*) and       
+      @javax.xml.bind.annotation.XmlType *.* public is<link>() and
+     \tUse specified 'default method parameter changes exclusions' file.
+   b) any supporting class libraries required to run the obfuscated bytecode
+ + encodedMemberEntry);\n						}\n					}\n				}\n			}\n		}\n	}\n\n	private void writeLineNumberMappings(PrintWriter printWriter, String oldClassName, String newClassName, HierarchicalMultiMap<String, Integer, Integer> lineNumberMappings) {\n		if (lineNumberMappings != null && lineNumberMappings.size() > 0) {\n			printWriter.println(
+ + oldSignature.toRemappedString(newToOldClassNameMap), oldSignature, newSignature, nameChanged);\n			}\n\n			Arrays.sort(fieldNameEntries);\n\n			for (int entryIndex = 0; entryIndex < fieldNameEntries.length; entryIndex++) {\n				FieldSignature entryOldSignature = (FieldSignature)fieldNameEntries[entryIndex].getValue();\n				FieldSignature entryNewSignature = (FieldSignature)fieldNameEntries[entryIndex].getExtra();\n				AbstractFieldNode entryFieldNode = fieldsByOldSignature.get(entryOldSignature);\n				String accessFlagsString;\n				if (entryFieldNode == null) {\n					accessFlagsString = 
+ : File is probably corrupt (H)
+ : File is probably corrupt (R)
+ : File is probably corrupt. (F) : 
+ : Invalid Class index in Exception Attribute
+ : Invalid Constant Pool index (A)
+ : Invalid EnclosingMethod Attribute (A) : index=
+ : Invalid InnerClasses Attribute (5) : '
+ : Invalid Method or Field Descriptor (A)
+ : Invalid method descriptor : 
+ : Please check if the original is corrupt.
+ Any path marked with '
+ Class Suffix Exclude Parameter
+ Default directory set to '
+ Executing command...
+ Field Exclude Parameter
+ Include Parameter Type
+ Name Exclusions
+ Opening PROPERTIES files from file system...
+ Parsing ZKM Script file \"
+ Preprocessing ZKM Script file...
+ Resetting exclusions...
+ Resetting existing serialized classes...
+ Resetting method parameter changing exclusions...
+ Saving all classes into \"
+ Setting exception obfuscation unexclusions...
+ Setting long constant encryption exclusions...
+ Setting method parameter obfuscation inclusions...
+ Setting trim unexclusions...
+ Stack Trace Translate Tool is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM.
+ but is no longer available. Another class had to be used.  You must distribute this application as a whole.
+ characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)
+ command line options as shown below.
+ detected during open!
+ doesn't specify a base save directory or archive name yet not all JAD files given a specific save path.
+ had a multi-release version integer '
+ has corrupt inheritance hierarchy (C)
+ log file is '
+ lookup class but that name is already used. Another name will be used. You must distribute this application as a whole.
+ times but there are no method return types to distinguish them.
+ which which has been changed to '
+ will clash in the current case insensitive environment. : 
+' && matchedKind > 28) {\n								matchedKind = 28;\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else if (curChar < 128) {\n				long charMaskHigh = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 0:\n							matchedKind = 28;\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else {\n				int highByte = curChar >> '\b';\n				int highIndex = highByte >> 6;\n				long highMask = 1L << (highByte & 63);\n				int lowIndex = (curChar & 255) >> 6;\n				long lowMask = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 0:\n							if (jjCanMove_1(highByte, highIndex, lowIndex, highMask, lowMask) && matchedKind > 28) {\n								matchedKind = 28;\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			}\n\n			if (matchedKind != Integer.MAX_VALUE) {\n				jjmatchedKind = matchedKind;\n				jjmatchedPos = curPos;\n				matchedKind = Integer.MAX_VALUE;\n			}\n\n			curPos++;\n			stateSetIndex = jjnewStateCnt;\n			int previousStateCount = jjnewStateCnt;\n			jjnewStateCnt = stateSetStart;\n			if (previousStateCount == (stateSetStart = 3 - stateSetStart)) {\n				return curPos;\n			}\n\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				return curPos;\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa8_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(6, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(7, active0);\n				return 8;\n			}\n\n			switch (curChar) {\n				case 'i':\n					return jjMoveStringLiteralDfa9_0(active0, 33554432L);\n				default:\n					return jjStartNfa_0(7, active0);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa12_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(9, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(10, active0);\n				return 11;\n			}\n\n			switch (curChar) {\n				case 'o':\n					if ((active0 & 33554432L) != 0L) {\n						return jjStopAtPos(11, 25);\n					}\n				default:\n					return jjStartNfa_0(10, active0);\n			}\n		}\n	}\n\n	public static void SkipLexicalActions(Token4 matchedToken) {\n	}\n\n	private static int jjMoveStringLiteralDfa3_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(1, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(2, active0);\n				return 3;\n			}\n\n			switch (curChar) {\n				case 'i':\n					return jjMoveStringLiteralDfa4_0(active0, 25165824L);\n				case 'k':\n					return jjMoveStringLiteralDfa4_0(active0, 33554432L);\n				default:\n					return jjStartNfa_0(2, active0);\n			}\n		}\n	}\n\n	private static void jjCheckNAdd(int state) {\n		if (jjrounds[state] != jjround) {\n			jjstateSet[jjnewStateCnt++] = state;\n			jjrounds[state] = jjround;\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa2_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(0, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(1, active0);\n				return 2;\n			}\n\n			switch (curChar) {\n				case 'c':\n					return jjMoveStringLiteralDfa3_0(active0, 33554432L);\n				case 'l':\n					return jjMoveStringLiteralDfa3_0(active0, 16777216L);\n				case 'n':\n					return jjMoveStringLiteralDfa3_0(active0, 8388608L);\n				default:\n					return jjStartNfa_0(1, active0);\n			}\n		}\n	}\n\n	private static void ReInitRounds() {\n		jjround = -2147483647;\n		int i = 6;\n\n		while (i-- > 0) {\n			jjrounds[i] = Integer.MIN_VALUE;\n		}\n	}\n\n	private static final int jjStartNfa_0(int pos, long active0) {\n		return jjMoveNfa_0(jjStopStringLiteralDfa_0(pos, active0), pos + 1);\n	}\n\n	protected static Token4 jjFillToken() {\n		String literalImage = jjstrLiteralImages[jjmatchedKind];\n		String curTokenImage = literalImage == null ? SimpleCharStream4.GetImage() : literalImage;\n		int beginLine = SimpleCharStream4.getBeginLine();\n		int beginColumn = SimpleCharStream4.getBeginColumn();\n		int endLine = SimpleCharStream4.getEndLine();\n		int endColumn = SimpleCharStream4.getEndColumn();\n		Token4 token = Token4.newToken(jjmatchedKind, curTokenImage);\n		token.beginLine = beginLine;\n		token.endLine = endLine;\n		token.beginColumn = beginColumn;\n		token.endColumn = endColumn;\n		return token;\n	}\n\n	private static int jjMoveStringLiteralDfa5_0(long old0, long active0) {\n		if ((active0 = active0 & old0) == 0L) {\n			return jjStartNfa_0(3, old0);\n		} else {\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				jjStopStringLiteralDfa_0(4, active0);\n				return 5;\n			}\n\n			switch (curChar) {\n				case '>':\n					if ((active0 & 8388608L) != 0L) {\n						return jjStopAtPos(5, 23);\n					}\n				default:\n					return jjStartNfa_0(4, active0);\n				case 'g':\n					return jjMoveStringLiteralDfa6_0(active0, 33554432L);\n				case 'i':\n					return jjMoveStringLiteralDfa6_0(active0, 16777216L);\n			}\n		}\n	}\n\n	private static int jjMoveStringLiteralDfa1_0(long active0) {\n		try {\n			curChar = SimpleCharStream4.readChar();\n		} catch (IOException ignored) {\n			jjStopStringLiteralDfa_0(0, active0);\n			return 1;\n		}\n\n		switch (curChar) {\n			case '*':\n				if ((active0 & 64L) != 0L) {\n					return jjStartNfaWithStates_0(1, 6, 0);\n				}\n				break;\n			case '/':\n				if ((active0 & 16L) != 0L) {\n					return jjStopAtPos(1, 4);\n				}\n				break;\n			case '>':\n				if ((active0 & 4194304L) != 0L) {\n					return jjStopAtPos(1, 22);\n				}\n				break;\n			case 'a':\n				return jjMoveStringLiteralDfa2_0(active0, 33554432L);\n			case 'c':\n				return jjMoveStringLiteralDfa2_0(active0, 16777216L);\n			case 'i':\n				return jjMoveStringLiteralDfa2_0(active0, 8388608L);\n		}\n\n		return jjStartNfa_0(0, active0);\n	}\n\n	private static int jjMoveNfa_0(int startState, int curPos) {\n		int stateSetStart = 0;\n		jjnewStateCnt = 6;\n		int stateSetIndex = 1;\n		jjstateSet[0] = startState;\n		int matchedKind = Integer.MAX_VALUE;\n\n		while (true) {\n			if (++jjround == Integer.MAX_VALUE) {\n				ReInitRounds();\n			}\n\n			if (curChar < '@') {\n				long charMaskLow = 1L << curChar;\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 0:\n							if (curChar == '*') {\n								jjstateSet[jjnewStateCnt++] = 1;\n							}\n							break;\n						case 1:\n							if ((-140737488355329L & charMaskLow) != 0L && matchedKind > 5) {\n								matchedKind = 5;\n							}\n							break;\n						case 2:\n							if (curChar == '*') {\n								jjstateSet[jjnewStateCnt++] = 0;\n							}\n							break;\n						case 3:\n							if ((287957766255919615L & charMaskLow) != 0L) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							} else if (curChar == '/') {\n								jjstateSet[jjnewStateCnt++] = 2;\n							}\n\n							if ((287948901175001088L & charMaskLow) != 0L) {\n								if (matchedKind > 29) {\n									matchedKind = 29;\n								}\n\n								jjCheckNAdd(4);\n							}\n							break;\n						case 4:\n							if ((287948901175001088L & charMaskLow) != 0L) {\n								if (matchedKind > 29) {\n									matchedKind = 29;\n								}\n\n								jjCheckNAdd(4);\n							}\n							break;\n						case 5:\n							if ((287957766255919615L & charMaskLow) != 0L) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else if (curChar < 128) {\n				long charMaskHigh = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 1:\n							if (matchedKind > 5) {\n								matchedKind = 5;\n							}\n						case 2:\n						case 4:\n						default:\n							break;\n						case 3:\n						case 5:\n							if ((-8646911290859585538L & charMaskHigh) != 0L) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			} else {\n				int highByte = curChar >> '\b';\n				int highIndex = highByte >> 6;\n				long highMask = 1L << (highByte & 63);\n				int lowIndex = (curChar & 255) >> 6;\n				long lowMask = 1L << (curChar & '?');\n\n				do {\n					stateSetIndex--;\n					switch (jjstateSet[stateSetIndex]) {\n						case 1:\n							if (jjCanMove_0(highByte, highIndex, lowIndex, highMask, lowMask) && matchedKind > 5) {\n								matchedKind = 5;\n							}\n						case 2:\n						case 4:\n						default:\n							break;\n						case 3:\n						case 5:\n							if (jjCanMove_1(highByte, highIndex, lowIndex, highMask, lowMask)) {\n								if (matchedKind > 30) {\n									matchedKind = 30;\n								}\n\n								jjCheckNAdd(5);\n							}\n					}\n				} while (stateSetIndex != stateSetStart);\n			}\n\n			if (matchedKind != Integer.MAX_VALUE) {\n				jjmatchedKind = matchedKind;\n				jjmatchedPos = curPos;\n				matchedKind = Integer.MAX_VALUE;\n			}\n\n			curPos++;\n			stateSetIndex = jjnewStateCnt;\n			int previousStateCount = jjnewStateCnt;\n			jjnewStateCnt = stateSetStart;\n			if (previousStateCount == (stateSetStart = 6 - stateSetStart)) {\n				return curPos;\n			}\n\n			try {\n				curChar = SimpleCharStream4.readChar();\n			} catch (IOException ignored) {\n				return curPos;\n			}\n		}\n	}\n\n	public static Token4 getNextToken() {\n		Token4 specialToken = null;\n		int curPos = 0;\n\n		label129:\n		while (true) {\n			try {\n				curChar = SimpleCharStream4.BeginToken();\n			} catch (IOException ignoredBeginToken) {\n				jjmatchedKind = 0;\n				Token4 eofToken = jjFillToken();\n				eofToken.specialToken = specialToken;\n				return eofToken;\n			}\n\n			image = jjimage;\n			image.setLength(0);\n			jjimageLen = 0;\n\n			while (true) {\n				switch (curLexState) {\n					case 0:\n						try {\n							SimpleCharStream4.backup(0);\n\n							while (curChar <= ' ' && (4294971904L & 1L << curChar) != 0L) {\n								curChar = SimpleCharStream4.BeginToken();\n							}\n						} catch (IOException ignoredWhitespaceSkip) {\n							continue label129;\n						}\n\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_0();\n						break;\n					case 1:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_1();\n						if (jjmatchedPos == 0 && jjmatchedKind > 10) {\n							jjmatchedKind = 10;\n						}\n						break;\n					case 2:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_2();\n						if (jjmatchedPos == 0 && jjmatchedKind > 10) {\n							jjmatchedKind = 10;\n						}\n						break;\n					case 3:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_3();\n						if (jjmatchedPos == 0 && jjmatchedKind > 10) {\n							jjmatchedKind = 10;\n						}\n						break;\n					case 4:\n						jjmatchedKind = Integer.MAX_VALUE;\n						jjmatchedPos = 0;\n						curPos = jjMoveStringLiteralDfa0_4();\n				}\n\n				if (jjmatchedKind == Integer.MAX_VALUE) {\n					break label129;\n				}\n\n				if (jjmatchedPos + 1 < curPos) {\n					SimpleCharStream4.backup(curPos - jjmatchedPos - 1);\n				}\n\n				if ((jjtoToken[jjmatchedKind >> 6] & 1L << (jjmatchedKind & 63)) != 0L) {\n					Token4 matchedToken = jjFillToken();\n					matchedToken.specialToken = specialToken;\n					if (jjnewLexState[jjmatchedKind] != -1) {\n						curLexState = jjnewLexState[jjmatchedKind];\n					}\n\n					return matchedToken;\n				}\n\n				if ((jjtoSkip[jjmatchedKind >> 6] & 1L << (jjmatchedKind & 63)) != 0L) {\n					if ((jjtoSpecial[jjmatchedKind >> 6] & 1L << (jjmatchedKind & 63)) != 0L) {\n						Token4 matchedSpecialToken = jjFillToken();\n						if (specialToken == null) {\n							specialToken = matchedSpecialToken;\n						} else {\n							matchedSpecialToken.specialToken = specialToken;\n							specialToken = specialToken.next = matchedSpecialToken;\n						}\n\n						SkipLexicalActions(matchedSpecialToken);\n					} else {\n						SkipLexicalActions(null);\n					}\n\n					if (jjnewLexState[jjmatchedKind] != -1) {\n						curLexState = jjnewLexState[jjmatchedKind];\n					}\n					break;\n				}\n\n				MoreLexicalActions();\n				if (jjnewLexState[jjmatchedKind] != -1) {\n					curLexState = jjnewLexState[jjmatchedKind];\n				}\n\n				curPos = 0;\n				jjmatchedKind = Integer.MAX_VALUE;\n\n				try {\n					curChar = SimpleCharStream4.readChar();\n				} catch (IOException ignoredReadChar) {\n					break label129;\n				}\n			}\n		}\n\n		int errorLine = SimpleCharStream4.getEndLine();\n		int errorColumn = SimpleCharStream4.getEndColumn();\n		String errorAfter = null;\n		boolean EOFSeen = false;\n\n		try {\n			SimpleCharStream4.readChar();\n			SimpleCharStream4.backup(1);\n		} catch (IOException ignoredEofProbe) {\n			EOFSeen = true;\n			errorAfter = curPos <= 1 ? 
+\" in log but there are no field types to allow the mappings to be distinguished.
+\" is not a valid log file name
+\" is specified as a new class name but it clashes with an existing class that has not been opened.
+\" that will not be renamed.
+\" will be renamed with the prefix \"
+\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated.
+\"autoReflectionHandling\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"
+\tApplying trim exclusions specified by existingSerializedClasses statement
+\tDefault trim exclusion parameters:
+\tExcluding from Long Constant Encryption class \"
+\tIncluded AutoReflection mapping for field '
+\tMatched as EXcluded from possible 
+\tMatched as accessed by Reflection method \"
+\tNB: Some \"static\" fields have been trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed.
+\tUNEXCLUDING from String Encryption all Strings referenced by methods of class \"
+\tUNEXCLUDING initialization String of field \"
+analyzing subclasses of '
+auto reflection handling
+bitwise AND of two ints
+bitwise XOR of two ints
+convert double to float
+convert float to double
+convert long to float
+delete annotation attributes
+divide two longs
+exit monitor for objectref
+goto % if int <= 0
+goto % if int1 == int2
+has no return type
+invoke % with % operands
+keep visible method parameters
+looking for an interface implemented by '
+multiply two ints
+new array of %
+open nested archives
+pop double into local0
+pop float into local0
+pop int from stack into local2
+pop long from stack into local%
+pop reference into local1
+push 4 onto stack
+push double from local0
+push float from local2
+push length of array
+push null object reference
+push remainder of two floats
+shift int1 right by low 5 bits of int2
+the file system
+throw reference currently on stack

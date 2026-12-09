@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.klassmaster.KlassMaster;
@@ -75,12 +76,12 @@ public class InitialHelperDialog extends BaseDialog implements ActionListener, K
 		Container contentPane = this.getContentPane();
 		PowerLayout rootLayout = new PowerLayout(contentPane);
 		contentPane.setLayout(rootLayout);
-		this.buildHelperRadio = new JRadioButton("Run Build Helper");
-		this.openClassesRadio = new JRadioButton("Set classpath and open classes");
+		this.buildHelperRadio = new JRadioButton(I18n.t("Run Build Helper"));
+		this.openClassesRadio = new JRadioButton(I18n.t("Set classpath and open classes"));
 		this.optionButtonGroup = new ButtonGroup();
 		this.optionButtonGroup.add(this.openClassesRadio);
 		this.optionButtonGroup.add(this.buildHelperRadio);
-		this.okButton = new JButton("Next");
+		this.okButton = new JButton(I18n.t("Next"));
 		this.okButton.setToolTipText(HelpManager.getToolTip("OK_PROCEED"));
 		if (this.uiConfig.getUseBuildHelper()) {
 			this.optionButtonGroup.setSelected(this.buildHelperRadio.getModel(), true);
@@ -88,9 +89,9 @@ public class InitialHelperDialog extends BaseDialog implements ActionListener, K
 			this.optionButtonGroup.setSelected(this.openClassesRadio.getModel(), true);
 		}
 
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.okButton.addActionListener(this);
 		this.cancelButton.addActionListener(this);

@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
 import com.zelix.framework.listener.ReferenceUpdateListener;
@@ -45,7 +46,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 	) {
 		MethodHandleKind methodHandleType = MethodHandleKind.fromReferenceKind(this.referenceKind);
 		if (methodHandleType == null) {
-			throw new ClassParseFailedException(this.constantPool.getOwnerSourcePath() + " : Invalid reference kind : " + this.referenceKind + " (1)");
+			throw new ClassParseFailedException(this.constantPool.getOwnerSourcePath() + I18n.t(" : Invalid reference kind : ") + this.referenceKind + " (1)");
 		} else {
 			TypeWriter referencedEntry = this.constantPool.getConstantPoolEntry(this.referenceIndex);
 			if (referencedEntry.isResolvable()) {
@@ -63,7 +64,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 
 							throw new ClassParseFailedException(
 								this.constantPool.getOwnerSourcePath()
-									+ " : Invalid Constant Pool field index : "
+									+ I18n.t(" : Invalid Constant Pool field index : ")
 									+ this.referenceIndex
 									+ " : "
 									+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -77,7 +78,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 								if (!MethodHandleKind.isValidMethodName(methodHandleType, ((MethodCallWriter)referencedEntry).getName())) {
 									throw new ClassParseFailedException(
 										this.constantPool.getOwnerSourcePath()
-											+ " : Invalid method name for reference kind "
+											+ I18n.t(" : Invalid method name for reference kind ")
 											+ methodHandleType
 											+ " : "
 											+ ((MethodCallWriter)referencedEntry).getName()
@@ -93,7 +94,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 									if (!MethodHandleKind.isValidMethodName(methodHandleType, ((InterfaceMethodCallWriter)referencedEntry).getName())) {
 										throw new ClassParseFailedException(
 											this.constantPool.getOwnerSourcePath()
-												+ " : Invalid method name for reference kind "
+												+ I18n.t(" : Invalid method name for reference kind ")
 												+ methodHandleType
 												+ " : "
 												+ ((InterfaceMethodCallWriter)referencedEntry).getName()
@@ -108,7 +109,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 
 								throw new ClassParseFailedException(
 									this.constantPool.getOwnerSourcePath()
-										+ " : Invalid Constant Pool field index : "
+										+ I18n.t(" : Invalid Constant Pool field index : ")
 										+ this.referenceIndex
 										+ " : "
 										+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -120,7 +121,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 								if (!MethodHandleKind.isValidMethodName(methodHandleType, ((InterfaceMethodCallWriter)referencedEntry).getName())) {
 									throw new ClassParseFailedException(
 										this.constantPool.getOwnerSourcePath()
-											+ " : Invalid method name for reference kind "
+											+ I18n.t(" : Invalid method name for reference kind ")
 											+ methodHandleType
 											+ " : "
 											+ ((InterfaceMethodCallWriter)referencedEntry).getName()
@@ -135,18 +136,18 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 
 							throw new ClassParseFailedException(
 								this.constantPool.getOwnerSourcePath()
-									+ " : Invalid Constant Pool field index : "
+									+ I18n.t(" : Invalid Constant Pool field index : ")
 									+ this.referenceIndex
 									+ " : "
 									+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
 									+ " entry"
 							);
 						default:
-							throw new ClassParseFailedException(this.constantPool.getOwnerSourcePath() + " : Invalid reference kind : " + this.referenceKind + " (2)");
+							throw new ClassParseFailedException(this.constantPool.getOwnerSourcePath() + I18n.t(" : Invalid reference kind : ") + this.referenceKind + " (2)");
 					}
 				} catch (ArrayIndexOutOfBoundsException ignored) {
 					String outOfRangeMessage = this.constantPool.getOwnerSourcePath()
-						+ " : Constant Pool index out of range : "
+						+ I18n.t(" : Constant Pool index out of range : ")
 						+ ignored.getMessage()
 						+ " : "
 						+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

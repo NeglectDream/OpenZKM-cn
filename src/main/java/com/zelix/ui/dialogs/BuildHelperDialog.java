@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.klassmaster.KlassMaster;
 import com.zelix.ui.base.BaseDialog;
@@ -57,11 +58,11 @@ public class BuildHelperDialog extends BaseDialog implements ActionListener, Key
 		Container contentPane = this.getContentPane();
 		PowerLayout rootLayout = new PowerLayout(contentPane);
 		contentPane.setLayout(rootLayout);
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
 		this.okButton = new JButton(okButtonText);
 		this.okButton.setToolTipText(okButtonToolTip);
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		this.previousButton.addActionListener(this);
 		this.okButton.addActionListener(this);

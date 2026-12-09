@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardNode;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.commands.If;
@@ -15,7 +16,7 @@ public abstract class KeepCommand extends BaseCommand {
 		if (previousCommand != null && previousCommand instanceof If && !(this instanceof BaseKeepCommand)) {
 			If ifCommand = (If)previousCommand;
 			scriptTranslator.logError(
-				"ProGuard '" + ifCommand.getProguardCommandName() + "' command at line " + ifCommand.getLineNumber() + " followed by '" + this.getProguardCommandName() + "' rather than a keep command."
+				"ProGuard '" + ifCommand.getProguardCommandName() + I18n.t("' command at line ") + ifCommand.getLineNumber() + " followed by '" + this.getProguardCommandName() + I18n.t("' rather than a keep command.")
 			);
 		}
 

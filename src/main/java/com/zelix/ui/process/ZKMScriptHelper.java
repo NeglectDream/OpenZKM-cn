@@ -1,5 +1,6 @@
 package com.zelix.ui.process;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.exceptions.ClasspathException;
@@ -63,7 +64,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 		ZKMScriptHelper.OpenClassesListener openClassesListener = new ZKMScriptHelper.OpenClassesListener(this);
 		super.gui.setEnabled(false);
 		new WrappedOpenClassesFrame(
-			super.gui, "ZKM Script Helper - \"open\" Statement", "Next", false, super.uiConfig.getLastRunningPath(), super.uiConfig.getOpenNestedArchives(), openResources, openClassesListener
+			super.gui, I18n.t("ZKM Script Helper - \"open\" Statement"), I18n.t("Next"), false, super.uiConfig.getLastRunningPath(), super.uiConfig.getOpenNestedArchives(), openResources, openClassesListener
 		);
 	}
 
@@ -74,7 +75,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 
 	private void showScriptOutput(String scriptText) {
 		ZKMScriptHelper.ScriptOutputListener scriptOutputListener = new ZKMScriptHelper.ScriptOutputListener(this);
-		new ScriptOutputDialog(super.gui, "ZKM Script Helper", scriptText, super.uiConfig, scriptOutputListener);
+		new ScriptOutputDialog(super.gui, I18n.t("ZKM Script Helper"), scriptText, super.uiConfig, scriptOutputListener);
 	}
 
 	private void handleStartDialogResult(Integer stepResult) {
@@ -88,7 +89,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 	public final void promptObfuscateReferences() {
 		ZKMScriptHelper.ObfuscateReferencesListener obfuscateReferencesListener = new ZKMScriptHelper.ObfuscateReferencesListener(this);
 		super.referenceObfuscateConfig = ReferenceObfuscateConfig.loadFromFile(SystemConstants.userDirectory, "ZKM_OB_REF.ser");
-		new ObfuscateReferencesFrame("ZKM Script Helper - \"obfuscateReferencesInclude\" Statement", super.gui, super.referenceObfuscateConfig, super.scriptContext, obfuscateReferencesListener, 3);
+		new ObfuscateReferencesFrame(I18n.t("ZKM Script Helper - \"obfuscateReferencesInclude\" Statement"), super.gui, super.referenceObfuscateConfig, super.scriptContext, obfuscateReferencesListener, 3);
 	}
 
 	private void handleTrimResult(TrimConfig trimConfig, Integer stepResult) {
@@ -109,7 +110,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 	@Override
 	public void promptOutputArchivePath(String defaultPath) {
 		ZKMScriptHelper.SaveScriptListener saveScriptListener = new ZKMScriptHelper.SaveScriptListener(this);
-		new SaveAllDialog(super.gui, "ZKM Script Helper - \"saveAll\" Statement", "Next", HelpManager.getToolTip("OK_PROCEED"), defaultPath, saveScriptListener);
+		new SaveAllDialog(super.gui, I18n.t("ZKM Script Helper - \"saveAll\" Statement"), I18n.t("Next"), HelpManager.getToolTip("OK_PROCEED"), defaultPath, saveScriptListener);
 	}
 
 	private void promptExclude() {
@@ -118,7 +119,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 		}
 
 		ZKMScriptHelper.ObfuscateExcludeListener obfuscateExcludeListener = new ZKMScriptHelper.ObfuscateExcludeListener(this);
-		new ScriptObfuscateExcludeFrame("ZKM Script Helper - \"exclude\" Statement", super.gui, super.excludeConfig, this.packageManager, this.classNodeEntries, super.scriptContext, obfuscateExcludeListener);
+		new ScriptObfuscateExcludeFrame(I18n.t("ZKM Script Helper - \"exclude\" Statement"), super.gui, super.excludeConfig, this.packageManager, this.classNodeEntries, super.scriptContext, obfuscateExcludeListener);
 	}
 
 	private void handleObfuscateResult(ObfuscateConfig obfuscateConfig, Integer stepResult) {
@@ -171,7 +172,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 
 	private void promptTrim(TrimConfig trimConfig) {
 		ZKMScriptHelper.ScriptTrimListener scriptTrimListener = new ZKMScriptHelper.ScriptTrimListener(this);
-		new WrappedTrimOptionsFrame("ZKM Script Helper - \"trim\" Statement", "Next", HelpManager.getToolTip("OK_PROCEED"), super.gui, trimConfig, scriptTrimListener);
+		new WrappedTrimOptionsFrame(I18n.t("ZKM Script Helper - \"trim\" Statement"), I18n.t("Next"), HelpManager.getToolTip("OK_PROCEED"), super.gui, trimConfig, scriptTrimListener);
 	}
 
 	private void startClassScan() {
@@ -188,7 +189,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 	private void promptObfuscate(ObfuscateConfig obfuscateConfig) {
 		ZKMScriptHelper.ObfuscateOptionsListener obfuscateOptionsListener = new ZKMScriptHelper.ObfuscateOptionsListener(this);
 		new ScriptObfuscateOptionsFrame(
-			"ZKM Script Helper - \"obfuscate\" Statement", HelpManager.getToolTip("OK_PROCEED"), super.gui, obfuscateConfig, super.excludeConfig, super.scriptContext, obfuscateOptionsListener
+			I18n.t("ZKM Script Helper - \"obfuscate\" Statement"), HelpManager.getToolTip("OK_PROCEED"), super.gui, obfuscateConfig, super.excludeConfig, super.scriptContext, obfuscateOptionsListener
 		);
 	}
 
@@ -239,7 +240,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 	@Override
 	public void showStartDialog() {
 		ZKMScriptHelper.StartDialogListener startDialogListener = new ZKMScriptHelper.StartDialogListener(this);
-		new ScriptBuildHelperDialog(super.gui, "ZKM Script Helper", "Next", "Cancel", "001", "011", 500, 400, startDialogListener);
+		new ScriptBuildHelperDialog(super.gui, I18n.t("ZKM Script Helper"), I18n.t("Next"), I18n.t("Cancel"), "001", "011", 500, 400, startDialogListener);
 	}
 
 	private void handleSaveScriptResult(File scriptFile, Integer stepResult) {
@@ -254,7 +255,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 			}
 
 			super.uiConfig.saveConfig();
-			this.showScriptOutput(this.generateScript("ZKM Script Helper", super.openResources));
+			this.showScriptOutput(this.generateScript(I18n.t("ZKM Script Helper"), super.openResources));
 		} else if (stepResultCode == 2) {
 			if (super.obfuscateConfig.obfuscateReferences == 1) {
 				this.promptObfuscateReferences();
@@ -268,10 +269,10 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 		ZKMScriptHelper.ClasspathDialogListener classpathDialogListener = new ZKMScriptHelper.ClasspathDialogListener(this);
 		new BuildHelperClasspathDialog(
 			super.gui,
-			"ZKM Script Helper - \"classpath\" Statement",
+			I18n.t("ZKM Script Helper - \"classpath\" Statement"),
 			classpathManager,
 			HelpManager.getToolTip("CLASSPATH_MSG"),
-			"Next",
+			I18n.t("Next"),
 			HelpManager.getToolTip("OK_PROCEED"),
 			super.uiConfig,
 			classpathDialogListener
@@ -316,7 +317,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 	}
 
 	private void promptTrimExclude(ZKMConsumer resultConsumer) {
-		new ScriptTrimExcludeFrame("ZKM Script Helper - \"trimExclude\" Statement", super.gui, this.classNodeEntries, super.trimExcludeConfig, super.gui.getWorkspace(), super.trimConfig, super.scriptContext, resultConsumer);
+		new ScriptTrimExcludeFrame(I18n.t("ZKM Script Helper - \"trimExclude\" Statement"), super.gui, this.classNodeEntries, super.trimExcludeConfig, super.gui.getWorkspace(), super.trimConfig, super.scriptContext, resultConsumer);
 	}
 
 	public static void handleSaveScriptResult(ZKMScriptHelper zKMScriptHelper, File scriptFile, Integer stepResult) {
@@ -689,15 +690,15 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 			} catch (ClasspathException classpathException) {
 				new CopyablePrompt(
 					this.zkmscriptHelper.gui,
-					"Classpath Error",
-					"Error while determining classes with main methods : Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found"
+					I18n.t("Classpath Error"),
+					I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found"
 				);
 				this.zkmscriptHelper.restoreGui();
 			} catch (FileException fileException) {
-				new CopyablePrompt(this.zkmscriptHelper.gui, "File Error", "Error while determining classes with main methods : " + fileException.getMessage());
+				new CopyablePrompt(this.zkmscriptHelper.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : ") + fileException.getMessage());
 				this.zkmscriptHelper.restoreGui();
 			} catch (ProcessingException processingException) {
-				new CopyablePrompt(this.zkmscriptHelper.gui, "File Error", "Error while determining classes with main methods : " + processingException.getMessage());
+				new CopyablePrompt(this.zkmscriptHelper.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : ") + processingException.getMessage());
 				this.zkmscriptHelper.restoreGui();
 			} finally {
 				this.zkmscriptHelper.gui.resetCursorSafety();

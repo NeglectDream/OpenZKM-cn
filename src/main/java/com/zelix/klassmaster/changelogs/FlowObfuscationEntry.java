@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.changelogs;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.writer.base.TypeWriter;
 import com.zelix.klassmaster.changelogs.parser.context.ChangeLogContext;
 import com.zelix.utils.GlobalUtils;
@@ -53,7 +54,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 				this.remappedClassName = originalClassName;
 			}
 		} else {
-			errorMessage.set("Class '" + originalClassName + "' appears in a '" + lineType + "' line but it is not present in the main body of the change log.");
+			errorMessage.set(I18n.t("Class '") + originalClassName + "' appears in a '" + lineType + I18n.t("' line but it is not present in the main body of the change log."));
 		}
 
 		if (originalFieldName != null) {
@@ -73,7 +74,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 					}
 				} else {
 					errorMessage.set(
-						"Method 'void "
+						I18n.t("Method 'void ")
 							+ originalSetterName
 							+ '('
 							+ this.humanReadableFieldType
@@ -81,7 +82,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 							+ originalClassName
 							+ "' appears in a '"
 							+ lineType
-							+ "' line but it is not present in the main body of the change log. (1)"
+							+ I18n.t("' line but it is not present in the main body of the change log. (1)")
 					);
 				}
 			}
@@ -95,7 +96,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 					}
 				} else {
 					errorMessage.set(
-						"Method '"
+						I18n.t("Method '")
 							+ this.humanReadableFieldType
 							+ " "
 							+ originalGetterName
@@ -103,7 +104,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 							+ originalClassName
 							+ "' appears in a '"
 							+ lineType
-							+ "' line but it is not present in the main body of the change log. (2)"
+							+ I18n.t("' line but it is not present in the main body of the change log. (2)")
 					);
 				}
 			}
@@ -116,7 +117,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 					}
 				} else {
 					errorMessage.set(
-						"Method '"
+						I18n.t("Method '")
 							+ this.humanReadableFieldType
 							+ " "
 							+ originalBooleanGetterName
@@ -124,7 +125,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 							+ originalClassName
 							+ "' appears in a '"
 							+ lineType
-							+ "' line but it is not present in the main body of the change log. (3)"
+							+ I18n.t("' line but it is not present in the main body of the change log. (3)")
 					);
 				}
 			}

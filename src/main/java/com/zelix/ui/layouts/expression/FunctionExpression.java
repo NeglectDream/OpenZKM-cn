@@ -1,5 +1,6 @@
 package com.zelix.ui.layouts.expression;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.layouts.PowerLayout;
 import java.util.StringTokenizer;
 import java.util.Vector;
@@ -48,7 +49,7 @@ public class FunctionExpression implements LayoutExpression {
 			}
 
 			if (argumentExpression.isContainerReference()) {
-				return "Parse Error: Functions cannot take container properties as operands '" + this.expression + "'";
+				return I18n.t("Parse Error: Functions cannot take container properties as operands '") + this.expression + "'";
 			}
 
 			this.operands.addElement(argumentExpression);

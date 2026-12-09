@@ -1,5 +1,6 @@
 package com.zelix.ui.process;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
 import com.zelix.klassmaster.config.FilterConfig;
@@ -61,14 +62,14 @@ public abstract class ExcludeContext {
 		} catch (ClasspathException classpathException) {
 			new CopyablePrompt(
 				this.gui,
-				"Classpath Error",
-				"Error while determining classes with main methods : Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Classpath Error"),
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
 			);
 		} catch (FileException fileException) {
-			new CopyablePrompt(this.gui, "File Error", "Error while determining classes with main methods : '" + fileException.getMessage() + "'");
+			new CopyablePrompt(this.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");
 		}
 
-		new ObfuscateFrame(CopyrightConstants.NAME + " - " + this.getToolName() + " Name Exclusions", this.gui, this.excludeConfig, this.packageManager, mainClassEntries, this.scriptContext, obfuscateExcludeListener);
+		new ObfuscateFrame(CopyrightConstants.NAME + " - " + this.getToolName() + I18n.t(" Name Exclusions"), this.gui, this.excludeConfig, this.packageManager, mainClassEntries, this.scriptContext, obfuscateExcludeListener);
 	}
 
 	public abstract String getObfuscateConfigFileName();

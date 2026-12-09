@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -31,14 +32,14 @@ public class ModuleTargetAttribute extends AbstractAttributeNode implements Simp
 				if (targetPlatformWriter == null) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + targetPlatformIndex + " : File is probably corrupt (AP)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + targetPlatformIndex + I18n.t(" : File is probably corrupt (AP)")
 					);
 				}
 
 				if (!(targetPlatformWriter instanceof UTFStringWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + targetPlatformIndex + " : '" + targetPlatformWriter.getClass().getName() + "' : File is probably corrupt (AQ)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + targetPlatformIndex + " : '" + targetPlatformWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AQ)")
 					);
 				}
 

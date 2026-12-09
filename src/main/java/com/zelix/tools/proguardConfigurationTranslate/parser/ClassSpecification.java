@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.parser;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardNode;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.base.BasePatternCommand;
@@ -40,7 +41,7 @@ public class ClassSpecification extends ProguardNodeBase implements AnnotationPa
 
 	public void setExtendsClassName(String className, ProguardScriptTranslator translator) {
 		if (this.extendsClassName != null) {
-			translator.logWarning("More than one 'extends' clause in class specification : '" + className + "' will replace '" + this.extendsClassName + "'");
+			translator.logWarning(I18n.t("More than one 'extends' clause in class specification : '") + className + "' will replace '" + this.extendsClassName + "'");
 		}
 
 		this.extendsClassName = className;
@@ -82,7 +83,7 @@ public class ClassSpecification extends ProguardNodeBase implements AnnotationPa
 
 	public void setImplementsAnnotation(String annotationPattern, ProguardScriptTranslator translator) {
 		if (this.implementsAnnotation != null) {
-			translator.logWarning("More than one 'implements' clause in class specification : '" + annotationPattern + "' will replace '" + this.implementsAnnotation + "'");
+			translator.logWarning(I18n.t("More than one 'implements' clause in class specification : '") + annotationPattern + "' will replace '" + this.implementsAnnotation + "'");
 		}
 
 		this.implementsAnnotation = annotationPattern;
@@ -94,7 +95,7 @@ public class ClassSpecification extends ProguardNodeBase implements AnnotationPa
 
 	public void setExtendsAnnotation(String annotationPattern, ProguardScriptTranslator translator) {
 		if (this.extendsAnnotation != null) {
-			translator.logWarning("More than one 'extends' clause annotation in class specification : '" + annotationPattern + "' will replace '" + this.extendsAnnotation + "'");
+			translator.logWarning(I18n.t("More than one 'extends' clause annotation in class specification : '") + annotationPattern + "' will replace '" + this.extendsAnnotation + "'");
 		}
 
 		this.extendsAnnotation = annotationPattern;
@@ -138,9 +139,9 @@ public class ClassSpecification extends ProguardNodeBase implements AnnotationPa
 		for (ClassPattern classPattern : this.classPatterns) {
 			if (classPattern.isNegated() && !classPattern.isInList()) {
 				scriptTranslator.logWarning(
-					"ProGuard negated class specification '!"
+					I18n.t("ProGuard negated class specification '!")
 						+ classPattern.getPattern()
-						+ "' is not supported outside of a comma separated list in '"
+						+ I18n.t("' is not supported outside of a comma separated list in '")
 						+ classPatternCommand.getProguardCommandName()
 						+ "' at line "
 						+ classPatternCommand.getLineNumber()

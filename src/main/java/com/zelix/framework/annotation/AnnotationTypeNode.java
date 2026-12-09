@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractTypeAnnotationsAttributeNode;
@@ -68,11 +69,11 @@ public class AnnotationTypeNode extends StructureNode implements SimpleReference
 					}
 				} else {
 					this.valid = false;
-					this.errorMessage = "Invalid annotation type '" + descriptorText + "'";
+					this.errorMessage = I18n.t("Invalid annotation type '") + descriptorText + "'";
 				}
 			} else {
 				this.valid = false;
-				this.errorMessage = "Invalid type index : " + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() + " : \"" + constantEntry.toDisplayString() + "\"" : "");
+				this.errorMessage = I18n.t("Invalid type index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() + " : \"" + constantEntry.toDisplayString() + "\"" : "");
 			}
 		}
 	}
@@ -154,7 +155,7 @@ public class AnnotationTypeNode extends StructureNode implements SimpleReference
 		if (elementInternalName != null) {
 			AbstractClassNode classNode = this.getClassNode();
 			Integer innerClassOrdinal = classNode.hasInnerClassOrdinal() ? classNode.getInnerClassOrdinal() : null;
-			this.typeClass = classProvider.getClassNode(elementInternalName, innerClassOrdinal, "analyzing annotations in class '" + this.getSourcePath() + "' (D)", phantomClassManager);
+			this.typeClass = classProvider.getClassNode(elementInternalName, innerClassOrdinal, I18n.t("analyzing annotations in class '") + this.getSourcePath() + "' (D)", phantomClassManager);
 		}
 
 		this.arrayDimensions = arrayDepthHolder.get();

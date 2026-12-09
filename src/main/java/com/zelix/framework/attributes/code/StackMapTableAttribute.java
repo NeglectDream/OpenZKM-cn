@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.code;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractStackMapAttribute;
 import com.zelix.framework.attributes.stackmap.AbstractStackMapFrame;
@@ -58,7 +59,7 @@ public class StackMapTableAttribute extends AbstractStackMapAttribute {
 			}
 		} else {
 			super.isParsedSuccessfully = false;
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid StackMapTable attribute (B)");
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid StackMapTable attribute (B)"));
 			super.rawData = new byte[this.length];
 			frameBuffer.read(super.rawData);
 		}

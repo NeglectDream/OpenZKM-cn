@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
 import com.zelix.framework.listener.ReferenceUpdateListener;
@@ -54,7 +55,7 @@ public class MethodTypeWriter extends BaseMethodTypeWriter implements Writer {
 				} else {
 					throw new ClassParseFailedException(
 						this.constantPool.getOwnerSourcePath()
-							+ " : Invalid method descriptor : "
+							+ I18n.t(" : Invalid method descriptor : ")
 							+ descriptor
 							+ " : "
 							+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -64,7 +65,7 @@ public class MethodTypeWriter extends BaseMethodTypeWriter implements Writer {
 			} else {
 				throw new ClassParseFailedException(
 					this.constantPool.getOwnerSourcePath()
-						+ " : Invalid Constant Pool UTF8 index : "
+						+ I18n.t(" : Invalid Constant Pool UTF8 index : ")
 						+ this.descriptorIndex
 						+ " : "
 						+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -73,7 +74,7 @@ public class MethodTypeWriter extends BaseMethodTypeWriter implements Writer {
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
 			String outOfRangeMessage = this.constantPool.getOwnerSourcePath()
-				+ " : Constant Pool index out of range : "
+				+ I18n.t(" : Constant Pool index out of range : ")
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

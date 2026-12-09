@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.commands;
 
+import com.zelix.i18n.I18n;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardNode;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
 import com.zelix.tools.proguardConfigurationTranslate.base.BaseCommand;
@@ -29,7 +30,7 @@ public class DontWarn extends KeepCommand implements ClassPatternConsumer {
 		if (previousCommand != null && previousCommand instanceof If) {
 			If ifCommand = (If)previousCommand;
 			scriptTranslator.logError(
-				"ProGuard '" + ifCommand.getProguardCommandName() + "' command at line " + ifCommand.getLineNumber() + " followed by '" + this.getProguardCommandName() + "' rather than a keep command."
+				"ProGuard '" + ifCommand.getProguardCommandName() + I18n.t("' command at line ") + ifCommand.getLineNumber() + " followed by '" + this.getProguardCommandName() + I18n.t("' rather than a keep command.")
 			);
 		}
 
@@ -43,7 +44,7 @@ public class DontWarn extends KeepCommand implements ClassPatternConsumer {
 			ClassPattern classPattern = classPatternIterator.next();
 			if (classPattern.isNegated()) {
 				scriptTranslator.logWarning(
-					"ProGuard negated class specification '!" + classPattern.getPattern() + "' is not supported in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + "."
+					I18n.t("ProGuard negated class specification '!") + classPattern.getPattern() + I18n.t("' is not supported in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + "."
 				);
 				classPatternIterator.remove();
 			} else {

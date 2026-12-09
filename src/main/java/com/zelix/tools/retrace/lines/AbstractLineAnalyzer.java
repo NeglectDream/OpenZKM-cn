@@ -1,5 +1,6 @@
 package com.zelix.tools.retrace.lines;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassResolveException;
 import com.zelix.exceptions.StacktraceAnalysisException;
 import com.zelix.framework.AbstractMethodNode;
@@ -88,7 +89,7 @@ public abstract class AbstractLineAnalyzer {
 			if (!this.stacktraceElement.hasError() && (!this.stacktraceElement.isValid() || this.classResolved)) {
 				if (changeLogInput == null) {
 					lineBuffer.append(lineText);
-				} else if (lineText.indexOf("Exception in ") > -1 && lineText.indexOf("java.lang.NullPointerException") > -1 && lineText.indexOf("Cannot invoke \"") > -1) {
+				} else if (lineText.indexOf(I18n.t("Exception in ")) > -1 && lineText.indexOf("java.lang.NullPointerException") > -1 && lineText.indexOf(I18n.t("Cannot invoke \"")) > -1) {
 					this.deobfuscateNpeMessage(lineBuffer, lineText, changeLogInput, classResolver);
 				} else {
 					this.deobfuscateMessage(lineBuffer, lineText, changeLogInput);
@@ -260,14 +261,14 @@ public abstract class AbstractLineAnalyzer {
 			if (entry.hasLineNumber()) {
 				int newLineNumber = entry.getLineNumber();
 				if (newLineNumber < 0) {
-					throw new StacktraceAnalysisException("Line number \"" + newLineNumber + "\" is negative in '" + entry.getLine() + "'.");
+					throw new StacktraceAnalysisException(I18n.t("Line number \"") + newLineNumber + I18n.t("\" is negative in '") + entry.getLine() + "'.");
 				}
 
 				if (changeLogInput.hasLineNumberMappings(oldClassName)) {
 					Integer oldLineNumber = changeLogInput.getOldLineNumber(oldClassName, newLineNumber);
 					if (oldLineNumber == null) {
 						throw new StacktraceAnalysisException(
-							"Line number '" + newLineNumber + "' in '" + entry.getLine() + "' could not be matched. Change log does not correspond to obfuscated bytecode."
+							I18n.t("Line number '") + newLineNumber + "' in '" + entry.getLine() + I18n.t("' could not be matched. Change log does not correspond to obfuscated bytecode.")
 						);
 					}
 
@@ -313,7 +314,7 @@ public abstract class AbstractLineAnalyzer {
 		boolean invocationTranslated = false;
 
 		try {
-			int cannotInvokeStart = text.indexOf("Cannot invoke \"");
+			int cannotInvokeStart = text.indexOf(I18n.t("Cannot invoke \""));
 			if (cannotInvokeStart > 0) {
 				int invocationEndQuote = text.indexOf("\"", cannotInvokeStart + 15);
 				if (invocationEndQuote > -1) {

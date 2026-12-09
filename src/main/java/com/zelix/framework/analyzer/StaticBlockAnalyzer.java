@@ -1,5 +1,6 @@
 package com.zelix.framework.analyzer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -160,12 +161,12 @@ public class StaticBlockAnalyzer {
 					}
 
 					writer.println(
-						"\tExcluding from flow obfuscation method \""
+						I18n.t("\tExcluding from flow obfuscation method \"")
 							+ calledWorkspaceMethod.toDeclarationStringSimple(false).trim()
 							+ "\" in class \""
 							+ calledWorkspaceMethod.getBinaryName()
 							+ "\" "
-							+ (callers.size() == 1 ? "because it is called by the class initializer in " : "because it is called by class initializers in ")
+							+ (callers.size() == 1 ? I18n.t("because it is called by the class initializer in ") : I18n.t("because it is called by class initializers in "))
 							+ callerClassNamesBuilder
 					);
 				}

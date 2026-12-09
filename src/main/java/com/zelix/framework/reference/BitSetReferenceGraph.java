@@ -1,5 +1,6 @@
 package com.zelix.framework.reference;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.GlobalUtils;
 import com.zelix.utils.IntegerCache;
 import java.util.ArrayList;
@@ -61,7 +62,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public boolean isReferencedBy(K member, V reference) {
 		Integer index = this.referrerIndexMap.get(reference);
 		if (index == null) {
-			throw new IllegalArgumentException("Value '" + reference + "' doesn't exist in value array (C)");
+			throw new IllegalArgumentException("Value '" + reference + I18n.t("' doesn't exist in value array (C)"));
 		} else {
 			BitSet bitSet = this.memberBitSetMap.get(member);
 			return bitSet == null ? false : bitSet.get(index);
@@ -76,7 +77,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public void mergeWith(BitSetReferenceGraph<K, V> otherGraph) {
 		if (otherGraph.referrerArray != this.referrerArray) {
 			throw new IllegalArgumentException(
-				"Must be based upon the exact same array. : " + System.identityHashCode(this.referrerArray) + "!=" + System.identityHashCode(otherGraph.referrerArray)
+				I18n.t("Must be based upon the exact same array. : ") + System.identityHashCode(this.referrerArray) + "!=" + System.identityHashCode(otherGraph.referrerArray)
 			);
 		} else {
 			for (Entry<K, BitSet> entry : otherGraph.memberBitSetMap.entrySet()) {
@@ -144,7 +145,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public boolean removeReference(K member, V reference) {
 		Integer index = this.referrerIndexMap.get(reference);
 		if (index == null) {
-			throw new IllegalArgumentException("Value '" + reference + "' doesn't exist in value array (B)");
+			throw new IllegalArgumentException("Value '" + reference + I18n.t("' doesn't exist in value array (B)"));
 		} else {
 			BitSet bitSet = this.memberBitSetMap.get(member);
 			if (bitSet == null) {
@@ -213,7 +214,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public boolean addReference(K member, V reference) {
 		Integer index = this.referrerIndexMap.get(reference);
 		if (index == null) {
-			throw new IllegalArgumentException("Value '" + reference + "' doesn't exist in value array (A)");
+			throw new IllegalArgumentException("Value '" + reference + I18n.t("' doesn't exist in value array (A)"));
 		} else {
 			BitSet bitSet = this.memberBitSetMap.get(member);
 			if (bitSet == null) {

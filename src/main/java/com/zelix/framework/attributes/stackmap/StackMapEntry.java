@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.stackmap;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.analyzer.FrameNode;
 import com.zelix.framework.analyzer.StackFrameType;
@@ -85,7 +86,7 @@ public class StackMapEntry extends AbstractStackMapEntry {
 	}
 
 	public void writeToStreamWithMapping(DataOutputStream dataOutputStream, Map<TypeWriter, TypeWriter> writerMap) throws IOException {
-		DebugUtils.assertTrue(this.isValid, new String[]{"Invalid StackMap Entry in " + this.getBinaryName()});
+		DebugUtils.assertTrue(this.isValid, new String[]{I18n.t("Invalid StackMap Entry in ") + this.getBinaryName()});
 		if (this.labelNode != null) {
 			dataOutputStream.writeShort(this.labelNode.getOffset());
 		} else {
@@ -123,7 +124,7 @@ public class StackMapEntry extends AbstractStackMapEntry {
 	}
 
 	public void writeToStream(DataOutputStream dataOutputStream) throws IOException {
-		DebugUtils.assertTrue(this.isValid, new String[]{"Invalid StackMap Entry in " + this.getBinaryName()});
+		DebugUtils.assertTrue(this.isValid, new String[]{I18n.t("Invalid StackMap Entry in ") + this.getBinaryName()});
 		if (this.labelNode != null) {
 			dataOutputStream.writeShort(this.labelNode.getOffset());
 		} else {

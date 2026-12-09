@@ -1,0 +1,409 @@
+\" statement at line 	\" 语句位于第 
+Character data outside of tag : '	标签之外的字符数据 : '
+Integer Constant Encryption	整型常量加密
+Auto Reflection Handling : Parameter '	自动反射处理 : 参数 '
+' in this log is inconsistent with method '	' 在此日志中与方法 ' 不一致
+\". Will be mapped to \"	\"。将被映射为 \"
+' appears more than once in '	' 在 ' 中出现多次
+Corrupt Data: '	数据损坏: '
+Existing serialized class '	已存在的序列化类 '
+SERIOUS ERROR:	严重错误:
+ : Bytecode length greater than 	 : 字节码长度大于 
+' while merging with '	' 在与 ' 合并时
+Build Helper	构建助手
+Class exclude parameter \"	类排除参数 \"
+No classes opened	未打开任何类
+Was expecting one of:	期望以下之一:
+\" from Long Constant Encryption because of \"	\" 从长整型常量加密中排除，原因: \"
+ will have no effect.	 将不会生效。
+' after field exclusions.  Both '	' 在字段排除之后。两者 '
+' contains no matching method '	' 中不包含匹配的方法 '
+' does not exist	' 不存在
+' has multiple methods '	' 有多个方法 '
+' will be used.	' 将被使用。
+)\" mapping clash in class \"	)\" 在类 \" 中存在映射冲突
+Couldn't open '	无法打开 '
+Enter comma separated list of fully qualified class names. May not contain wildcards.	请输入以逗号分隔的完全限定类名列表。不能包含通配符。
+Removing most local variables	移除大部分局部变量
+\" had a parse error and will be ignored. See \"	\" 存在解析错误，将被忽略。请参见 \"
+ : Invalid reference kind : 	 : 无效的引用种类 : 
+ for multi-release version 	 用于多版本发布的版本 
+ not assignment compatible with 	 与 赋值不兼容 
+' because of a name clash	' 因为名称冲突
+' but the actual hash was '	' 但实际哈希值为 '
+' but they are not inside the same JAR file. The multi-release version will be ignored. (B)	' 但它们不在同一个 JAR 文件内。多版本发布版本将被忽略。(B)
+' in 'accessedByReflectionExclude' statement cannot use the '<link>' syntax. It will be ignored.	' 在 'accessedByReflectionExclude' 语句中不能使用 '<link>' 语法。它将被忽略。
+' in 'unexclude' statement cannot use the '<link>' syntax. It will be ignored.	' 在 'unexclude' 语句中不能使用 '<link>' 语法。它将被忽略。
+' is not a directory.	' 不是目录。
+' is used to access a 	' 被用于访问一个 
+' not found in class '	' 在类 ' 中未找到
+' specified in ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION String '	' 在 ZKM_EXCEPTION_OBFUSCATION_USE_EXCEPTION 字符串 ' 中指定
+') {\n								this.jjstateSet[this.jjnewStateCnt++] = 2;\n							}\n							break;\n						case 2:\n							if (this.curChar == '	') {\n								this.jjstateSet[this.jjnewStateCnt++] = 2;\n							}\n							break;\n						case 2:\n							if (this.curChar == '
+. They will be ignored.	. 它们将被忽略。
+API call warnings disabled.	API 调用警告已禁用。
+Analyzing.  Please wait...	正在分析。请稍候...
+Cannot UNexclude initialization value of field \"	无法取消排除字段 \" 的初始化值
+Couldn't obfuscate references in '	无法混淆 ' 中的引用
+ERROR: Detected an 'open' statement in '	错误: 在 ' 中检测到 'open' 语句
+Error reading or writing XML file '	读取或写入 XML 文件 ' 时出错
+Extends:	继承:
+Field exclude parameter \"	字段排除参数 \"
+Incomplete classpath	类路径不完整
+Integer Constant Encryption : Values in method '	整型常量加密 : 方法 ' 中的值
+More than one candidate method found matching '	找到多个与 ' 匹配的候选方法
+PREPROCESSOR ERROR:  include directory '	预处理器错误:  include 目录 '
+Save ZKM Script File	保存 ZKM Script 文件
+TRIM MESSAGE:	裁剪消息:
+Unexpected Error (E). Please report the problem to bugs2	意外错误 (E)。请将问题报告给 bugs2
+WARNING: Different line number mapping in class '	警告: 类 ' 中的行号映射不同
+ZKM: Unexpected Error (F). Please report the problem to bugs2	ZKM: 意外错误 (F)。请将问题报告给 bugs2
+\" retained because of \"	\" 被保留，原因: \"
+\tExcluding from exception obfuscation method \"	\t从异常混淆中排除方法 \"
+\tMatched for remove method calls exclusion method \"	\t匹配到移除方法调用排除项的方法 \"
+compare two floats on stack	比较栈上的两个 float
+push % from constant pool	从常量池中压入 %
+vulnerable to brute force attack : Method mapping '	存在暴力破解风险 : 方法映射 '
+\n						+ ((ClassNode)methodParameterChangeTriplet.getFirst()).getBinaryName()\n						+ 	\n						+ ((ClassNode)methodParameterChangeTriplet.getFirst()).getBinaryName()\n						+ 
+\n				);\n			}\n		} else {\n			this.obfuscateOptions.add(	\n				);\n			}\n		} else {\n			this.obfuscateOptions.add(
+             *.* @javax.persistence.Id *(*) and                                  	             *.* @javax.persistence.Id *(*) and                                  
+             *.*_Stub extends java.rmi.server.RemoteStub and //RMI 	             *.*_Stub extends java.rmi.server.RemoteStub and //RMI 
+             @javax.ejb.Stateful *.*^ public *(*) and                            	             @javax.ejb.Stateful *.*^ public *(*) and                            
+             @javax.persistence.Table *.*^ public *(*) and                       	             @javax.persistence.Table *.*^ public *(*) and                       
+             @javax.xml.bind.annotation.XmlType *.* public is*() and 	             @javax.xml.bind.annotation.XmlType *.* public is*() and 
+      *.* extends java.lang.Enum public * and     //enum 	      *.* extends java.lang.Enum public * and     //枚举 
+      *.*Key implements java.io.Serializable public * and              //EJB Primary Key 	      *.*Key implements java.io.Serializable public * and              //EJB 主键 
+      @javax.persistence.Entity *.* @javax.persistence.Column * and 	      @javax.persistence.Entity *.* @javax.persistence.Column * and 
+      @javax.xml.bind.annotation.XmlType *.* * and    //JAXB	      @javax.xml.bind.annotation.XmlType *.* * and    //JAXB
+     \tDefault name is 'defaultExclude.txt'	     \t默认文件名称为 'defaultExclude.txt'
+     \tUse specified 'default trim exclusions' file.	     \t使用指定的 'default trim exclusions' 文件。
+   -v\tTurn on verbose mode	   -v\t开启详细模式
+ + ((ArchiveNode)dataClassEntry.getValue()).getModuleName());\n				}\n			}\n		}\n	}\n\n	private void writeModuleMappings(PrintWriter printWriter, Enumeration<ModuleInfoNode> moduleInfoEnumeration) {\n		if (moduleInfoEnumeration != null && moduleInfoEnumeration.hasMoreElements()) {\n			printWriter.println();\n			ArrayList<RenameProperty> moduleEntries = new ArrayList<>();\n\n			while (moduleInfoEnumeration.hasMoreElements()) {\n				ModuleInfoNode moduleInfoNode = moduleInfoEnumeration.nextElement();\n				moduleEntries.add(new RenameProperty(moduleInfoNode.getModuleName(), moduleInfoNode));\n			}\n\n			Collections.sort(moduleEntries);\n\n			for (RenameProperty moduleEntry : moduleEntries) {\n				printWriter.println(	 + ((ArchiveNode)dataClassEntry.getValue()).getModuleName());\n				}\n			}\n		}\n	}\n\n	private void writeModuleMappings(PrintWriter printWriter, Enumeration<ModuleInfoNode> moduleInfoEnumeration) {\n		if (moduleInfoEnumeration != null && moduleInfoEnumeration.hasMoreElements()) {\n			printWriter.println();\n			ArrayList<RenameProperty> moduleEntries = new ArrayList<>();\n\n			while (moduleInfoEnumeration.hasMoreElements()) {\n				ModuleInfoNode moduleInfoNode = moduleInfoEnumeration.nextElement();\n				moduleEntries.add(new RenameProperty(moduleInfoNode.getModuleName(), moduleInfoNode));\n			}\n\n			Collections.sort(moduleEntries);\n\n			for (RenameProperty moduleEntry : moduleEntries) {\n				printWriter.println(
+ - Stand Alone Stack Trace Translate Tool	 - 独立堆栈跟踪翻译工具
+ : ConstantPool length too large in class '	 : 类 ' 中的 ConstantPool 长度过大
+ : Contents saved to \"	 : 内容已保存到 \"
+ : Created special lookup classes as 	 : 已创建特殊查找类为 
+ : File is probably corrupt (AB)	 : 文件可能已损坏 (AB)
+ : File is probably corrupt (AF)	 : 文件可能已损坏 (AF)
+ : File is probably corrupt (AJ)	 : 文件可能已损坏 (AJ)
+ : File is probably corrupt (AT)	 : 文件可能已损坏 (AT)
+ : File is probably corrupt (J)	 : 文件可能已损坏 (J)
+ : File is probably corrupt (T)	 : 文件可能已损坏 (T)
+ : IO error. File is probably corrupt (E)	 : IO 错误。文件可能已损坏 (E)
+ : Invalid Class index in Exception Entry : 	 : 异常条目中的类索引无效 : 
+ : Invalid Constant Pool index (B)	 : 无效的常量池索引 (B)
+ : Invalid EnclosingMethod Attribute (B) : index=	 : 无效的 EnclosingMethod 属性 (B) : index=
+ : Invalid LineNumberTable Attribute (A)	 : 无效的 LineNumberTable 属性 (A)
+ : Invalid Signature Attribute	 : 无效的 Signature 属性
+ : Invalid StackMapTable attribute (B)	 : 无效的 StackMapTable 属性 (B)
+ : SimpleCharStream3.GetImage();\n			if (curChar != '\n' && curChar != '\r') {\n				errorColumn++;\n			} else {\n				errorLine++;\n				errorColumn = 0;\n			}\n		}\n\n		if (!eofSeen) {\n			SimpleCharStream3.backup(1);\n			errorAfter = curPos <= 1 ? 	 : SimpleCharStream3.GetImage();\n			if (curChar != '\n' && curChar != '\r') {\n				errorColumn++;\n			} else {\n				errorLine++;\n				errorColumn = 0;\n			}\n		}\n\n		if (!eofSeen) {\n			SimpleCharStream3.backup(1);\n			errorAfter = curPos <= 1 ? 
+ Opening YAML files from file system...	 正在从文件系统打开 YAML 文件...
+ Preprocessing ZKM Script file \"	 正在预处理 ZKM Script 文件 \"
+ Resetting class initialization order...	 正在重置类初始化顺序...
+ Resetting groupings...	 正在重置分组...
+ Resetting long encryption exclusions...	 正在重置长整型加密排除项...
+ Resetting remove method calls specifications...	 正在重置移除方法调用规范...
+ Setting fixed classes...	 正在设置固定类...
+ Setting groupings...	 正在设置分组...
+ Setting method parameter changes exclusions...	 正在设置方法参数变更排除项...
+ Setting obfuscate reference inclusions...	 正在设置混淆引用包含项...
+ Setting trim exclusions...	 正在设置裁剪排除项...
+ Specified path was '	 指定的路径为 '
+ Trim Exclude Parameter Type	裁剪排除参数类型
+ \"class name\" parameter	 \"类名\" 参数
+ \"link search path\" parameter	 \"链接搜索路径\" 参数
+ as accessed by Reflection.	 作为通过反射访问的项。
+ but does not appear in the main part of the change log. (A)	 但未出现在变更日志的主体部分中。(A)
+ but its entry in the main part of the change log is corrupt.	 但其在变更日志主体部分中的条目已损坏。
+ characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)	 个字符需要在字段名中猜测。如果该字段实际上并未通过反射访问，请使用 ZKM Script 'accessedByReflection' 语句仅指定那些通过反射访问的类、方法和字段。(A)
+ cleared due to lack of memory...	 因内存不足而被清除...
+ dependent upon initialization of '	 依赖于 ' 的初始化
+ doesn't specify a base save directory or archive name yet not all archives given a specific save path.	 未指定基础保存目录或归档文件名，但并非所有归档文件都指定了具体的保存路径。
+ found more than once. File 	 被找到多次。文件 
+ has corrupt inheritance hierarchy (B)	 的继承层级已损坏 (B)
+ is accessed by reflection in '	 在 ' 中通过反射被访问
+ module-info.class class	module-info.class 类
+ or in the search path.	 或位于搜索路径中。
+ requires a method specification.	 需要一个方法规范。
+ set but change log '	 已设置，但变更日志 '
+ specifies more than one base save directory or archive : '	 指定了多个基础保存目录或归档文件 : '
+ which is inconsistent with the previous method entries. All method entries must have return types or no method entries can have return types.	 这与之前的方法条目不一致。所有方法条目都必须带返回类型，或者所有方法条目都不能带返回类型。
+' : Duplicate 'open to' module names : 	' : 'open to' 模块名重复 : 
+' : File is probably corrupt (AE)	' : 文件可能已损坏 (AE)
+' : File is probably corrupt (AM)	' : 文件可能已损坏 (AM)
+' : File is probably corrupt (AW)	' : 文件可能已损坏 (AW)
+' : File is probably corrupt (D)	' : 文件可能已损坏 (D)
+' : File is probably corrupt (Q)	' : 文件可能已损坏 (Q)
+' : Invalid SourceFile Attribute : 	' : 无效的 SourceFile 属性 : 
+' affected by a change in class grouping (B). You must distribute this application as a whole.	' 受类分组变更影响 (B)。您必须整体分发此应用程序。
+' appears more than once in 'open' statement. Cannot resolve save reference. (A)	' 在 'open' 语句中出现多次。无法解析保存引用。(A)
+' appears more than once in 'open' statement. Cannot resolve save reference. (B)	' 在 'open' 语句中出现多次。无法解析保存引用。(B)
+' appears more than once in 'open' statement. Cannot resolve save reference. (D)	' 在 'open' 语句中出现多次。无法解析保存引用。(D)
+' appears to be invalid (5) : '	' 似乎无效 (5) : '
+' appears with '<fields>'. Field type ignored.	' 与 '<fields>' 一起出现。字段类型被忽略。
+' as specified in relationship file '	' 如关系文件 ' 中所指定
+' because it has been excluded and the mapping of its package name has been changed. It will be renamed to '	' 因为它已被排除且其包名的映射已更改。它将被重命名为 '
+' because return value may be used : 	' 因为返回值可能被使用 : 
+' because the mapping of its package name has been changed. It will be renamed to '	' 因为其包名的映射已更改。它将被重命名为 '
+' by 'factory-method' attribute in '	' 由 ' 中的 'factory-method' 属性指定
+' constant pool size exceeds 	' 常量池大小超过 
+' could not be analyzed (A). No action required.	' 无法分析 (A)。无需任何操作。
+' could not be analyzed (F). 	' 无法分析 (F)。 
+' could not be created	' 无法创建
+' could not be found in classpath.	' 在类路径中找不到。
+' could not be found. It will not be used.	' 找不到。它将不会被使用。
+' could not have its parameter list obfuscated because it has been directly or indirectly excluded from Method Parameter Obfuscation and the input change log is specified as loose. Its parameter list will not be obfuscated. (A)	' 的参数列表无法被混淆，因为它已被直接或间接排除在参数混淆之外，且输入变更日志被指定为 loose。其参数列表将不会被混淆。(A)
+' has multiple field mappings for field '	' 对字段 ' 有多个字段映射
+' has no MIDlet-Jar-URL attribute	' 没有 MIDlet-Jar-URL 属性
+' headers in the JAD: '	' 头信息位于 JAD 中: '
+' in 'accessedByReflection' statement is not a class, field or method exclusion parameter. It will be ignored.	' 在 'accessedByReflection' 语句中不是类、字段或方法排除参数。它将被忽略。
+' in 'encryptIntegerConstantsUnexclude' cannot use the '+' tag. The tag will be ignored.	' 在 'encryptIntegerConstantsUnexclude' 中不能使用 '+' 标记。该标记将被忽略。
+' in 'encryptLongConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored.	' 在 'encryptLongConstantsExclude' 语句中不能使用 '<link>' 语法。它将被忽略。
+' in 'encryptLongConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.	' 在 'encryptLongConstantsUnexclude' 语句中不是类、字段或方法排除参数。它将被忽略。
+' in 'groupings' statement cannot use the '<link>' syntax. It will be ignored.	' 在 'groupings' 语句中不能使用 '<link>' 语法。它将被忽略。
+' in 'ignoreMissingReferences' statement cannot use the 'extends' syntax. It will be ignored.	' 在 'ignoreMissingReferences' 语句中不能使用 'extends' 语法。它将被忽略。
+' in 'obfuscateExceptionsExclude' cannot use the '+signatureClasses' keyword. It will be ignored.	' 在 'obfuscateExceptionsExclude' 中不能使用 '+signatureClasses' 关键字。它将被忽略。
+' in 'obfuscateExceptionsUnexclude' statement is not a class or method exclusion parameter. It will be ignored.	' 在 'obfuscateExceptionsUnexclude' 语句中不是类或方法排除参数。它将被忽略。
+' in 'obfuscateFlowUnexclude' statement cannot use the '^' syntax. It will be ignored.	' 在 'obfuscateFlowUnexclude' 语句中不能使用 '^' 语法。它将被忽略。
+' in 'stringEncryptionUnexclude' cannot use the '+' tag. The tag will be ignored.	' 在 'stringEncryptionUnexclude' 中不能使用 '+' 标记。该标记将被忽略。
+' in 'trimExclude' statement cannot use both the '<link>' and '+' syntax. It will be ignored.	' 在 'trimExclude' 语句中不能同时使用 '<link>' 和 '+' 语法。它将被忽略。
+' in default 'trimExclude' is a 'package' level parameter. It will be ignored.	' 在默认 'trimExclude' 中是 'package' 级别的参数。它将被忽略。
+' is not a Throwable. It will not be used.	' 不是 Throwable。它将不会被使用。
+' is not directly supported	' 不被直接支持
+' is not valid for the 'container' object.	' 对 'container' 对象无效。
+' is then extended or implemented by '	' 随后被 ' 继承或实现
+' is used to access both a resource and the class '	' 既用于访问资源，也用于访问类 '
+' line but it is not present in the main body of the change log. (3)	' 行，但它未出现在变更日志的主体中。(3)
+' must be preceded by a blank line.	' 前面必须有一个空行。
+' not already preverified	' 尚未预校验
+' not found while examining class '	' 在检查类 ' 时未找到
+' not found. Check the classpath option and reopen classes. (3)	' 找不到。请检查类路径选项并重新打开类。(3)
+' not matched to any file	' 未匹配到任何文件
+' parameter but the package does not exist.  Another package will be used.	' 参数，但该包不存在。将使用另一个包。
+' saved unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set.	' 保持不变保存，因为设置了 'ZKM_FIXED_TOTALLY_UNCHANGED'。
+' specified in relationship file '	' 在关系文件 ' 中指定
+' tag 'access' attribute	' 标签的 'access' 属性
+' tag 'persister' attribute	' 标签的 'persister' 属性
+' that appear in '	' 出现在 ' 中
+' to be public.	' 为 public。
+' to classpath. Must be able to find java.lang.Object.	' 添加到类路径。必须能够找到 java.lang.Object。
+' to new archive (B) : 	' 到新归档文件 (B) : 
+' to new archive (C) : '	' 到新归档文件 (C) : '
+' to not be final.	' 不是 final。
+' was derived from the \"Class-Path\" attribute contained in the manifest of one or more JARs.	' 派生自一个或多个 JAR 的 Manifest 中所含的 \"Class-Path\" 属性。
+' which is not in format like 'void methodName(int[], mypackage.Class1)' (1).	' 其格式不像 'void methodName(int[], mypackage.Class1)' (1)。
+' will not be obfuscated because the method is called by the static initializer of a super class.	' 将不会被混淆，因为该方法被超类的静态初始化器调用。
+',\n		'@',\n		'^',\n		'*',\n		'(',\n		')',\n		'{',\n		'}',\n		'[',\n		']',\n		'<',\n		'>',\n		'?',\n		',',\n		'.',\n		'\t'\n	};\n	char[] unusedPunctuationChars = new char[]{'-', '_', '.'};\n	byte[] LEGACY_CLASS_TEMPLATE = GlobalUtils.baseNStringToByteArray(\n			',\n		'@',\n		'^',\n		'*',\n		'(',\n		')',\n		'{',\n		'}',\n		'[',\n		']',\n		'<',\n		'>',\n		'?',\n		',',\n		'.',\n		'\t'\n	};\n	char[] unusedPunctuationChars = new char[]{'-', '_', '.'};\n	byte[] LEGACY_CLASS_TEMPLATE = GlobalUtils.baseNStringToByteArray(\n		
+'. The muti-release version will be ignored. (F)	'。多版本发布版本将被忽略。(F)
+'. You may need to distribute this application as a whole. (E)	'。您可能需要整体分发此应用程序。(E)
+';\n			}\n\n			boolean inQuotes = false;\n			boolean atArgStart = true;\n\n			while (argIndex < configLength && (!Character.isWhitespace(currentChar) || currentChar == ' ' && inQuotes)) {\n				if (currentChar == '	';\n			}\n\n			boolean inQuotes = false;\n			boolean atArgStart = true;\n\n			while (argIndex < configLength && (!Character.isWhitespace(currentChar) || currentChar == ' ' && inQuotes)) {\n				if (currentChar == '
+'keepInnerClassInfo specified as '	'keepInnerClassInfo 被指定为 '
+)\n					);\n				} else {\n					printWriter.println(\n							)\n					);\n				} else {\n					printWriter.println(\n						
+) that contains fields or methods matching \"	)，其中包含匹配 \" 的字段或方法
+) that have arguments matching \"	)，其参数匹配 \"
+) with a name that starts with \"	)，其名称以 \" 开头
+)) {\n					if (valueBuffer.length() > 0) {\n						values.add(valueBuffer.toString());\n						valueBuffer.setLength(0);\n					}\n				} else {\n					if (token.endsWith(	)) {\n					if (valueBuffer.length() > 0) {\n						values.add(valueBuffer.toString());\n						valueBuffer.setLength(0);\n					}\n				} else {\n					if (token.endsWith(
+);\n							String encodedMemberEntry = AbstractChangeLogContext.encodeMemberClassData(groupIndex, memberIndex, mappedClassName, controlFlowBuilder.isDummyJumpClass(memberClassNode), controlFlowBuilder.isConditionalBlockClass(memberClassNode), controlFlowBuilder.getRandom());\n							printWriter.println(	);\n							String encodedMemberEntry = AbstractChangeLogContext.encodeMemberClassData(groupIndex, memberIndex, mappedClassName, controlFlowBuilder.isDummyJumpClass(memberClassNode), controlFlowBuilder.isConditionalBlockClass(memberClassNode), controlFlowBuilder.getRandom());\n							printWriter.println(
+);\n						ParameterPattern parameterPattern = parameterPatterns.get(entryMethod);\n						outputLine.append(AbstractMethodNode.formatNameWithParams(entryMethod.getName(), parameterPattern.getDescriptor()));\n					}\n\n					outputLine.append(	);\n						ParameterPattern parameterPattern = parameterPatterns.get(entryMethod);\n						outputLine.append(AbstractMethodNode.formatNameWithParams(entryMethod.getName(), parameterPattern.getDescriptor()));\n					}\n\n					outputLine.append(
+);\n						}\n					}\n\n					if (lastIndex > 0) {\n						lineBuffer.append(	);\n						}\n					}\n\n					if (lastIndex > 0) {\n						lineBuffer.append(
+);\n					outputLine.append(entryMethod.formatNameAndParams(true));\n					if (entryMethod.isParameterObfuscationMarked()) {\n						outputLine.append('*');\n					}\n\n					if (methodParameterChangeMap != null && methodParameterChangeMap.containsKey(entryMethod)) {\n						Long parameterChangeData = methodParameterChangeMap.get(entryMethod);\n						ParameterPattern parameterPatternForChange = parameterPatterns.get(entryMethod);\n						outputLine.append(	);\n					outputLine.append(entryMethod.formatNameAndParams(true));\n					if (entryMethod.isParameterObfuscationMarked()) {\n						outputLine.append('*');\n					}\n\n					if (methodParameterChangeMap != null && methodParameterChangeMap.containsKey(entryMethod)) {\n						Long parameterChangeData = methodParameterChangeMap.get(entryMethod);\n						ParameterPattern parameterPatternForChange = parameterPatterns.get(entryMethod);\n						outputLine.append(
+);\n			}\n		}\n	}\n\n	private void writeFieldMappings(\n		PrintWriter printWriter,\n		HashMap<String, String> newToOldClassNameMap,\n		DualKeyMap<String, FieldSignature, FieldSignature> newToOldFieldMappings,\n		AbstractClassNode classNode,\n		String oldClassName,\n		String newClassName,\n		ReferenceGraph<AbstractClassNode, FieldSignature> fieldReferenceGraph,\n		ChangeLogContext changeLogContext\n	) {\n		printWriter.println(	);\n			}\n		}\n	}\n\n	private void writeFieldMappings(\n		PrintWriter printWriter,\n		HashMap<String, String> newToOldClassNameMap,\n		DualKeyMap<String, FieldSignature, FieldSignature> newToOldFieldMappings,\n		AbstractClassNode classNode,\n		String oldClassName,\n		String newClassName,\n		ReferenceGraph<AbstractClassNode, FieldSignature> fieldReferenceGraph,\n		ChangeLogContext changeLogContext\n	) {\n		printWriter.println(
+);\n		}\n\n		if ((this.retainedAttributeFlags & INNER_CLASS_INFO_FLAGS) == INNER_CLASS_INFO_FLAGS) {\n			this.obfuscateOptions.add(	);\n		}\n\n		if ((this.retainedAttributeFlags & INNER_CLASS_INFO_FLAGS) == INNER_CLASS_INFO_FLAGS) {\n			this.obfuscateOptions.add(
+);\n		}\n\n		if (fileName != null && fileName.length() > 0) {\n			this.classNameDictionary = fileName;\n		}\n	}\n\n	public void addMethodCallsExcludePattern(String pattern) {\n		this.methodCallsExcludePatterns.add(pattern);\n	}\n\n	public String getPrintSeedsFile() {\n		return this.printSeedsFile;\n	}\n\n	private void buildAttributeOptions() {\n		for (String attributePattern : this.attributePatterns) {\n			for (Entry<String, Integer> attributeEntry : AttributesNode.ATTRIBUTE_FLAG_BY_NAME.entrySet()) {\n				if (attributeEntry.getKey().matches(attributePattern)) {\n					this.retainedAttributeFlags = this.retainedAttributeFlags | attributeEntry.getValue();\n				}\n			}\n		}\n\n		if ((this.retainedAttributeFlags & DEPRECATED_FLAG) == DEPRECATED_FLAG) {\n			this.trimOptions.add(	);\n		}\n\n		if (fileName != null && fileName.length() > 0) {\n			this.classNameDictionary = fileName;\n		}\n	}\n\n	public void addMethodCallsExcludePattern(String pattern) {\n		this.methodCallsExcludePatterns.add(pattern);\n	}\n\n	public String getPrintSeedsFile() {\n		return this.printSeedsFile;\n	}\n\n	private void buildAttributeOptions() {\n		for (String attributePattern : this.attributePatterns) {\n			for (Entry<String, Integer> attributeEntry : AttributesNode.ATTRIBUTE_FLAG_BY_NAME.entrySet()) {\n				if (attributeEntry.getKey().matches(attributePattern)) {\n					this.retainedAttributeFlags = this.retainedAttributeFlags | attributeEntry.getValue();\n				}\n			}\n		}\n\n		if ((this.retainedAttributeFlags & DEPRECATED_FLAG) == DEPRECATED_FLAG) {\n			this.trimOptions.add(
+. This is not supported so \"allowMethodParameterChanges\" will be set to \"false\".	。这不被支持，因此 \"allowMethodParameterChanges\" 将被设置为 \"false\"。
+. Two 'extends' clauses : '	。两个 'extends' 子句 : '
+. You may need to distribute this application as a whole. (D)	。您可能需要整体分发此应用程序。(D)
+1) Select the change log file produced when the bytecode was obfuscated	1) 选择混淆字节码时生成的变更日志文件
+5) The translated stack trace will appear here	5) 翻译后的堆栈跟踪将显示在此处
+<token of kind 123>	<kind 为 123 的 token>
+<token of kind 28>	<kind 为 28 的 token>
+<token of kind 8>	<kind 为 8 的 token>
+A 'trimUnexclude' statement can only operate on the results of a 'trimExclude' statement. No 'trimExclude' statement is in effect so the 'trimUnexclude' statement will be ignored.	'trimUnexclude' 语句只能作用于 'trimExclude' 语句的结果。当前没有生效的 'trimExclude' 语句，因此 'trimUnexclude' 语句将被忽略。
+ARCHIVE FILE ERROR:	归档文件错误:
+All files (\"*.*\")	所有文件 (\"*.*\")
+Also exclude references to 	同时排除对以下项的引用 
+An abstract class cannot also be final	抽象类不能同时为 final
+An abstract method cannot also be final	抽象方法不能同时为 final
+An abstract method cannot also be private	抽象方法不能同时为 private
+An field cannot be final and volatile	字段不能同时为 final 和 volatile
+Analyzing classes	正在分析类
+Application entry point class:	应用程序入口点类:
+Auto Reflection Handling : Cannot perform autoReflection handling more than once on the same classes.	自动反射处理 : 不能在同一批类上多次执行 autoReflection 处理。
+Auto Reflection Handling : Too many class, method and/or field name lookup mappings. : 	自动反射处理 : 类、方法和/或字段名称查找映射过多。: 
+Bad offset : 	错误的偏移量 : 
+Base directory '	基础目录 '
+Broken string literal in '-include' in file '	文件 ' 中 '-include' 内的字符串字面量不完整
+Build Helper - Obfuscate Name Exclusions	构建助手 - 混淆名称排除项
+Build Helper - Trim Exclusions	构建助手 - 裁剪排除项
+Bytecode analysis exceeded maximum complexity threshold (B). 	字节码分析超出了最大复杂度阈值 (B)。 
+Cannot modify a class with multi-release versions : 	无法修改带多版本发布版本的类 : 
+Change log '	变更日志 '
+Change log file :	变更日志文件:
+Checking Field: 	正在检查字段: 
+Clashing \"MethodParameterChangeClasses:\" values for module '	\"MethodParameterChangeClasses:\" 值在模块 ' 中存在冲突
+Class Suffix	类后缀
+Class name clash after class exclusions.  Both '	类排除后出现类名冲突。两者 '
+Classes contain unknown attribute '	类中包含未知属性 '
+Classpath has been changed but the classes have not been reopened. You must reopen the classes. (B)	类路径已更改，但类尚未重新打开。您必须重新打开这些类。(B)
+Consider excluding it from 	考虑将其从以下项中排除 
+Containing class is a Record	所在类是 Record
+Could NOT exclude class \"	无法排除类 \"
+Couldn't determine property file name	无法确定属性文件名
+Couldn't obfuscate control flow. All candidate 'intersection' classes may be interfaces, non-public or excluded.	无法混淆控制流。所有候选的 'intersection' 类可能都是接口、非 public 或已被排除。
+Determined to be accessed by Reflection	已判定为通过反射访问
+Duplicate field (2) '	重复的字段 (2) '
+Duplicate package separator character	重复的包分隔符字符
+ERROR: Method '	错误: 方法 '
+ERROR: Modules '	错误: 模块 '
+Empty Queue	空队列
+Empty file path \"	文件路径为空 \"
+Encrypting integer constants	正在加密整型常量
+Enter name of the field. May contain the \"*\" wildcard.	请输入字段名称。可包含 \"*\" 通配符。
+Enter name of the package. May contain the \"*\" wildcard.	请输入包名称。可包含 \"*\" 通配符。
+Error reading ZKM_WarningLog.txt : 	读取 ZKM_WarningLog.txt 时出错 : 
+Error while executing \"<1>\" statement at line <2> while analysing '<0>' : class '	在执行第 <2> 行的 \"<1>\" 语句时分析 '<0>' 出错 : 类 '
+Error: unknown opcode=	错误: 未知操作码=
+Exclude class as well	同时排除类
+Exclude references to 	排除对以下项的引用 
+Excluding module \"	正在排除模块 \"
+FATAL ERROR: 	致命错误: 
+FILE ERROR (1) '	文件错误 (1) '
+FILE ERROR: Files not found	文件错误: 未找到文件
+Field set more than once	字段被多次设置
+File Error : 	文件错误 : 
+File filters in ProGuard '-injars' command may be too complicated for translation : '	ProGuard '-injars' 命令中的文件过滤器可能过于复杂，无法翻译 : '
+Garbage Collect	垃圾回收
+Generic signature information removed from method '	已从方法 ' 中移除泛型签名信息
+In class 	在类 
+Inconsistent stack heights 	栈高度不一致 
+Initial Helper Dialog	初始助手对话框
+Input ChangeLog specifies a new name '	输入变更日志指定了新名称 '
+Input ChangeLog specifies obfuscated parameters	输入变更日志指定了已混淆的参数
+Integer Constant Encryption can handle a maximumum of 65535 Integers. Number of Integers in class '	整型常量加密最多可处理 65535 个整型值。类 ' 中的整型值数量
+Invalid attribute : '	无效的属性 : '
+Invalid bootstrap method handle entry '	无效的 Bootstrap 方法句柄条目 '
+Invalid component float constant index : 	无效的组件 float 常量索引 : 
+Invalid component value : 	无效的组件值 : 
+Invalid justification	无效的对齐方式
+J2ME MIDlet	J2ME MIDlet
+K in use before garbage collection	垃圾回收前正在使用的 K
+License Type:                                        	许可证类型:
+Loop inside of '	' 内部存在循环
+Mac OS	Mac OS
+Mapping file '	映射文件 '
+Method 'void 	方法 'void 
+Method Parameter List Changing (A) : 	方法参数列表变更 (A) : 
+Method exclude parameter '<0>' in \"<1>\" statement at line <2> has a non-Throwable class in it's throws clause	第 <2> 行的 \"<1>\" 语句中的方法排除参数 '<0>' 的 throws 子句中包含非 Throwable 的类
+Missing log file name	缺少日志文件名
+Missing trim log file name	缺少裁剪日志文件名
+More than one MANIFEST in '	' 中有多个 MANIFEST
+More than one value for ProGuard '-printmapping'. '	ProGuard '-printmapping' 有多个值。'
+Multiple element positions possible at AALOAD : 	AALOAD 处可能存在多个元素位置 : 
+NEW instruction not handled with : 	NEW 指令未与以下内容一起处理 : 
+New Folder	新建文件夹
+New Folder Name	新建文件夹名称
+New class name cannot be null	新的类名不能为 null
+No ARETURN	没有 ARETURN
+No Code attribute  found.	未找到 Code 属性。
+No classes, fields or methods were trimmed.	没有裁剪任何类、字段或方法。
+No file path specified	未指定文件路径
+No paths matched 	没有匹配的路径 
+No trimExclude, methodParameterChangesInclude or methodParameterChangesExclude statements active and class name not obfuscated	没有生效的 trimExclude、methodParameterChangesInclude 或 methodParameterChangesExclude 语句，且类名未被混淆
+Obfuscating class names	正在混淆类名
+Old method name must not be null.	旧方法名不能为 null。
+Open selected file	打开选中的文件
+Output generated and written to log.	已生成输出并写入日志。
+PREPROCESSOR ERROR: 	预处理器错误: 
+PREPROCESSOR ERROR: Could not find either '	预处理器错误: 找不到以下任一项 '
+Package name must be a simple package name. Field restored.	包名必须是简单包名。字段已还原。
+Parameter so far:	当前参数:
+Parse Error: Functions cannot take container properties as operands '	解析错误: 函数不能将容器属性作为操作数 '
+Possible invalid class '	可能无效的类 '
+Prepending skipped archive	正在前置已跳过的归档文件
+Problem with 	以下项存在问题 
+Raw input	原始输入
+Reference Obfuscation : Cannot perform Reference Obfuscation more than once on the same classes.	引用混淆 : 不能在同一批类上多次执行引用混淆。
+Reporting messages...	正在报告消息...
+Save file in current folder	将文件保存到当前文件夹
+Select a ProGuard Configuration File	选择 ProGuard 配置文件
+Self contained application or applet	自包含应用程序或 applet
+Serious Errors detected during obfuscation (E).	混淆过程中检测到严重错误 (E)。
+Skipped class file '	已跳过类文件 '
+Some of these class names	其中一些类名
+Split type must be SplitLayout.VERTICAL or SplitLayout.HORIZONTAL	拆分类型必须是 SplitLayout.VERTICAL 或 SplitLayout.HORIZONTAL
+String Encryption 'enhanced' setting can handle a maximumum of 65535 Strings. Number of Strings in class '	字符串加密的 'enhanced' 设置最多可处理 65535 个字符串。类 ' 中的字符串数量
+The class already has a field with this name and type	该类已具有此名称和类型的字段
+There are modules that have packages in common but there is no one package that is common to them all : '	有些模块拥有共同的包，但没有一个包是所有模块共有的 : '
+Translated contents of '	已翻译 ' 的内容
+Trim report	裁剪报告
+Two 'Name' headers in the one manifest section.  Header '	同一 Manifest 节中有两个 'Name' 头信息。头信息 '
+UNRESOLVED : Field inadequately resolved (B)	未解决 : 字段解析不充分 (B)
+Unexpected Error [C]. Please report the problem to bugs2	意外错误 [C]。请将问题报告给 bugs2
+Unexpected instruction : 	意外的指令 : 
+Unexpected structure (02) : '	意外的结构 (02) : '
+Unexpected usage (A) : 	意外的用法 (A) : 
+Unexpected usage (G) : 	意外的用法 (G) : 
+Unskipping path '	取消跳过路径 '
+Usage: java com.zelix.ZKMProGuardTranslate <proguardConfigFileName> <outputFileName>	用法: java com.zelix.ZKMProGuardTranslate <proguardConfigFileName> <outputFileName>
+Will examine contents of file '	将检查文件 ' 的内容
+Writing change log	正在写入变更日志
+You elected to collapse packages but no packages found to collapse.	您选择了折叠包，但没有找到可折叠的包。
+ZKM Script Helper - \"obfuscate\" Statement	ZKM Script 助手 - \"obfuscate\" 语句
+ZKM: Invalid classpath: '	ZKM: 无效的类路径: '
+ZKM: Null JAD file.	ZKM: JAD 文件为空。
+ZKM: Startup Error. (ZKM.jar not found where specified by classpath)	ZKM: 启动错误。(在类路径指定的位置找不到 ZKM.jar)
+\" appears more than once.	\" 出现多次。
+\" are mapped to the different new method names \"	\" 被映射到不同的新方法名 \"
+\" because class is excluded from all Integer encryption.	\" 因为该类被排除在所有整型加密之外。
+\" but it is also matched by another <link> exclusion parameter with	\" 但它同时也被另一个 <link> 排除参数匹配，该参数具有
+\" but this will result in a clash with package \"	\" 但这会导致与包 \" 冲突
+\" does not exist or it is not a directory	\" 不存在或不是目录
+\" from being renamed and link the non-suffix part of the name in all classes:	\" 被重命名，并在所有类中链接名称的非后缀部分:
+\" has the invalid combination of modifiers : final and volatile. The parameter will be ignored.	\" 的修饰符组合无效 : final 和 volatile。该参数将被忽略。
+\" is not a valid default method parameter changes exclude file name	\" 不是有效的默认方法参数变更排除文件名
+\" may not be effective because method appears in input change log \"	\" 可能不会生效，因为该方法出现在输入变更日志中 \"
+\" to match method \"	\" 以匹配方法 \"
+\" will be renamed to match \"	\" 将被重命名以匹配 \"
+\". Current version cannot handle remapping of default package name.	\"。当前版本无法处理默认包名的重新映射。
+\"allowMethodParameterChanges\" is set to \"true\" while \"allClassesOpened\" is set to \"false\" in \"	\"allowMethodParameterChanges\" 被设置为 \"true\"，而 \"allClassesOpened\" 被设置为 \"false\"，位于 \"
+\"methodParameterChanges\" set to \"	\"methodParameterChanges\" 被设置为 \"
+\tApplying exclusions specified by fixedClasses statement	\t正在应用 fixedClasses 语句指定的排除项
+\tApplying trim exclusions specified by fixedClasses statement	\t正在应用 fixedClasses 语句指定的裁剪排除项
+\tExcluding all Long constants in method \"	\t正在排除方法 \" 中的所有长整型常量
+\tExcluding from getting flow obfuscation fields class \"	\t正在排除类 \" 获得控制流混淆字段
+\tLong Constant Encryption Unexclusion parameters:	\t长整型常量加密取消排除参数:
+\tMatched as excluded from possible method parameter changes \"	\t已匹配为排除在可能的方法参数变更之外 \"
+\tObfuscate Exception Exclusion parameters:	\t异常混淆排除参数:
+\tObfuscated references in class '	\t已在类 ' 中混淆引用
+\tTrim exclusion parameters:	\t裁剪排除参数:
+\tUNEXCLUDING from Integer Constant Encryption class \"	\t正在取消排除类 \" 的整型常量加密
+\tUNEXCLUDING from String Encryption initialization Strings of all fields of class \"	\t正在取消排除类 \" 所有字段的字符串加密初始化字符串
+add the two floats on the stack	将栈上的两个 float 相加
+any class containing a matching method	任何包含匹配方法的类
+because it is called by the class initializer in 	因为它被以下位置中的类初始化器调用 
+compare two longs on stack	比较栈上的两个 long
+convert int to byte	将 int 转换为 byte
+convert long to double	将 long 转换为 double
+delete Source File attributes	删除 Source File 属性
+duplicate top 2 stack words & put 3 down	复制栈顶的 2 个字并将 3 个字下移
+goto % if int != 0	若 int != 0 则 goto %
+goto % if int1 <= int2	若 int1 <= int2 则 goto %
+has a return type	有返回值类型
+invoke % dynamically using %	使用 % 动态调用 %
+logical shift int1 right by low 5 bits of int2	按 int2 的低 5 位对 int1 逻辑右移
+looking for input change log classes	正在查找输入变更日志中的类
+multiply two longs	两个 long 相乘
+obfuscate references	混淆引用
+pop double into local%	将 double 弹出到 local%
+pop float into local%	将 float 弹出到 local%
+pop int from stack into local1	从栈中弹出 int 到 local1
+pop into long array	弹出到 long 数组
+pop reference into local0	将引用弹出到 local0
+push 1 onto stack	将 1 压入栈
+push byte or boolean from array	从数组压入 byte 或 boolean
+push float from array	从数组压入 float
+push int from local%	从 local% 压入 int
+push long from local0	从 local0 压入 long
+push reference from local0	从 local0 压入引用
+randomize obfuscation	随机化混淆
+subtract double at stack top from double below it	用下面的 double 减去栈顶的 double
+yyyy.MM.dd HH:mm:ss	yyyy.MM.dd HH:mm:ss

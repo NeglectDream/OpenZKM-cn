@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
@@ -35,7 +36,7 @@ public class ClassAnnotationElement extends AnnotationElementNode {
 			utf8References.put(this.valueUtf, this);
 		} else {
 			this.setValid(false);
-			this.setErrorMessage("Invalid component string class index : " + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component string class index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
 		}
 	}
 
@@ -45,7 +46,7 @@ public class ClassAnnotationElement extends AnnotationElementNode {
 		String elementInternalName = AbstractClassNode.getArrayElementInternalName(this.valueUtf.getValue(), arrayDepthHolder);
 		this.arrayDimensions = arrayDepthHolder.get();
 		if (elementInternalName != null) {
-			this.classNode = classProvider.getClassNode(elementInternalName, "analyzing annotations in class '" + this.getSourcePath() + "' (A)", phantomClassManager);
+			this.classNode = classProvider.getClassNode(elementInternalName, I18n.t("analyzing annotations in class '") + this.getSourcePath() + "' (A)", phantomClassManager);
 		}
 	}
 

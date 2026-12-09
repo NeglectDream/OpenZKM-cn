@@ -1,5 +1,6 @@
 package com.zelix.framework.modules;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AccessNode;
 import com.zelix.framework.StructureNode;
@@ -25,11 +26,11 @@ public class ModuleExportsNode extends StructureNode {
 		TypeWriter constantPoolEntry = parent.getConstantPoolEntry(packageIndex);
 		if (constantPoolEntry == null) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + packageIndex + " : File is probably corrupt (P)"
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + packageIndex + I18n.t(" : File is probably corrupt (P)")
 			);
 		} else if (!(constantPoolEntry instanceof PackageNameWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + packageIndex + " : '" + constantPoolEntry.getClass().getName() + "' : File is probably corrupt (Q)"
+				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + packageIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (Q)")
 			);
 		} else {
 			this.packageName = (PackageNameWriter)constantPoolEntry;
@@ -42,13 +43,13 @@ public class ModuleExportsNode extends StructureNode {
 				constantPoolEntry = parent.getConstantPoolEntry(moduleNameIndex);
 				if (constantPoolEntry == null) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + moduleNameIndex + " : File is probably corrupt (R)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + moduleNameIndex + I18n.t(" : File is probably corrupt (R)")
 					);
 				}
 
 				if (!(constantPoolEntry instanceof ModuleNameWriter)) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + constantPoolEntry.getClass().getName() + "' : File is probably corrupt (S)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (S)")
 					);
 				}
 
@@ -57,9 +58,9 @@ public class ModuleExportsNode extends StructureNode {
 
 			if (!GlobalUtils.isUnique(this.toModules)) {
 				StringBuilder errorMessageBuilder = new StringBuilder();
-				errorMessageBuilder.append("Invalid 'Module' attribute in class '");
+				errorMessageBuilder.append(I18n.t("Invalid 'Module' attribute in class '"));
 				errorMessageBuilder.append(this.getRawSourcePath());
-				errorMessageBuilder.append("' : Duplicate 'export to' module names : ");
+				errorMessageBuilder.append(I18n.t("' : Duplicate 'export to' module names : "));
 
 				for (int moduleIndex = 0; moduleIndex < this.toModules.length; moduleIndex++) {
 					errorMessageBuilder.append(this.toModules[moduleIndex].getValueAsString());

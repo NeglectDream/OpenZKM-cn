@@ -1,4 +1,6 @@
 package com.zelix.utils.dataset;
+import com.zelix.i18n.I18n;
+
 
 public class Triplet {
 	private Object first;
@@ -35,7 +37,7 @@ public class Triplet {
 				this.third = value;
 				break;
 			default:
-				throw new IllegalArgumentException("Index must be between 0 and 1 inclusive : " + index);
+				throw new IllegalArgumentException(I18n.t("Index must be between 0 and 1 inclusive : ") + index);
 		}
 
 		return oldValue;
@@ -50,7 +52,7 @@ public class Triplet {
 			case 2:
 				return this.third;
 			default:
-				throw new IllegalArgumentException("Index must be between 0 and 1 inclusive : " + index);
+				throw new IllegalArgumentException(I18n.t("Index must be between 0 and 1 inclusive : ") + index);
 		}
 	}
 

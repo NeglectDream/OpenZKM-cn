@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.utils.GlobalUtils;
 import com.zelix.workspace.ClassHierarchyNode;
@@ -22,7 +23,7 @@ public class YAMLFileProcessor {
 			while (tokenizer.hasMoreTokens()) {
 				ClassNode classNode = ClassHierarchyNode.getWorkspaceClassNode(GlobalUtils.binaryToInternalName(tokenizer.nextToken()));
 				if (classNode != null) {
-					classNameToArchivePathMap.put(classNode, "Referenced in '" + archivePath + "'");
+					classNameToArchivePathMap.put(classNode, I18n.t("Referenced in '") + archivePath + "'");
 				}
 			}
 		}

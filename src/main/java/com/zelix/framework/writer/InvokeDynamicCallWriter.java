@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -162,25 +163,25 @@ public class InvokeDynamicCallWriter extends BaseDynamicCallWriter implements St
 			AbstractClassNode ownerClassNode = this.getOwnerClassNode();
 			Integer innerClassOrdinal = ownerClassNode.hasInnerClassOrdinal() ? ownerClassNode.getInnerClassOrdinal() : null;
 			AbstractClassNode returnTypeClassNode = classProvider.getClassNode(
-				returnTypeInternalName, innerClassOrdinal, "looking for class '" + GlobalUtils.internalToBinaryName(returnTypeInternalName) + "' which is referenced in class '" + this.getOwnerRawSourcePath() + "'"
+				returnTypeInternalName, innerClassOrdinal, I18n.t("looking for class '") + GlobalUtils.internalToBinaryName(returnTypeInternalName) + I18n.t("' which is referenced in class '") + this.getOwnerRawSourcePath() + "'"
 			);
 			if (!candidateMethodDescriptors.isEmpty()) {
 				for (String candidateDescriptor : candidateMethodDescriptors) {
 					MethodSignature candidateMethodSignature = new MethodSignature(callSiteName, candidateDescriptor);
 					if (MethodSignature.isHandleMethod(returnTypeInternalName, callSiteName, workspace) && this.getOwnerClassNode().isJava8OrNewer()) {
 						LibraryClassNode methodHandleClassNode = (LibraryClassNode)classProvider.getClassNode(
-							"java/lang/invoke/MethodHandle", innerClassOrdinal, "looking for class 'java/lang/invoke/MethodHandle' which is referenced in class '" + this.getOwnerRawSourcePath() + "'"
+							"java/lang/invoke/MethodHandle", innerClassOrdinal, I18n.t("looking for class 'java/lang/invoke/MethodHandle' which is referenced in class '") + this.getOwnerRawSourcePath() + "'"
 						);
 						LibraryMethodNode stubMethod = methodHandleClassNode.getOrCreateStubMethod(candidateMethodSignature);
 						this.resolvedBootstrapTarget = stubMethod;
 						return;
 					}
 
-					String lookupMessage = "looking for method '"
+					String lookupMessage = I18n.t("looking for method '")
 						+ candidateMethodSignature.getSignature(null)
 						+ "' in class '"
 						+ GlobalUtils.internalToBinaryName(returnTypeInternalName)
-						+ "' which is referenced in class '"
+						+ I18n.t("' which is referenced in class '")
 						+ this.getOwnerRawSourcePath()
 						+ "'";
 					this.resolvedBootstrapTarget = this.findMethodInHierarchy(returnTypeClassNode, candidateMethodSignature, innerClassOrdinal, lookupMessage, workspace, classProvider, phantomClassManager);

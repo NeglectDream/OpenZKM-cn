@@ -1,0 +1,394 @@
+Method '
+File Error
+' in  XML file '
+Reference Obfuscation
+Reference Obfuscation : Parameter '
+Field '
+\" from name obfuscation because of \"
+Input change log '
+Unexpected Error (D). Please report the problem to bugs2
+Classpath Error
+Error while determining classes with main methods : Class '
+ with no classes opened
+) that are annotated by a class matching \"
+Error reading or writing '
+Relationship specification file '
+\tDeleting unknown attribute '
+reporting corrupt inheritance heirarchy
+' because it has been excluded and the input change log is specified as loose. It will not be renamed.
+'. Using mapping of '
+Change log file \"
+Couldn't save \"
+Field name clash in class '
+Input ChangeLog specifies a new name for a linked method in class '
+Retaining element in '
+\". Cannot also map \"
+vulnerable to brute force attack : Class mapping '
+ has corrupt hierarchy (B)
+ which will be given different names. The 
+' because of existing method '
+' but they are not inside the same JAR file. The multi-release version will be ignored. (A)
+' in 'accessedByReflection' statement cannot use the '<link>' syntax. It will be ignored.
+' in 'obfuscateFlowUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+' is mapped to parameter list '
+' is used to access two different 
+' should not be opened or '
+' statement is not a method exclusion parameter. It will be ignored.
+'deriveGroupingsFromInputChangeLog' specified but input change log '
+) that is not in a package
+. Check <link> search paths. Code=
+API calls detected that may not be handled automatically...
+Class file '
+Contains field '
+Couldn't encrypt Integer Constants in '
+ERROR: Method name clash name while merging with '
+Error renaming 
+Evaluation has expired : 
+File read error : 
+Implements:
+Insufficient Memory to open classes
+JVM options: 
+Loop through catch
+Move Down
+Multi-version class '
+Obfuscating control flow
+REDIRECTING System.out to '
+Skipping file '
+Startup Error. (ZKM.jar not found where specified by classpath)
+Unexpected error in exclude parameters. (3) See the log for more detail.
+\" because class is excluded from all String encryption.
+\tEXcluded from Method Parameter Obfuscation \"
+\tMatched for obfuscate references inclusion field \"
+clashing mappings in between related interface sets
+push contents of field %
+\n							+ ((ArchiveNode)tripletEntry.getValue()).getModuleName()\n					);\n				}\n			}\n		}\n	}\n\n	private void writeDataClassEntries(String sectionHeader, PrintWriter printWriter, ClassNode dataClassNode, Map<ArchiveNode, ClassNode> archiveToDataClassNodeMap) {\n		if (dataClassNode != null || archiveToDataClassNodeMap.size() > 0) {\n			printWriter.println();\n			printWriter.println();\n			if (dataClassNode != null) {\n				printWriter.println(sectionHeader + 
+             @javax.xml.bind.annotation.XmlRootElement *.* public is*() and 
+      *.* @javax.persistence.Id *(*) and                            
+      *.* static final long serialVersionUID and              //Serialization 
+      @javax.ejb.RemoteHome *.^*^ public *(*) and                   
+      @javax.persistence.Table *.^*^ public *(*) and                
+      @javax.xml.bind.annotation.XmlType *.* public set<link>(*) and
+     \tUse specified 'default method parameter obfuscation exclusions' file.
+ 'classpath' statement found in '
+ + dataClassNode.getBinaryName());\n			}\n\n			if (archiveToDataClassNodeMap.size() > 0) {\n				ArrayList<RenameProperty> dataClassEntries = new ArrayList<>();\n\n				for (Entry<ArchiveNode, ClassNode> archiveToClassEntry : archiveToDataClassNodeMap.entrySet()) {\n					ArchiveNode archiveNode = archiveToClassEntry.getKey();\n					dataClassEntries.add(new RenameProperty(archiveNode.getModuleName(), archiveNode, archiveToClassEntry.getValue()));\n				}\n\n				Collections.sort(dataClassEntries);\n\n				for (RenameProperty dataClassEntry : dataClassEntries) {\n					printWriter.println(sectionHeader + 
+ - Method Include Parameter
+ - Reference Obfuscation Inclusions
+ - Stack Trace Translate
+ : Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (A)
+ : Created special lookup class
+ : File is probably corrupt (A)
+ : File is probably corrupt (AD)
+ : File is probably corrupt (AH)
+ : File is probably corrupt (AP)
+ : File is probably corrupt (F)
+ : File is probably corrupt (P)
+ : File is probably corrupt (Z)
+ : Invalid 'NestMembers' attribute : 
+ : Invalid Constant Pool UTF8 index : 
+ : Invalid Constant Pool index (C)
+ : Invalid Field Descriptor
+ : Invalid InnerClasses Attribute (3)
+ : Invalid Method Descriptor
+ : Invalid StackMap attribute (A)
+ : Original file is \"
+ : Specified path was 
+ : Temporary copy of 
+ Cannot proceed to next step. Please adjust your 
+ Exclude Parameter Type
+ Excluding from 'accessed by Reflection' set...
+ Garbage collecting...
+ More than one matching JAR file for name '
+ Opening XML files from file system...
+ Please check that you have specified the correct obfuscated bytecode.
+ Resetting fixed classes...
+ Resetting integer constant encryption exclusions...
+ Resetting string encryption exclusions...
+ Setting existing serialized classes...
+ Setting integer constant encryption unexclusions...
+ Setting obfuscate reference exclusions...
+ Setting string encryption exclusions...
+ The classpath may be incorrect.
+ Trim Method Exclude Parameter
+ \"link method name\" parameter
+ and will be parameter obfuscated.
+ but does not appear in the main part of the change log. (C)
+ can't be translated to a hex digit
+ characters have to be guessed in class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)
+ characters would have to be guessed in package name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)
+ has corrupt inheritance hierarchy (D)
+ log file name cannot be the same as the Trim log file name. : 
+ requires java.security.MessageDigest to be in its runtime classpath. : \"
+ warnings reported during ProGuard mapping file translation.
+ will be ignored.
+ will be saved to 
+ with the SHA256 hash '
+ with the prefix \"
+' && !inQuotes) {\n						atArgStart = true;\n					}\n\n					if (currentChar != '
+' : File is probably corrupt (AC)
+' : File is probably corrupt (AK)
+' : File is probably corrupt (AV)
+' : File is probably corrupt (B)
+' : File is probably corrupt (O)
+' : File is probably corrupt (Y)
+' affected by a change in class grouping (A). You must distribute this application as a whole.
+' appears in the change log more than once but with different types.  You must distribute this application as a whole.
+' appears more than once in 'open' statement. Cannot resolve save reference. (C)
+' appears more than once in class '
+' appears to be invalid (1) : '
+' appears to be invalid (6) : '
+' are both mapped to '
+' as specified in input change log '
+' because it has been excluded and the input change log is specified as loose. Its parameter list will not be changed.
+' because symbolic references to field '
+' both map to '
+' but doesn't appear in the change log. Change log does not correspond to obfuscated bytecode.
+' command is not supported.
+' contains no class mappings.
+' could not be analyzed (C). No action required.
+' could not be analyzed (H). Consider excluding it from Flow and Exception Obfuscation.
+' could not be processed. (1)
+' couldn't be checked. (1) : 
+' does not appear in log '
+' doesn't exist in value array (B)
+' field count exceeds 
+' for default trim exclusions
+' has a loop in its inheritance hierarchy : 
+' has been changed to be an interface. No action required.
+' has no MIDlet-Jar-Size attribute
+' has no relevant structures.
+' in 'accessedByReflection' cannot use the '+signatureClasses' keyword. It will be ignored.
+' in 'encryptIntegerConstantsExclude' statement cannot use the '^' syntax. It will be ignored.
+' in 'encryptLongConstantsExclude' cannot use the '+' tag. The tag will be ignored.
+' in 'encryptLongConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+' in 'fixedClasses' statement cannot use the '+' tag. The tag will be ignored.
+' in 'ignoreMissingReferences' cannot use the '+signatureClasses' keyword. It will be ignored.
+' in 'ignoreMissingReferences' statement cannot use the standalone annotation syntax. It will be ignored.
+' in 'obfuscateExceptionsUnexclude' cannot use the '+' tag. The tag will be ignored.
+' in 'obfuscateFlowExclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+' in 'stringEncryptionExclude' cannot use the '+' tag. The tag will be ignored.
+' in 'stringEncryptionUnexclude' statement cannot use the '<link>' syntax. It will be ignored.
+' in 'trimUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored.
+' is an incompatible version. : 
+' is mapped to more than one new class name. : '
+' is not a directory
+' is not a valid class file : '
+' is now an interface.
+' is specified to have no parameter list change but the corresponding method in class '
+' line but it is not present in the main body of the change log. (1)
+' must be excluded from obfuscation in the class '
+' not a recognized type.
+' not found or is a directory. (2)
+' not found. Check the classpath option and reopen classes. (1)
+' not in an archive. : '
+' not opened. It was specified as initialized before 
+' parameter is not a valid Java identifier and will not be used. (A)
+' source name mapping clash while merging with '
+' statement is not a field or method exclusion parameter. It will be ignored.
+' to classpath as temporary file
+' to find special Method Parameter List Changing class initialization specifications.
+' to reflect method '
+' was expected to have the SHA256 hash '
+' which has been renamed to '
+' which has not been opened inside 
+' which will be used.
+' while writing to '
+' will not be automatically added to the effective classpath.
+') {\n					inQuotes = !inQuotes;\n				}\n			}\n\n			String includeFileName = configText.substring(fileNameStart, fileNameEnd);\n			if (includeFileName.startsWith(
+'. However the descriptor of the 
+'. Logs could not be fully merged. You must distribute this application as a whole. (2)
+'. The muti-release version will be ignored. (C)
+'. You may need to distribute this application as a whole. (B)
+'. You must distribute this application as a whole.
+'ZKM_COPY_ARCHIVE_DIRECTORIES' command line option set to 'false'. No archive directories will not be copied.
+'accessedByReflection' statement specifies
+'addLayoutComponent' constraint must be a name String
+)\n					);\n				}\n			}\n		}\n	}\n\n	public static class RenamePropertyComparator implements Comparator<RenameProperty> {\n		public final ChangeLogsWriter changeLogsWriter;\n\n		public RenamePropertyComparator(ChangeLogsWriter changeLogsWriter) {\n			this.changeLogsWriter = changeLogsWriter;\n		}\n\n		@Override\n		public int compare(RenameProperty o1, RenameProperty o2) {\n			return this.compareBySignature(o1, o2);\n		}\n\n		public int compareBySignature(RenameProperty property1, RenameProperty property2) {\n			String firstName = property1.getName();\n			String secondName = property2.getName();\n			String firstSignaturePart = firstName.substring(firstName.indexOf(
+);\n						outputLine.append(\n							AbstractChangeLogContext.encodeSaltValues(changedMethod.getMethodSalt(), changedMethod.getMethodValue(), changedMethod.getRandomSaltValue(), changedMethod.getSaltSeed(), changedMethod.getKeySaltValue(), newClassName)\n						);\n					}\n				}\n\n				if (entryMethod.isGeneratedMember()) {\n					outputLine.append(' ');\n					outputLine.append(
+);\n					}\n\n					lineBuffer.append(newLineNumberList.get(lastIndex).intValue());\n					printWriter.println(lineBuffer.toString());\n				}\n			}\n		}\n	}\n\n	private void writeTripletEntries(String sectionHeader, PrintWriter printWriter, Triplet methodParameterChangeTriplet, Map<ArchiveNode, Triplet> archiveToTripletMap) {\n		if (methodParameterChangeTriplet != null || archiveToTripletMap.size() > 0) {\n			printWriter.println();\n			printWriter.println();\n			if (methodParameterChangeTriplet != null) {\n				printWriter.println(\n					sectionHeader\n						+ 
+);\n		}\n	}\n\n	public void setDontShrink() {\n		this.dontShrink = true;\n	}\n\n	public void setApplyMapping(String fileName) {\n		fileName = fileName.trim();\n		if (this.applyMappingFile != null && !this.applyMappingFile.equals(fileName)) {\n			this.logWarning(
+);\n		}\n\n		if ((this.retainedAttributeFlags & LOCAL_VARIABLE_TABLE_FLAG) == LOCAL_VARIABLE_TABLE_FLAG) {\n			if (this.keepParameterNames) {\n				this.obfuscateOptions\n					.add(\n						
+);\n		}\n\n		this.applyMappingFile = fileName;\n	}\n\n	public void addTrimUnexcludePattern(String pattern) {\n		if (pattern.indexOf(
+, alignmentWidth, this.obfuscateOptions, scriptBuilder);\n		}\n\n		appendQuotedValueLines(
+, printWriter, autoReflectDataClassNode, archiveToAutoReflectClassMap);\n			this.writeDataClassEntries(
+. All candidate 'intersection' classes in these groupings may be interfaces, non-public or excluded.
+. Cannot automatically update JAR size in JAD file.
+. Check the classpath option and reopen classes. (1a)
+. The \"autoReflectionHash\" parameter will be ignored.
+. The \"autoReflectionPackage\" parameter will be ignored.
+. The data from '
+. The muti-release version will be ignored. (E)
+. This is not supported so \"autoReflectionHandling\" will be set to \"none\".
+. Two 'implements' clauses : '
+. \"allClassesOpened\" will be set to \"true\".
+1) Open a ProGuard configuration file or paste contents into upper area,
+4) Click on the <Translate> button
+<n> syntax in '
+<token of kind 10>
+<token of kind 211>
+<token of kind 74>
+A 'stringEncryptionUnexclude' statement can only operate on the results of a 'stringEncryptionExclude' statement. No 'stringEncryptionExclude' statement is in effect so the 'stringEncryptionUnexclude' statement will be ignored.
+An 'obfuscateFlowUnexclude' statement can only operate on the results of an 'obfuscateFlowExclude' statement. No 'obfuscateFlowExclude' statement is in effect so the 'obfuscateFlowUnexclude' statement will be ignored.
+Arguments:
+Auto Reflection Handling : No matching renamed classes, fields or methods so no processing required or done.
+Auto Reflection Handling : UnsupportedEncodingException : 
+Auto Reflection Handling : Will not perform automatic Reflection API handling because no packages, classes, fields or methods have been renamed.
+Building special StackMapTable
+Cancel save
+Cannot UNexclude String constants in method \"
+Cannot remove root
+Cannot specify same Object
+Change log fields 
+Change log file name must not be null
+Clashing \"ObfuscateReferencesClass:\" values. \"
+Class mapping '
+Class name must be specified. Field restored.
+Classes would be saved to the file system with clashing mixed case names. See warnings for details.
+Closed object
+Collection cannot be null
+Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (B)
+Couldn't obfuscate control flow in some or all of the classes in the groupings 
+Create ArchiveNode for: 
+Cyclic dependency within : 
+Divider thickness must be >= 3 && <= 7
+Duplicate method in class '
+ERROR: Classes '
+ERROR: Error while attempting to create temporary file (A) : '
+Encrypt Integer Constants:
+Enter a fully qualified class name. May contain the \"*\" wildcard.
+Enter the class name suffix. No wildcards.
+Error in using 'classpath' statement found in '
+Error while analyzing 'serialPersistentFields' in class '
+Error while setting existing serialized classes exclusions : class '
+Exclude package name as well
+Extensible framework
+FATAL ERROR: : 
+FILE ERROR (3)
+FXML file '
+Field is external : 
+Field type cannot contain wildcards. Field restored.
+File types to display
+Flow Obfuscation setting in method '
+Gap in inheritance or implementation hierarchy.
+IOException while reading JAD : '
+Incompatible stack map change in class '
+Inner class information will not be removed from class '
+Input change log file cannot be a directory : \"
+Invalid INDEX.LIST (1)
+Invalid INDEX.LIST file '
+Invalid LocalVariableTypeTable Attribute
+Invalid StackMapTable frame type '
+Invalid component constant index : 
+Invalid component long constant index : 
+Invalid default value : 
+Invalid line in relationship specification file '
+LEXICAL ERROR 
+Line number '
+Local variable count greater than 65535 in 
+MAX_RADIX is too small : 36 < 
+Max Nesting Level Exceeded: 
+Method Parameter List Changing : Cannot allow method parameter changing more than once on the same classes. Setting of the 'methodParameterChanges' parameter of the 'obfuscate' statement will be ignored.
+More than one value for ProGuard '-classobfuscationdictionary'. '
+Multiple versions of class 
+NB: Some \"static\" fields 
+Name cannot be blank
+Negated attribute in ProGuard not supported : '
+New type name must not be null.
+No classes other than module-info opened. module-info classes are supported but they cannot be directly changed. Use the \"File | Open\" menu to also open your ordinary classes.
+Null JAD file
+Null output JAD file
+Obfuscate control flow:
+Obfuscating method names
+Only an integer can be assigned to 'container.
+Overriding Exception Obfuscation setting in class '
+PREPROCESSOR ERROR: Couldn't find file 
+Package name in ProGuard '
+Packages will be saved to the file system with names that would clash in a case insensitive environment : 
+Performing light exception obfuscation
+Prepending skipped class
+ProGuard configuration translate...
+Reference Obfuscation : No matching references found so no processing required or done.
+Retaining 'annotation' modifier on class 
+Select Input Change Log File
+Select the trim exclude parameter type:
+Serious Errors detected during obfuscation (D).
+Single exclude parameter
+Some ProGuard options must appear as 
+Stack Trace translate...
+Stack trace is null
+StackMap Type
+Startup Error. (ZKMTranslate.jar not found where specified by classpath)
+Temporary input file '
+The are no classes opened. Use the \"File | Open\" menu on the Browser window.
+There are no classes to obfuscate. Use the \"File | Open\" menu to open your classes.
+Throws:
+Translated ZKM Script will appear here...
+Two methods with the signature \"
+UNEXCLUDING method \"
+UNRESOLVED : Method inadequately resolved (A).
+Unexpected Error [D]. Please report the problem to bugs2
+Unexpected null value (A) : 
+Unexpected structure (04) : '
+Unexpected usage (D) 
+Unhandled reference kind : 
+Up one level
+Using '
+Using internal default exclusions. File '
+Variable count : 
+Waiting for garbage collection. Retry 
+Windows XP
+Writing nested archive files
+You have selected \"obfuscate references\".\nYou now need to specify which references to obfuscate.\nOtherwise your selection will have no affect.\nClick on the <Add> button.
+\" already mapped to \"
+\" appears as the AutoReflection lookup class but it also appears as a new class name for the class '
+\" because class is excluded from all Long Constant Encryption.
+\" but there are no field types to allow the mappings to be distinguished.
+\" could not be created, modified and read. : '
+\" found in the same package
+\" from being renamed in all methods:
+\" has modifiers that are invalid for fields : 
+\" has the invalid combination of modifiers : interface and final. The parameter will be ignored.
+\" is not a valid parameter
+\" is specified as a new field name in class \"
+\" specified in \"autoReflectionHash\" parameter in \"
+\" was used as an input change log.
+\" will have no impact on this class.
+\". You must correct this error or preverify AFTER obfuscation. (B)
+\"allowMethodParameterChanges\" set to \"true\" but \"methodParameterChanges\" set to \"none\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated.
+\tDefault method parameter 
+\tExcluding all Integer constants in method \"
+\tExcluding initialization String of field \"
+\tLong Constant Encryption Exclusion parameters:
+\tMatched as accessed by Reflection class \"
+\tMaximum memory is 
+\tNOT removing call to method '
+\tObfuscate Flow Unexclusion parameters:
+\tString Encryption Unexclusion parameters:
+\tUNEXCLUDING from Integer Constant Encryption all Integer constants referenced by methods of class \"
+\tUNEXCLUDING from flow obfuscation method \"
+add the two longs on the stack
+any package containing a class containing a matching field
+bitwise OR of two longs
+clashing mappings in between related interfaces (2) : 
+default method parameter obfuscation exclude
+duplicate top 2 stack words
+flow obfuscate
+goto % if int < 0
+goto % if int1 < int2
+goto % if ref1 == ref2
+is objectref of class %?
+keep visible parameters if name not obfuscated
+looking for field '
+multiply two floats
+net affect of 'accessedByReflection' and 'accessedByReflectionExclude' statements specifies
+pop into double array
+pop long from stack into local2
+produce a change log file:
+push a short from an array
+push double from local2
+push int from array
+push long from local%
+push reference from local%
+push remainder of two ints
+shift long right by low 6 bits of int
+the name of 
+use input change log file:

@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.ZKMScriptNodeTypes;
 import com.zelix.klassmaster.script.statements.base.ScriptCommand;
@@ -27,7 +28,7 @@ public abstract class AbstractScriptNode implements ScriptNode {
 
 	@Override
 	public void parseArguments(ScriptNode parent, ScriptContext scriptContext) throws IOException {
-		throw new Error("Node class needed or interpret() not defined for " + this.getNodeTypeName());
+		throw new Error(I18n.t("Node class needed or interpret() not defined for ") + this.getNodeTypeName());
 	}
 
 	@Override

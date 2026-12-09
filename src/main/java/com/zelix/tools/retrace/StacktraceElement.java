@@ -1,5 +1,6 @@
 package com.zelix.tools.retrace;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.writer.base.TypeWriter;
 import com.zelix.utils.DebugUtils;
 import com.zelix.utils.dataset.AtomicInt;
@@ -141,7 +142,7 @@ public class StacktraceElement implements StacktraceLine {
 	private boolean readStackTraceLine(String classAndMethod) {
 		int slashPos = classAndMethod.indexOf("/");
 		if (slashPos > -1) {
-			DebugUtils.assertTrue(slashPos > 0 && slashPos < classAndMethod.length() - 2, new String[]{"Invalid stack trace line '" + classAndMethod + "' : " + slashPos + " : '" + classAndMethod + "'"});
+			DebugUtils.assertTrue(slashPos > 0 && slashPos < classAndMethod.length() - 2, new String[]{I18n.t("Invalid stack trace line '") + classAndMethod + "' : " + slashPos + " : '" + classAndMethod + "'"});
 			this.slashSubStr = classAndMethod.substring(slashPos);
 			classAndMethod = classAndMethod.substring(slashPos + 1);
 		}

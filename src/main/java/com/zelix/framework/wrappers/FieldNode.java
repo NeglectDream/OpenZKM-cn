@@ -1,5 +1,6 @@
 package com.zelix.framework.wrappers;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AttributesNode;
@@ -72,7 +73,7 @@ public class FieldNode extends AbstractFieldNode {
 		}
 
 		if (TypeWriter.descriptorToHumanReadable(this.getDescriptor(), true) == null) {
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid Field Descriptor");
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid Field Descriptor"));
 			this.setValid(false);
 		} else {
 			this.setValid(true);
@@ -166,7 +167,7 @@ public class FieldNode extends AbstractFieldNode {
 			DebugUtils.assertTrue(
 				false,
 				new String[]{
-					"Duplicate field name in class "
+					I18n.t("Duplicate field name in class ")
 						+ GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(internalClassName, mappedClassNames))
 						+ ". Both "
 						+ oldSignature.getName()

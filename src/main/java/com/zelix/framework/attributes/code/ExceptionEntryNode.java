@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.code;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.ClearingFlag;
 import com.zelix.framework.SettingFlag;
@@ -111,7 +112,7 @@ public class ExceptionEntryNode extends StructureNode implements ReferenceUpdate
 		if (this.targetException != null) {
 			catchDescription = "catch " + this.targetException.getInternalName();
 		} else {
-			catchDescription = "catch ANY (finally)";
+			catchDescription = I18n.t("catch ANY (finally)");
 		}
 
 		writer.println(indent + catchDescription);
@@ -186,7 +187,7 @@ public class ExceptionEntryNode extends StructureNode implements ReferenceUpdate
 		if (typeIndex != 0) {
 			TypeWriter catchTypeEntry = this.getConstantPoolEntry(typeIndex);
 			if (!(catchTypeEntry instanceof ClassInfoWriter)) {
-				throw new ClassParseFailedException(this.getRawSourcePath() + " : Invalid Class index in Exception Entry : " + typeIndex);
+				throw new ClassParseFailedException(this.getRawSourcePath() + I18n.t(" : Invalid Class index in Exception Entry : ") + typeIndex);
 			}
 
 			this.targetException = (ClassInfoWriter)catchTypeEntry;

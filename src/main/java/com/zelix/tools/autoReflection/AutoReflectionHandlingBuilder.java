@@ -1,5 +1,6 @@
 package com.zelix.tools.autoReflection;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.MixCaseType;
 import com.zelix.event.EventRegistry;
 import com.zelix.exceptions.AutoReflectionFailedException;
@@ -109,7 +110,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 		this.hashAlgorithm = hashAlgorithm;
 		this.randomizeObfuscation = randomizeObfuscation;
 		this.userConfiguredNames = userConfiguredNames;
-		DebugUtils.assertTrue(true, new String[]{"MAX_RADIX is too small : 36 < 36"});
+		DebugUtils.assertTrue(true, new String[]{I18n.t("MAX_RADIX is too small : 36 < 36")});
 	}
 
 	private static String computeNameHash(String name, MessageDigest messageDigest) throws UnsupportedEncodingException {
@@ -357,7 +358,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 						parameterRotateEntry.initChangedMethod(staticInitializerNode, 0);
 						ArrayList<AbstractInsnNode> rotatedInstructions = new ArrayList<>();
 						rotatedInstructions.addAll(parameterRotateEntry.buildDecryptionPrologue(staticInitializerNode, cpEntries, inheritance, 9));
-						staticInitializerNode.insertInstructionsAtOffsetSimple(rotatedInstructions, 0, 0, 0, "Auto Reflection Handling");
+						staticInitializerNode.insertInstructionsAtOffsetSimple(rotatedInstructions, 0, 0, 0, I18n.t("Auto Reflection Handling"));
 					}
 
 					constantPoolManager.appendEntriesToPool(cpEntries);
@@ -381,18 +382,18 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 
 						startIndex = endIndex;
 						instructionBuffer.add(InsnNode.of(POP));
-						methodNode.insertInstructionsAtOffsetSimple(instructionBuffer, 0, 7, 0, "Auto Reflection Handling");
+						methodNode.insertInstructionsAtOffsetSimple(instructionBuffer, 0, 7, 0, I18n.t("Auto Reflection Handling"));
 					}
 
 					return lookupMappingCount;
 				}
 
 				scriptContext.logSpecialError(
-					"Auto Reflection Handling : Too many class, method and/or field name lookup mappings. : "
+					I18n.t("Auto Reflection Handling : Too many class, method and/or field name lookup mappings. : ")
 						+ lookupInstructionCount
 						+ " : "
 						+ cpEntries.size()
-						+ " : Consider using ZKM Script 'accessedByReflection' statement to specify only those classes, fields and methods which are actually accessed by Reflection and for which the Reflection access has not been resolved by "
+						+ I18n.t(" : Consider using ZKM Script 'accessedByReflection' statement to specify only those classes, fields and methods which are actually accessed by Reflection and for which the Reflection access has not been resolved by ")
 						+ CopyrightConstants.NAME
 						+ "."
 				);
@@ -400,7 +401,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			}
 		}
 
-		throw new ProcessingException("Unable to automatically handle Reflection calls after " + ReflectionRewriteSnippet.NAME_SUFFIX_CHARS.length + " attempts.");
+		throw new ProcessingException(I18n.t("Unable to automatically handle Reflection calls after ") + ReflectionRewriteSnippet.NAME_SUFFIX_CHARS.length + " attempts.");
 	}
 
 	private void addLookupInstructions(List<AbstractInsnNode[]> lookupInstructions, List<String> packedLookupStrings, MethodCallWriter methodCallWriter, ConstantPoolManager constantPoolManager, List<TypeWriter> cpEntries) {
@@ -551,7 +552,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 		PrintWriter printWriter
 	) {
 		for (String mappedClassName : classMappings.keySet()) {
-			printWriter.println("\tIncluded AutoReflection mapping for class '" + GlobalUtils.internalToBinaryName(mappedClassName) + "'");
+			printWriter.println(I18n.t("\tIncluded AutoReflection mapping for class '") + GlobalUtils.internalToBinaryName(mappedClassName) + "'");
 		}
 
 		for (String fieldClassName : fieldMappings.getGroupKeySet()) {
@@ -559,7 +560,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 
 			for (Entry<FieldSignature, FieldSignature> signatureEntry : fieldMappings.getGroup(fieldClassName).entrySet()) {
 				printWriter.println(
-					"\tIncluded AutoReflection mapping for field '"
+					I18n.t("\tIncluded AutoReflection mapping for field '")
 						+ MethodSignature.formatRemappedType(signatureEntry.getKey().getDescriptor(), internalToBinaryNameMap)
 						+ " "
 						+ signatureEntry.getKey().getName()
@@ -575,7 +576,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 
 			for (Entry<MethodSignature, MethodSignature> methodSignatureEntry : methodMappings.getGroup(methodClassName).entrySet()) {
 				printWriter.println(
-					"\tIncluded AutoReflection mapping for method '"
+					I18n.t("\tIncluded AutoReflection mapping for method '")
 						+ methodSignatureEntry.getKey().getName()
 						+ MethodSignature.formatRemappedParameters(methodSignatureEntry.getKey().getFullDescriptor(), internalToBinaryNameMap)
 						+ "' in class '"
@@ -638,15 +639,15 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 		if (originalPackageName.equals(renamedPackageName)) {
 			if (originalSimpleName.length() < minNameLength) {
 				scriptContext.logWarning(
-					"Auto Reflection Handling : AutoReflection hash is "
+					I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 						+ (originalSimpleName.length() < 8 ? "very " : "")
-						+ "vulnerable to brute force attack : Class mapping '"
+						+ I18n.t("vulnerable to brute force attack : Class mapping '")
 						+ GlobalUtils.internalToBinaryName(originalClassName)
 						+ "'=>'"
 						+ GlobalUtils.internalToBinaryName(renamedClassName)
 						+ "'. Only "
 						+ originalSimpleName.length()
-						+ " characters have to be guessed in class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)"
+						+ I18n.t(" characters have to be guessed in class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)")
 				);
 			}
 		} else {
@@ -681,30 +682,30 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			if (originalSimpleName.equals(renamedSimpleName)) {
 				if (maxPackageGuessableLength < minNameLength) {
 					scriptContext.logWarning(
-						"Auto Reflection Handling : AutoReflection hash is "
+						I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 							+ (maxPackageGuessableLength < 8 ? "very " : "")
-							+ "vulnerable to brute force attack : Class mapping '"
+							+ I18n.t("vulnerable to brute force attack : Class mapping '")
 							+ GlobalUtils.internalToBinaryName(originalClassName)
 							+ "'=>'"
 							+ GlobalUtils.internalToBinaryName(renamedClassName)
-							+ "'. As few as "
+							+ I18n.t("'. As few as ")
 							+ maxPackageGuessableLength
-							+ " characters would have to be guessed in package name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)"
+							+ I18n.t(" characters would have to be guessed in package name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)")
 					);
 				}
 			} else {
 				int maxGuessableWithClassName = Math.max(maxPackageGuessableLength, originalSimpleName.length() + remainingPackagePathLength + (remainingPackagePathLength > 0 ? 1 : 0));
 				if (maxGuessableWithClassName < minNameLength) {
 					scriptContext.logWarning(
-						"Auto Reflection Handling : AutoReflection hash is "
+						I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 							+ (maxGuessableWithClassName < 8 ? "very " : "")
-							+ "vulnerable to brute force attack : Class mapping '"
+							+ I18n.t("vulnerable to brute force attack : Class mapping '")
 							+ GlobalUtils.internalToBinaryName(originalClassName)
 							+ "'=>'"
 							+ GlobalUtils.internalToBinaryName(renamedClassName)
-							+ "'. As few as "
+							+ I18n.t("'. As few as ")
 							+ maxGuessableWithClassName
-							+ " characters have to be guessed in package or class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (C)"
+							+ I18n.t(" characters have to be guessed in package or class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (C)")
 					);
 				}
 			}
@@ -766,27 +767,27 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			if (nameLengthWithoutPrefix < minNameLength) {
 				String mappedClassName = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 				scriptContext.logWarning(
-					"Auto Reflection Handling : AutoReflection hash is "
+					I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 						+ (fieldNameLength < 8 ? "very " : "")
-						+ "vulnerable to brute force attack : Field mapping '"
+						+ I18n.t("vulnerable to brute force attack : Field mapping '")
 						+ originalSignature.toRemappedString(inverseClassMappings)
 						+ "'=>'"
 						+ renamedSignature.toRemappedString(inverseClassMappings)
 						+ "' in class '"
 						+ GlobalUtils.internalToBinaryName(mappedClassName)
-						+ "'. Given that the prefix '"
+						+ I18n.t("'. Given that the prefix '")
 						+ matchedPrefix
-						+ "' is common, only "
+						+ I18n.t("' is common, only ")
 						+ nameLengthWithoutPrefix
-						+ " characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)"
+						+ I18n.t(" characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)")
 				);
 			}
 		} else if (fieldNameLength < minNameLength) {
 			String mappedClassNameNoPrefix = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 			scriptContext.logWarning(
-				"Auto Reflection Handling : AutoReflection hash is "
+				I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 					+ (fieldNameLength < 8 ? "very " : "")
-					+ "vulnerable to brute force attack : Field mapping '"
+					+ I18n.t("vulnerable to brute force attack : Field mapping '")
 					+ originalSignature.toRemappedString(inverseClassMappings)
 					+ "'=>'"
 					+ renamedSignature.toRemappedString(inverseClassMappings)
@@ -794,7 +795,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 					+ GlobalUtils.internalToBinaryName(mappedClassNameNoPrefix)
 					+ "'. Only "
 					+ fieldNameLength
-					+ " characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)"
+					+ I18n.t(" characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)")
 			);
 		}
 	}
@@ -1140,27 +1141,27 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			if (nameLengthWithoutPrefix < minNameLength) {
 				String mappedClassName = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 				scriptContext.logWarning(
-					"Auto Reflection Handling : AutoReflection hash is "
+					I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 						+ (nameLengthWithoutPrefix < 8 ? "very " : "")
-						+ "vulnerable to brute force attack : Method mapping '"
+						+ I18n.t("vulnerable to brute force attack : Method mapping '")
 						+ originalSignature.getSignature(inverseClassMappings)
 						+ "'=>'"
 						+ renamedSignature.getSignature(inverseClassMappings)
 						+ "' in class '"
 						+ GlobalUtils.internalToBinaryName(mappedClassName)
-						+ "'. Given that the prefix '"
+						+ I18n.t("'. Given that the prefix '")
 						+ matchedPrefix
-						+ "' is common, only "
+						+ I18n.t("' is common, only ")
 						+ nameLengthWithoutPrefix
-						+ " characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)"
+						+ I18n.t(" characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)")
 				);
 			}
 		} else if (methodNameLength < minNameLength) {
 			String mappedClassNameNoPrefix = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 			scriptContext.logWarning(
-				"Auto Reflection Handling : AutoReflection hash is "
+				I18n.t("Auto Reflection Handling : AutoReflection hash is ")
 					+ (methodNameLength < 8 ? "very " : "")
-					+ "vulnerable to brute force attack : Method mapping '"
+					+ I18n.t("vulnerable to brute force attack : Method mapping '")
 					+ originalSignature.getSignature(inverseClassMappings)
 					+ "'=>'"
 					+ renamedSignature.getSignature(inverseClassMappings)
@@ -1168,7 +1169,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 					+ GlobalUtils.internalToBinaryName(mappedClassNameNoPrefix)
 					+ "'. Only "
 					+ methodNameLength
-					+ " characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)"
+					+ I18n.t(" characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)")
 			);
 		}
 	}
@@ -1204,7 +1205,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			String configuredClassName = changeLogContext.getAutoReflectionClassName();
 			if (configuredClassName != null) {
 				String validatedClassName = InjectedClassManager.validateUserConfiguredName(
-					"AutoReflectionClass:", configuredClassName, "autoReflectionPackage", autoReflectionPackage, "Auto Reflection Handling", eligiblePackageNames, changeLogContext, internalToBinaryNameMap
+					"AutoReflectionClass:", configuredClassName, "autoReflectionPackage", autoReflectionPackage, I18n.t("Auto Reflection Handling"), eligiblePackageNames, changeLogContext, internalToBinaryNameMap
 				);
 				if (validatedClassName != null) {
 					dataClassName.set(validatedClassName);
@@ -1222,7 +1223,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 				String configuredModuleClassName = changeLogContext.getModuleAutoReflectionClass(moduleName);
 				if (configuredModuleClassName != null) {
 					String validatedModuleClassName = InjectedClassManager.validateUserConfiguredName(
-						"AutoReflectionClass:", configuredModuleClassName, "autoReflectionPackage", autoReflectionPackage, "Auto Reflection Handling", archivePackageReferences.getReferences(archiveNode), changeLogContext, internalToBinaryNameMap
+						"AutoReflectionClass:", configuredModuleClassName, "autoReflectionPackage", autoReflectionPackage, I18n.t("Auto Reflection Handling"), archivePackageReferences.getReferences(archiveNode), changeLogContext, internalToBinaryNameMap
 					);
 					if (validatedModuleClassName != null) {
 						archiveToDataClassNameMap.put(archiveNode, validatedModuleClassName);
@@ -1280,7 +1281,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			mixedCaseClassNames,
 			uniqueClassNames,
 			this.randomizeObfuscation,
-			"Auto Reflection Handling",
+			I18n.t("Auto Reflection Handling"),
 			this.userConfiguredNames,
 			classRepository,
 			scriptContext
@@ -1290,23 +1291,23 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 	private void warnUndeclaredReflection(MethodInvocation reflectionInvocation, boolean hasAccessedByReflection, boolean hasAccessedByReflectionExclude, EntryType entryType, ScriptContext scriptContext) {
 		String statementDescription;
 		if (hasAccessedByReflection && hasAccessedByReflectionExclude) {
-			statementDescription = "net affect of 'accessedByReflection' and 'accessedByReflectionExclude' statements specifies";
+			statementDescription = I18n.t("net affect of 'accessedByReflection' and 'accessedByReflectionExclude' statements specifies");
 		} else if (hasAccessedByReflection) {
-			statementDescription = "'accessedByReflection' statement specifies";
+			statementDescription = I18n.t("'accessedByReflection' statement specifies");
 		} else {
-			statementDescription = "'accessedByReflectionExclude' statement leaves";
+			statementDescription = I18n.t("'accessedByReflectionExclude' statement leaves");
 		}
 
 		scriptContext.logWarning(
-			"AutoReflection : A "
+			I18n.t("AutoReflection : A ")
 				+ entryType.toString().toLowerCase()
-				+ " is accessed by reflection in '"
+				+ I18n.t(" is accessed by reflection in '")
 				+ reflectionInvocation.getSourcePath()
 				+ "' but "
 				+ statementDescription
 				+ " no corresponding "
 				+ entryType.toString().toLowerCase()
-				+ " as accessed by Reflection."
+				+ I18n.t(" as accessed by Reflection.")
 		);
 	}
 

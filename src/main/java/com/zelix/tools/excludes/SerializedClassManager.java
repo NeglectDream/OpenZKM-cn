@@ -1,5 +1,6 @@
 package com.zelix.tools.excludes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
 import com.zelix.exceptions.ProcessingException;
@@ -50,10 +51,10 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 			} catch (ClasspathException classpathException) {
 				super.scriptContext
 					.logWarning(
-						"Error while setting existing serialized classes exclusions : class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+						I18n.t("Error while setting existing serialized classes exclusions : class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
 					);
 			} catch (FileException fileException) {
-				super.scriptContext.logWarning("Error while setting existing serialized classes exclusions : " + fileException.getMessage());
+				super.scriptContext.logWarning(I18n.t("Error while setting existing serialized classes exclusions : ") + fileException.getMessage());
 			}
 		}
 	}
@@ -85,7 +86,7 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 						this.excludeField(field, visitedClasses, excludedClass);
 					}
 				} catch (ProcessingException processingException) {
-					super.scriptContext.logWarning("Error while analyzing 'serialPersistentFields' in class '" + internalName + "' : " + processingException.getMessage());
+					super.scriptContext.logWarning(I18n.t("Error while analyzing 'serialPersistentFields' in class '") + internalName + "' : " + processingException.getMessage());
 				}
 			} else {
 				this.excludeInstanceFields(classNode, visitedClasses, excludedClass);
@@ -117,7 +118,7 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 				}
 			}
 		} catch (ProcessingException processingException) {
-			super.scriptContext.logFatalError("Could not process existing serialized classes : '" + processingException.getMessage() + "'");
+			super.scriptContext.logFatalError(I18n.t("Could not process existing serialized classes : '") + processingException.getMessage() + "'");
 		}
 	}
 
@@ -175,7 +176,7 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 		}
 
 		if (super.scriptContext.isVerbose() && distinctParameters.size() > 0) {
-			super.logWriter.println("\tExisting Serialized classes parameters:");
+			super.logWriter.println(I18n.t("\tExisting Serialized classes parameters:"));
 
 			for (int logIndex = distinctParameters.size() - 1; logIndex >= 0; logIndex--) {
 				super.logWriter.println("\t\t" + distinctParameters.elementAt(logIndex));
@@ -186,13 +187,13 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 			RenameFilterParameter parameter = distinctParameters.elementAt(parameterIndex);
 			if (!parameter.isClassTarget()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + parameter + "' in 'existingSerializedClasses' statement is not a class exclusion parameter. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + parameter + I18n.t("' in 'existingSerializedClasses' statement is not a class exclusion parameter. It will be ignored."), true);
 			} else if (parameter.isLinkClass()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + parameter + "' in 'existingSerializedClasses' statement cannot use the '<link>' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + parameter + I18n.t("' in 'existingSerializedClasses' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			} else {
 				if (parameter.isClassWildcard()) {
-					super.scriptContext.logWarningInternal("Parameter '" + parameter + "' in 'existingSerializedClasses' cannot use the '+' tag. The tag will be ignored.", true);
+					super.scriptContext.logWarningInternal(I18n.t("Parameter '") + parameter + I18n.t("' in 'existingSerializedClasses' cannot use the '+' tag. The tag will be ignored."), true);
 				}
 
 				parameter.excludeSerializedClass(this);
@@ -201,13 +202,13 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 	}
 
 	public final void applyTrimExclusions(TrimExcludes trimExcludes, PrintWriter logWriter) {
-		logWriter.println("\tApplying trim exclusions specified by existingSerializedClasses statement");
+		logWriter.println(I18n.t("\tApplying trim exclusions specified by existingSerializedClasses statement"));
 		Enumeration<ClassNode> excludedClassEnumeration = this.getExcludedClasses();
 
 		while (excludedClassEnumeration.hasMoreElements()) {
 			ClassNode excludedClass = excludedClassEnumeration.nextElement();
 			ClassNode serializedClass = super.excludedClasses.get(excludedClass);
-			trimExcludes.excludeClass(excludedClass, "Existing serialized class '" + this.formatClassForDisplay(serializedClass) + "'");
+			trimExcludes.excludeClass(excludedClass, I18n.t("Existing serialized class '") + this.formatClassForDisplay(serializedClass) + "'");
 		}
 
 		Enumeration<FieldNode> excludedFieldEnumeration = this.getExcludedFields();
@@ -215,12 +216,12 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 		while (excludedFieldEnumeration.hasMoreElements()) {
 			FieldNode excludedField = excludedFieldEnumeration.nextElement();
 			ClassNode serializedFieldClass = super.excludedFields.get(excludedField);
-			trimExcludes.excludeField(excludedField, "Existing serialized class '" + this.formatClassForDisplay(serializedFieldClass) + "'");
+			trimExcludes.excludeField(excludedField, I18n.t("Existing serialized class '") + this.formatClassForDisplay(serializedFieldClass) + "'");
 		}
 	}
 
 	public void applyDefaultExclusions(DefaultExcludes defaultExcludes, PrintWriter logWriter) {
-		logWriter.println("\tApplying exclusions specified by existingSerializedClasses statement");
+		logWriter.println(I18n.t("\tApplying exclusions specified by existingSerializedClasses statement"));
 		Enumeration<ClassNode> excludedClassEnumeration = this.getExcludedClasses();
 
 		while (excludedClassEnumeration.hasMoreElements()) {
@@ -228,10 +229,10 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 			ClassNode serializedClass = super.excludedClasses.get(excludedClass);
 			String packageName = excludedClass.getPackageName();
 			if (packageName != null && packageName.length() > 0) {
-				defaultExcludes.excludePackage(packageName, "Existing serialized class '" + this.formatClassForDisplay(serializedClass) + "'");
+				defaultExcludes.excludePackage(packageName, I18n.t("Existing serialized class '") + this.formatClassForDisplay(serializedClass) + "'");
 			}
 
-			defaultExcludes.excludeClass(excludedClass, "Existing serialized class '" + this.formatClassForDisplay(serializedClass) + "'");
+			defaultExcludes.excludeClass(excludedClass, I18n.t("Existing serialized class '") + this.formatClassForDisplay(serializedClass) + "'");
 		}
 
 		Enumeration<FieldNode> excludedFieldEnumeration = this.getExcludedFields();
@@ -239,7 +240,7 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 		while (excludedFieldEnumeration.hasMoreElements()) {
 			FieldNode excludedField = excludedFieldEnumeration.nextElement();
 			ClassNode serializedFieldClass = super.excludedFields.get(excludedField);
-			defaultExcludes.excludeField(excludedField, "Existing serialized class '" + this.formatClassForDisplay(serializedFieldClass) + "'");
+			defaultExcludes.excludeField(excludedField, I18n.t("Existing serialized class '") + this.formatClassForDisplay(serializedFieldClass) + "'");
 		}
 	}
 

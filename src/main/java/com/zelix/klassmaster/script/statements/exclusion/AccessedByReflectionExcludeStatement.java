@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.exclusion;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
@@ -17,7 +18,7 @@ public class AccessedByReflectionExcludeStatement extends ExclusionInclusionStat
 
 	@Override
 	protected void printStatementMessage(ScriptContext scriptContext) {
-		String message = AbstractScriptNode.getTimestampPrefix() + " Excluding from 'accessed by Reflection' set...";
+		String message = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Excluding from 'accessed by Reflection' set...");
 		PrintWriter writer = scriptContext.getWriter();
 		writer.println(message);
 		System.out.println(message);

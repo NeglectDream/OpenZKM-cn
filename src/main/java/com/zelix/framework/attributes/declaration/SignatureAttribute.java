@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.exceptions.LookupException;
@@ -185,7 +186,7 @@ public class SignatureAttribute extends AttributesNode implements SimpleReferenc
 				char typeStartChar = signature.charAt(typeStartIndex);
 				int delimiterIndex = StringUtils.indexOfAny(signature, typeStartIndex + 1, TYPE_DELIMITER_CHARS);
 				if (delimiterIndex == -1) {
-					throw new ProcessingException("Parse error in " + (sourceNode != null ? sourceNode.getRawSourcePath() : "") + " : '" + signature + "' : " + typeStartIndex);
+					throw new ProcessingException(I18n.t("Parse error in ") + (sourceNode != null ? sourceNode.getRawSourcePath() : "") + " : '" + signature + "' : " + typeStartIndex);
 				}
 
 				if (signature.charAt(delimiterIndex) == ':') {
@@ -229,7 +230,7 @@ public class SignatureAttribute extends AttributesNode implements SimpleReferenc
 		} catch (DebugAssertFailedException debugAssertFailedException) {
 			throw debugAssertFailedException;
 		} catch (LookupException lookupException) {
-			throw new ProcessingException("Tree error in " + sourceNode.getRawSourcePath() + " : '" + signature + "' : '" + lookupException.getMessage() + "'");
+			throw new ProcessingException(I18n.t("Tree error in ") + sourceNode.getRawSourcePath() + " : '" + signature + "' : '" + lookupException.getMessage() + "'");
 		}
 
 		Iterator<TreeNavigator.TreeNode<TreeEntry>> parentNodeIterator = signatureTree.iterator();
@@ -281,7 +282,7 @@ public class SignatureAttribute extends AttributesNode implements SimpleReferenc
 
 	public void setSignatureUtf8(TypeWriter typeWriter) {
 		if (!(typeWriter instanceof UTFStringWriter)) {
-			throw new ClassParseFailedException(this.getInternalName() + " : Invalid Signature Attribute");
+			throw new ClassParseFailedException(this.getInternalName() + I18n.t(" : Invalid Signature Attribute"));
 		} else {
 			this.signatureUtf8 = (UTFStringWriter)typeWriter;
 		}

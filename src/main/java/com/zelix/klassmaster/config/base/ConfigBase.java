@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.config.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.DebugUtils;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -23,9 +24,9 @@ public abstract class ConfigBase implements Serializable {
 	}
 
 	public final Enumeration<String> getParameterEnumeration() {
-		DebugUtils.assertNotNull(this.parameterMap, "Unexpected null value (A) : " + this.persisted);
+		DebugUtils.assertNotNull(this.parameterMap, I18n.t("Unexpected null value (A) : ") + this.persisted);
 		Set<String> parameterNames = this.parameterMap.keySet();
-		DebugUtils.assertNotNull(parameterNames, "Unexpected null value (B) : " + this.persisted);
+		DebugUtils.assertNotNull(parameterNames, I18n.t("Unexpected null value (B) : ") + this.persisted);
 		return Collections.enumeration(parameterNames);
 	}
 

@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
@@ -38,18 +39,18 @@ public class MethodParametersAttribute extends AbstractAttributeNode {
 					if (!this.parameters[i].isValid()) {
 						super.isParsedSuccessfully = false;
 						super.rawData = attributeBytes;
-						printWriter.println("ERROR: " + this.getSourcePath() + " : " + this.getAttributeName() + " (A) " + this.parameters[i].getErrorMessage());
+						printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + " (A) " + this.parameters[i].getErrorMessage());
 					}
 				}
 			} else {
 				super.isParsedSuccessfully = false;
 				super.rawData = attributeBytes;
-				printWriter.println("ERROR: " + this.getSourcePath() + " : " + this.getAttributeName() + " : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + " : length=" + this.length);
 			}
 		} catch (IOException ignored) {
 			super.isParsedSuccessfully = false;
 			super.rawData = attributeBytes;
-			printWriter.println("ERROR: " + this.getSourcePath() + " : " + this.getAttributeName() + " is possibly corrupt : " + ignored);
+			printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + I18n.t(" is possibly corrupt : ") + ignored);
 		} finally {
 			bodyBuffer.close();
 		}

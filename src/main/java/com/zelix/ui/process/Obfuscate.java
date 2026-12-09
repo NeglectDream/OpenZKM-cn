@@ -1,5 +1,6 @@
 package com.zelix.ui.process;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -52,7 +53,7 @@ public class Obfuscate extends ExcludeContext {
 			super.obfuscateConfig.saveToFile(SystemConstants.userDirectory, "ZKM_SO.ser");
 			if (super.obfuscateConfig.obfuscateReferences == 1) {
 				Obfuscate.ObfuscateReferencesListener obfuscateReferencesListener = new Obfuscate.ObfuscateReferencesListener(this);
-				this.showReferencesOptions(CopyrightConstants.NAME + " - Reference Obfuscation Inclusions", super.gui, obfuscateReferencesListener);
+				this.showReferencesOptions(CopyrightConstants.NAME + I18n.t(" - Reference Obfuscation Inclusions"), super.gui, obfuscateReferencesListener);
 			} else {
 				this.referenceObfuscateConfig = null;
 				this.restoreGui();

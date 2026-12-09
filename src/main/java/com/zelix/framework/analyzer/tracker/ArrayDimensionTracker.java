@@ -1,5 +1,6 @@
 package com.zelix.framework.analyzer.tracker;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.analyzer.AnalysisContext;
 import com.zelix.framework.analyzer.AnalysisType;
 import com.zelix.framework.analyzer.AnalyzingNode;
@@ -56,14 +57,14 @@ public class ArrayDimensionTracker implements VariableTracker {
 			for (int positionCandidateIndex = 0; positionCandidateIndex < elementPositionCandidates.size(); positionCandidateIndex++) {
 				Object positionCandidate = elementPositionCandidates.get(positionCandidateIndex);
 				if (!(positionCandidate instanceof Integer)) {
-					this.errors.add("Could not determine element position at AALOAD : " + positionCandidate);
+					this.errors.add(I18n.t("Could not determine element position at AALOAD : ") + positionCandidate);
 					break;
 				}
 
 				if (elementPosition == null) {
 					elementPosition = (Integer)positionCandidate;
 				} else if (!positionCandidate.equals(elementPosition)) {
-					this.errors.add("Multiple element positions possible at AALOAD : " + elementPosition + ", " + positionCandidate);
+					this.errors.add(I18n.t("Multiple element positions possible at AALOAD : ") + elementPosition + ", " + positionCandidate);
 					break;
 				}
 			}
@@ -71,7 +72,7 @@ public class ArrayDimensionTracker implements VariableTracker {
 			if (elementPosition != null) {
 				this.elementReferences.put(elementPosition, elementReferenceSet);
 			} else {
-				this.errors.add("Could not determine element position at AALOAD");
+				this.errors.add(I18n.t("Could not determine element position at AALOAD"));
 			}
 
 			return true;

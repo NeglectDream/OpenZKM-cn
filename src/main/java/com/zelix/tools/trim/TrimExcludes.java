@@ -1,5 +1,6 @@
 package com.zelix.tools.trim;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LexicalException;
 import com.zelix.exceptions.ParsingException;
 import com.zelix.framework.AbstractClassNode;
@@ -70,7 +71,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		+ Options.lineSeparator
 		+ "             *.*_Stub extends javax.rmi.CORBA.Stub and //RMI with iiop "
 		+ Options.lineSeparator
-		+ "             *.*_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop "
+		+ I18n.t("             *.*_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop ")
 		+ Options.lineSeparator
 		+ "             interface *.*^ implements java.rmi.Remote *(*) throws java.rmi.RemoteException and //RMI "
 		+ Options.lineSeparator
@@ -78,7 +79,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		+ Options.lineSeparator
 		+ "             *.* private writeObject(java.io.ObjectOutputStream) and //Serialization "
 		+ Options.lineSeparator
-		+ "             *.* static final long serialVersionUID and              //Serialization "
+		+ I18n.t("             *.* static final long serialVersionUID and              //Serialization ")
 		+ Options.lineSeparator
 		+ "             *.* writeReplace() and                                  //Serialization "
 		+ Options.lineSeparator
@@ -88,7 +89,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		+ Options.lineSeparator
 		+ "             *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization "
 		+ Options.lineSeparator
-		+ "             *.* implements javax.servlet.Servlet and  //Servlets "
+		+ I18n.t("             *.* implements javax.servlet.Servlet and  //Servlets ")
 		+ Options.lineSeparator
 		+ "             *.* extends java.lang.Enum public * and     //enum "
 		+ Options.lineSeparator
@@ -233,7 +234,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 			}
 
 			if (scriptContext.isVerbose() && excludeParameters.size() > 0) {
-				super.logWriter.println("\tTrim exclusion parameters:");
+				super.logWriter.println(I18n.t("\tTrim exclusion parameters:"));
 
 				for (int logIndex = excludeParameters.size() - 1; logIndex >= 0; logIndex--) {
 					super.logWriter.println("\t\t" + excludeParameters.get(logIndex));
@@ -243,14 +244,14 @@ public class TrimExcludes extends InclusionExclusionManager {
 			for (int excludeParameterIndex = excludeParameters.size() - 1; excludeParameterIndex >= 0; excludeParameterIndex--) {
 				RenameFilterParameter excludeParameter = excludeParameters.get(excludeParameterIndex);
 				if (excludeParameter.isPackageTarget()) {
-					scriptContext.logMessageInternal("Parameter '" + excludeParameter + "' in 'trimExclude' statement is a 'package' level parameter. It will be ignored.", true);
+					scriptContext.logMessageInternal(I18n.t("Parameter '") + excludeParameter + I18n.t("' in 'trimExclude' statement is a 'package' level parameter. It will be ignored."), true);
 				} else if (excludeParameter.isClassTarget() && excludeParameter.isLinkClass() && excludeParameter.isClassWildcard()) {
-					scriptContext.logWarningInternal("Parameter '" + excludeParameter + "' in 'trimExclude' statement cannot use both the '<link>' and '+' syntax. It will be ignored.", true);
+					scriptContext.logWarningInternal(I18n.t("Parameter '") + excludeParameter + I18n.t("' in 'trimExclude' statement cannot use both the '<link>' and '+' syntax. It will be ignored."), true);
 				} else if (excludeParameter.isMethodTarget() && excludeParameter.hasLinkMethodNamePattern()) {
-					scriptContext.logWarningInternal("Parameter '" + excludeParameter + "' in 'trimExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+					scriptContext.logWarningInternal(I18n.t("Parameter '") + excludeParameter + I18n.t("' in 'trimExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else {
 					if (excludeParameter.isMethodTarget() && excludeParameter.hasIncludeSignatureClasses()) {
-						scriptContext.logWarningInternal("Parameter '" + excludeParameter + "' in 'trimExclude' cannot use the '+signatureClasses' keyword. It will be ignored.", true);
+						scriptContext.logWarningInternal(I18n.t("Parameter '") + excludeParameter + I18n.t("' in 'trimExclude' cannot use the '+signatureClasses' keyword. It will be ignored."), true);
 					}
 
 					excludeParameter.applyTrimExclusion(this);
@@ -277,7 +278,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 				}
 
 				if (scriptContext.isVerbose() && unexcludeParameters.size() > 0) {
-					super.logWriter.println("\tTrim unexclusion parameters:");
+					super.logWriter.println(I18n.t("\tTrim unexclusion parameters:"));
 
 					for (int unexcludeLogIndex = unexcludeParameters.size() - 1; unexcludeLogIndex >= 0; unexcludeLogIndex--) {
 						super.logWriter.println("\t\t\"" + unexcludeParameters.get(unexcludeLogIndex) + "\"");
@@ -286,21 +287,21 @@ public class TrimExcludes extends InclusionExclusionManager {
 
 				if (unexcludeParameters.size() > 0 && excludeParameters.size() == 0) {
 					scriptContext.logWarningInternal(
-						"A 'trimUnexclude' statement can only operate on the results of a 'trimExclude' statement. No 'trimExclude' statement is in effect so the 'trimUnexclude' statement will be ignored.",
+						I18n.t("A 'trimUnexclude' statement can only operate on the results of a 'trimExclude' statement. No 'trimExclude' statement is in effect so the 'trimUnexclude' statement will be ignored."),
 						true
 					);
 				} else {
 					for (int unexcludeParameterIndex = unexcludeParameters.size() - 1; unexcludeParameterIndex >= 0; unexcludeParameterIndex--) {
 						RenameFilterParameter unexcludeParameter = unexcludeParameters.get(unexcludeParameterIndex);
 						if (unexcludeParameter.isPackageTarget()) {
-							scriptContext.logWarningInternal("Parameter '" + unexcludeParameter + "' in 'trimUnexclude' statement is a 'package' level parameter. It will be ignored.", true);
+							scriptContext.logWarningInternal(I18n.t("Parameter '") + unexcludeParameter + I18n.t("' in 'trimUnexclude' statement is a 'package' level parameter. It will be ignored."), true);
 						} else if (unexcludeParameter.isClassTarget() && unexcludeParameter.isLinkClass()) {
-							scriptContext.logWarningInternal("Parameter '" + unexcludeParameter + "' in 'trimUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+							scriptContext.logWarningInternal(I18n.t("Parameter '") + unexcludeParameter + I18n.t("' in 'trimUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 						} else if (unexcludeParameter.isMethodTarget() && unexcludeParameter.hasLinkMethodNamePattern()) {
-							scriptContext.logWarningInternal("Parameter '" + unexcludeParameter + "' in 'trimUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+							scriptContext.logWarningInternal(I18n.t("Parameter '") + unexcludeParameter + I18n.t("' in 'trimUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 						} else {
 							if (unexcludeParameter.isMethodTarget() && unexcludeParameter.hasIncludeSignatureClasses()) {
-								scriptContext.logWarningInternal("Parameter '" + unexcludeParameter + "' in 'trimUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored.", true);
+								scriptContext.logWarningInternal(I18n.t("Parameter '") + unexcludeParameter + I18n.t("' in 'trimUnexclude' cannot use the '+signatureClasses' keyword. It will be ignored."), true);
 							}
 
 							unexcludeParameter.applyTrimInclusion(this);
@@ -324,7 +325,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 				}
 
 				if (scriptContext.isVerbose() && defaultExcludeParameters.size() > 0) {
-					super.logWriter.println("\tDefault trim exclusion parameters:");
+					super.logWriter.println(I18n.t("\tDefault trim exclusion parameters:"));
 
 					for (int defaultLogIndex = defaultExcludeParameters.size() - 1; defaultLogIndex >= 0; defaultLogIndex--) {
 						super.logWriter.println("\t\t\"" + defaultExcludeParameters.get(defaultLogIndex) + "\"");
@@ -334,14 +335,14 @@ public class TrimExcludes extends InclusionExclusionManager {
 				for (int defaultParameterIndex = defaultExcludeParameters.size() - 1; defaultParameterIndex >= 0; defaultParameterIndex--) {
 					RenameFilterParameter defaultExcludeParameter = defaultExcludeParameters.get(defaultParameterIndex);
 					if (defaultExcludeParameter.isPackageTarget()) {
-						scriptContext.logWarningInternal("Parameter '" + defaultExcludeParameter + "' in default 'trimExclude' is a 'package' level parameter. It will be ignored.", true);
+						scriptContext.logWarningInternal(I18n.t("Parameter '") + defaultExcludeParameter + I18n.t("' in default 'trimExclude' is a 'package' level parameter. It will be ignored."), true);
 					} else if (defaultExcludeParameter.isClassTarget() && defaultExcludeParameter.isLinkClass()) {
-						scriptContext.logWarningInternal("Parameter '" + defaultExcludeParameter + "' in default 'trimExclude' cannot use the '<link>' syntax. It will be ignored.", true);
+						scriptContext.logWarningInternal(I18n.t("Parameter '") + defaultExcludeParameter + I18n.t("' in default 'trimExclude' cannot use the '<link>' syntax. It will be ignored."), true);
 					} else if (defaultExcludeParameter.isMethodTarget() && defaultExcludeParameter.hasLinkMethodNamePattern()) {
-						scriptContext.logWarningInternal("Parameter '" + defaultExcludeParameter + "' in 'trimExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						scriptContext.logWarningInternal(I18n.t("Parameter '") + defaultExcludeParameter + I18n.t("' in 'trimExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 					} else {
 						if (defaultExcludeParameter.isMethodTarget() && defaultExcludeParameter.hasIncludeSignatureClasses()) {
-							scriptContext.logWarningInternal("Parameter '" + defaultExcludeParameter + "' in default 'trimExclude' cannot use the '+signatureClasses' keyword. It will be ignored.", true);
+							scriptContext.logWarningInternal(I18n.t("Parameter '") + defaultExcludeParameter + I18n.t("' in default 'trimExclude' cannot use the '+signatureClasses' keyword. It will be ignored."), true);
 						}
 
 						defaultExcludeParameter.applyTrimExclusion(this);
@@ -421,15 +422,15 @@ public class TrimExcludes extends InclusionExclusionManager {
 	private static ExclusionInclusionStatement fallbackToDefaultExclusions(ScriptContext scriptContext, Throwable parseError) throws IOException {
 		String defaultExcludePath = scriptContext.getDefaultTrimExcludePath();
 		if (parseError != null) {
-			System.err.println("\"" + defaultExcludePath + "\" had a parse error and will be ignored. See \"" + scriptContext.getLogFilePath() + "\" for more detail.");
+			System.err.println("\"" + defaultExcludePath + I18n.t("\" had a parse error and will be ignored. See \"") + scriptContext.getLogFilePath() + I18n.t("\" for more detail."));
 			scriptContext.logWarning(
 				"\""
 					+ defaultExcludePath
-					+ "\" had a parse error :"
+					+ I18n.t("\" had a parse error :")
 					+ Options.lineSeparator
 					+ parseError.getMessage()
 					+ Options.lineSeparator
-					+ "Will use the internal default trim statement and ignore \""
+					+ I18n.t("Will use the internal default trim statement and ignore \"")
 					+ defaultExcludePath
 					+ "\"."
 			);
@@ -495,15 +496,15 @@ public class TrimExcludes extends InclusionExclusionManager {
 		BufferedReader reader;
 		try {
 			reader = FileUtils.createBufferedReader(new File(defaultExcludePath), Options.ZKM_SCRIPT_ENCODING);
-			scriptContext.logRaw("Using '" + defaultExcludePath + "' for default trim exclusions", true);
+			scriptContext.logRaw(I18n.t("Using '") + defaultExcludePath + I18n.t("' for default trim exclusions"), true);
 		} catch (FileNotFoundException ignored) {
 			reader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			usingInternalDefaults = true;
-			scriptContext.logRaw("Using internal default trim exclusions. File '" + defaultExcludePath + "' not found", true);
+			scriptContext.logRaw(I18n.t("Using internal default trim exclusions. File '") + defaultExcludePath + "' not found", true);
 		} catch (IOException ioError) {
 			reader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			usingInternalDefaults = true;
-			scriptContext.logRaw("Using internal default trim exclusions. Error opening file '" + defaultExcludePath + "' : " + ioError, true);
+			scriptContext.logRaw(I18n.t("Using internal default trim exclusions. Error opening file '") + defaultExcludePath + "' : " + ioError, true);
 		}
 
 		try {
@@ -569,7 +570,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 
 		boolean newlyExcluded = this.excludedAnnotationTypes.add(classNode);
 		if (newlyExcluded && super.scriptContext.isVerbose() && reason != null && super.logWriter != null) {
-			super.logWriter.println("\tMatching for annotation attribute exclusion class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+			super.logWriter.println(I18n.t("\tMatching for annotation attribute exclusion class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 		}
 
 		return newlyExcluded;
@@ -772,7 +773,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(fieldNode.getOwnerClass())
-							+ "\" for trim because of \""
+							+ I18n.t("\" for trim because of \"")
 							+ reason
 							+ "\""
 					);
@@ -919,7 +920,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && reason != null && super.logWriter != null) {
-				super.logWriter.println("\tUnmatching class \"" + this.formatClassForDisplay(classNode) + "\" for trim because of \"" + reason + "\"");
+				super.logWriter.println("\tUnmatching class \"" + this.formatClassForDisplay(classNode) + I18n.t("\" for trim because of \"") + reason + "\"");
 			}
 		}
 	}
@@ -1004,11 +1005,11 @@ public class TrimExcludes extends InclusionExclusionManager {
 							overridingMethod = overridingOwner.findMethodNode(overridingMethod.getMethodSignature());
 							DebugUtils.assertNull(
 								overridingMethod,
-								"Multi-version class '"
+								I18n.t("Multi-version class '")
 									+ overridingOwner.getRawSourcePath()
-									+ "' does not contain a method '"
+									+ I18n.t("' does not contain a method '")
 									+ originalOverridingMethod.getSignature()
-									+ "' while processing class '"
+									+ I18n.t("' while processing class '")
 									+ currentOwner.getRawSourcePath()
 									+ "' (A)."
 							);
@@ -1033,11 +1034,11 @@ public class TrimExcludes extends InclusionExclusionManager {
 							overriddenMethod = overriddenOwner.findMethodNode(overriddenMethod.getMethodSignature());
 							DebugUtils.assertNull(
 								overriddenMethod,
-								"Multi-version class '"
+								I18n.t("Multi-version class '")
 									+ overriddenOwner.getRawSourcePath()
-									+ "' does not contain a method '"
+									+ I18n.t("' does not contain a method '")
 									+ originalOverriddenMethod.getSignature()
-									+ "' while processing class '"
+									+ I18n.t("' while processing class '")
 									+ currentOwner.getRawSourcePath()
 									+ "' (B)."
 							);
@@ -1249,7 +1250,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 
 		boolean newlyIncluded = this.excludedAnnotationTypes.remove(classNode);
 		if (newlyIncluded && super.scriptContext.isVerbose() && reason != null && super.logWriter != null) {
-			super.logWriter.println("\tUnmatching for annotation attribute exclusion class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+			super.logWriter.println(I18n.t("\tUnmatching for annotation attribute exclusion class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 		}
 
 		return newlyIncluded;
@@ -1482,7 +1483,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(methodNode.getMethodOwner())
-								+ "\" for trim because of \""
+								+ I18n.t("\" for trim because of \"")
 								+ reason
 								+ "\""
 						);
@@ -1499,7 +1500,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		}
 
 		Collections.sort(classes);
-		String trimVerb = preview ? "Would trim" : "Trimmed";
+		String trimVerb = preview ? I18n.t("Would trim") : "Trimmed";
 		int classCount = classes.size();
 
 		for (int classIndex = 0; classIndex < classCount; classIndex++) {
@@ -1536,15 +1537,15 @@ public class TrimExcludes extends InclusionExclusionManager {
 			if (!preview && super.scriptContext.isVerbose()) {
 				super.logWriter
 					.println(
-						"\tNB: Some \"static\" fields have been trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed."
+						I18n.t("\tNB: Some \"static\" fields have been trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed.")
 					);
 			}
 
 			if (printWriter != null) {
 				printWriter.println(
-					"NB: Some \"static\" fields "
+					I18n.t("NB: Some \"static\" fields ")
 						+ (preview ? "would be" : "have been")
-						+ " trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed."
+						+ I18n.t(" trimmed. Compilers can optimize accesses to the values of \"static\" fields such that the fields are never directly accessed.")
 				);
 			}
 		}

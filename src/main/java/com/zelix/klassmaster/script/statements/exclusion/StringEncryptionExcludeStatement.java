@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.exclusion;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
@@ -18,7 +19,7 @@ public class StringEncryptionExcludeStatement extends ExclusionInclusionStatemen
 	@Override
 	protected void printStatementMessage(ScriptContext scriptContext) {
 		PrintWriter writer = scriptContext.getWriter();
-		String message = AbstractScriptNode.getTimestampPrefix() + " Setting string encryption exclusions...";
+		String message = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Setting string encryption exclusions...");
 		writer.println(message);
 		System.out.println(message);
 	}

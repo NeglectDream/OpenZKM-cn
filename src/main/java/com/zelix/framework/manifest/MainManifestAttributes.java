@@ -1,5 +1,6 @@
 package com.zelix.framework.manifest;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.signature.MethodSignature;
 import com.zelix.framework.wrappers.ClassNode;
@@ -59,7 +60,7 @@ public class MainManifestAttributes extends AbstractManifestSection {
 						}
 						break;
 					default:
-						DebugUtils.assertTrue(false, new String[]{"'" + attributeName + "' has invalid value '" + attributeValue + "' : " + fieldIndex});
+						DebugUtils.assertTrue(false, new String[]{"'" + attributeName + I18n.t("' has invalid value '") + attributeValue + "' : " + fieldIndex});
 				}
 			}
 
@@ -132,7 +133,7 @@ public class MainManifestAttributes extends AbstractManifestSection {
 								}
 								break;
 							default:
-								DebugUtils.assertTrue(false, new String[]{"'" + attributeName + "' has invalid value '" + midletAttributeValue + "' : " + midletFieldIndex});
+								DebugUtils.assertTrue(false, new String[]{"'" + attributeName + I18n.t("' has invalid value '") + midletAttributeValue + "' : " + midletFieldIndex});
 						}
 					}
 				}
@@ -260,7 +261,7 @@ public class MainManifestAttributes extends AbstractManifestSection {
 				String versionText = configurationValue.substring(dashIndex + 1);
 				return versionText.startsWith("1.0");
 			} else {
-				throw new ZKMException("Invalid MicroEdition-Configuration '" + configurationValue + "' in manifest");
+				throw new ZKMException(I18n.t("Invalid MicroEdition-Configuration '") + configurationValue + "' in manifest");
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package com.zelix;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.klassmaster.AbstractBootstrap;
 import com.zelix.klassmaster.config.Options;
@@ -29,7 +30,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 
 	public ZKMStackTraceTranslate(String changeLogFileName, String classpath) {
 		if (changeLogFileName == null) {
-			throw new IllegalArgumentException("Change log file name must not be null");
+			throw new IllegalArgumentException(I18n.t("Change log file name must not be null"));
 		} else {
 			String[] changeLogFileNameArray = new String[]{changeLogFileName};
 			this.mandatoryContruction(changeLogFileNameArray, classpath);
@@ -53,30 +54,30 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 		try {
 			AbstractBootstrap.showStackTraceTranslate();
 		} catch (IllegalAccessException ignored) {
-			System.err.println(ErrorMessages.lineSeparator + "Unexpected Error [B]. Please report the problem to bugs2" + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
+			System.err.println(ErrorMessages.lineSeparator + I18n.t("Unexpected Error [B]. Please report the problem to bugs2") + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
 		} catch (NoClassDefFoundError noClassDefFoundError) {
 			String classpath = System.getProperty("java.class.path");
 			if (classpath != null) {
 				if (classpath.indexOf("ZKMTranslate.jar") == -1) {
-					System.err.println("Startup Error. (Check that ZKMTranslate.jar is in classpath) (1)");
+					System.err.println(I18n.t("Startup Error. (Check that ZKMTranslate.jar is in classpath) (1)"));
 				} else if (isTranslateJarInClasspath(classpath)) {
-					System.err.println(ErrorMessages.lineSeparator + "Unexpected Error [C]. Please report the problem to bugs2" + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
+					System.err.println(ErrorMessages.lineSeparator + I18n.t("Unexpected Error [C]. Please report the problem to bugs2") + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
 				} else {
-					System.err.println("Startup Error. (ZKMTranslate.jar not found where specified by classpath)");
+					System.err.println(I18n.t("Startup Error. (ZKMTranslate.jar not found where specified by classpath)"));
 				}
 			} else {
-				System.err.println("Startup Error. (Check that ZKMTranslate.jar is in classpath) (2)");
+				System.err.println(I18n.t("Startup Error. (Check that ZKMTranslate.jar is in classpath) (2)"));
 			}
 
-			System.err.println("Classpath is: \"" + classpath + "\"");
+			System.err.println(I18n.t("Classpath is: \"") + classpath + "\"");
 		} catch (InvocationTargetException invocationTargetException) {
 			Throwable targetException = invocationTargetException.getTargetException();
-			System.err.println(ErrorMessages.lineSeparator + "Unexpected Error [D]. Please report the problem to bugs2" + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
+			System.err.println(ErrorMessages.lineSeparator + I18n.t("Unexpected Error [D]. Please report the problem to bugs2") + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
 			targetException.printStackTrace(System.err);
 		} catch (NoSuchMethodException noSuchMethodException) {
-			System.err.println(ErrorMessages.lineSeparator + "Unexpected Error [E]. Please report the problem to bugs2" + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
+			System.err.println(ErrorMessages.lineSeparator + I18n.t("Unexpected Error [E]. Please report the problem to bugs2") + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
 		} catch (Throwable throwable) {
-			System.err.println(ErrorMessages.lineSeparator + "Unexpected Error [G]. Please report the problem to bugs2" + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
+			System.err.println(ErrorMessages.lineSeparator + I18n.t("Unexpected Error [G]. Please report the problem to bugs2") + CopyrightConstants.EMAIL + ErrorMessages.lineSeparator);
 			throwable.printStackTrace(System.err);
 		}
 	}
@@ -116,7 +117,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 		try {
 			translatedClassName = this.stacktraceAnalyzer.translateClassName(className);
 		} catch (ZKMException zkmException) {
-			translatedClassName = "ZKM ERROR (2): \"" + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
+			translatedClassName = I18n.t("ZKM ERROR (2): \"") + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
 		}
 
 		return translatedClassName;
@@ -126,7 +127,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 		try {
 			return this.stacktraceAnalyzer.translateMethodName(className, methodName, parameterTypes, returnType);
 		} catch (ZKMException zkmException) {
-			return "ZKM ERROR (4): \"" + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
+			return I18n.t("ZKM ERROR (4): \"") + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
 		}
 	}
 
@@ -135,18 +136,18 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 			signature = signature.trim();
 			int spaceIndex = signature.indexOf(" ");
 			if (spaceIndex <= -1) {
-				return "'" + signature + "' is not a valid method signature (3)";
+				return "'" + signature + I18n.t("' is not a valid method signature (3)");
 			} else {
 				String returnType = signature.substring(0, spaceIndex);
 				String signatureBody = signature.substring(spaceIndex + 1).trim();
 				int openParenIndex = signatureBody.indexOf("(");
 				if (openParenIndex <= 0) {
-					return "'" + signature + "' is not a valid method signature (2)";
+					return "'" + signature + I18n.t("' is not a valid method signature (2)");
 				} else {
 					String methodName = signatureBody.substring(0, openParenIndex);
 					int closeParenIndex = signatureBody.indexOf(")", openParenIndex);
 					if (closeParenIndex <= -1) {
-						return "'" + signature + "' is not a valid method signature (1)";
+						return "'" + signature + I18n.t("' is not a valid method signature (1)");
 					} else {
 						String parameterList = signatureBody.substring(openParenIndex + 1, closeParenIndex);
 						ArrayList<String> parameterTypes = new ArrayList<>();
@@ -163,7 +164,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 				}
 			}
 		} catch (ZKMException zkmException) {
-			return "ZKM ERROR (5): \"" + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
+			return I18n.t("ZKM ERROR (5): \"") + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
 		}
 	}
 
@@ -186,7 +187,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 			methodsBuffer.append("]");
 			possibleMethodsText = methodsBuffer.toString();
 		} catch (ZKMException zkmException) {
-			possibleMethodsText = "ZKM ERROR (3): \"" + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
+			possibleMethodsText = I18n.t("ZKM ERROR (3): \"") + zkmException.getMessage() + "\"" + ErrorMessages.lineSeparator;
 		}
 
 		return possibleMethodsText;
@@ -206,11 +207,11 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 				classpathErrorText = GlobalUtils.toQuotedString(GlobalUtils.formatTempFileNames(this.classpathErrorPaths));
 			}
 
-			translatedStackTrace = "ZKM ERROR (1): \""
+			translatedStackTrace = I18n.t("ZKM ERROR (1): \"")
 				+ zkmException.getMessage()
 				+ "\""
 				+ ErrorMessages.lineSeparator
-				+ (classpathErrorText != null ? "Initial classpath paths in error : " + classpathErrorText + DebugUtils.LINE_SEPARATOR : "");
+				+ (classpathErrorText != null ? I18n.t("Initial classpath paths in error : ") + classpathErrorText + DebugUtils.LINE_SEPARATOR : "");
 		}
 
 		return translatedStackTrace;
@@ -227,7 +228,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 
 		for (String changeLogFileName : changeLogFileNames) {
 			if (changeLogFileName == null) {
-				throw new IllegalArgumentException("Change log file name " + fileIndex + " must not be null");
+				throw new IllegalArgumentException(I18n.t("Change log file name ") + fileIndex + " must not be null");
 			}
 
 			this.changeLogFileNames.add(changeLogFileName);

@@ -1,5 +1,6 @@
 package com.zelix.exceptions;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.changelogs.parser.ChangeLogsTokenList;
 import com.zelix.klassmaster.changelogs.parser.Token3;
 import com.zelix.klassmaster.config.Options;
@@ -122,9 +123,9 @@ public class ChangeLogsParserException extends RuntimeException implements Chang
 				+ "."
 				+ this.lineSeparator;
 			if (this.expectedTokenSequences.length == 1) {
-				messageBuffer = messageBuffer + "Was expecting:" + this.lineSeparator + "    ";
+				messageBuffer = messageBuffer + I18n.t("Was expecting:") + this.lineSeparator + "    ";
 			} else {
-				messageBuffer = messageBuffer + "Was expecting one of:" + this.lineSeparator + "    ";
+				messageBuffer = messageBuffer + I18n.t("Was expecting one of:") + this.lineSeparator + "    ";
 			}
 
 			return messageBuffer + expectedText;

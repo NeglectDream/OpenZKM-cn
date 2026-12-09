@@ -1,5 +1,6 @@
 package com.zelix.ui.components;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.utils.FileChooserUtils;
 import java.awt.Component;
 import java.awt.Graphics;
@@ -39,7 +40,7 @@ public class DirectoryComboBox extends JComboBox<File> implements FileSelectorCo
 		}
 
 		this.setRenderer(new DirectoryListCellRenderer(this));
-		this.setToolTipText("Current folder being listed");
+		this.setToolTipText(I18n.t("Current folder being listed"));
 	}
 
 	@Override

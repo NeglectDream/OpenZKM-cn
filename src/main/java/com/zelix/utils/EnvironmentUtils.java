@@ -1,4 +1,6 @@
 package com.zelix.utils;
+import com.zelix.i18n.I18n;
+
 
 public class EnvironmentUtils {
 	private static final String javaClassVersionString = System.getProperty("java.class.version");
@@ -14,7 +16,7 @@ public class EnvironmentUtils {
 
 	public static int getClassVersionForRuntime(int javaVersion) {
 		if (javaVersion < 1) {
-			throw new IllegalArgumentException("Invalid Java runtime version '" + javaVersion + "'");
+			throw new IllegalArgumentException(I18n.t("Invalid Java runtime version '") + javaVersion + "'");
 		} else {
 			switch (javaVersion) {
 				case 1:

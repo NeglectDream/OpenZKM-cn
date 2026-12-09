@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
@@ -39,7 +40,7 @@ public class ApplicationXmlHandler extends AbstractFrameworkXmlHandler {
 	@Override
 	public void handleCharacterData(String characterData, String tagName, List<Object> outputFragments) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (2)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (2)");
 		} else {
 			if (!tagName.equals("small-icon") && !tagName.equals("large-icon") && !tagName.equals("java")) {
 				outputFragments.add(this.remapAttributeValue(characterData, tagName, true));
@@ -55,7 +56,7 @@ public class ApplicationXmlHandler extends AbstractFrameworkXmlHandler {
 		String characterData, String tagName, Map<ClassNode, String> classReferences, Map<FieldNode, String> fieldReferences, Map<MethodNode, String> methodReferences, DualKeyMap<MethodNode, String, Object> methodAccessorReferences
 	) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (2a)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (2a)");
 		} else {
 			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
 			if (!tagName.equals("small-icon") && !tagName.equals("large-icon") && !tagName.equals("java")) {

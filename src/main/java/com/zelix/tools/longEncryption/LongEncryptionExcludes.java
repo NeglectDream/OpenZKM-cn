@@ -1,5 +1,6 @@
 package com.zelix.tools.longEncryption;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.FieldNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -39,11 +40,11 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 			if (super.excludedClasses.containsKey(ownerClass)) {
 				super.scriptContext
 					.logWarning(
-						"Cannot UNexclude initialization value of field \""
+						I18n.t("Cannot UNexclude initialization value of field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(field, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(ownerClass)
-							+ "\" because class is excluded from all Long encryption."
+							+ I18n.t("\" because class is excluded from all Long encryption.")
 					);
 			} else {
 				ClassNode removedOwnerClass = super.excludedFields.remove(field);
@@ -53,11 +54,11 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 					if (super.scriptContext.isVerbose() && super.logWriter != null) {
 						super.logWriter
 							.println(
-								"\tUNEXCLUDING initialization value of field \""
+								I18n.t("\tUNEXCLUDING initialization value of field \"")
 									+ ExcludeStatementManager.formatFieldForDisplay(field, this)
 									+ "\" in class \""
 									+ this.formatClassForDisplay(ownerClass)
-									+ "\" from Long Constant Encryption because of \""
+									+ I18n.t("\" from Long Constant Encryption because of \"")
 									+ reason
 									+ "\""
 							);
@@ -82,7 +83,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tExcluding from Long Constant Encryption class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from Long Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 
@@ -136,7 +137,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 
 		Collections.sort(distinctExclusionParameters, new ExcludeSorter());
 		if (super.scriptContext.isVerbose() && distinctExclusionParameters.size() > 0) {
-			super.logWriter.println("\tLong Constant Encryption Exclusion parameters:");
+			super.logWriter.println(I18n.t("\tLong Constant Encryption Exclusion parameters:"));
 
 			for (RenameFilterParameter exclusionParameterToDisplay : distinctExclusionParameters) {
 				super.logWriter.println("\t\t\"" + exclusionParameterToDisplay + "\"");
@@ -147,18 +148,18 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 			if (!exclusionParameterToApply.isClassTarget() && !exclusionParameterToApply.isFieldTarget() && !exclusionParameterToApply.isMethodTarget()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Parameter '" + exclusionParameterToApply + "' in 'encryptLongConstantsExclude' statement is not a class, field or method exclusion parameter. It will be ignored.", true
+						I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptLongConstantsExclude' statement is not a class, field or method exclusion parameter. It will be ignored."), true
 					);
 			} else if (exclusionParameterToApply.isClassTarget() && exclusionParameterToApply.isLinkClass()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'encryptLongConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptLongConstantsExclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			} else if (exclusionParameterToApply.isFieldTarget() && exclusionParameterToApply.isClassSpecifierRecursive()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'encryptLongConstantsExclude' statement cannot use the '^' syntax. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptLongConstantsExclude' statement cannot use the '^' syntax. It will be ignored."), true);
 			} else {
 				if (exclusionParameterToApply.isClassTarget() && exclusionParameterToApply.isClassWildcard()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'encryptLongConstantsExclude' cannot use the '+' tag. The tag will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'encryptLongConstantsExclude' cannot use the '+' tag. The tag will be ignored."), true);
 				}
 
 				exclusionParameterToApply.applyLongEncryptionExclusion(this);
@@ -190,13 +191,13 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		if (distinctInclusionParameters.size() > 0 && distinctExclusionParameters.size() == 0) {
 			super.scriptContext
 				.logWarningInternal(
-					"A 'encryptLongConstantsUnexclude' statement can only operate on the results of a 'encryptLongConstantsExclude' statement. No 'encryptLongConstantsExclude' statement is in effect so the 'encryptLongConstantsUnexclude' statement will be ignored.",
+					I18n.t("A 'encryptLongConstantsUnexclude' statement can only operate on the results of a 'encryptLongConstantsExclude' statement. No 'encryptLongConstantsExclude' statement is in effect so the 'encryptLongConstantsUnexclude' statement will be ignored."),
 					true
 				);
 		} else {
 			Collections.sort(distinctInclusionParameters, new ExcludeSorter());
 			if (super.scriptContext.isVerbose() && distinctInclusionParameters.size() > 0) {
-				super.logWriter.println("\tLong Constant Encryption Unexclusion parameters:");
+				super.logWriter.println(I18n.t("\tLong Constant Encryption Unexclusion parameters:"));
 
 				for (RenameFilterParameter inclusionParameterToDisplay : distinctInclusionParameters) {
 					super.logWriter.println("\t\t\"" + inclusionParameterToDisplay + "\"");
@@ -207,18 +208,18 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 				if (!inclusionParameterToApply.isClassTarget() && !inclusionParameterToApply.isFieldTarget() && !inclusionParameterToApply.isMethodTarget()) {
 					super.scriptContext
 						.logWarningInternal(
-							"Parameter '" + inclusionParameterToApply + "' in 'encryptLongConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored.", true
+							I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptLongConstantsUnexclude' statement is not a class, field or method exclusion parameter. It will be ignored."), true
 						);
 				} else if (inclusionParameterToApply.isClassTarget() && inclusionParameterToApply.isLinkClass()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + inclusionParameterToApply + "' in 'encryptLongConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptLongConstantsUnexclude' statement cannot use the '<link>' syntax. It will be ignored."), true);
 				} else if (inclusionParameterToApply.isFieldTarget() && inclusionParameterToApply.isClassSpecifierRecursive()) {
 					super.scriptContext
-						.logWarningInternal("Parameter '" + inclusionParameterToApply + "' in 'encryptLongConstantsUnexclude' statement cannot use the '^' syntax. It will be ignored.", true);
+						.logWarningInternal(I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptLongConstantsUnexclude' statement cannot use the '^' syntax. It will be ignored."), true);
 				} else {
 					if (inclusionParameterToApply.isClassTarget() && inclusionParameterToApply.isClassWildcard()) {
 						super.scriptContext
-							.logWarningInternal("Parameter '" + inclusionParameterToApply + "' in 'encryptLongConstantsUnexclude' cannot use the '+' tag. The tag will be ignored.", true);
+							.logWarningInternal(I18n.t("Parameter '") + inclusionParameterToApply + I18n.t("' in 'encryptLongConstantsUnexclude' cannot use the '+' tag. The tag will be ignored."), true);
 					}
 
 					inclusionParameterToApply.applyLongEncryptionInclusion(this);
@@ -259,7 +260,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		Object removedClass = super.excludedClasses.remove(classNode);
 		if (removedClass != null) {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tUNEXCLUDING from Long Constant Encryption class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from Long Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 
 			super.processableClasses.put(classNode, classNode);
@@ -269,7 +270,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass == null && removedExcludedFields != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					"\tUNEXCLUDING from Long Constant Encryption initialization values of all fields of class \""
+					I18n.t("\tUNEXCLUDING from Long Constant Encryption initialization values of all fields of class \"")
 						+ this.formatClassForDisplay(classNode)
 						+ "\" because of \""
 						+ reason
@@ -290,7 +291,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass == null && removedExcludedMethods != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					"\tUNEXCLUDING from Long Constant Encryption all long constants referenced by methods of class \""
+					I18n.t("\tUNEXCLUDING from Long Constant Encryption all long constants referenced by methods of class \"")
 						+ this.formatClassForDisplay(classNode)
 						+ "\" because of \""
 						+ reason
@@ -317,11 +318,11 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 				ClassNode displayOwnerClass = method.getMethodOwner();
 				super.logWriter
 					.println(
-						"\tExcluding all Long constants in method \""
+						I18n.t("\tExcluding all Long constants in method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(method, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(displayOwnerClass)
-							+ "\" from Long Constant Encryption because of \""
+							+ I18n.t("\" from Long Constant Encryption because of \"")
 							+ reason
 							+ "\""
 					);
@@ -339,11 +340,11 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 					ClassNode displayOwnerClass = field.getOwnerClass();
 					super.logWriter
 						.println(
-							"\tExcluding initialization value of field \""
+							I18n.t("\tExcluding initialization value of field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(field, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(displayOwnerClass)
-								+ "\" from Long Constant Encryption because of \""
+								+ I18n.t("\" from Long Constant Encryption because of \"")
 								+ reason
 								+ "\""
 						);
@@ -366,11 +367,11 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		if (super.excludedClasses.containsKey(ownerClass)) {
 			super.scriptContext
 				.logWarning(
-					"Cannot UNexclude Long constants in method \""
+					I18n.t("Cannot UNexclude Long constants in method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(method, this)
 						+ "\" in class \""
 						+ this.formatClassForDisplay(ownerClass)
-						+ "\" because class is excluded from all Long Constant Encryption."
+						+ I18n.t("\" because class is excluded from all Long Constant Encryption.")
 				);
 		} else {
 			ClassNode removedOwnerClass = this.excludedMethods.remove(method);
@@ -380,11 +381,11 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 				if (super.scriptContext.isVerbose() && super.logWriter != null) {
 					super.logWriter
 						.println(
-							"\tUNEXCLUDING all Long constants in method \""
+							I18n.t("\tUNEXCLUDING all Long constants in method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(method, this)
 								+ "\" in class \""
 								+ this.formatClassForDisplay(ownerClass)
-								+ "\" from Long Constant Encryption because of \""
+								+ I18n.t("\" from Long Constant Encryption because of \"")
 								+ reason
 								+ "\""
 						);

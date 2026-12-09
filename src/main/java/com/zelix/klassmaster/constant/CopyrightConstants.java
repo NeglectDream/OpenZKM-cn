@@ -1,4 +1,6 @@
 package com.zelix.klassmaster.constant;
+import com.zelix.i18n.I18n;
+
 
 public class CopyrightConstants {
 	public static final String NAME = "Zelix KlassMaster";
@@ -11,16 +13,16 @@ public class CopyrightConstants {
 	public static final String COPYRIGHT2 = "All rights reserved";
 	public static final String COPYRIGHT_FULL = COPYRIGHT + " " + COPYRIGHT2;
 	private final String[] licenseInfo = new String[]{
-		"License No.:                                         ",
+		I18n.t("License No.:                                         "),
 		"None                                               ",
-		"License Type:                                        ",
-		"Bug demonstration only                                               ",
+		I18n.t("License Type:                                        "),
+		I18n.t("Bug demonstration only                                               "),
 		"Licensee:                                            ",
-		"No license - Bug demonstration purposes only.                                                ",
+		I18n.t("No license - Bug demonstration purposes only.                                                "),
 		"                                                     ",
 		"                                               ",
-		"Not used                                             ",
-		"Not used                                             "
+		I18n.t("Not used                                             "),
+		I18n.t("Not used                                             ")
 	};
 
 	public String getLicenseStr() {

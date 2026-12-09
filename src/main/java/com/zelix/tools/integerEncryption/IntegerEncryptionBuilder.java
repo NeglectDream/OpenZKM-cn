@@ -1,5 +1,6 @@
 package com.zelix.tools.integerEncryption;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.attributes.code.TryCatchBlockInfo;
@@ -1142,7 +1143,7 @@ public class IntegerEncryptionBuilder {
 				LocalVariableTable desDecryptLocalVariables = new LocalVariableTable(true, "(IJ)I", 14);
 				ArrayList<AbstractInsnNode> desDecryptInstructions = new ArrayList<>();
 				this.generateDesDecryptionCode(desDecryptLocalVariables, desDecryptInstructions, usesLongArray, encryptedLongsArrayField, desDecryptTryCatchBlocks, cpEntries, constantPoolManager, workspace, classProvider);
-				MethodNode desDecryptMethodNode = this.targetClass.createUniqueMethod("(IJ)I", desDecryptInstructions, 6, 14, 1, desDecryptLocalVariables, desDecryptTryCatchBlocks, "Integer Constant Encryption", cpEntries, inheritance, workspace, 11);
+				MethodNode desDecryptMethodNode = this.targetClass.createUniqueMethod("(IJ)I", desDecryptInstructions, 6, 14, 1, desDecryptLocalVariables, desDecryptTryCatchBlocks, I18n.t("Integer Constant Encryption"), cpEntries, inheritance, workspace, 11);
 				this.indyDecryptMethod = this.targetClass.getOrCreateAnyMethodRef(desDecryptMethodNode, cpEntries);
 				if (useIndy) {
 					LocalVariableTable bootstrapLocalVariables = new LocalVariableTable(
@@ -1159,7 +1160,7 @@ public class IntegerEncryptionBuilder {
 							1,
 							bootstrapLocalVariables,
 							new TryCatchBlockInfo[0],
-							"Integer Constant Encryption",
+							I18n.t("Integer Constant Encryption"),
 							cpEntries,
 							inheritance,
 							workspace,
@@ -1181,7 +1182,7 @@ public class IntegerEncryptionBuilder {
 							1,
 							callSiteLocalVariables,
 							callSiteTryCatchBlocks,
-							"Integer Constant Encryption",
+							I18n.t("Integer Constant Encryption"),
 							cpEntries,
 							inheritance,
 							workspace,
@@ -1204,7 +1205,7 @@ public class IntegerEncryptionBuilder {
 				LocalVariableTable plainDecryptLocalVariables = new LocalVariableTable(true, "(IJ)I", 4);
 				ArrayList<AbstractInsnNode> plainDecryptInstructions = new ArrayList<>();
 				this.generateDecryptionCode(plainDecryptLocalVariables, plainDecryptInstructions, encryptedLongsArrayField, cpEntries, constantPoolManager, workspace, classProvider);
-				MethodNode plainDecryptMethodNode = this.targetClass.createUniqueMethod("(IJ)I", plainDecryptInstructions, 8, 4, 1, plainDecryptLocalVariables, plainDecryptTryCatchBlocks, "Integer Constant Encryption", cpEntries, inheritance, workspace, 11);
+				MethodNode plainDecryptMethodNode = this.targetClass.createUniqueMethod("(IJ)I", plainDecryptInstructions, 8, 4, 1, plainDecryptLocalVariables, plainDecryptTryCatchBlocks, I18n.t("Integer Constant Encryption"), cpEntries, inheritance, workspace, 11);
 				this.decryptMethod = this.targetClass.getOrCreateAnyMethodRef(plainDecryptMethodNode, cpEntries);
 			} else {
 				this.globalKey = this.randomLongIterator.next();

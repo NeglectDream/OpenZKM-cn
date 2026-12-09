@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.framework.constant.ConstantPoolVisitor;
 import com.zelix.framework.writer.base.AbstractConstantPoolWriter;
@@ -70,7 +71,7 @@ public class UTFStringWriter extends TypeWriter implements IVisitable, Stringabl
 		dos.writeByte(TYPE_TAG.getTagID());
 		byte[] utf8Bytes = GlobalUtils.toUTF8(this.value);
 		DebugUtils.assertTrue(
-			utf8Bytes.length <= 65535, new String[]{"String too long in class '" + this.getOwnerSourcePath() + "' : " + utf8Bytes.length + " : " + this.value.length()}
+			utf8Bytes.length <= 65535, new String[]{I18n.t("String too long in class '") + this.getOwnerSourcePath() + "' : " + utf8Bytes.length + " : " + this.value.length()}
 		);
 		dos.writeShort(utf8Bytes.length);
 		dos.write(utf8Bytes);

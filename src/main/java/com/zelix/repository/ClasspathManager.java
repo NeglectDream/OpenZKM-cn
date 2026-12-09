@@ -1,5 +1,6 @@
 package com.zelix.repository;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.ChangeTrackingNotifier;
 import com.zelix.exceptions.FileException;
 import com.zelix.framework.AbstractClassNode;
@@ -89,9 +90,9 @@ public class ClasspathManager extends ChangeTrackingNotifier {
 		}
 
 		if (hasManifestDerivedPaths(invalidPaths)) {
-			messageBuilder.append(" Any path marked with '");
+			messageBuilder.append(I18n.t(" Any path marked with '"));
 			messageBuilder.append(ClasspathScanner.MANIFEST_PATH_MARKER);
-			messageBuilder.append("' was derived from the \"Class-Path\" attribute contained in the manifest of one or more JARs.");
+			messageBuilder.append(I18n.t("' was derived from the \"Class-Path\" attribute contained in the manifest of one or more JARs."));
 		}
 
 		return messageBuilder.toString();

@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LookupException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -57,7 +58,7 @@ public class ResolvedMethodHandleWriter extends BaseMethodHandleWriter implement
 			case REF_INVOKE_STATIC:
 				return true;
 			default:
-				throw new LookupException("Unhandled reference kind : " + this.kind + " : " + this.getOwnerSourcePath());
+				throw new LookupException(I18n.t("Unhandled reference kind : ") + this.kind + " : " + this.getOwnerSourcePath());
 		}
 	}
 

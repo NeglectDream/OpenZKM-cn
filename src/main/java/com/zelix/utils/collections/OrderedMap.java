@@ -1,5 +1,6 @@
 package com.zelix.utils.collections;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.GlobalUtils;
 import com.zelix.utils.collections.readOnly.ReadOnlyEntry;
 import com.zelix.utils.collections.readOnly.ReadOnlySet;
@@ -49,12 +50,12 @@ public class OrderedMap<K, V> implements Serializable, Map<K, V> {
 
 	public synchronized V setEntryAt(int index, K key, V value) {
 		if (index < 0 || index >= this.orderedEntryList.size()) {
-			throw new IllegalArgumentException("Index " + index + " out of range : " + this.orderedEntryList.size());
+			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
 		} else if (this.backingMap.containsKey(key)) {
 			if (this.backingMap.get(key).equals(this.orderedEntryList.get(index))) {
 				return this.orderedEntryList.get(index).getValue();
 			} else {
-				throw new IllegalArgumentException("'" + key + "' is not a unique key");
+				throw new IllegalArgumentException("'" + key + I18n.t("' is not a unique key"));
 			}
 		} else {
 			KeyValuePair<K, V> newEntry = new KeyValuePair<>(key, value);
@@ -82,7 +83,7 @@ public class OrderedMap<K, V> implements Serializable, Map<K, V> {
 			KeyValuePair<K, V> removedEntry = this.orderedEntryList.remove(index);
 			return this.backingMap.remove(removedEntry.getKey()).getValue();
 		} else {
-			throw new IllegalArgumentException("Index " + index + " out of range : " + this.orderedEntryList.size());
+			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
 		}
 	}
 
@@ -217,7 +218,7 @@ public class OrderedMap<K, V> implements Serializable, Map<K, V> {
 		if (index >= 0 && index < this.orderedEntryList.size()) {
 			return this.orderedEntryList.get(index).getKey();
 		} else {
-			throw new IllegalArgumentException("Index " + index + " out of range : " + this.orderedEntryList.size());
+			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
 		}
 	}
 

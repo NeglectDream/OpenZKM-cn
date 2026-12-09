@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -45,7 +46,7 @@ public class DynamicConstantWriter extends BaseDynamicCallWriter {
 
 			AbstractClassNode constantPoolOwnerClassNode = this.getOwnerClassNode();
 			Integer innerClassOrdinal = constantPoolOwnerClassNode.hasInnerClassOrdinal() ? constantPoolOwnerClassNode.getInnerClassOrdinal() : null;
-			classProvider.getClassNode(internalName, innerClassOrdinal, "looking for class '" + GlobalUtils.internalToBinaryName(internalName) + "' which is referenced in class '" + this.getOwnerRawSourcePath() + "'");
+			classProvider.getClassNode(internalName, innerClassOrdinal, I18n.t("looking for class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' which is referenced in class '") + this.getOwnerRawSourcePath() + "'");
 		}
 	}
 

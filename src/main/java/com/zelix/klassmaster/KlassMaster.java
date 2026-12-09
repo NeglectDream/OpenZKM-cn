@@ -1,5 +1,6 @@
 package com.zelix.klassmaster;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.*;
 import com.zelix.framework.tree.ArchiveNode;
 import com.zelix.framework.tree.ClasspathResource;
@@ -113,7 +114,7 @@ public class KlassMaster extends CopyrightConstants {
 			String currentDate = GlobalUtils.getTimestampPrefix();
 			FileConsoleLogger fileConsoleLogger = new FileConsoleLogger(writer, currentDate.length(), true, scriptContext);
 			EmptyConsumer consumer = EmptyConsumer.create();
-			writer.println(currentDate + " Saving all classes into \"" + outputJarFile + "\"");
+			writer.println(currentDate + I18n.t(" Saving all classes into \"") + outputJarFile + "\"");
 			System.out.println(currentDate + " Saving " + workspace.getClassesCount() + " classes...");
 			workspace.writeWorkspace(3, false, false, null, outputJarFile.getParentFile(), fileConsoleLogger, scriptContext, consumer);
 		} catch (IOException ioException) {
@@ -175,7 +176,7 @@ public class KlassMaster extends CopyrightConstants {
 					if (args[argIndex].equalsIgnoreCase("-?")) {
 						this.printHelpAndExit();
 					} else if (args[argIndex].startsWith("-")) {
-						this.printError("\"" + args[argIndex] + "\" is not a valid ZKM Script file name");
+						this.printError("\"" + args[argIndex] + I18n.t("\" is not a valid ZKM Script file name"));
 					}
 
 					zkmScriptFilePath = args[argIndex];
@@ -189,81 +190,81 @@ public class KlassMaster extends CopyrightConstants {
 					if (++argIndex < args.length) {
 						logFilePath = args[argIndex];
 						if (logFilePath.startsWith("-")) {
-							this.printError("\"" + logFilePath + "\" is not a valid log file name");
+							this.printError("\"" + logFilePath + I18n.t("\" is not a valid log file name"));
 						}
 					} else {
-						this.printError("Missing log file name");
+						this.printError(I18n.t("Missing log file name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-tl")) {
 					if (++argIndex < args.length) {
 						trimLogFilePath = args[argIndex];
 						if (trimLogFilePath.startsWith("-")) {
-							this.printError("\"" + trimLogFilePath + "\" is not a valid trim log file name");
+							this.printError("\"" + trimLogFilePath + I18n.t("\" is not a valid trim log file name"));
 						}
 					} else {
-						this.printError("Missing trim log file name");
+						this.printError(I18n.t("Missing trim log file name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-de")) {
 					if (++argIndex < args.length) {
 						defaultExcludeFilePath = args[argIndex];
 						if (defaultExcludeFilePath.startsWith("-")) {
-							this.printError("\"" + defaultExcludeFilePath + "\" is not a valid default exclude file name");
+							this.printError("\"" + defaultExcludeFilePath + I18n.t("\" is not a valid default exclude file name"));
 						}
 					} else {
-						this.printError("Missing default exclude file name");
+						this.printError(I18n.t("Missing default exclude file name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-dte")) {
 					if (++argIndex < args.length) {
 						defaultTrimExcludeFilePath = args[argIndex];
 						if (defaultTrimExcludeFilePath.startsWith("-")) {
-							this.printError("\"" + defaultTrimExcludeFilePath + "\" is not a valid default trim exclude file name");
+							this.printError("\"" + defaultTrimExcludeFilePath + I18n.t("\" is not a valid default trim exclude file name"));
 						}
 					} else {
-						this.printError("Missing default trim exclude file name");
+						this.printError(I18n.t("Missing default trim exclude file name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-dpe")) {
 					if (++argIndex < args.length) {
 						defaultMethodParameterChangesExcludeFilePath = args[argIndex];
 						if (defaultMethodParameterChangesExcludeFilePath.startsWith("-")) {
-							this.printError("\"" + defaultMethodParameterChangesExcludeFilePath + "\" is not a valid default method parameter changes exclude file name");
+							this.printError("\"" + defaultMethodParameterChangesExcludeFilePath + I18n.t("\" is not a valid default method parameter changes exclude file name"));
 						}
 					} else {
-						this.printError("Missing default method parameter changes exclude file name");
+						this.printError(I18n.t("Missing default method parameter changes exclude file name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-dpo")) {
 					if (++argIndex < args.length) {
 						defaultMethodParameterObfuscationExcludeFilePath = args[argIndex];
 						if (defaultMethodParameterObfuscationExcludeFilePath.startsWith("-")) {
-							this.printError("\"" + defaultMethodParameterObfuscationExcludeFilePath + "\" is not a valid default method parameter obfuscation exclude file name");
+							this.printError("\"" + defaultMethodParameterObfuscationExcludeFilePath + I18n.t("\" is not a valid default method parameter obfuscation exclude file name"));
 						}
 					} else {
-						this.printError("Missing default method parameter changes exclude file name");
+						this.printError(I18n.t("Missing default method parameter changes exclude file name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-dd")) {
 					if (++argIndex < args.length) {
 						defaultDirectory = args[argIndex];
 						if (defaultDirectory.startsWith("-")) {
-							this.printError("\"" + defaultDirectory + "\" is not a valid 'default directory' name");
+							this.printError("\"" + defaultDirectory + I18n.t("\" is not a valid 'default directory' name"));
 						}
 					} else {
-						this.printError("Missing 'files directory' name");
+						this.printError(I18n.t("Missing 'files directory' name"));
 					}
 				} else if (args[argIndex].toLowerCase().startsWith("-ro")) {
 					if (++argIndex < args.length) {
 						redirectStdOutFileName = args[argIndex];
 						if (redirectStdOutFileName.startsWith("-")) {
-							this.printError("\"" + redirectStdOutFileName + "\" is not a valid stdout redirect file name");
+							this.printError("\"" + redirectStdOutFileName + I18n.t("\" is not a valid stdout redirect file name"));
 						}
 					} else {
-						this.printError("Missing stdout redirect file name");
+						this.printError(I18n.t("Missing stdout redirect file name"));
 					}
 				} else {
-					this.printError("\"" + args[argIndex] + "\" is not a valid parameter");
+					this.printError("\"" + args[argIndex] + I18n.t("\" is not a valid parameter"));
 				}
 			}
 
 			if (zkmScriptFilePath == null) {
-				this.printError("Missing ZKM Script file name");
+				this.printError(I18n.t("Missing ZKM Script file name"));
 			}
 
 			boolean hasSavePermission = this.getLicenseInfoLine(3).contains(SAVE_PERMISSION_MARKER);
@@ -340,12 +341,12 @@ public class KlassMaster extends CopyrightConstants {
 		} else {
 			String reason;
 			if (zkmTreatAsProguardReasonRef.isNull()) {
-				reason = "System property 'ZKM_PROGUARD_STYLE' is set to 'true'.";
+				reason = I18n.t("System property 'ZKM_PROGUARD_STYLE' is set to 'true'.");
 			} else {
 				reason = zkmTreatAsProguardReasonRef.get();
 			}
 
-			System.out.println(GlobalUtils.getTimestampPrefix() + " Treating input as ProGuard style input because " + reason);
+			System.out.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Treating input as ProGuard style input because ") + reason);
 			this.executeProguardStyleScript(args, null, logPrinterRef, true);
 		}
 	}
@@ -534,14 +535,14 @@ public class KlassMaster extends CopyrightConstants {
 		writer.println();
 		long maxMemory = Runtime.getRuntime().maxMemory();
 		if (maxMemory > -1L) {
-			writer.println("Maximum memory is " + maxMemory / 1024L + "K.");
+			writer.println(I18n.t("Maximum memory is ") + maxMemory / 1024L + "K.");
 			writer.println();
 		}
 
 		try {
 			List<String> jvmArguments = ManagementFactory.getRuntimeMXBean().getInputArguments();
 			if (!jvmArguments.isEmpty()) {
-				writer.println("JVM options: " + GlobalUtils.toQuotedString(jvmArguments));
+				writer.println(I18n.t("JVM options: ") + GlobalUtils.toQuotedString(jvmArguments));
 				writer.println();
 			}
 		} catch (Throwable ignored) {
@@ -549,7 +550,7 @@ public class KlassMaster extends CopyrightConstants {
 
 		if (Options.ZKM_USE_PARALLEL) {
 			if (Options.threadCount >= 2) {
-				writer.println("Parallel processing active. " + Options.threadCount + " processors available.");
+				writer.println(I18n.t("Parallel processing active. ") + Options.threadCount + " processors available.");
 				writer.println();
 			} else {
 				writer.println("Only " + Options.threadCount + " processors available.");
@@ -602,7 +603,7 @@ public class KlassMaster extends CopyrightConstants {
 			}
 		}
 
-		StacktraceTranslatorDialog stacktraceDialog = new StacktraceTranslatorDialog(CopyrightConstants.NAME + " - Stand Alone Stack Trace Translate Tool", Options.uiConfig);
+		StacktraceTranslatorDialog stacktraceDialog = new StacktraceTranslatorDialog(CopyrightConstants.NAME + I18n.t(" - Stand Alone Stack Trace Translate Tool"), Options.uiConfig);
 		stacktraceDialog.setEnabled(false);
 		GuiUtils.setVisible(stacktraceDialog, false);
 		new SplashScreen(stacktraceDialog, this, splashDoneCallback);
@@ -611,7 +612,7 @@ public class KlassMaster extends CopyrightConstants {
 	private boolean parseProguardCommands(String[] args, AtomicReference<String> reasonRef) {
 		for (String arg : args) {
 			if (ProguardCommandsConstants.PROGUARD_CLI_OPTION_SET.contains(arg)) {
-				reasonRef.set("the command line option '" + arg + "' is present.");
+				reasonRef.set(I18n.t("the command line option '") + arg + "' is present.");
 				return true;
 			}
 		}
@@ -628,15 +629,15 @@ public class KlassMaster extends CopyrightConstants {
 					File argFile = new File(args[argIndex]);
 					String fileContent = FileUtils.readToString(argFile, FileUtils.DEFAULT_ENCODING);
 					if (this.containsProguardCommand("-injars", fileContent)) {
-						reasonRef.set("file '" + argFile.getAbsolutePath() + "' contains ProGuard command '-injars'");
+						reasonRef.set("file '" + argFile.getAbsolutePath() + I18n.t("' contains ProGuard command '-injars'"));
 						if (args[argIndex].charAt(0) != '@') {
 							if (!atPrefixed) {
 								System.out
 									.println(
 										GlobalUtils.getTimestampPrefix()
-											+ " WARNING: Prepending '@' to front of command line argument '"
+											+ I18n.t(" WARNING: Prepending '@' to front of command line argument '")
 											+ args[argIndex]
-											+ "' to make it valid ProGuard style input."
+											+ I18n.t("' to make it valid ProGuard style input.")
 									);
 							}
 
@@ -656,11 +657,11 @@ public class KlassMaster extends CopyrightConstants {
 	}
 
 	private void printErrorAndExit(String message, boolean shouldExit) {
-		System.err.println("ERROR: " + message);
+		System.err.println(I18n.t("ERROR: ") + message);
 		if (shouldExit) {
 			System.exit(1);
 		} else {
-			throw new RuntimeException("ERROR: " + message);
+			throw new RuntimeException(I18n.t("ERROR: ") + message);
 		}
 	}
 
@@ -677,7 +678,7 @@ public class KlassMaster extends CopyrightConstants {
 		}
 
 		File logFile = logFileRef.get();
-		System.out.println(GlobalUtils.getTimestampPrefix() + " Preliminary log file name is '" + logFile.getAbsolutePath() + "'");
+		System.out.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Preliminary log file name is '") + logFile.getAbsolutePath() + "'");
 		PrintWriter externalWriter = null;
 
 		try {
@@ -855,40 +856,40 @@ public class KlassMaster extends CopyrightConstants {
 
 	private void printHelp(PrintStream stream) {
 		stream.println();
-		stream.println("Usage: java -jar ZKM.jar [[-options] <scriptFileName>]");
+		stream.println(I18n.t("Usage: java -jar ZKM.jar [[-options] <scriptFileName>]"));
 		stream.println();
-		stream.println("Where <scriptFileName> is name of ZKM Script file to execute (non-GUI mode).");
+		stream.println(I18n.t("Where <scriptFileName> is name of ZKM Script file to execute (non-GUI mode)."));
 		stream.println();
-		stream.println("   If all options and <scriptFileName> are missing then start in GUI mode.");
+		stream.println(I18n.t("   If all options and <scriptFileName> are missing then start in GUI mode."));
 		stream.println();
-		stream.println("Where the options are:");
+		stream.println(I18n.t("Where the options are:"));
 		stream.println("   -?\tDisplay usage");
-		stream.println("   -p\tOnly parse the ZKM Script file (Don't execute it)");
-		stream.println("   -v\tTurn on verbose mode");
+		stream.println(I18n.t("   -p\tOnly parse the ZKM Script file (Don't execute it)"));
+		stream.println(I18n.t("   -v\tTurn on verbose mode"));
 		stream.println("   -l <logFileName>");
-		stream.println("     \tUse specified log file. Default name is 'ZKM_log.txt'");
+		stream.println(I18n.t("     \tUse specified log file. Default name is 'ZKM_log.txt'"));
 		stream.println("   -tl <trimLogFileName>");
-		stream.println("     \tUse specified trim log file.");
-		stream.println("     \tDefault name is 'ZKM_TrimLog.txt'");
+		stream.println(I18n.t("     \tUse specified trim log file."));
+		stream.println(I18n.t("     \tDefault name is 'ZKM_TrimLog.txt'"));
 		stream.println("   -de <defaultExcludeFileName>");
-		stream.println("     \tUse specified 'default exclusions' file.");
-		stream.println("     \tDefault name is 'defaultExclude.txt'");
+		stream.println(I18n.t("     \tUse specified 'default exclusions' file."));
+		stream.println(I18n.t("     \tDefault name is 'defaultExclude.txt'"));
 		stream.println("   -dte <defaultTrimExcludeFileName>");
-		stream.println("     \tUse specified 'default trim exclusions' file.");
-		stream.println("     \tDefault name is 'defaultTrimExclude.txt'");
+		stream.println(I18n.t("     \tUse specified 'default trim exclusions' file."));
+		stream.println(I18n.t("     \tDefault name is 'defaultTrimExclude.txt'"));
 		stream.println("   -dpe <defaultMethodParameterChangesExcludeFileName>");
-		stream.println("     \tUse specified 'default method parameter changes exclusions' file.");
-		stream.println("     \tDefault name is 'defaultMethodParameterChangesExclude.txt'");
+		stream.println(I18n.t("     \tUse specified 'default method parameter changes exclusions' file."));
+		stream.println(I18n.t("     \tDefault name is 'defaultMethodParameterChangesExclude.txt'"));
 		stream.println("   -dpo <defaultMethodParameterObfuscationExcludeFileName>");
-		stream.println("     \tUse specified 'default method parameter obfuscation exclusions' file.");
-		stream.println("     \tDefault name is 'defaultMethodParameterChangesExclude.txt'");
+		stream.println(I18n.t("     \tUse specified 'default method parameter obfuscation exclusions' file."));
+		stream.println(I18n.t("     \tDefault name is 'defaultMethodParameterChangesExclude.txt'"));
 		stream.println("   -dd <defaultDirectoryName>");
-		stream.println("     \tUse specified directory for reading and writing files");
-		stream.println("     \tthat have not be specified with an absolute path.");
-		stream.println("     \tDefaults to current working directory.");
+		stream.println(I18n.t("     \tUse specified directory for reading and writing files"));
+		stream.println(I18n.t("     \tthat have not be specified with an absolute path."));
+		stream.println(I18n.t("     \tDefaults to current working directory."));
 		stream.println("   -ro <fileName>");
-		stream.println("     \tRedirect stdout to the specified file. Redirects messages and warnings.");
-		stream.println("     \tErrors will still be written to stderr.");
+		stream.println(I18n.t("     \tRedirect stdout to the specified file. Redirects messages and warnings."));
+		stream.println(I18n.t("     \tErrors will still be written to stderr."));
 		stream.println();
 	}
 
@@ -906,7 +907,7 @@ public class KlassMaster extends CopyrightConstants {
 
 	private void printError(String message) {
 		System.err.println();
-		System.err.println("ERROR: " + message);
+		System.err.println(I18n.t("ERROR: ") + message);
 		this.printHelpOnErrorAndExit();
 	}
 
@@ -963,7 +964,7 @@ public class KlassMaster extends CopyrightConstants {
 		EmptyConsumer consumer = EmptyConsumer.create();
 		AtomicReference<String> errorRef = new AtomicReference<>();
 		if (!FileUtils.testFileSystemWriteRead("ZKM_log.txt", errorRef)) {
-			logger.error("ERROR:", "Log file \"ZKM_log.txt\" could not be created, modified and read. : '" + errorRef.get() + "' (A)");
+			logger.error(I18n.t("ERROR:"), I18n.t("Log file \"ZKM_log.txt\" could not be created, modified and read. : '") + errorRef.get() + "' (A)");
 		}
 
 		PrintWriter out = null;
@@ -971,7 +972,7 @@ public class KlassMaster extends CopyrightConstants {
 		try {
 			out = new PrintWriter(new OutputStreamWriter(new FileOutputStream("ZKM_log.txt"), "UTF-8"), true);
 		} catch (IOException ioException) {
-			logger.error("ERROR:", "Couldn't open ZKM_log.txt : " + ioException.getClass().getName());
+			logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ZKM_log.txt : ") + ioException.getClass().getName());
 		}
 
 		PrintWriter sout = out;
@@ -981,14 +982,14 @@ public class KlassMaster extends CopyrightConstants {
 		out.println();
 		long maxMemory = Runtime.getRuntime().maxMemory();
 		if (maxMemory > -1L) {
-			out.println("Maximum memory is " + maxMemory / 1024L + "K.");
+			out.println(I18n.t("Maximum memory is ") + maxMemory / 1024L + "K.");
 			out.println();
 		}
 
 		try {
 			List<String> jvmArguments = ManagementFactory.getRuntimeMXBean().getInputArguments();
 			if (!jvmArguments.isEmpty()) {
-				sout.println("JVM options: " + GlobalUtils.toQuotedString(jvmArguments));
+				sout.println(I18n.t("JVM options: ") + GlobalUtils.toQuotedString(jvmArguments));
 				sout.println();
 			}
 		} catch (Throwable ignored) {
@@ -996,7 +997,7 @@ public class KlassMaster extends CopyrightConstants {
 
 		if (Options.ZKM_USE_PARALLEL) {
 			if (Options.threadCount >= 2) {
-				out.println("Parallel processing active. " + Options.threadCount + " processors available.");
+				out.println(I18n.t("Parallel processing active. ") + Options.threadCount + " processors available.");
 				out.println();
 			} else {
 				out.println("Only " + Options.threadCount + " processors available.");
@@ -1009,9 +1010,9 @@ public class KlassMaster extends CopyrightConstants {
 		this.printLicenseInfo(out);
 		if (initSuccess) {
 			if (!jrtFsRef.isNull()) {
-				out.println(GlobalUtils.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + "\" as path to java.lang.Object (A)");
+				out.println(GlobalUtils.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (A)"));
 			} else if (!legacyBootCpRef.isNull()) {
-				out.println(GlobalUtils.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + "\" as path to java.lang.Object (B)");
+				out.println(GlobalUtils.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (B)"));
 			}
 		}
 
@@ -1092,8 +1093,8 @@ public class KlassMaster extends CopyrightConstants {
 		outPrintWriter.set(writer);
 		if (externalLogger != null) {
 			externalLogger.println();
-			externalLogger.println(GlobalUtils.getTimestampPrefix() + " Default directory set to '" + scriptContext.getDefaultDirectory().getAbsolutePath() + "'");
-			externalLogger.println(GlobalUtils.getTimestampPrefix() + ' ' + CopyrightConstants.NAME + " log file is '" + logFile + "'");
+			externalLogger.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Default directory set to '") + scriptContext.getDefaultDirectory().getAbsolutePath() + "'");
+			externalLogger.println(GlobalUtils.getTimestampPrefix() + ' ' + CopyrightConstants.NAME + I18n.t(" log file is '") + logFile + "'");
 		}
 
 		if (verbose) {
@@ -1102,18 +1103,18 @@ public class KlassMaster extends CopyrightConstants {
 
 		if (initializedBootClasspath) {
 			if (!jrtFsRef.isNull()) {
-				writer.println(GlobalUtils.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + "\" as path to java.lang.Object (C)");
+				writer.println(GlobalUtils.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (C)"));
 			} else if (!legacyBootCpRef.isNull()) {
-				writer.println(GlobalUtils.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + "\" as path to java.lang.Object (D)");
+				writer.println(GlobalUtils.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (D)"));
 			}
 		}
 
 		this.initLicenseInfos();
 		this.setupStream(System.out);
 		this.printLicenseInfo(writer);
-		System.out.println(GlobalUtils.getTimestampPrefix() + " Preprocessing ZKM Script file...");
+		System.out.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Preprocessing ZKM Script file..."));
 		writer.println(
-			GlobalUtils.getTimestampPrefix() + " Preprocessing ZKM Script file \"" + TempFileManager.resolveTempPathInString(defDirectory.getAbsolutePath()) + "\""
+			GlobalUtils.getTimestampPrefix() + I18n.t(" Preprocessing ZKM Script file \"") + TempFileManager.resolveTempPathInString(defDirectory.getAbsolutePath()) + "\""
 		);
 		ScriptPreprocessor scriptPreprocessor = new ScriptPreprocessor(defDirectory.getAbsolutePath(), configProperties);
 		BufferedReader scriptReader = scriptPreprocessor.getScriptReader();
@@ -1125,8 +1126,8 @@ public class KlassMaster extends CopyrightConstants {
 			writer.println();
 		}
 
-		System.out.println(GlobalUtils.getTimestampPrefix() + " Parsing ZKM Script file...");
-		writer.println(GlobalUtils.getTimestampPrefix() + " Parsing ZKM Script file \"" + defDirectory.getAbsolutePath() + "\"");
+		System.out.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Parsing ZKM Script file..."));
+		writer.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Parsing ZKM Script file \"") + defDirectory.getAbsolutePath() + "\"");
 
 		try {
 			FileUtils.writeStreamToManagedTempFile(new BufferedInputStream(new FileInputStream(new File(logFile))), logFile);
@@ -1140,15 +1141,15 @@ public class KlassMaster extends CopyrightConstants {
 				System.out
 					.println(
 						StringUtils.repeat(GlobalUtils.getTimestampPrefix().length(), 32)
-							+ "WARNING: Detected a save statement in '"
+							+ I18n.t("WARNING: Detected a save statement in '")
 							+ scriptFile
-							+ "'. It is unnecessary when using the plugin."
+							+ I18n.t("'. It is unnecessary when using the plugin.")
 					);
 				writer.println(
 					StringUtils.repeat(GlobalUtils.getTimestampPrefix().length(), 32)
-						+ "WARNING: Detected a save statement in '"
+						+ I18n.t("WARNING: Detected a save statement in '")
 						+ scriptFile
-						+ "'. It is unnecessary when using the plugin."
+						+ I18n.t("'. It is unnecessary when using the plugin.")
 				);
 			}
 
@@ -1156,15 +1157,15 @@ public class KlassMaster extends CopyrightConstants {
 				System.err
 					.println(
 						StringUtils.repeat(GlobalUtils.getTimestampPrefix().length(), 32)
-							+ "ERROR: Detected an 'open' statement in '"
+							+ I18n.t("ERROR: Detected an 'open' statement in '")
 							+ scriptFile
-							+ "'. The plugin MUST specify the JAR to be opened."
+							+ I18n.t("'. The plugin MUST specify the JAR to be opened.")
 					);
 				writer.println(
 					StringUtils.repeat(GlobalUtils.getTimestampPrefix().length(), 32)
-						+ "ERROR: Detected an 'open' statement in '"
+						+ I18n.t("ERROR: Detected an 'open' statement in '")
 						+ scriptFile
-						+ "'. The plugin MUST specify the JAR to be opened."
+						+ I18n.t("'. The plugin MUST specify the JAR to be opened.")
 				);
 			}
 		}
@@ -1174,9 +1175,9 @@ public class KlassMaster extends CopyrightConstants {
 			parsedScript.parseArguments(null, scriptContext);
 		}
 
-		String message = GlobalUtils.getTimestampPrefix() + " Terminating normally.";
+		String message = GlobalUtils.getTimestampPrefix() + I18n.t(" Terminating normally.");
 		message = message + scriptContext.getIndentationSuffix();
-		System.out.println(message + " See \"" + logFile + "\" for more detail.");
+		System.out.println(message + " See \"" + logFile + I18n.t("\" for more detail."));
 		writer.println(message);
 		return workspace;
 	}
@@ -1211,7 +1212,7 @@ public class KlassMaster extends CopyrightConstants {
 					}
 				}
 			} else {
-				writer.println("//Using internal default script. '" + scriptFile.getAbsolutePath() + "' not found");
+				writer.println(I18n.t("//Using internal default script. '") + scriptFile.getAbsolutePath() + "' not found");
 				writer.println(DEFAULT_MIDLET_SCRIPT);
 			}
 		} finally {
@@ -1323,7 +1324,7 @@ public class KlassMaster extends CopyrightConstants {
 			try {
 				loadLogWriter = new NoDuplicatePrintWriter(new FileWriter("ZKM_LoadLog.txt"), true);
 			} catch (IOException loadLogException) {
-				this.logger.error("ERROR:", "Couldn't open ZKM_LoadLog.txt : " + loadLogException.getClass().getName());
+				this.logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ZKM_LoadLog.txt : ") + loadLogException.getClass().getName());
 			}
 
 			PrintWriter warningLogWriter = null;
@@ -1331,7 +1332,7 @@ public class KlassMaster extends CopyrightConstants {
 			try {
 				warningLogWriter = new PrintWriter(new FileWriter("ZKM_WarningLog.txt"), true);
 			} catch (IOException warningLogException) {
-				this.logger.error("ERROR:", "Couldn't open ZKM_WarningLog.txt : " + warningLogException.getClass().getName());
+				this.logger.error(I18n.t("ERROR:"), I18n.t("Couldn't open ZKM_WarningLog.txt : ") + warningLogException.getClass().getName());
 			}
 
 			this.workspace

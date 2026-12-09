@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -82,17 +83,17 @@ public class BuildHelperTrimExcludeFrame extends WrappedTrimExcludeFrame {
 
 	@Override
 	public void addFrameButtons(PowerLayout layout, Container container) {
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
-		super.okButton = new JButton("Next");
+		super.okButton = new JButton(I18n.t("Next"));
 		super.okButton.setToolTipText(HelpManager.getToolTip("OK_TRIM_EXCLUDE"));
-		super.testButton = new JButton("Test");
+		super.testButton = new JButton(I18n.t("Test"));
 		super.testButton.setToolTipText(HelpManager.getToolTip("TEST_TRIM_EXCLUDE"));
-		this.skipButton = new JButton("Skip");
+		this.skipButton = new JButton(I18n.t("Skip"));
 		this.skipButton.setToolTipText(HelpManager.getToolTip("SKIP_TO_NEXT"));
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		BuildHelperTrimExcludeFrame.ButtonActionListener buttonActionListener = new BuildHelperTrimExcludeFrame.ButtonActionListener(this);
 		this.previousButton.addActionListener(buttonActionListener);

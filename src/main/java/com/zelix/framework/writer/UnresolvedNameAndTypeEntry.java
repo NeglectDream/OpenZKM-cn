@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.TypeNode;
@@ -42,7 +43,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 			TypeWriter nameUtf8Entry = this.constantPool.getConstantPoolEntry(this.nameIndex);
 			if (!(nameUtf8Entry instanceof UTFStringWriter)) {
 				String invalidNameIndexMessage = this.constantPool.getOwnerRawSourcePath()
-					+ " : Invalid Constant Pool name index : "
+					+ I18n.t(" : Invalid Constant Pool name index : ")
 					+ this.nameIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -52,7 +53,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 				TypeWriter descriptorUtf8Entry = this.constantPool.getConstantPoolEntry(this.descriptorIndex);
 				if (!(this.constantPool.getConstantPoolEntry(this.descriptorIndex) instanceof UTFStringWriter)) {
 					String invalidDescriptorIndexMessage = this.constantPool.getOwnerRawSourcePath()
-						+ " : Invalid Constant Pool descriptor index : "
+						+ I18n.t(" : Invalid Constant Pool descriptor index : ")
 						+ this.descriptorIndex
 						+ " : "
 						+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -62,7 +63,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 					String descriptor = ((UTFStringWriter)descriptorUtf8Entry).getValue();
 					if (TypeWriter.descriptorToHumanReadable(descriptor, true) == null) {
 						String invalidTypeDescriptorMessage = this.constantPool.getOwnerRawSourcePath()
-							+ " : Invalid type descriptor : '"
+							+ I18n.t(" : Invalid type descriptor : '")
 							+ descriptor
 							+ "' : "
 							+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
@@ -81,7 +82,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
 			String outOfRangeMessage = this.constantPool.getOwnerRawSourcePath()
-				+ " : Constant Pool index out of range : "
+				+ I18n.t(" : Constant Pool index out of range : ")
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())

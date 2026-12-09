@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.MixCaseType;
 import com.zelix.klassmaster.config.ObfuscateConfig;
 import com.zelix.klassmaster.script.ScriptContext;
@@ -306,14 +307,14 @@ public class ObfuscateStatement extends ChangeLogFile {
 				if (this.allowMethodParameterChanges) {
 					if (config.methodParameterChanges == 0) {
 						scriptContext.logError(
-							"\"allowMethodParameterChanges\" set to \"true\" but \"methodParameterChanges\" set to \"none\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated."
+							I18n.t("\"allowMethodParameterChanges\" set to \"true\" but \"methodParameterChanges\" set to \"none\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated.")
 						);
 					}
 				} else if (config.methodParameterChanges != 0) {
 					scriptContext.logError(
-						"\"allowMethodParameterChanges\" set to \"false\" but \"methodParameterChanges\" set to \""
+						I18n.t("\"allowMethodParameterChanges\" set to \"false\" but \"methodParameterChanges\" set to \"")
 							+ (config.methodParameterChanges == 1 ? "normal" : (config.methodParameterChanges == 2 ? "random" : "flowObfuscate"))
-							+ "\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated."
+							+ I18n.t("\". The \"methodParameterChanges\" will take precedence. The \"allowMethodParameterChanges\" clause is deprecated.")
 					);
 				}
 			} else if (this.allowMethodParameterChanges) {
@@ -328,11 +329,11 @@ public class ObfuscateStatement extends ChangeLogFile {
 				MessageDigest.getInstance(config.autoReflectionHash);
 			} catch (NoSuchAlgorithmException ignoredHashAlgorithmLookup) {
 				scriptContext.logSpecialError(
-					"Hash algorithm \""
+					I18n.t("Hash algorithm \"")
 						+ config.autoReflectionHash
-						+ "\" specified in \"autoReflectionHash\" parameter in \""
+						+ I18n.t("\" specified in \"autoReflectionHash\" parameter in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
 						+ " could not be found."
 				);
@@ -348,7 +349,7 @@ public class ObfuscateStatement extends ChangeLogFile {
 				try {
 					config.assumeRuntimeVersionInteger = Integer.parseInt(versionParts[0]);
 				} catch (NumberFormatException ignoredRuntimeVersionParse) {
-					scriptContext.logError("\"assumeRuntimeVersion\" must be numeric : \"" + runtimeVersion + "\".");
+					scriptContext.logError(I18n.t("\"assumeRuntimeVersion\" must be numeric : \"") + runtimeVersion + "\".");
 				}
 			}
 		}
@@ -357,20 +358,20 @@ public class ObfuscateStatement extends ChangeLogFile {
 			if (config.isLooseChangeLogFile) {
 				config.allClassesOpened = true;
 				scriptContext.logError(
-					"\"allClassesOpened\" is set to \"false\" when \"looseChangeLogFileIn\" is present in \""
+					I18n.t("\"allClassesOpened\" is set to \"false\" when \"looseChangeLogFileIn\" is present in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ ". This is not supported so \"allClassesOpened\" will be set to \"true\"."
+						+ I18n.t(". This is not supported so \"allClassesOpened\" will be set to \"true\".")
 				);
 			} else if (config.changeLogFileIn == null || config.changeLogFileIn.length == 0) {
 				config.allClassesOpened = true;
 				scriptContext.logWarning(
-					"\"allClassesOpened\" is set to \"false\" but no \"changeLogFileIn\" is present in \""
+					I18n.t("\"allClassesOpened\" is set to \"false\" but no \"changeLogFileIn\" is present in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ ". \"allClassesOpened\" will be set to \"true\"."
+						+ I18n.t(". \"allClassesOpened\" will be set to \"true\".")
 				);
 			}
 		}
@@ -379,54 +380,54 @@ public class ObfuscateStatement extends ChangeLogFile {
 			if (config.autoReflectionHandling == 1) {
 				config.autoReflectionHandling = 0;
 				scriptContext.logError(
-					"\"autoReflectionHandling\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \""
+					I18n.t("\"autoReflectionHandling\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ ". This is not supported so \"autoReflectionHandling\" will be set to \"none\"."
+						+ I18n.t(". This is not supported so \"autoReflectionHandling\" will be set to \"none\".")
 				);
 			}
 
 			if (config.obfuscateReferences == 1) {
 				config.obfuscateReferences = 0;
 				scriptContext.logError(
-					"\"obfuscateReferences\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \""
+					I18n.t("\"obfuscateReferences\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ ". This is not supported so \"obfuscateReferences\" will be set to \"none\"."
+						+ I18n.t(". This is not supported so \"obfuscateReferences\" will be set to \"none\".")
 				);
 			}
 
 			if (config.obfuscateParameters == 1) {
 				config.obfuscateParameters = 0;
 				scriptContext.logError(
-					"\"obfuscateParameters\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \""
+					I18n.t("\"obfuscateParameters\" is set to \"normal\" while \"allClassesOpened\" is set to \"false\" in \"")
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ ". This is not supported so \"obfuscateParameters\" will be set to \"none\"."
+						+ I18n.t(". This is not supported so \"obfuscateParameters\" will be set to \"none\".")
 				);
 			}
 
 			if (config.methodParameterChanges != 0) {
 				if (this.allowMethodParameterChanges != null && this.hasMethodParameterChanges) {
 					scriptContext.logError(
-						"\"allowMethodParameterChanges\" is set to \"true\" while \"allClassesOpened\" is set to \"false\" in \""
+						I18n.t("\"allowMethodParameterChanges\" is set to \"true\" while \"allClassesOpened\" is set to \"false\" in \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ ". This is not supported so \"allowMethodParameterChanges\" will be set to \"false\"."
+							+ I18n.t(". This is not supported so \"allowMethodParameterChanges\" will be set to \"false\".")
 					);
 				} else {
 					scriptContext.logError(
-						"\"methodParameterChanges\" set to \""
+						I18n.t("\"methodParameterChanges\" set to \"")
 							+ (config.methodParameterChanges == 1 ? "normal" : "random")
-							+ "\" while \"allClassesOpened\" is set to \"false\" in \""
+							+ I18n.t("\" while \"allClassesOpened\" is set to \"false\" in \"")
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ ". This is not supported so \"methodParameterChanges\" will be set to \"none\"."
+							+ I18n.t(". This is not supported so \"methodParameterChanges\" will be set to \"none\".")
 					);
 				}
 
@@ -436,54 +437,54 @@ public class ObfuscateStatement extends ChangeLogFile {
 			if (config.autoReflectionHandling == 0) {
 				if (config.autoReflectionPackage != null && config.autoReflectionPackage.length() > 0) {
 					scriptContext.logWarning(
-						"\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionPackage\" has a value of \""
+						I18n.t("\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionPackage\" has a value of \"")
 							+ config.autoReflectionPackage
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ ". The \"autoReflectionPackage\" parameter will be ignored."
+							+ I18n.t(". The \"autoReflectionPackage\" parameter will be ignored.")
 					);
 				}
 
 				if (config.autoReflectionHash != null && config.autoReflectionHash.length() > 0) {
 					scriptContext.logWarning(
-						"\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionHash\" has a value of \""
+						I18n.t("\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionHash\" has a value of \"")
 							+ config.autoReflectionHash
 							+ "\" in \""
 							+ this.getCommandName()
-							+ "\" statement at line "
+							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
-							+ ". The \"autoReflectionHash\" parameter will be ignored."
+							+ I18n.t(". The \"autoReflectionHash\" parameter will be ignored.")
 					);
 				}
 			}
 
 			if (config.obfuscateReferences == 0 && config.obfuscateReferencesPackage != null && config.obfuscateReferencesPackage.length() > 0) {
 				scriptContext.logWarning(
-					"\"obfuscateReferences\" is set to \"none\" but \"obfuscateReferencesPackage\" has a value of \""
+					I18n.t("\"obfuscateReferences\" is set to \"none\" but \"obfuscateReferencesPackage\" has a value of \"")
 						+ config.obfuscateReferencesPackage
 						+ "\" in \""
 						+ this.getCommandName()
-						+ "\" statement at line "
+						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ ". The \"obfuscateReferencesPackage\" parameter will be ignored."
+						+ I18n.t(". The \"obfuscateReferencesPackage\" parameter will be ignored.")
 				);
 			}
 		}
 
 		if (config.obfuscateControlFlow == 4) {
-			scriptContext.logWarning("\"obfuscateFlow\" is set to \"extraAggressive\" which is now deprecated because of JVM bugs.  It will be set to \"aggressive\" instead.");
+			scriptContext.logWarning(I18n.t("\"obfuscateFlow\" is set to \"extraAggressive\" which is now deprecated because of JVM bugs.  It will be set to \"aggressive\" instead."));
 			config.obfuscateControlFlow = 3;
 		}
 
 		if (config.uniqueMethodNames && config.aggressiveMethodRenaming) {
 			scriptContext.logWarning(
-				"Both \"uniqueMethodNames\" and \"aggressiveMethodRenaming\" are set to \"true\" in \""
+				I18n.t("Both \"uniqueMethodNames\" and \"aggressiveMethodRenaming\" are set to \"true\" in \"")
 					+ this.getCommandName()
-					+ "\" statement at line "
+					+ I18n.t("\" statement at line ")
 					+ this.getLineNumber()
-					+ " which is contradictory. So \"aggressiveMethodRenaming\" will be set to \"false\" instead."
+					+ I18n.t(" which is contradictory. So \"aggressiveMethodRenaming\" will be set to \"false\" instead.")
 			);
 			config.aggressiveMethodRenaming = false;
 		}
@@ -983,7 +984,7 @@ public class ObfuscateStatement extends ChangeLogFile {
 				AtomicReference<String> errorMessageReference = new AtomicReference<>();
 				String normalizedPackageName = PackageManager.normalizePackageName(parameterValue, errorMessageReference);
 				if (!errorMessageReference.isNull()) {
-					scriptContext.logFatalError("Invalid 'collapsePackagesWithDefault' value '" + parameterValue + "' : \"" + errorMessageReference.get() + "\"");
+					scriptContext.logFatalError(I18n.t("Invalid 'collapsePackagesWithDefault' value '") + parameterValue + "' : \"" + errorMessageReference.get() + "\"");
 				}
 
 				config.collapseTargetPackage = normalizedPackageName;

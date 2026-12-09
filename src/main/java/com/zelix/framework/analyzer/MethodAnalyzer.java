@@ -1,5 +1,6 @@
 package com.zelix.framework.analyzer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.*;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -115,9 +116,9 @@ public class MethodAnalyzer {
 			this.initialLocalTypes = buildInitialLocalTypes(maxLocals, this.isStatic, parameterTypeNames, this.isConstructor, instructionListNode.getInternalName(), slotCounter);
 		} catch (ArrayIndexOutOfBoundsException indexOutOfBoundsException) {
 			throw new InvalidBytecodeException(
-				"Method '"
+				I18n.t("Method '")
 					+ this.methodAnalyzing
-					+ "' appears to be corrupt. : Invalid max_locals="
+					+ I18n.t("' appears to be corrupt. : Invalid max_locals=")
 					+ maxLocals
 					+ " : "
 					+ parameterTypeNames
@@ -312,14 +313,14 @@ public class MethodAnalyzer {
 		try {
 			this.controlFlowNodes = this.buildControlFlowNodes();
 		} catch (StackOverflowError ignoredControlFlowOverflow) {
-			throw new ProcessingException("StackOverflowError : Try increasing the thread stack size (-Xss) (A)");
+			throw new ProcessingException(I18n.t("StackOverflowError : Try increasing the thread stack size (-Xss) (A)"));
 		}
 
 		try {
 			this.minReturnStackDepth = this.computeMinReturnStackDepth();
 		} catch (StackOverflowError ignoredMinReturnDepthOverflow) {
 			throw new ProcessingException(
-				"StackOverflowError : Try increasing the thread stack size (-Xss) (B) : '" + instructionListNode.getClassNameBinary() + "' '" + instructionListNode.getMethodSignature() + "'"
+				I18n.t("StackOverflowError : Try increasing the thread stack size (-Xss) (B) : '") + instructionListNode.getClassNameBinary() + "' '" + instructionListNode.getMethodSignature() + "'"
 			);
 		}
 
@@ -329,7 +330,7 @@ public class MethodAnalyzer {
 			typeResolver.removeInnerClassOrdinal();
 		}
 
-		String analysisDescription = "analyzing the control flow of method '"
+		String analysisDescription = I18n.t("analyzing the control flow of method '")
 			+ instructionListNode.getMethodNode().getOriginalNameWithParams()
 			+ "' in class '"
 			+ instructionListNode.getRawSourcePath()
@@ -504,12 +505,12 @@ public class MethodAnalyzer {
 			this.traceVariableTrackerSources(analysisContext, propertyFileNameTracker, analyzingNode, instructionIndex + 1, frame.getOperandStack().length - 1);
 			HashSet<Reference> references = propertyFileNameTracker.getReferences();
 			if (references.size() == 0) {
-				references.add(new ErrorReference(newInsn, "Couldn't determine property file name"));
+				references.add(new ErrorReference(newInsn, I18n.t("Couldn't determine property file name")));
 			}
 
 			analysisContext.currentReferences.addAll(references);
 		} else {
-			analysisContext.currentReferences.add(new ErrorReference(newInsn, "NEW instruction not handled with : " + newTypeName));
+			analysisContext.currentReferences.add(new ErrorReference(newInsn, I18n.t("NEW instruction not handled with : ") + newTypeName));
 		}
 	}
 
@@ -605,10 +606,10 @@ public class MethodAnalyzer {
 				} else if (ownerName.equals("java/lang/Void")) {
 					analysisContext.currentReferences.add(new PrimitiveTypeReference("V"));
 				} else {
-					analysisContext.currentReferences.add(new ErrorReference(insn, "Source field is external: " + ownerName + ".TYPE"));
+					analysisContext.currentReferences.add(new ErrorReference(insn, I18n.t("Source field is external: ") + ownerName + ".TYPE"));
 				}
 			} else {
-				analysisContext.currentReferences.add(new ErrorReference(insn, "Source field is external: " + ownerName + "." + fieldWriter.getName()));
+				analysisContext.currentReferences.add(new ErrorReference(insn, I18n.t("Source field is external: ") + ownerName + "." + fieldWriter.getName()));
 			}
 		}
 	}
@@ -789,7 +790,7 @@ public class MethodAnalyzer {
 
 			return maxStackDepth;
 		} else {
-			throw new IllegalStateException("Closed object");
+			throw new IllegalStateException(I18n.t("Closed object"));
 		}
 	}
 
@@ -978,21 +979,21 @@ public class MethodAnalyzer {
 					}
 
 					if (interfaceSignatureRef.isNull()) {
-						interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (B) : " + lambdaInstruction.getOpcodeMnemonics() + " : " + this.methodAnalyzing));
+						interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (B) : ") + lambdaInstruction.getOpcodeMnemonics() + " : " + this.methodAnalyzing));
 					}
 				} else {
-					interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (C) : " + lambdaInstruction.getOpcodeMnemonics() + " : " + this.methodAnalyzing));
-					interfaceClassRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (D) "));
+					interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (C) : ") + lambdaInstruction.getOpcodeMnemonics() + " : " + this.methodAnalyzing));
+					interfaceClassRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (D) ")));
 				}
 			} else {
-				lambdaNameRef.set(new ErrorReference(nextInstruction, "Unexpected instruction : " + nextInstruction.getOpcodeMnemonics() + " : " + this.methodAnalyzing));
-				interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (E) "));
-				interfaceClassRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (F) "));
+				lambdaNameRef.set(new ErrorReference(nextInstruction, I18n.t("Unexpected instruction : ") + nextInstruction.getOpcodeMnemonics() + " : " + this.methodAnalyzing));
+				interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (E) ")));
+				interfaceClassRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (F) ")));
 			}
 		} else {
-			lambdaNameRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (G) : " + this.methodAnalyzing + " : " + instructionIndex + " : " + this.insnList.size()));
-			interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (H) "));
-			interfaceClassRef.set(new ErrorReference(lambdaInstruction, "Unexpected usage (catchEntryNodes) "));
+			lambdaNameRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (G) : ") + this.methodAnalyzing + " : " + instructionIndex + " : " + this.insnList.size()));
+			interfaceSignatureRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (H) ")));
+			interfaceClassRef.set(new ErrorReference(lambdaInstruction, I18n.t("Unexpected usage (catchEntryNodes) ")));
 		}
 	}
 
@@ -1058,7 +1059,7 @@ public class MethodAnalyzer {
 				case DCONST_0:
 				case DCONST_1:
 				default:
-					analysisContext.currentReferences.add(new ErrorReference(constantInstruction, "Instruction not handled 1) : " + previousInstruction + " " + analysisContext.analysisType));
+					analysisContext.currentReferences.add(new ErrorReference(constantInstruction, I18n.t("Instruction not handled 1) : ") + previousInstruction + " " + analysisContext.analysisType));
 					return;
 				case BIPUSH:
 					iValue = ((BiPushNode)previousInstruction).getValue();
@@ -1085,7 +1086,7 @@ public class MethodAnalyzer {
 				analysisContext.currentReferences.add(new ArrayReference(iValue));
 			}
 		} else {
-			analysisContext.currentReferences.add(new ErrorReference(constantInstruction, "Instruction not handled 2) : " + analysisContext.analysisType));
+			analysisContext.currentReferences.add(new ErrorReference(constantInstruction, I18n.t("Instruction not handled 2) : ") + analysisContext.analysisType));
 		}
 	}
 
@@ -1096,7 +1097,7 @@ public class MethodAnalyzer {
 			case NORMAL:
 				if (this.isGetPropertyWithDefault(methodCallWriter, analysisContext.workspace)) {
 					if (analysisContext.propertyNameTrace) {
-						analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Possible \"getProperty\" call loop"));
+						analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Possible \"getProperty\" call loop")));
 					} else {
 						HashSet<Reference> withDefaultKeyReferences = GlobalUtils.newHashSet(13);
 						HashSet<Reference> withDefaultOuterReferences = analysisContext.swapCurrentReferences(withDefaultKeyReferences);
@@ -1113,7 +1114,7 @@ public class MethodAnalyzer {
 					}
 				} else if (this.isGetPropertyNoDefault(methodCallWriter, analysisContext.workspace)) {
 					if (analysisContext.propertyNameTrace) {
-						analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Possible \"getProperty\" call loop"));
+						analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Possible \"getProperty\" call loop")));
 					} else {
 						HashSet<Reference> withoutDefaultKeyReferences = GlobalUtils.newHashSet(13);
 						HashSet<Reference> withoutDefaultOuterReferences = analysisContext.swapCurrentReferences(withoutDefaultKeyReferences);
@@ -1126,7 +1127,7 @@ public class MethodAnalyzer {
 						analysisContext.swapCurrentReferences(withoutDefaultOuterReferences);
 					}
 				} else {
-					analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Method call not handled: '" + methodCallWriter.getValueAsString() + "' : " + analysisContext.analysisType));
+					analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Method call not handled: '") + methodCallWriter.getValueAsString() + "' : " + analysisContext.analysisType));
 				}
 				break;
 			case CLASS_REFERENCE:
@@ -1186,7 +1187,7 @@ public class MethodAnalyzer {
 													.add(
 														new ErrorReference(
 															methodCallInstruction,
-															"Method Parameter : "
+															I18n.t("Method Parameter : ")
 																+ elementParameterReference.getSlotIndex()
 																+ " in "
 																+ elementParameterReference.getInstructionList().getMethodNode().toDeclarationWithParamNames()
@@ -1200,12 +1201,12 @@ public class MethodAnalyzer {
 										}
 									}
 								} else {
-									analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Multiple sources : " + methodCallInstruction.getTypeWriter().getValueAsString()));
+									analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Multiple sources : ") + methodCallInstruction.getTypeWriter().getValueAsString()));
 								}
 							}
 						} else {
 							analysisContext.currentReferences
-								.add(new ErrorReference(methodCallInstruction, "Method was abstract or in an interface: " + analysisContext.analysisType + " : " + methodCallInstruction.getTypeWriter().getValueAsString()));
+								.add(new ErrorReference(methodCallInstruction, I18n.t("Method was abstract or in an interface: ") + analysisContext.analysisType + " : " + methodCallInstruction.getTypeWriter().getValueAsString()));
 						}
 					} else if (methodCallWriter.getOwnerName().equals("java/lang/Object")
 						&& methodCallWriter.getSignatureKey().equals("getClass()Ljava/lang/Class;")
@@ -1213,7 +1214,7 @@ public class MethodAnalyzer {
 						String ownerTypeName = TypeResolver.toInternalName(this.frames[instructionIndex - 1].getOperandStack()[this.frames[instructionIndex].getStackSize() - 1].getDescriptor());
 						analysisContext.currentReferences.add(new InstructionTypeReference(methodCallInstruction, ownerTypeName));
 					} else {
-						analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Method call not internal: " + analysisContext.analysisType));
+						analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Method call not internal: ") + analysisContext.analysisType));
 					}
 				}
 				break;
@@ -1238,7 +1239,7 @@ public class MethodAnalyzer {
 					this.traceStackSources(analysisContext, analyzingNode, instructionIndex, objectStackIndex);
 					analysisContext.swapCurrentReferences(accumulatedReferences);
 					if (targetObjectReferences.size() == 0) {
-						accumulatedReferences.add(new ErrorReference(methodCallInstruction, "Unknown object for '" + methodCallWriter.getValueAsString() + "' call"));
+						accumulatedReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Unknown object for '") + methodCallWriter.getValueAsString() + "' call"));
 					} else {
 						for (Reference objectReference : targetObjectReferences) {
 							if (objectReference instanceof MethodParameterReference) {
@@ -1263,11 +1264,11 @@ public class MethodAnalyzer {
 						}
 					}
 				} else {
-					analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Source is method: " + methodCallInstruction.getTypeWriter().getValueAsString() + " : " + analysisContext.analysisType));
+					analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Source is method: ") + methodCallInstruction.getTypeWriter().getValueAsString() + " : " + analysisContext.analysisType));
 				}
 				break;
 			case USER_DEFINED_METHOD_2:
-				analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, "Source is method: " + methodCallInstruction.getTypeWriter().getValueAsString() + " : " + analysisContext.analysisType));
+				analysisContext.currentReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Source is method: ") + methodCallInstruction.getTypeWriter().getValueAsString() + " : " + analysisContext.analysisType));
 		}
 	}
 
@@ -1367,7 +1368,7 @@ public class MethodAnalyzer {
 
 	public AnalyzingNode getNodeByIndex(int index) {
 		if (index >= this.nodes.size()) {
-			throw new IllegalArgumentException("Invalid index : " + index + " > " + this.nodes.size());
+			throw new IllegalArgumentException(I18n.t("Invalid index : ") + index + " > " + this.nodes.size());
 		} else {
 			return this.nodes.get(index);
 		}
@@ -1436,17 +1437,17 @@ public class MethodAnalyzer {
 										}
 									}
 								} catch (ZKMException trackingException) {
-									analysisContext.currentReferences.add(new ErrorReference(null, "Error while tracing field use : " + trackingException.getMessage()));
+									analysisContext.currentReferences.add(new ErrorReference(null, I18n.t("Error while tracing field use : ") + trackingException.getMessage()));
 								}
 							}
 						}
 					}
 				} else {
-					analysisContext.currentReferences.add(new ErrorReference(null, "Field set more than once"));
+					analysisContext.currentReferences.add(new ErrorReference(null, I18n.t("Field set more than once")));
 				}
 			}
 		} else {
-			analysisContext.currentReferences.add(new ErrorReference(null, "Field is external : " + fieldWriter.getValueAsString()));
+			analysisContext.currentReferences.add(new ErrorReference(null, I18n.t("Field is external : ") + fieldWriter.getValueAsString()));
 		}
 	}
 
@@ -1590,7 +1591,7 @@ public class MethodAnalyzer {
 							);
 						} else {
 							if (currentLocalsInitState == null || handlerLocalsInitState != null) {
-								throw new MethodAnalyzerException("Method '" + this.methodAnalyzing + "' could not be analyzed (A). No action required.", this.methodAnalyzing);
+								throw new MethodAnalyzerException(I18n.t("Method '") + this.methodAnalyzing + I18n.t("' could not be analyzed (A). No action required."), this.methodAnalyzing);
 							}
 
 							if (this.frames[handlerPc] != null) {
@@ -1695,7 +1696,7 @@ public class MethodAnalyzer {
 						Integer queueStateHash = retryQueue.hashCode();
 						if (seenQueueHashes.contains(queueStateHash)) {
 							throw new MethodAnalyzerException(
-								"Method '" + this.methodAnalyzing + "' could not be analyzed (B). Please report this message to bugs" + CopyrightConstants.EMAIL + ".", this.methodAnalyzing
+								I18n.t("Method '") + this.methodAnalyzing + I18n.t("' could not be analyzed (B). Please report this message to bugs") + CopyrightConstants.EMAIL + ".", this.methodAnalyzing
 							);
 						}
 
@@ -1719,7 +1720,7 @@ public class MethodAnalyzer {
 				if (areturnIndex == -1) {
 					areturnIndex = i;
 				} else {
-					analysisResult = new MethodAnalysisResult("Multiple ARETURNs", this.instructionListNode);
+					analysisResult = new MethodAnalysisResult(I18n.t("Multiple ARETURNs"), this.instructionListNode);
 				}
 			}
 		}
@@ -1750,7 +1751,7 @@ public class MethodAnalyzer {
 				);
 				this.traceStackSources(returnContext, areturnNode, areturnIndex, areturnStackSize);
 				if (sourceReferences.size() == 0) {
-					analysisResult = new MethodAnalysisResult("No source found", this.instructionListNode);
+					analysisResult = new MethodAnalysisResult(I18n.t("No source found"), this.instructionListNode);
 				} else if (sourceReferences.size() == 1) {
 					Reference sourceReference = sourceReferences.iterator().next();
 					if (sourceReference instanceof MethodParameterReference) {
@@ -1759,7 +1760,7 @@ public class MethodAnalyzer {
 							analysisResult = new MethodAnalysisResult(parameterReference.getSlotIndex(), this.instructionListNode);
 						} else {
 							analysisResult = new MethodAnalysisResult(
-								"NESTING TOO DEEP. " + this.instructionListNode.getParentString() + " calls " + parameterReference.getInstructionList().getParentString(), this.instructionListNode
+								I18n.t("NESTING TOO DEEP. ") + this.instructionListNode.getParentString() + " calls " + parameterReference.getInstructionList().getParentString(), this.instructionListNode
 							);
 						}
 					} else if (sourceReference instanceof StringReference) {
@@ -1774,7 +1775,7 @@ public class MethodAnalyzer {
 						PendingReference pendingReference = (PendingReference)sourceReference;
 						analysisResult = new MethodAnalysisResult("Pending '" + pendingReference.getParentString() + "'", this.instructionListNode);
 					} else {
-						analysisResult = new MethodAnalysisResult("UNEXPECTED NAME SOURCE", this.instructionListNode);
+						analysisResult = new MethodAnalysisResult(I18n.t("UNEXPECTED NAME SOURCE"), this.instructionListNode);
 					}
 				} else {
 					ArrayReference arrayReference = new ArrayReference(sourceReferences.size());
@@ -1787,10 +1788,10 @@ public class MethodAnalyzer {
 					analysisResult = new MethodAnalysisResult(arrayReference, this.instructionListNode);
 				}
 			} else {
-				analysisResult = new MethodAnalysisResult("No ARETURN", this.instructionListNode);
+				analysisResult = new MethodAnalysisResult(I18n.t("No ARETURN"), this.instructionListNode);
 			}
 		} else {
-			analysisResult = new MethodAnalysisResult("Multiple ARETURNs", this.instructionListNode);
+			analysisResult = new MethodAnalysisResult(I18n.t("Multiple ARETURNs"), this.instructionListNode);
 		}
 
 		return analysisResult;
@@ -2098,7 +2099,7 @@ public class MethodAnalyzer {
 		ExcludeElement excludeElement = new ExcludeElement(this.instructionListNode, INTEGER_CACHE.valueOf(instructionIndex), INTEGER_CACHE.valueOf(localSlotIndex));
 		analysisContext.traceCountsByElement.add(excludeElement);
 		if (analysisContext.traceCountsByElement.getCount(excludeElement) > 9) {
-			analysisContext.currentReferences.add(new ErrorReference(null, "Possible loop"));
+			analysisContext.currentReferences.add(new ErrorReference(null, I18n.t("Possible loop")));
 		} else {
 			HashSet<Reference> sourceReferences = analysisContext.localVarSourceCache.get(excludeElement);
 			int nodeStartIndex = analyzingNode.getStartIndex();
@@ -2150,7 +2151,7 @@ public class MethodAnalyzer {
 						}
 
 						if (sourceSlotIndex < 0) {
-							analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(nodeStartIndex), "Source object reference : " + this.methodAnalyzing));
+							analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(nodeStartIndex), I18n.t("Source object reference : ") + this.methodAnalyzing));
 						} else if (sourceSlotIndex < this.localSlotCount) {
 							switch (analysisContext.analysisType) {
 								case NORMAL:
@@ -2163,18 +2164,18 @@ public class MethodAnalyzer {
 									break;
 								case METHODTYPE_REFERENCE:
 								case USER_DEFINED_METHOD_1:
-									analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(nodeStartIndex), "Source is method parameter: " + analysisContext.analysisType));
+									analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(nodeStartIndex), I18n.t("Source is method parameter: ") + analysisContext.analysisType));
 									break;
 								case USER_DEFINED_METHOD_2:
 									analysisContext.currentReferences.add(new MethodParameterReference(sourceSlotIndex, this.instructionListNode));
 							}
 						} else {
 							analysisContext.currentReferences
-								.add(new ErrorReference(this.insnList.get(nodeStartIndex), "Variable Uninitialized : " + sourceSlotIndex + " " + this.localSlotCount + " " + analysisContext.analysisType + " " + this.methodAnalyzing));
+								.add(new ErrorReference(this.insnList.get(nodeStartIndex), I18n.t("Variable Uninitialized : ") + sourceSlotIndex + " " + this.localSlotCount + " " + analysisContext.analysisType + " " + this.methodAnalyzing));
 						}
 					} else {
 						AbstractInsnNode nodeStartInstruction = this.insnList.get(nodeStartIndex);
-						analysisContext.currentReferences.add(new ErrorReference(nodeStartInstruction, "No source found 2) : " + analysisContext.analysisType));
+						analysisContext.currentReferences.add(new ErrorReference(nodeStartInstruction, I18n.t("No source found 2) : ") + analysisContext.analysisType));
 					}
 				}
 
@@ -2325,7 +2326,7 @@ public class MethodAnalyzer {
 		FrameNode frame = this.frames[instructionIndex];
 		if (frame == null) {
 			HashSet<Reference> deadCodeReferences = GlobalUtils.newHashSet(5);
-			deadCodeReferences.add(new ErrorReference(methodCallInstruction, "Appears in DEAD code. Can be ignored."));
+			deadCodeReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Appears in DEAD code. Can be ignored.")));
 			tracker.addParameterReferences(deadCodeReferences);
 			return tracker;
 		} else {
@@ -2333,7 +2334,7 @@ public class MethodAnalyzer {
 			boolean analyzedMethodStatic = this.instructionListNode.getMethodNode().isStatic();
 			if (reflectionPattern.isObjectNameType()) {
 				HashSet<Reference> objectNameTypeReferences = GlobalUtils.newHashSet(5);
-				objectNameTypeReferences.add(new ErrorReference(methodCallInstruction, "Analysis not yet implemented"));
+				objectNameTypeReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Analysis not yet implemented")));
 				tracker.addParameterReferences(objectNameTypeReferences);
 			} else if (reflectionPattern.isFunctionalInterfaceMethodType()) {
 				if (this.instructionListNode.getMethodNode().getNameDisplay().equals("$deserializeLambda$")) {
@@ -2352,7 +2353,7 @@ public class MethodAnalyzer {
 					tracker.addParameterReferences(interfaceClassReferences);
 				} else {
 					HashSet<Reference> unexpectedUsageReferences = GlobalUtils.newHashSet(5);
-					unexpectedUsageReferences.add(new ErrorReference(methodCallInstruction, "Unexpected usage (A) : " + this.methodAnalyzing));
+					unexpectedUsageReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Unexpected usage (A) : ") + this.methodAnalyzing));
 					tracker.addParameterReferences(unexpectedUsageReferences);
 				}
 			} else {
@@ -2401,7 +2402,7 @@ public class MethodAnalyzer {
 
 	public StackMapEntry[] buildStackMapEntries(StackMapAttribute stackMapAttribute, ConstantPoolManager constantPoolManager, Set<ClassInfoWriter> classInfoWriters, List<TypeWriter> utf8Strings, boolean useUninitializedLocals) {
 		if (this.notPreverified) {
-			throw new MethodAnalyzerException("'" + this.methodAnalyzing + "' not already preverified", this.methodAnalyzing);
+			throw new MethodAnalyzerException("'" + this.methodAnalyzing + I18n.t("' not already preverified"), this.methodAnalyzing);
 		} else {
 			Integer[] stackMapLabelIndexes = this.getStackMapLabelIndexes();
 			HashMap<Integer, VerificationTypeInfo> primitiveTypesByTag = GlobalUtils.newHashMap();
@@ -2502,7 +2503,7 @@ public class MethodAnalyzer {
 				if (catchNode != tryStartNode && !catchNode.canReach(tryStartNode, visitedBitSet)) {
 					this.traceLocalVariableSource(analysisContext, tryStartNode, startPc, localSlotIndex);
 				} else {
-					analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(catchNode.getStartIndex()), "Loop through catch"));
+					analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(catchNode.getStartIndex()), I18n.t("Loop through catch")));
 				}
 			}
 
@@ -2527,7 +2528,7 @@ public class MethodAnalyzer {
 			if (catchNode != nodeToTrace && !catchNode.canReach(nodeToTrace, visitedBitSet)) {
 				this.traceLocalVariableSource(analysisContext, nodeToTrace, nodeToTrace.getEndIndex() + 1, localSlotIndex);
 			} else {
-				analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(catchNode.getStartIndex()), "Loop through catch"));
+				analysisContext.currentReferences.add(new ErrorReference(this.insnList.get(catchNode.getStartIndex()), I18n.t("Loop through catch")));
 			}
 		}
 	}
@@ -2592,11 +2593,11 @@ public class MethodAnalyzer {
 							Boolean removedGroupKeyLink = jsrReturnLinks.remove(groupKey, groupMember);
 						} else {
 							if (linkFromPreviousGroupKey && linkFromGroupKey) {
-								throw new MethodAnalyzerException("Method '" + this.methodAnalyzing + "' could not be analyzed (C). No action required.", this.methodAnalyzing);
+								throw new MethodAnalyzerException(I18n.t("Method '") + this.methodAnalyzing + I18n.t("' could not be analyzed (C). No action required."), this.methodAnalyzing);
 							}
 
 							if (!linkFromPreviousGroupKey && !linkFromGroupKey) {
-								DebugUtils.assertTrue(false, new String[]{"Method '" + this.methodAnalyzing + "' could not be analyzed (D)"});
+								DebugUtils.assertTrue(false, new String[]{I18n.t("Method '") + this.methodAnalyzing + I18n.t("' could not be analyzed (D)")});
 							}
 						}
 					}
@@ -2610,7 +2611,7 @@ public class MethodAnalyzer {
 			}
 
 			if (orderedNodes.size() != jsrEntryNodes.size()) {
-				throw new MethodAnalyzerException("Method '" + this.methodAnalyzing + "' could not be analyzed (E). No action required.", this.methodAnalyzing);
+				throw new MethodAnalyzerException(I18n.t("Method '") + this.methodAnalyzing + I18n.t("' could not be analyzed (E). No action required."), this.methodAnalyzing);
 			} else {
 				return orderedNodes;
 			}
@@ -2638,7 +2639,7 @@ public class MethodAnalyzer {
 						int candidateInstructionIndex = candidateIndexes[candidatePosition];
 						if (candidateInstructionIndex >= exceptionInfo.start_pc && candidateInstructionIndex < exceptionInfo.end_pc) {
 							FrameNode.mergeLocals(
-								this.typeResolver, specialFrames[labelInstructionIndex].getLocalVariables(), specialFrames[candidateInstructionIndex].getLocalVariables(), false, localsChanged, "Building special StackMapTable"
+								this.typeResolver, specialFrames[labelInstructionIndex].getLocalVariables(), specialFrames[candidateInstructionIndex].getLocalVariables(), false, localsChanged, I18n.t("Building special StackMapTable")
 							);
 						}
 					}
@@ -2677,7 +2678,7 @@ public class MethodAnalyzer {
 			cachedReferences = GlobalUtils.newHashSet(13);
 			HashSet<Reference> outerReferences = analysisContext.swapCurrentReferences(cachedReferences);
 			if (analysisContext.getNestingLevel() > 3) {
-				analysisContext.currentReferences.add(new ErrorReference(null, "Max Nesting Level Exceeded: " + analysisContext.getNestingLevel() + " " + analysisContext.analysisType));
+				analysisContext.currentReferences.add(new ErrorReference(null, I18n.t("Max Nesting Level Exceeded: ") + analysisContext.getNestingLevel() + " " + analysisContext.analysisType));
 			} else {
 				boolean sourceFound = false;
 				int nodeStartIndex = analyzingNode.getStartIndex();
@@ -2741,17 +2742,17 @@ public class MethodAnalyzer {
 									if (varInsn.getOperationType() == LocalVarOperationType.OBJECT_LOAD) {
 										this.traceLocalVariableSource(analysisContext, analyzingNode, insnIndex, varInsn.getVariableIndex());
 									} else {
-										analysisContext.currentReferences.add(new ErrorReference(insn, "Instruction not handled: " + analysisContext.analysisType));
+										analysisContext.currentReferences.add(new ErrorReference(insn, I18n.t("Instruction not handled: ") + analysisContext.analysisType));
 									}
 									break;
 								default:
-									analysisContext.currentReferences.add(new ErrorReference(insn, "Instruction not handled: " + analysisContext.analysisType));
+									analysisContext.currentReferences.add(new ErrorReference(insn, I18n.t("Instruction not handled: ") + analysisContext.analysisType));
 							}
 
 							sourceFound = true;
 						}
 					} else if (insn.isJSR()) {
-						analysisContext.currentReferences.add(new ErrorReference(insn, "Instruction not handled: " + analysisContext.analysisType));
+						analysisContext.currentReferences.add(new ErrorReference(insn, I18n.t("Instruction not handled: ") + analysisContext.analysisType));
 						sourceFound = true;
 					}
 				}
@@ -2765,7 +2766,7 @@ public class MethodAnalyzer {
 						}
 					} else {
 						AbstractInsnNode nodeStartInsn = this.insnList.get(nodeStartIndex);
-						analysisContext.currentReferences.add(new ErrorReference(nodeStartInsn, "No source found 1):" + analysisContext.analysisType));
+						analysisContext.currentReferences.add(new ErrorReference(nodeStartInsn, I18n.t("No source found 1):") + analysisContext.analysisType));
 					}
 				}
 			}
@@ -2824,7 +2825,7 @@ public class MethodAnalyzer {
 						case DCONST_0:
 						case DCONST_1:
 						default:
-							constantValues.add("Instruction not handled: " + insn.getOpcodeMnemonics());
+							constantValues.add(I18n.t("Instruction not handled: ") + insn.getOpcodeMnemonics());
 							break;
 						case BIPUSH:
 							BiPushNode biPushNode = (BiPushNode)insn;
@@ -2843,7 +2844,7 @@ public class MethodAnalyzer {
 						this.collectIntegerValues(constantValues, predecessor, predecessor.getEndIndex() + 1, stackIndex, visitedNodes);
 					}
 				} else {
-					constantValues.add("No value found");
+					constantValues.add(I18n.t("No value found"));
 				}
 			}
 		}

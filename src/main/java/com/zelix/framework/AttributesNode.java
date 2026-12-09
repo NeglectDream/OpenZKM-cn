@@ -1,5 +1,6 @@
 package com.zelix.framework;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.attributes.BootstrapMethodsAttribute;
 import com.zelix.framework.attributes.BridgeAttribute;
@@ -112,11 +113,11 @@ public abstract class AttributesNode extends StructureNode implements SimpleRefe
 		TypeWriter attributeNameTypeWriter = parent.getConstantPoolEntry(attributeNameIndex);
 		if (attributeNameTypeWriter == null) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + attributeNameIndex + " : File is probably corrupt (A)"
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + attributeNameIndex + I18n.t(" : File is probably corrupt (A)")
 			);
 		} else if (!(attributeNameTypeWriter instanceof UTFStringWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + "' : File is probably corrupt (B)"
+				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + I18n.t("' : File is probably corrupt (B)")
 			);
 		} else {
 			String attributeNameValue = ((UTFStringWriter)attributeNameTypeWriter).getValue();
@@ -230,11 +231,11 @@ public abstract class AttributesNode extends StructureNode implements SimpleRefe
 		TypeWriter attributeNameTypeWriter = parent.getConstantPoolEntry(attributeNameIndex);
 		if (attributeNameTypeWriter == null) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + attributeNameIndex + " : File is probably corrupt (C)"
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + attributeNameIndex + I18n.t(" : File is probably corrupt (C)")
 			);
 		} else if (!(attributeNameTypeWriter instanceof UTFStringWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + "' : File is probably corrupt (D)"
+				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + I18n.t("' : File is probably corrupt (D)")
 			);
 		} else {
 			String attributeNameValue = ((UTFStringWriter)attributeNameTypeWriter).getValue();

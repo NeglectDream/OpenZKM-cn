@@ -1,5 +1,6 @@
 package com.zelix.tools.autoReflection;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.FieldNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -42,7 +43,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 				ClassNode methodOwner = methodNode.getMethodOwner();
 				super.logWriter
 					.println(
-						"\tMatched as NOT accessed by Reflection method \""
+						I18n.t("\tMatched as NOT accessed by Reflection method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(methodOwner)
@@ -62,7 +63,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				super.logWriter
 					.println(
-						"\tMatched as NOT accessed by Reflection field \""
+						I18n.t("\tMatched as NOT accessed by Reflection field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(fieldOwner)
@@ -80,7 +81,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println("\tMatched as accessed by Reflection class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tMatched as accessed by Reflection class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 
@@ -92,7 +93,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println("\tMatched as NOT accessed by Reflection class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tMatched as NOT accessed by Reflection class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
 			}
 		}
 	}
@@ -105,7 +106,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 				ClassNode methodOwner = methodNode.getMethodOwner();
 				super.logWriter
 					.println(
-						"\tMatched as accessed by Reflection method \""
+						I18n.t("\tMatched as accessed by Reflection method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(methodOwner)
@@ -156,7 +157,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 				ClassNode fieldOwner = fieldNode.getOwnerClass();
 				super.logWriter
 					.println(
-						"\tMatched as accessed by Reflection field \""
+						I18n.t("\tMatched as accessed by Reflection field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
 							+ "\" in class \""
 							+ this.formatClassForDisplay(fieldOwner)
@@ -226,25 +227,25 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 			if (!distinctExclusionFilter.isClassTarget() && !distinctExclusionFilter.isMethodTarget() && !distinctExclusionFilter.isFieldTarget()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '"
+						I18n.t("Auto Reflection Handling : Parameter '")
 							+ distinctExclusionFilter
-							+ "' in 'accessedByReflection' statement is not a class, field or method exclusion parameter. It will be ignored.",
+							+ I18n.t("' in 'accessedByReflection' statement is not a class, field or method exclusion parameter. It will be ignored."),
 						true
 					);
 			} else if (distinctExclusionFilter.isClassTarget() && distinctExclusionFilter.isLinkClass()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '" + distinctExclusionFilter + "' in 'accessedByReflection' statement cannot use the '<link>' syntax. It will be ignored.", true
+						I18n.t("Auto Reflection Handling : Parameter '") + distinctExclusionFilter + I18n.t("' in 'accessedByReflection' statement cannot use the '<link>' syntax. It will be ignored."), true
 					);
 			} else if (distinctExclusionFilter.isMethodTarget() && distinctExclusionFilter.hasLinkMethodNamePattern()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '" + distinctExclusionFilter + "' in 'accessedByReflection' statement cannot use the '<link>' syntax. It will be ignored.", true
+						I18n.t("Auto Reflection Handling : Parameter '") + distinctExclusionFilter + I18n.t("' in 'accessedByReflection' statement cannot use the '<link>' syntax. It will be ignored."), true
 					);
 			} else if (distinctExclusionFilter.isMethodTarget() && distinctExclusionFilter.hasIncludeSignatureClasses()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '" + distinctExclusionFilter + "' in 'accessedByReflection' cannot use the '+signatureClasses' keyword. It will be ignored.", true
+						I18n.t("Auto Reflection Handling : Parameter '") + distinctExclusionFilter + I18n.t("' in 'accessedByReflection' cannot use the '+signatureClasses' keyword. It will be ignored."), true
 					);
 			} else {
 				distinctExclusionFilter.excludeAutoReflection(this);
@@ -286,27 +287,27 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 			if (!distinctInclusionFilter.isClassTarget() && !distinctInclusionFilter.isMethodTarget() && !distinctInclusionFilter.isFieldTarget()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '"
+						I18n.t("Auto Reflection Handling : Parameter '")
 							+ distinctInclusionFilter
-							+ "' in 'accessedByReflectionExclude' statement is not a class, field or method exclusion parameter. It will be ignored.",
+							+ I18n.t("' in 'accessedByReflectionExclude' statement is not a class, field or method exclusion parameter. It will be ignored."),
 						true
 					);
 			} else if (distinctInclusionFilter.isClassTarget() && distinctInclusionFilter.isLinkClass()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '" + distinctInclusionFilter + "' in 'accessedByReflectionExclude' statement cannot use the '<link>' syntax. It will be ignored.",
+						I18n.t("Auto Reflection Handling : Parameter '") + distinctInclusionFilter + I18n.t("' in 'accessedByReflectionExclude' statement cannot use the '<link>' syntax. It will be ignored."),
 						true
 					);
 			} else if (distinctInclusionFilter.isMethodTarget() && distinctInclusionFilter.hasLinkMethodNamePattern()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '" + distinctInclusionFilter + "' in 'accessedByReflectionExclude' statement cannot use the '<link>' syntax. It will be ignored.",
+						I18n.t("Auto Reflection Handling : Parameter '") + distinctInclusionFilter + I18n.t("' in 'accessedByReflectionExclude' statement cannot use the '<link>' syntax. It will be ignored."),
 						true
 					);
 			} else if (distinctInclusionFilter.isMethodTarget() && distinctInclusionFilter.hasIncludeSignatureClasses()) {
 				super.scriptContext
 					.logWarningInternal(
-						"Auto Reflection Handling : Parameter '" + distinctInclusionFilter + "' in 'accessedByReflectionExclude' cannot use the '+signatureClasses' keyword. It will be ignored.",
+						I18n.t("Auto Reflection Handling : Parameter '") + distinctInclusionFilter + I18n.t("' in 'accessedByReflectionExclude' cannot use the '+signatureClasses' keyword. It will be ignored."),
 						true
 					);
 			} else {

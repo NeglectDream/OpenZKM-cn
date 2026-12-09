@@ -1,4 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate;
+import com.zelix.i18n.I18n;
+
 
 public interface ProguardCommands {
 	String[] commands = new String[]{
@@ -10,7 +12,7 @@ public interface ProguardCommands {
 		"\"\\f\"",
 		"\"#\"",
 		"<SINGLE_LINE_COMMENT>",
-		"<token of kind 8>",
+		I18n.t("<token of kind 8>"),
 		"<DIGIT>",
 		"\"\\ufeff\"",
 		"\"~\"",
@@ -125,7 +127,7 @@ public interface ProguardCommands {
 		"\"-dontskipnonpubliclibraryclassmembers\"",
 		"\"\\\"\"",
 		"\"\\\"\"",
-		"<token of kind 123>",
+		I18n.t("<token of kind 123>"),
 		"<INTEGER>",
 		"<NAME>",
 		"<WILDCARD_NAME>",

@@ -1,5 +1,6 @@
 package com.zelix.tools.obfuscateParameters;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractMethodNode;
@@ -85,7 +86,7 @@ public class ObfuscateParameterBuilder {
 		for (Entry<ClassNode, List<MethodNode>> markedMethodsEntry : markedMethodsByClass.entrySet()) {
 			classCount++;
 			if (scriptContext.isVerbose()) {
-				writer.println("\tObfuscated parameter lists in class '" + ExcludeStatementManager.getFormattedClassSignature(markedMethodsEntry.getKey(), workspace, false) + "'");
+				writer.println(I18n.t("\tObfuscated parameter lists in class '") + ExcludeStatementManager.getFormattedClassSignature(markedMethodsEntry.getKey(), workspace, false) + "'");
 			}
 
 			ClassNode markedClass = markedMethodsEntry.getKey();
@@ -133,7 +134,7 @@ public class ObfuscateParameterBuilder {
 		if (scriptContext.isVerbose()) {
 			scriptContext.getWriter()
 				.println(
-					"\tMethod Parameter Obfuscation : Obfuscated parameters in "
+					I18n.t("\tMethod Parameter Obfuscation : Obfuscated parameters in ")
 						+ methodCount
 						+ " method"
 						+ (methodCount == 1 ? "" : 's')
@@ -168,7 +169,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildObjectPackInsns(localVariableTable);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(Ljava/lang/Object;[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(Ljava/lang/Object;[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -190,7 +191,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildThreeIntPackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(III[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(III[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -219,7 +220,7 @@ public class ObfuscateParameterBuilder {
 			1,
 			localVariableTable,
 			tryCatchBlocks,
-			"Method Parameter Obfuscation",
+			I18n.t("Method Parameter Obfuscation"),
 			cpEntries,
 			inheritance,
 			workspace,
@@ -287,7 +288,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildDoublePackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(D[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(D[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -353,7 +354,7 @@ public class ObfuscateParameterBuilder {
 			}
 
 			methodNode.applyReflectionObfuscation(
-				markedCallees, packMethodWriters, constantPoolManager, cpEntries, decryptionLocalVarOperand, workspace, classProvider, "Method Parameter Obfuscation", shuffleLocals
+				markedCallees, packMethodWriters, constantPoolManager, cpEntries, decryptionLocalVarOperand, workspace, classProvider, I18n.t("Method Parameter Obfuscation"), shuffleLocals
 			);
 		}
 
@@ -416,7 +417,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildIntPackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(I[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(I[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -426,7 +427,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildLongPackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(J[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(J[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -562,7 +563,7 @@ public class ObfuscateParameterBuilder {
 			1,
 			localVariableTable,
 			tryCatchBlocks,
-			"Method Parameter Obfuscation",
+			I18n.t("Method Parameter Obfuscation"),
 			cpEntries,
 			inheritance,
 			workspace,
@@ -588,7 +589,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildFloatPackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(F[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(F[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -598,7 +599,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildTwoIntPackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(II[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(II[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}
@@ -608,7 +609,7 @@ public class ObfuscateParameterBuilder {
 		ArrayList<AbstractInsnNode> instructions = this.buildBooleanPackInsns(localVariableTable, cpEntries, classNode, workspace, classProvider);
 		TryCatchBlockInfo[] tryCatchBlocks = new TryCatchBlockInfo[0];
 		MethodNode packMethod = classNode.createUniqueMethod(
-			"(Z[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, "Method Parameter Obfuscation", cpEntries, inheritance, workspace, 10
+			"(Z[Ljava/lang/Object;I)[Ljava/lang/Object;", instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t("Method Parameter Obfuscation"), cpEntries, inheritance, workspace, 10
 		);
 		return classNode.getConstantPoolManager().getOrCreateAnyMethodRef(packMethod, cpEntries);
 	}

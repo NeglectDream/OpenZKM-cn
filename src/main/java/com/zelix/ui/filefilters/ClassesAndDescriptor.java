@@ -1,10 +1,11 @@
 package com.zelix.ui.filefilters;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.FileUtils;
 import java.io.File;
 
 public class ClassesAndDescriptor extends FileFilterBase {
-	private static String description = "Folders, archives, 'jad' & 'xml' files";
+	private static String description = I18n.t("Folders, archives, 'jad' & 'xml' files");
 
 	@Override
 	public boolean accept(File pathname) {

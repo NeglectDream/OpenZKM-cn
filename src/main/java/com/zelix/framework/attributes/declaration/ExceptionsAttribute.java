@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AttributesNode;
 import com.zelix.framework.StructureNode;
@@ -44,7 +45,7 @@ public class ExceptionsAttribute extends AttributesNode implements ReferenceUpda
 			int classIndex = buf.readUnsignedShort();
 			TypeWriter classEntry = this.getConstantPoolEntry(classIndex);
 			if (!(classEntry instanceof ClassInfoWriter)) {
-				throw new ClassParseFailedException(this.getInternalName() + " : Invalid Class index in Exception Attribute");
+				throw new ClassParseFailedException(this.getInternalName() + I18n.t(" : Invalid Class index in Exception Attribute"));
 			}
 
 			this.exceptionClasses[i] = (ClassInfoWriter)classEntry;

@@ -1,3 +1,4 @@
+import com.zelix.i18n.I18n;
 import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.Task;
 
@@ -6,7 +7,7 @@ import java.util.List;
 import java.util.Properties;
 
 public class ZKMTask extends Task {
-	public static final String MISSING_SCRIPT_MSG = "Missing or empty ZKM Script file name";
+	public static final String MISSING_SCRIPT_MSG = I18n.t("Missing or empty ZKM Script file name");
 	public static final String TRUE = "true";
 	public static final String YES = "yes";
 	private boolean isVerbose = false;
@@ -56,7 +57,7 @@ public class ZKMTask extends Task {
 				throw new BuildException(executionException.toString());
 			}
 		} else {
-			throw new BuildException("Missing or empty ZKM Script file name");
+			throw new BuildException(I18n.t("Missing or empty ZKM Script file name"));
 		}
 	}
 

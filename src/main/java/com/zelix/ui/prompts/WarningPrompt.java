@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.ui.components.PlatformAdaptiveScrollPanel;
 import com.zelix.ui.layouts.PowerLayout;
@@ -78,7 +79,7 @@ public class WarningPrompt extends ScrollableMessagePrompt {
 		}
 
 		splitPanel.add(new PlatformAdaptiveScrollPanel(this.helpPanel), "helpPane");
-		super.okButton = new JButton("OK");
+		super.okButton = new JButton(I18n.t("OK"));
 		contentPane.add(super.okButton, "okBtn");
 		WarningPrompt.PromptWindowListener windowListener = new WarningPrompt.PromptWindowListener(this);
 		this.addWindowListener(windowListener);

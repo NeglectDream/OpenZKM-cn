@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs.stacktrace;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.klassmaster.KlassMaster;
@@ -99,16 +100,16 @@ public class ChangeLogsListDialog extends FileListDialog {
 
 		listPanel.add(new PlatformAdaptiveScrollPanel(super.fileListView), "pathLst");
 		super.fileListView.setSelectionMode(2);
-		super.addButton = new JButton("Add");
+		super.addButton = new JButton(I18n.t("Add"));
 		super.addButton.setToolTipText(HelpManager.getToolTip("ADD_CHANGELOG"));
 		listPanel.add(super.addButton, "browseBtn");
-		super.removeButton = new JButton("Remove");
+		super.removeButton = new JButton(I18n.t("Remove"));
 		super.removeButton.setToolTipText(HelpManager.getToolTip("REMOVE_CHANGELOG"));
 		listPanel.add(super.removeButton, "removeBtn");
-		super.upButton = new JButton("Move Up");
+		super.upButton = new JButton(I18n.t("Move Up"));
 		super.upButton.setToolTipText(HelpManager.getToolTip("MOVE_UP_IN_LIST"));
 		listPanel.add(super.upButton, "upBtn");
-		super.downButton = new JButton("Move Down");
+		super.downButton = new JButton(I18n.t("Move Down"));
 		super.downButton.setToolTipText(HelpManager.getToolTip("MOVE_DOWN_IN_LIST"));
 		listPanel.add(super.downButton, "downBtn");
 		listLayout.setProperties(FileListDialog.listPanelProperties);
@@ -145,14 +146,14 @@ public class ChangeLogsListDialog extends FileListDialog {
 
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new TextFile(), new AllFiles()};
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(initialDirectory, true, 1, fileFilters, 0, false);
-		if (fileSelectPanel.showOpenDialog(this, "Select Change Log") == 1) {
+		if (fileSelectPanel.showOpenDialog(this, I18n.t("Select Change Log")) == 1) {
 			File[] selectedFiles = fileSelectPanel.getFiles();
 
 			for (int i = 0; i < selectedFiles.length; i++) {
 				File file = selectedFiles[i];
 				String absolutePath = file.getAbsolutePath();
 				if (!file.exists()) {
-					new CopyablePrompt(this, "File Error", "'" + absolutePath + "' does not exist");
+					new CopyablePrompt(this, I18n.t("File Error"), "'" + absolutePath + I18n.t("' does not exist"));
 					break;
 				}
 

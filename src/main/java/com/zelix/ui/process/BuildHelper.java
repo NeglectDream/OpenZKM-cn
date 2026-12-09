@@ -1,5 +1,6 @@
 package com.zelix.ui.process;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -64,13 +65,13 @@ public class BuildHelper extends ScriptWriterContext {
 		BuildHelper.OpenClassesListener openClassesListener = new BuildHelper.OpenClassesListener(this);
 		super.gui.setEnabled(false);
 		new WrappedOpenClassesFrame(
-			super.gui, "Build Helper - Open Classes", "Next", true, super.uiConfig.getLastRunningPath(), super.uiConfig.getOpenNestedArchives(), selectedResources, openClassesListener
+			super.gui, I18n.t("Build Helper - Open Classes"), I18n.t("Next"), true, super.uiConfig.getLastRunningPath(), super.uiConfig.getOpenNestedArchives(), selectedResources, openClassesListener
 		);
 	}
 
 	private void showScriptOutput(String scriptText) {
 		BuildHelper.ScriptOutputListener scriptOutputListener = new BuildHelper.ScriptOutputListener(this);
-		new ScriptOutputDialog(super.gui, "Build Helper - Equivalent ZKM Script", scriptText, super.uiConfig, scriptOutputListener);
+		new ScriptOutputDialog(super.gui, I18n.t("Build Helper - Equivalent ZKM Script"), scriptText, super.uiConfig, scriptOutputListener);
 	}
 
 	@Override
@@ -112,7 +113,7 @@ public class BuildHelper extends ScriptWriterContext {
 			super.obfuscateConfig.saveToFile(SystemConstants.userDirectory, "ZKM_SO.ser");
 			if (super.obfuscateConfig.obfuscateReferences == 1) {
 				BuildHelper.ObfuscateReferencesListener obfuscateReferencesListener = new BuildHelper.ObfuscateReferencesListener(this);
-				this.promptObfuscateReferences("Build Helper - Reference Obfuscation Inclusions", super.gui, obfuscateReferencesListener);
+				this.promptObfuscateReferences(I18n.t("Build Helper - Reference Obfuscation Inclusions"), super.gui, obfuscateReferencesListener);
 			} else {
 				super.referenceObfuscateConfig = null;
 				BuildHelper.ObfuscateStatus obfuscateStatus = new BuildHelper.ObfuscateStatus(this);
@@ -152,25 +153,25 @@ public class BuildHelper extends ScriptWriterContext {
 		} catch (ClasspathException classpathException) {
 			new CopyablePrompt(
 				super.gui,
-				"Classpath Error",
-				"Error while determining classes with main methods : Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Classpath Error"),
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
 			);
 		} catch (FileException fileException) {
-			new CopyablePrompt(super.gui, "File Error", "Error while determining classes with main methods : '" + fileException.getMessage() + "'");
+			new CopyablePrompt(super.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");
 		}
 
-		new ObfuscateFrame("Build Helper - Obfuscate Name Exclusions", super.gui, super.excludeConfig, super.gui.getPackageManager(), mainClassEntries, super.scriptContext, obfuscateExcludeListener);
+		new ObfuscateFrame(I18n.t("Build Helper - Obfuscate Name Exclusions"), super.gui, super.excludeConfig, super.gui.getPackageManager(), mainClassEntries, super.scriptContext, obfuscateExcludeListener);
 	}
 
 	private void showBuildFinishedDialog() {
 		BuildHelper.ZKMScriptListener zkmscriptListener = new BuildHelper.ZKMScriptListener(this);
-		new ScriptBuildHelperDialog(super.gui, "Build Helper", "ZKM Script", "Exit", "003", "013", 300, 250, zkmscriptListener);
+		new ScriptBuildHelperDialog(super.gui, I18n.t("Build Helper"), "ZKM Script", I18n.t("Exit"), "003", "013", 300, 250, zkmscriptListener);
 	}
 
 	@Override
 	public void promptOutputArchivePath(String defaultPath) {
 		BuildHelper.SaveClassesListener saveClassesListener = new BuildHelper.SaveClassesListener(this);
-		new SavingDialog(super.gui, "Build Helper - Save Classes", "Next", HelpManager.getToolTip("SAVE_CLASSES"), defaultPath, saveClassesListener);
+		new SavingDialog(super.gui, I18n.t("Build Helper - Save Classes"), I18n.t("Next"), HelpManager.getToolTip("SAVE_CLASSES"), defaultPath, saveClassesListener);
 	}
 
 	private void handleTrimExcludeResult(Integer stepResult) {
@@ -197,7 +198,7 @@ public class BuildHelper extends ScriptWriterContext {
 
 	private void promptObfuscate(ObfuscateConfig obfuscateConfig) {
 		BuildHelper.ObfuscateOptionsListener obfuscateOptionsListener = new BuildHelper.ObfuscateOptionsListener(this);
-		new WrappedObfuscateOptionsFrame("Build Helper - Obfuscate Options", HelpManager.getToolTip("PERFORM_OBFUSCATE"), super.gui, obfuscateConfig, super.excludeConfig, super.scriptContext, obfuscateOptionsListener);
+		new WrappedObfuscateOptionsFrame(I18n.t("Build Helper - Obfuscate Options"), HelpManager.getToolTip("PERFORM_OBFUSCATE"), super.gui, obfuscateConfig, super.excludeConfig, super.scriptContext, obfuscateOptionsListener);
 	}
 
 	private void handleStartDialogResult(Integer stepResult) {
@@ -240,14 +241,14 @@ public class BuildHelper extends ScriptWriterContext {
 		} catch (ClasspathException classpathException) {
 			new CopyablePrompt(
 				super.gui,
-				"Classpath Error",
-				"Error while determining classes with main methods : Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Classpath Error"),
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
 			);
 		} catch (FileException fileException) {
-			new CopyablePrompt(super.gui, "File Error", "Error while determining classes with main methods : '" + fileException.getMessage() + "'");
+			new CopyablePrompt(super.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");
 		}
 
-		new BuildHelperTrimExcludeFrame("Build Helper - Trim Exclusions", super.gui, mainClassEntries, super.trimExcludeConfig, super.gui.getWorkspace(), super.trimConfig, super.scriptContext, trimExcludeListener);
+		new BuildHelperTrimExcludeFrame(I18n.t("Build Helper - Trim Exclusions"), super.gui, mainClassEntries, super.trimExcludeConfig, super.gui.getWorkspace(), super.trimConfig, super.scriptContext, trimExcludeListener);
 	}
 
 	private void handleSaveClassesResult(File outputFile, Integer stepResult) {
@@ -292,13 +293,13 @@ public class BuildHelper extends ScriptWriterContext {
 	private void promptClasspath(ClasspathManager classpathManager) {
 		BuildHelper.ClasspathListener classpathListener = new BuildHelper.ClasspathListener(this);
 		new BuildHelperClasspathDialog(
-			super.gui, "Build Helper - Classpath", classpathManager, HelpManager.getToolTip("CLASSPATH_MSG"), "Next", HelpManager.getToolTip("SET_CLASSPATH"), super.uiConfig, classpathListener
+			super.gui, I18n.t("Build Helper - Classpath"), classpathManager, HelpManager.getToolTip("CLASSPATH_MSG"), I18n.t("Next"), HelpManager.getToolTip("SET_CLASSPATH"), super.uiConfig, classpathListener
 		);
 	}
 
 	private void promptTrim(TrimConfig trimConfig) {
 		BuildHelper.TrimOptionsListener trimOptionsListener = new BuildHelper.TrimOptionsListener(this);
-		new WrappedTrimOptionsFrame("Build Helper - Trim Options", "Next", HelpManager.getToolTip("PERFORM_TRIM"), super.gui, trimConfig, trimOptionsListener);
+		new WrappedTrimOptionsFrame(I18n.t("Build Helper - Trim Options"), I18n.t("Next"), HelpManager.getToolTip("PERFORM_TRIM"), super.gui, trimConfig, trimOptionsListener);
 	}
 
 	private void handleOpenClassesResult(
@@ -354,7 +355,7 @@ public class BuildHelper extends ScriptWriterContext {
 	@Override
 	public void showStartDialog() {
 		BuildHelper.BuildHelperStartListener buildHelperStartListener = new BuildHelper.BuildHelperStartListener(this);
-		new ScriptBuildHelperDialog(super.gui, "Build Helper", "Next", "Cancel", "002", "012", 500, 400, buildHelperStartListener);
+		new ScriptBuildHelperDialog(super.gui, I18n.t("Build Helper"), I18n.t("Next"), I18n.t("Cancel"), "002", "012", 500, 400, buildHelperStartListener);
 	}
 
 	private void handleExcludeResult(Integer stepResult) {
@@ -373,7 +374,7 @@ public class BuildHelper extends ScriptWriterContext {
 
 	private void showBuildHelperInfo() {
 		BuildHelper.BuildHelperDialogStatus buildHelperDialogStatus = new BuildHelper.BuildHelperDialogStatus(this);
-		new BuildHelperDialog(super.gui, "Build Helper", "Next", HelpManager.getToolTip("OK_PROCEED"), "004", 350, 250, buildHelperDialogStatus);
+		new BuildHelperDialog(super.gui, I18n.t("Build Helper"), I18n.t("Next"), HelpManager.getToolTip("OK_PROCEED"), "004", 350, 250, buildHelperDialogStatus);
 	}
 
 	public static void handleClasspathResult(BuildHelper buildHelper, ClasspathManager classpathManager, Integer stepResult) {
@@ -481,11 +482,11 @@ public class BuildHelper extends ScriptWriterContext {
 				String errorDetailSuffix = this.getErrorMessage() != null ? " : " + this.getErrorMessage() + "." : "";
 				new ErrorPrompt(
 					this.buildHelper.gui,
-					"Serious Error",
-					"Class not found.",
-					"Error while opening classes."
+					I18n.t("Serious Error"),
+					I18n.t("Class not found."),
+					I18n.t("Error while opening classes.")
 						+ errorDetailSuffix
-						+ " Cannot proceed to next step. Please adjust your "
+						+ I18n.t(" Cannot proceed to next step. Please adjust your ")
 						+ CopyrightConstants.NAME
 						+ " classpath or class file selections."
 				);
@@ -624,7 +625,7 @@ public class BuildHelper extends ScriptWriterContext {
 		}
 
 		public void acceptZkmScript(Integer choice) {
-			BuildHelper.showScriptOutput(this.buildHelper, this.buildHelper.generateScript("Build Helper", this.buildHelper.selectedResources));
+			BuildHelper.showScriptOutput(this.buildHelper, this.buildHelper.generateScript(I18n.t("Build Helper"), this.buildHelper.selectedResources));
 		}
 
 		@Override

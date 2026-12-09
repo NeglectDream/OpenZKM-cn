@@ -1,5 +1,6 @@
 package com.zelix.tools.references;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.MixCaseType;
 import com.zelix.event.EventRegistry;
 import com.zelix.exceptions.ObfuscateReferencesFailedException;
@@ -247,7 +248,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 		);
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.genFieldLookupCode(instructions, localVariableTable, generatedMethodWriter, declaredFieldFinderWriter, typeWriters, constantPoolManager, workspace, classProvider);
-		instructionListRef.get().setInstructions(instructions, "Reference Obfuscation");
+		instructionListRef.get().setInstructions(instructions, I18n.t("Reference Obfuscation"));
 		return generatedMethodWriter;
 	}
 
@@ -1473,7 +1474,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 		);
 		ArrayList<AbstractInsnNode> instructions = new ArrayList<>();
 		this.genInterfaceMethodResolverCode(instructions, localVariableTable, methodReference, declaredMethodFinderWriter, typeWriters, constantPoolManager, workspace, classProvider);
-		instructionListReference.get().setInstructions(instructions, "Reference Obfuscation");
+		instructionListReference.get().setInstructions(instructions, I18n.t("Reference Obfuscation"));
 		return methodReference;
 	}
 
@@ -1706,7 +1707,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 		int maxReferenceCount = 65535 - constantPoolManager.getConstantPoolSize() - typeWriters.size() - 100;
 		if (!Options.analyzeReferenceDataClass && referenceCount > maxReferenceCount) {
 			throw new ProcessingException(
-				"Reference Obfuscation : ConstantPool length too large in class '"
+				I18n.t("Reference Obfuscation : ConstantPool length too large in class '")
 					+ classNode.getRawSourcePath()
 					+ "' : "
 					+ referenceCount
@@ -1714,7 +1715,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 					+ maxReferenceCount
 					+ " : "
 					+ constantPoolManager.getConstantPoolSize()
-					+ " : Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (A)"
+					+ I18n.t(" : Consider limiting the number of references being obscured or using 'inReferencingClasses' setting. (A)")
 			);
 		} else {
 			if (parameterRotateEntry != null) {
@@ -1745,7 +1746,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 			for (int bodyIndex = 0; bodyIndex < methodBodies.size(); bodyIndex++) {
 				ObfuscateReferencesBuilder.DataPopulationMethodBody methodBody = methodBodies.get(bodyIndex);
 				MethodNode dataPopulationMethod = classNode.createUniqueMethod(
-					dataPopulationDescriptor, methodBody.getInstructions(), 4, maxLocals, 1, methodBody.getLocalVariableTable(), new TryCatchBlockInfo[0], "Reference Obfuscation", typeWriters, inheritance, workspace, 4
+					dataPopulationDescriptor, methodBody.getInstructions(), 4, maxLocals, 1, methodBody.getLocalVariableTable(), new TryCatchBlockInfo[0], I18n.t("Reference Obfuscation"), typeWriters, inheritance, workspace, 4
 				);
 				if (parameterRotateEntry != null) {
 					Long methodEncryptionKey = parameterRotateEntry.createEncryptionKey(dataPopulationMethod);
@@ -1762,7 +1763,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 				clinitInstructions.add(new WideConstantPoolInsnNode(INVOKESTATIC, dataPopulationMethodWriter));
 			}
 
-			clinitMethodNode.insertInstructionsAtOffsetSimple(clinitInstructions, 0, 0, 0, "Reference Obfuscation");
+			clinitMethodNode.insertInstructionsAtOffsetSimple(clinitInstructions, 0, 0, 0, I18n.t("Reference Obfuscation"));
 		}
 	}
 
@@ -2073,7 +2074,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 			accessFlags = 1;
 		}
 
-		MethodNode helperMethod = classNode.createUniqueMethod(descriptor, instructions, maxStack, maxLocals, accessFlags, localVariableTable, tryCatchBlocks, "Reference Obfuscation", types, inheritance, workspace, 4);
+		MethodNode helperMethod = classNode.createUniqueMethod(descriptor, instructions, maxStack, maxLocals, accessFlags, localVariableTable, tryCatchBlocks, I18n.t("Reference Obfuscation"), types, inheritance, workspace, 4);
 		if (instructionListRef != null) {
 			instructionListRef.set(helperMethod.getInstructionList());
 		}
@@ -2262,7 +2263,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 		instructions.add(new WideConstantPoolInsnNode(INVOKESPECIAL, stringBufferInitWriter));
 		instructions.add(AbstractInsnNode.storeObject(interfaceIndexSlot, localVariableTable, 4));
 		instructions.add(AbstractInsnNode.loadObject(interfaceIndexSlot, localVariableTable, 4));
-		StringNode noSuchFieldMessageNode = constantPoolManager.createStringNode("NoSuchFieldException in ", types, false);
+		StringNode noSuchFieldMessageNode = constantPoolManager.createStringNode(I18n.t("NoSuchFieldException in "), types, false);
 		instructions.add(new WideConstantPoolInsnNode(LDC_W, noSuchFieldMessageNode));
 		MethodCallWriter appendStringWriter = constantPoolManager.getOrCreateMethodRef("java/lang/StringBuffer", "append", "(Ljava/lang/String;)Ljava/lang/StringBuffer;", types, workspace, classProvider);
 		instructions.add(new WideConstantPoolInsnNode(INVOKEVIRTUAL, appendStringWriter));
@@ -2578,7 +2579,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 		instructions.add(new WideConstantPoolInsnNode(INVOKESPECIAL, stringBufferConstructorMethodRef));
 		instructions.add(AbstractInsnNode.storeObject(messageBufferSlot, localVariables, 4));
 		instructions.add(AbstractInsnNode.loadObject(messageBufferSlot, localVariables, 4));
-		StringNode messagePrefixConstant = constantPoolManager.createStringNode("NoSuchMethodException in ", types, false);
+		StringNode messagePrefixConstant = constantPoolManager.createStringNode(I18n.t("NoSuchMethodException in "), types, false);
 		instructions.add(new WideConstantPoolInsnNode(LDC_W, messagePrefixConstant));
 		MethodCallWriter appendStringMethodRef = constantPoolManager.getOrCreateMethodRef("java/lang/StringBuffer", "append", "(Ljava/lang/String;)Ljava/lang/StringBuffer;", types, workspace, classProvider);
 		instructions.add(new WideConstantPoolInsnNode(INVOKEVIRTUAL, appendStringMethodRef));
@@ -3064,7 +3065,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 			String changelogClassName = changelogIn.getObfuscateReferencesClassName();
 			if (changelogClassName != null) {
 				String validatedClassName = InjectedClassManager.validateUserConfiguredName(
-					"ObfuscateReferencesClass:", changelogClassName, "obfuscateReferencesPackage", configuredPackageName, "Reference Obfuscation", filesystemPackageNames, changelogIn, internalToBinaryNameMap
+					"ObfuscateReferencesClass:", changelogClassName, "obfuscateReferencesPackage", configuredPackageName, I18n.t("Reference Obfuscation"), filesystemPackageNames, changelogIn, internalToBinaryNameMap
 				);
 				if (validatedClassName != null) {
 					referenceObfuscationDataClassName.set(validatedClassName);
@@ -3082,7 +3083,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 				String changelogModuleClassName = changelogIn.getModuleObfuscateReferencesClass(moduleName);
 				if (changelogModuleClassName != null) {
 					String validatedModuleClassName = InjectedClassManager.validateUserConfiguredName(
-						"ObfuscateReferencesClass:", changelogModuleClassName, "obfuscateReferencesPackage", configuredPackageName, "Reference Obfuscation", modulePackageGraph.getReferences(archiveNode), changelogIn, internalToBinaryNameMap
+						"ObfuscateReferencesClass:", changelogModuleClassName, "obfuscateReferencesPackage", configuredPackageName, I18n.t("Reference Obfuscation"), modulePackageGraph.getReferences(archiveNode), changelogIn, internalToBinaryNameMap
 					);
 					if (validatedModuleClassName != null) {
 						archiveToDataClassNameMap.put(archiveNode, validatedModuleClassName);
@@ -3127,7 +3128,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 			mixedCaseType,
 			avoidNameClash,
 			this.randomizeObfuscation,
-			"Reference Obfuscation",
+			I18n.t("Reference Obfuscation"),
 			this.userConfiguredNames,
 			classRepository,
 			scriptContext
@@ -3142,7 +3143,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 			type = new ObfuscateReferencesBuilder.ArrayType(descriptor, innerClassOrdinal, classProvider, phantomClassManager);
 		} else {
 			String internalName = descriptor.substring(1, descriptor.length() - 1);
-			type = classProvider.getClassNode(internalName, innerClassOrdinal, "Looking for type '" + descriptor + "' during Reference Obfuscation");
+			type = classProvider.getClassNode(internalName, innerClassOrdinal, I18n.t("Looking for type '") + descriptor + I18n.t("' during Reference Obfuscation"));
 		}
 
 		return (Types)type;
@@ -3321,7 +3322,7 @@ public class ObfuscateReferencesBuilder implements AuxiliaryClassGenerator {
 			this.arrayDimension = descriptor.lastIndexOf("[") + 1;
 			String elementInternalName = AbstractClassNode.getArrayElementInternalName(this.descriptor);
 			if (elementInternalName != null) {
-				this.elementClass = classProvider.getClassNode(elementInternalName, innerClassOrdinal, "looking for array type", phantomClassManager);
+				this.elementClass = classProvider.getClassNode(elementInternalName, innerClassOrdinal, I18n.t("looking for array type"), phantomClassManager);
 			}
 		}
 

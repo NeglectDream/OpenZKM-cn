@@ -1,5 +1,6 @@
 package com.zelix.framework.writer.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.AbstractClassNode;
@@ -349,7 +350,7 @@ public abstract class TypeWriter implements Comparable<TypeWriter> {
 			case 13:
 			case 14:
 			default:
-				throw new ClassParseFailedException("Class file '" + constantPool.getOwnerRawSourcePath() + "' is corrupt. Tag '" + tagID + "' at " + index + " is invalid (2)");
+				throw new ClassParseFailedException(I18n.t("Class file '") + constantPool.getOwnerRawSourcePath() + I18n.t("' is corrupt. Tag '") + tagID + "' at " + index + " is invalid (2)");
 			case 3:
 				return new IntegerNode(index, byteDataBuffer, constantPool);
 			case 4:
@@ -593,7 +594,7 @@ public abstract class TypeWriter implements Comparable<TypeWriter> {
 			case 13:
 			case 14:
 			default:
-				throw new ClassParseFailedException("Class file '" + constantPoolManager.getOwnerRawSourcePath() + "' is corrupt. Tag '" + tagID + "' at " + index + " is invalid (1)");
+				throw new ClassParseFailedException(I18n.t("Class file '") + constantPoolManager.getOwnerRawSourcePath() + I18n.t("' is corrupt. Tag '") + tagID + "' at " + index + " is invalid (1)");
 			case 3:
 				return new IntegerNode(index, byteDataBuffer, constantPoolManager);
 			case 4:

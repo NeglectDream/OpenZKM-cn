@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.constant.ConstantPoolVisitor;
 import com.zelix.framework.listener.SimpleReferenceListener;
@@ -32,7 +33,7 @@ public class MethodParameterEntry extends StructureNode implements SimpleReferen
 				utf8References.put(this.nameWriter, this);
 			} else {
 				this.isValid = false;
-				this.errorMessage = "Invalid MethodParameters nameEntry '" + TypeWriter.getConstantPoolTagName(nameEntry.getTypeTag()) + "'";
+				this.errorMessage = I18n.t("Invalid MethodParameters nameEntry '") + TypeWriter.getConstantPoolTagName(nameEntry.getTypeTag()) + "'";
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
@@ -39,7 +40,7 @@ public class ApplicationClientXmlHandler extends AbstractFrameworkXmlHandler {
 	@Override
 	public void handleCharacterData(String characterData, String tagName, List<Object> outputFragments) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (3)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (3)");
 		} else {
 			if (tagName.equals("res-type") || tagName.equals("resource-env-ref-type") || tagName.equals("home") || tagName.equals("remote") || tagName.equals("callback-handler")) {
 				String mappedClassName = this.mapClassName(characterData);
@@ -58,7 +59,7 @@ public class ApplicationClientXmlHandler extends AbstractFrameworkXmlHandler {
 		String characterData, String tagName, Map<ClassNode, String> classReferences, Map<FieldNode, String> fieldReferences, Map<MethodNode, String> methodReferences, DualKeyMap<MethodNode, String, Object> methodAccessorReferences
 	) {
 		if (tagName == null) {
-			throw new XMLParseException("Character data outside of tag : '" + StringUtils.escapeJavaString(characterData) + "' (3a)");
+			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (3a)");
 		} else {
 			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
 			if (tagName.equals("res-type") || tagName.equals("resource-env-ref-type") || tagName.equals("home") || tagName.equals("remote") || tagName.equals("callback-handler")) {

@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs.script;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.UIConfig;
 import com.zelix.klassmaster.KlassMaster;
@@ -92,13 +93,13 @@ public class ScriptOutputDialog extends BaseDialog implements ActionListener, Ke
 		contentPane.setLayout(rootLayout);
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		this.setSize(Math.min(600, screenSize.width), Math.min(480, screenSize.height));
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
-		this.saveButton = new JButton("Save");
+		this.saveButton = new JButton(I18n.t("Save"));
 		this.saveButton.setToolTipText(HelpManager.getToolTip("SAVE_SCRIPT"));
-		this.exitButton = new JButton("Exit");
+		this.exitButton = new JButton(I18n.t("Exit"));
 		this.exitButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.previousButton.addActionListener(this);
 		this.saveButton.addActionListener(this);
@@ -141,7 +142,7 @@ public class ScriptOutputDialog extends BaseDialog implements ActionListener, Ke
 		FileFilterBase[] fileFilters = new FileFilterBase[]{new TextFile(), new AllFiles()};
 		FileSelectPanel fileSelectPanel = new FileSelectPanel(initialDirectory, false, 1, fileFilters, 0, true);
 		fileSelectPanel.setFile(new File(initialDirectory, "script.txt"));
-		if (fileSelectPanel.showSaveDialog(this, "Save ZKM Script File") == 1) {
+		if (fileSelectPanel.showSaveDialog(this, I18n.t("Save ZKM Script File")) == 1) {
 			File selectedFile = fileSelectPanel.getFile();
 			BufferedWriter writer = null;
 
@@ -155,7 +156,7 @@ public class ScriptOutputDialog extends BaseDialog implements ActionListener, Ke
 					this.uiConfig.saveConfig();
 				}
 			} catch (IOException ioException) {
-				new CopyablePrompt(this, "File Error", "Couldn't save \"" + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
+				new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Couldn't save \"") + selectedFile.getAbsolutePath() + "\" : " + ioException.getMessage());
 			} finally {
 				if (writer != null) {
 					try {

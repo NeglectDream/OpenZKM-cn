@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.reference.LinkedReferenceGraph;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
@@ -31,7 +32,7 @@ public class ClassInitializationOrderStatement extends ScriptCommand {
 		int initialWarningCount = scriptContext.getWarningCount();
 		int initialErrorCount = scriptContext.getErrorCount();
 		PrintWriter writer = scriptContext.getWriter();
-		String logMessage = AbstractScriptNode.getTimestampPrefix() + " Setting class initialization order...";
+		String logMessage = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Setting class initialization order...");
 		writer.println(logMessage);
 		System.out.println(logMessage);
 		int childCount = this.getChildrenCount();

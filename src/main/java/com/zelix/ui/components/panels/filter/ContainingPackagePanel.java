@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.filter;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.components.panels.base.ContainingPanel;
 import com.zelix.ui.dataset.ParameterModel;
 import com.zelix.ui.layouts.PowerLayout;
@@ -32,7 +33,7 @@ public class ContainingPackagePanel extends ContainingPanel implements ActionLis
 			String packageName = super.packageNameField.getText().trim();
 			if (super.parameterModel.getTargetType() == 1 && packageName.length() == 0) {
 				super.packageNameField.setText(super.parameterModel.getPackageNamePrefix());
-				CopyablePrompt.show(super.parentFrame, "Error", "Package name must be entered. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Package name must be entered. Field restored."));
 			} else if (!packageName.startsWith("!") && packageName.indexOf("(") == -1 && packageName.indexOf(")") == -1) {
 				if (packageName.endsWith("^")) {
 					packageName = packageName.substring(0, packageName.length() - 1).trim();
@@ -42,7 +43,7 @@ public class ContainingPackagePanel extends ContainingPanel implements ActionLis
 				super.parameterModel.setPackageNameParts(packageName);
 			} else {
 				super.packageNameField.setText(super.parameterModel.getPackageNamePrefix());
-				CopyablePrompt.show(super.parentFrame, "Error", "Package name must be a simple package name. Field restored.");
+				CopyablePrompt.show(super.parentFrame, I18n.t("Error"), I18n.t("Package name must be a simple package name. Field restored."));
 			}
 		}
 	}
@@ -57,16 +58,16 @@ public class ContainingPackagePanel extends ContainingPanel implements ActionLis
 	public void initComponents() {
 		PowerLayout powerLayout = new PowerLayout(this);
 		this.setLayout(powerLayout);
-		JLabel nameLabel = new JLabel("Name:", 2);
+		JLabel nameLabel = new JLabel(I18n.t("Name:"), 2);
 		super.packageNameField = new JTextField();
 		StringBuffer stylesBuffer = new StringBuffer(layoutStyles);
 		if (this.higherLevelExcludeEnabled) {
 			switch (super.parameterKind) {
 				case 1:
-					this.higherLevelExcludeCheckBox = new JCheckBox("Exclude package name as well", super.parameterModel.isPackageRecursive());
+					this.higherLevelExcludeCheckBox = new JCheckBox(I18n.t("Exclude package name as well"), super.parameterModel.isPackageRecursive());
 					break;
 				case 2:
-					this.higherLevelExcludeCheckBox = new JCheckBox("Exclude package as well", super.parameterModel.isPackageRecursive());
+					this.higherLevelExcludeCheckBox = new JCheckBox(I18n.t("Exclude package as well"), super.parameterModel.isPackageRecursive());
 			}
 
 			this.higherLevelExcludeCheckBox.addItemListener(this);
@@ -87,7 +88,7 @@ public class ContainingPackagePanel extends ContainingPanel implements ActionLis
 	@Override
 	public void focusGained(FocusEvent e) {
 		if (e.getSource() == super.packageNameField) {
-			super.hintLabel.setText("Enter name of the package. May contain the \"*\" wildcard.");
+			super.hintLabel.setText(I18n.t("Enter name of the package. May contain the \"*\" wildcard."));
 		}
 	}
 

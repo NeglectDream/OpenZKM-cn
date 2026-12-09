@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.command;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.base.AbstractScriptNode;
@@ -32,20 +33,20 @@ public class RemoveMethodCallsStatement extends ScriptCommand {
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		Workspace workspace = scriptContext.getWorkspace();
 		if (!workspace.hasWorkspaceClasses()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " before opening classes");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" before opening classes"));
 		} else if (workspace.isEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with no classes opened");
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with no classes opened"));
 		} else if (!workspace.isErrorEmpty()) {
-			scriptContext.logFatalError("Attempt to use \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " with unusable classes : " + workspace.getError());
+			scriptContext.logFatalError(I18n.t("Attempt to use \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" with unusable classes : ") + workspace.getError());
 		} else if (!workspace.hasClasses()) {
 			scriptContext.logMessage(
-				"Only module-info.class classes opened. Statement \"" + this.getCommandName() + "\" statement at line " + this.getLineNumber() + " will have no effect."
+				I18n.t("Only module-info.class classes opened. Statement \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(" will have no effect.")
 			);
 			return;
 		}
 
 		PrintWriter writer = scriptContext.getWriter();
-		String logMessage = AbstractScriptNode.getTimestampPrefix() + " Removing method calls...";
+		String logMessage = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Removing method calls...");
 		writer.println(logMessage);
 		System.out.println(logMessage);
 		LogContextLogger logger = new LogContextLogger(scriptContext, AbstractScriptNode.getTimestampPrefix().length());

@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.annotation.AnnotationTypeNode;
@@ -57,18 +58,18 @@ public abstract class AbstractTypeAnnotationsAttributeNode extends AbstractOwned
 					if (!this.typeAnnotations[i].isValid()) {
 						super.isParsedSuccessfully = false;
 						super.rawData = attributeBytes;
-						printWriter.println("ERROR: " + this.getRawSourcePath() + " : " + attributeLabel + " (E) " + this.typeAnnotations[i].getErrorMessage());
+						printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + " (E) " + this.typeAnnotations[i].getErrorMessage());
 					}
 				}
 			} else {
 				super.isParsedSuccessfully = false;
 				super.rawData = attributeBytes;
-				printWriter.println("ERROR: " + this.getRawSourcePath() + " : " + attributeLabel + " (F) : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + " (F) : length=" + this.length);
 			}
 		} catch (IOException ioException) {
 			super.isParsedSuccessfully = false;
 			super.rawData = attributeBytes;
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : " + attributeLabel + " is possibly corrupt : " + ioException);
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + I18n.t(" is possibly corrupt : ") + ioException);
 		} finally {
 			dataBuffer.close();
 		}
@@ -168,13 +169,13 @@ public abstract class AbstractTypeAnnotationsAttributeNode extends AbstractOwned
 				if (trimExcludes.isAnnotationTypeExcluded(typeClass)) {
 					retainedAnnotations.add(annotation);
 					nothingRetained = false;
-					String message = "Retaining element in '"
+					String message = I18n.t("Retaining element in '")
 						+ this.getAttributeName()
 						+ "' attribute in "
 						+ (this.isOwnedByClass() ? "" : "'" + this.getName() + "' in ")
 						+ "class '"
 						+ this.getSourcePath()
-						+ "' because of annotation attribute exclusion for class '"
+						+ I18n.t("' because of annotation attribute exclusion for class '")
 						+ annotation.getSourceName()
 						+ "'.";
 					if (scriptContext.isVerbose()) {

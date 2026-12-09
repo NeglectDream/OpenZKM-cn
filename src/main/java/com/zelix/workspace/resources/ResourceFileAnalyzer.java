@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.manifest.ManifestFile;
 import com.zelix.framework.tree.ArchiveNode;
@@ -129,7 +130,7 @@ public class ResourceFileAnalyzer {
 							ServiceProviderFileProcessor serviceProviderProcessor = new ServiceProviderFileProcessor(zipFile, zipEntry);
 							serviceProviderProcessor.collectServiceClasses(relativePath, classReferences);
 						} catch (IOException serviceProviderException) {
-							this.logger.error("FILE ERROR:", "Error reading or writing service provider in '" + relativePath + "' : " + serviceProviderException);
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing service provider in '") + relativePath + "' : " + serviceProviderException);
 						}
 					} else if (!zipEntry.isDirectory() && FileUtils.isXmlFile(entryName)) {
 						try {
@@ -141,9 +142,9 @@ public class ResourceFileAnalyzer {
 							XmlHandler xmlHandler = AbstractFrameworkXmlHandler.createHandler(FileUtils.getResolvedZipEntryPath(zipFile, zipEntry), xmlContent, this.fileAdaptor, this.workspace, this.classProvider, this.logger);
 							new XmlParserRunner(zipFile, zipEntry, bomBytesToSkip, bomLength, byteOrder, encoding.get(), this.workspace, xmlHandler, classReferences, fieldReferences, methodReferences, methodReferencesByResource);
 						} catch (ZKMException invalidXmlException) {
-							this.logger.error("FILE ERROR:", "Invalid XML file '" + entryName + "' in '" + relativePath + "' : " + invalidXmlException.getMessage());
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid XML file '") + entryName + "' in '" + relativePath + "' : " + invalidXmlException.getMessage());
 						} catch (IOException xmlIOException) {
-							this.logger.error("FILE ERROR:", "Error reading or writing '" + entryName + "' in '" + relativePath + "' : " + xmlIOException);
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing '") + entryName + "' in '" + relativePath + "' : " + xmlIOException);
 						}
 					} else if (!zipEntry.isDirectory() && FileUtils.isYamlFile(entryName)) {
 						String yamlEntryPath = FileUtils.getZipEntryPath(zipFile, zipEntry);
@@ -152,7 +153,7 @@ public class ResourceFileAnalyzer {
 							BufferedReader yamlReader = FileUtils.createBufferedReader(zipFile.getInputStream(zipEntry));
 							new YAMLFileProcessor(yamlReader, yamlEntryPath, classReferences);
 						} catch (IOException yamlIOException) {
-							this.logger.error("FILE ERROR:", "Unexpected error analyzing YAML file '" + yamlEntryPath + "' (A) : " + yamlIOException.getMessage());
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Unexpected error analyzing YAML file '") + yamlEntryPath + "' (A) : " + yamlIOException.getMessage());
 						}
 					} else if (!zipEntry.isDirectory() && FileUtils.isPropertiesFile(entryName)) {
 						String propertiesEntryPath = FileUtils.getZipEntryPath(zipFile, zipEntry);
@@ -161,7 +162,7 @@ public class ResourceFileAnalyzer {
 							BufferedReader propertiesReader = FileUtils.createBufferedReader(zipFile.getInputStream(zipEntry));
 							new PropertyFileParser(propertiesReader, propertiesEntryPath, classReferences);
 						} catch (IOException propertiesIOException) {
-							this.logger.error("FILE ERROR:", "Unexpected error analyzing PROPERTIES file '" + propertiesEntryPath + "' (A) : " + propertiesIOException.getMessage());
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Unexpected error analyzing PROPERTIES file '") + propertiesEntryPath + "' (A) : " + propertiesIOException.getMessage());
 						}
 					} else if (!zipEntry.isDirectory()) {
 					}
@@ -178,7 +179,7 @@ public class ResourceFileAnalyzer {
 				ZipFileWrapper zipFileWrapper = new ZipFileWrapper(archivePath);
 				this.zipFilesByArchive.put(this.archives[i], zipFileWrapper);
 			} catch (IOException ioException) {
-				this.logger.warn("FILE ERROR (3)", "Couldn't open '" + archivePath + "'. : " + ioException.getMessage());
+				this.logger.warn(I18n.t("FILE ERROR (3)"), I18n.t("Couldn't open '") + archivePath + "'. : " + ioException.getMessage());
 			}
 		}
 	}
@@ -187,7 +188,7 @@ public class ResourceFileAnalyzer {
 		try {
 			return FileUtils.isNestedArchive(zipFile, zipEntry);
 		} catch (IOException ioException) {
-			logger.error("FILE ERROR:", "File read error : " + ioException.getMessage());
+			logger.error(I18n.t("FILE ERROR:"), I18n.t("File read error : ") + ioException.getMessage());
 			return false;
 		}
 	}
@@ -213,11 +214,11 @@ public class ResourceFileAnalyzer {
 					XmlHandler xmlHandler = AbstractFrameworkXmlHandler.createHandler(resourcePath, xmlContent, this.fileAdaptor, this.workspace, this.classProvider, this.logger);
 					new XmlParserRunner(xmlResource.getAsFile(), bomBytesToSkip, bomLength, byteOrder, encoding.get(), this.workspace, xmlHandler, classReferences, fieldReferences, methodReferences, methodReferencesByResource);
 				} catch (ZKMException invalidXmlException) {
-					this.logger.error("FILE ERROR:", "Invalid XML file '" + resourcePath + "' (A) : " + invalidXmlException.getMessage());
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid XML file '") + resourcePath + "' (A) : " + invalidXmlException.getMessage());
 				} catch (IOException xmlIOException) {
-					this.logger.error("FILE ERROR:", "Error reading or writing XML file '" + resourcePath + "' (A) : " + xmlIOException.getMessage());
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing XML file '") + resourcePath + "' (A) : " + xmlIOException.getMessage());
 				} catch (Exception unexpectedException) {
-					this.logger.error("FILE ERROR:", "Unexpected error analyzing XML file '" + resourcePath + "' (A) : " + unexpectedException.getMessage());
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Unexpected error analyzing XML file '") + resourcePath + "' (A) : " + unexpectedException.getMessage());
 				}
 			}
 		}
@@ -230,7 +231,7 @@ public class ResourceFileAnalyzer {
 			try {
 				zipFile.close();
 			} catch (IOException ioException) {
-				this.logger.warn("FILE ERROR (4)", "FILE ERROR (4) '" + zipFileName + "' : " + ioException.getMessage());
+				this.logger.warn(I18n.t("FILE ERROR (4)"), I18n.t("FILE ERROR (4) '") + zipFileName + "' : " + ioException.getMessage());
 			}
 		}
 	}
@@ -245,7 +246,7 @@ public class ResourceFileAnalyzer {
 					BufferedReader yamlReader = FileUtils.createBufferedReader(new FileInputStream(yamlResource.getAsFile()));
 					new YAMLFileProcessor(yamlReader, resourcePath, classReferences);
 				} catch (IOException ioException) {
-					this.logger.error("FILE ERROR:", "Unexpected error analyzing YAML file '" + resourcePath + "' (B) : " + ioException.getMessage());
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Unexpected error analyzing YAML file '") + resourcePath + "' (B) : " + ioException.getMessage());
 				}
 			}
 		}
@@ -270,7 +271,7 @@ public class ResourceFileAnalyzer {
 					BufferedReader propertiesReader = FileUtils.createBufferedReader(new FileInputStream(propertyResource.getAsFile()));
 					new PropertyFileParser(propertiesReader, resourcePath, classReferences);
 				} catch (IOException ioException) {
-					this.logger.error("FILE ERROR:", "Unexpected error analyzing PROPERTIES file '" + resourcePath + "' (C) : " + ioException.getMessage());
+					this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Unexpected error analyzing PROPERTIES file '") + resourcePath + "' (C) : " + ioException.getMessage());
 				}
 			}
 		}

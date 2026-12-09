@@ -1,5 +1,6 @@
 package com.zelix.ui.components;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.filefilters.AllFiles;
 import com.zelix.ui.filefilters.FileFilterBase;
 import java.awt.event.ItemEvent;
@@ -35,6 +36,6 @@ public class FilterComboBox extends JComboBox<FileFilterBase> implements FileSel
 		this.setModel(this.filterModel);
 		this.setSelectedIndex(selectedIndex);
 		this.addItemListener(this);
-		this.setToolTipText("File types to display");
+		this.setToolTipText(I18n.t("File types to display"));
 	}
 }

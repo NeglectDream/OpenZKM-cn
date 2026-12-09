@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -48,11 +49,11 @@ public class NestMembersAttribute extends AbstractAttributeNode implements Simpl
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
 						parent.getClassNode().getRawSourcePath()
-							+ " : Illegal constant pool index in 'NestMembers' attribute : "
+							+ I18n.t(" : Illegal constant pool index in 'NestMembers' attribute : ")
 							+ classIndex
 							+ " : '"
 							+ this.getRawSourcePath()
-							+ "' : File is probably corrupt (AX)"
+							+ I18n.t("' : File is probably corrupt (AX)")
 					);
 				}
 
@@ -60,11 +61,11 @@ public class NestMembersAttribute extends AbstractAttributeNode implements Simpl
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
 						parent.getClassNode().getRawSourcePath()
-							+ " : Invalid 'NestMembers' attribute : "
+							+ I18n.t(" : Invalid 'NestMembers' attribute : ")
 							+ classIndex
 							+ " : '"
 							+ this.getRawSourcePath()
-							+ "' : File is probably corrupt (AY)"
+							+ I18n.t("' : File is probably corrupt (AY)")
 					);
 				}
 
@@ -74,9 +75,9 @@ public class NestMembersAttribute extends AbstractAttributeNode implements Simpl
 
 		if (!GlobalUtils.isUnique(this.nestMembers)) {
 			StringBuilder errorMessageBuffer = new StringBuilder();
-			errorMessageBuffer.append("Invalid 'NestMembers' attribute in class '");
+			errorMessageBuffer.append(I18n.t("Invalid 'NestMembers' attribute in class '"));
 			errorMessageBuffer.append(this.getRawSourcePath());
-			errorMessageBuffer.append("' : Duplicate class names : ");
+			errorMessageBuffer.append(I18n.t("' : Duplicate class names : "));
 
 			for (int memberIndex = 0; memberIndex < this.nestMembers.length; memberIndex++) {
 				errorMessageBuffer.append(this.nestMembers[memberIndex].getValueAsString());

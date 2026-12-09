@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -66,10 +67,10 @@ public class SavingDialog extends BaseDialog implements ActionListener, KeyListe
 		this.okButton.setToolTipText(okButtonToolTip);
 		container.add(this.okButton, "okBtn");
 		this.okButton.setEnabled(false);
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		container.add(this.cancelButton, "cancelBtn");
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		container.add(this.helpButton, "helpBtn");
 		this.okButton.addActionListener(this);
@@ -134,7 +135,7 @@ public class SavingDialog extends BaseDialog implements ActionListener, KeyListe
 	public boolean confirmOverwrite(File folder, String message) {
 		if (((GUI)super.parentFrame).getWorkspace().getClassSourceDirectories().contains(folder)) {
 			String[] options = new String[]{"Yes", "No"};
-			if (JOptionPane.showOptionDialog(this, message, "Class overwrite warning", 2, 0, null, options, options[0]) == 1) {
+			if (JOptionPane.showOptionDialog(this, message, I18n.t("Class overwrite warning"), 2, 0, null, options, options[0]) == 1) {
 				return false;
 			}
 		}
@@ -193,7 +194,7 @@ public class SavingDialog extends BaseDialog implements ActionListener, KeyListe
 
 	public void onOk() throws IOException {
 		File selectedFile = this.fileSelectPanel.getFile();
-		if (this.confirmOverwrite(selectedFile, "Some files will be saved to the same folder from which they were opened. Continue?")) {
+		if (this.confirmOverwrite(selectedFile, I18n.t("Some files will be saved to the same folder from which they were opened. Continue?"))) {
 			this.confirmed = true;
 			this.close();
 			this.resultConsumer.accept(selectedFile, 1);

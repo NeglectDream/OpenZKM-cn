@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractMethodNode;
 import com.zelix.framework.StructureNode;
@@ -52,7 +53,7 @@ public class EnclosingMethodAttribute extends AbstractAttributeNode implements R
 			} else {
 				super.isParsedSuccessfully = false;
 				printWriter.println(
-					"ERROR: " + this.getRawSourcePath() + " : Invalid EnclosingMethod Attribute (A) : index=" + classIndex + (classEntry != null ? " : tag=" + classEntry.getTypeTag() : "")
+					I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (A) : index=") + classIndex + (classEntry != null ? " : tag=" + classEntry.getTypeTag() : "")
 				);
 			}
 
@@ -65,7 +66,7 @@ public class EnclosingMethodAttribute extends AbstractAttributeNode implements R
 				} else {
 					super.isParsedSuccessfully = false;
 					printWriter.println(
-						"ERROR: " + this.getRawSourcePath() + " : Invalid EnclosingMethod Attribute (B) : index=" + methodIndex + (methodEntry != null ? " : tag=" + methodEntry.getTypeTag() : "")
+						I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (B) : index=") + methodIndex + (methodEntry != null ? " : tag=" + methodEntry.getTypeTag() : "")
 					);
 				}
 			}
@@ -76,7 +77,7 @@ public class EnclosingMethodAttribute extends AbstractAttributeNode implements R
 		} else {
 			super.isParsedSuccessfully = false;
 			super.rawData = attributeBytes;
-			printWriter.println("ERROR: " + this.getRawSourcePath() + " : Invalid EnclosingMethod Attribute (C) : length=" + this.length);
+			printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (C) : length=") + this.length);
 		}
 	}
 
@@ -95,7 +96,7 @@ public class EnclosingMethodAttribute extends AbstractAttributeNode implements R
 		if (super.isParsedSuccessfully) {
 			AbstractClassNode classNode = this.getClassNode();
 			Integer innerClassOrdinal = classNode.hasInnerClassOrdinal() ? classNode.getInnerClassOrdinal() : null;
-			classNode = classProvider.getClassNode(this.enclosingClass.getInternalName(), innerClassOrdinal, "analyzing enclosing method in class '" + this.getSourcePath() + "' (A)");
+			classNode = classProvider.getClassNode(this.enclosingClass.getInternalName(), innerClassOrdinal, I18n.t("analyzing enclosing method in class '") + this.getSourcePath() + "' (A)");
 			if (classNode != null && this.enclosingMethod != null) {
 				this.resolvedMethod = classNode.findMethod(new MethodSignature(this.enclosingMethod.getName(), this.enclosingMethod.getDescriptor()));
 			}

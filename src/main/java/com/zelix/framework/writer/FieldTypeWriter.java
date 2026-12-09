@@ -1,5 +1,6 @@
 package com.zelix.framework.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.TypeTags;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
@@ -66,11 +67,11 @@ public class FieldTypeWriter extends MemberTypeWriter {
 			currentClassName = "java/lang/Object";
 		}
 
-		String lookupMessage = "looking for field '"
+		String lookupMessage = I18n.t("looking for field '")
 			+ fieldSignature.toRemappedString(null)
 			+ "' in class '"
 			+ GlobalUtils.internalToBinaryName(ownerName)
-			+ "' which is referenced in class '"
+			+ I18n.t("' which is referenced in class '")
 			+ this.getOwnerRawSourcePath()
 			+ "'";
 		AbstractClassNode constantPoolOwnerClassNode = this.constantPool.getOwnerClassNode();

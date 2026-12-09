@@ -1,5 +1,6 @@
 package com.zelix.ui.components.panels.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.EventRegistry;
 import com.zelix.event.INotifier;
 import com.zelix.exceptions.DuplicateFieldException;
@@ -165,7 +166,7 @@ public abstract class BaseAccessEditPanel extends BaseEditPanel {
 			if (editedName.length() > 0) {
 				newName = editedName;
 			} else {
-				new CopyablePrompt(super.gui, "Error", "Name cannot be blank");
+				new CopyablePrompt(super.gui, I18n.t("Error"), I18n.t("Name cannot be blank"));
 			}
 		}
 
@@ -213,11 +214,11 @@ public abstract class BaseAccessEditPanel extends BaseEditPanel {
 			try {
 				this.changeName(editedName);
 			} catch (DuplicateFieldException duplicateFieldException) {
-				new CopyablePrompt(super.gui, "Error", duplicateFieldException.getMessage());
+				new CopyablePrompt(super.gui, I18n.t("Error"), duplicateFieldException.getMessage());
 			} catch (ValidationException nameValidationException) {
-				new CopyablePrompt(super.gui, "Error", nameValidationException.getMessage());
+				new CopyablePrompt(super.gui, I18n.t("Error"), nameValidationException.getMessage());
 			} catch (FileException fileException) {
-				new CopyablePrompt(super.gui, "Error", fileException.getMessage());
+				new CopyablePrompt(super.gui, I18n.t("Error"), fileException.getMessage());
 			}
 		}
 
@@ -225,7 +226,7 @@ public abstract class BaseAccessEditPanel extends BaseEditPanel {
 			try {
 				this.applyAccessFlags(updatedAccessFlags);
 			} catch (ValidationException accessFlagsValidationException) {
-				new CopyablePrompt(super.gui, "Error", accessFlagsValidationException.getMessage());
+				new CopyablePrompt(super.gui, I18n.t("Error"), accessFlagsValidationException.getMessage());
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package com.zelix.utils.collections;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.GlobalUtils;
 
 import java.io.PrintWriter;
@@ -30,7 +31,7 @@ public class SoftReferenceMap<K, V> implements Map<K, V> {
 		Map<K, V> backingMap = this.softMap.get();
 		if (this.loggers != null) {
 			for (int i = 0; i < this.loggers.length; i++) {
-				this.loggers[i].println(this.name + " cleared due to lack of memory...");
+				this.loggers[i].println(this.name + I18n.t(" cleared due to lack of memory..."));
 				this.loggers[i].flush();
 			}
 		}

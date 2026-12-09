@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.declaration;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AttributesNode;
 import com.zelix.framework.StructureNode;
@@ -51,14 +52,14 @@ public class InnerClassesAttribute extends AttributesNode implements SimpleRefer
 					if (this.isValid) {
 						if (!this.entries[i].isValid) {
 							this.setValid(false);
-							printWriter.println("ERROR: " + this.getInternalName() + " : Invalid InnerClasses Attribute (3)");
+							printWriter.println(I18n.t("ERROR: ") + this.getInternalName() + I18n.t(" : Invalid InnerClasses Attribute (3)"));
 						} else {
 							String simpleName = this.entries[i].getSimpleName();
 							if (simpleName != null) {
 								String innerClassName = this.entries[i].getInnerClassName();
 								String outerClassName = this.entries[i].getOuterClassName();
 								if (outerClassName != null && outerClassName.length() > innerClassName.length() - simpleName.length()) {
-									printWriter.println("ERROR: " + this.getInternalName() + " : Invalid InnerClasses Attribute (5) : '" + outerClassName + "' : '" + innerClassName + "' : '" + simpleName + "'");
+									printWriter.println(I18n.t("ERROR: ") + this.getInternalName() + I18n.t(" : Invalid InnerClasses Attribute (5) : '") + outerClassName + "' : '" + innerClassName + "' : '" + simpleName + "'");
 								}
 							}
 						}
@@ -74,7 +75,7 @@ public class InnerClassesAttribute extends AttributesNode implements SimpleRefer
 				}
 			} else {
 				this.setValid(false);
-				printWriter.println("ERROR: " + this.getInternalName() + " : Invalid InnerClasses Attribute (1)");
+				printWriter.println(I18n.t("ERROR: ") + this.getInternalName() + I18n.t(" : Invalid InnerClasses Attribute (1)"));
 				this.rawBytes = new byte[this.length];
 				this.rawBytes[0] = (byte)(this.count >>> 8 & 0xFF);
 				this.rawBytes[1] = (byte)(this.count >>> 0 & 0xFF);
@@ -82,7 +83,7 @@ public class InnerClassesAttribute extends AttributesNode implements SimpleRefer
 			}
 		} else {
 			this.setValid(false);
-			printWriter.println("ERROR: " + this.getInternalName() + " : Invalid InnerClasses Attribute (2)");
+			printWriter.println(I18n.t("ERROR: ") + this.getInternalName() + I18n.t(" : Invalid InnerClasses Attribute (2)"));
 			this.rawBytes = new byte[this.length];
 			buf.read(this.rawBytes);
 		}

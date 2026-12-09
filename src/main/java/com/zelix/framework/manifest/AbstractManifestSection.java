@@ -1,5 +1,6 @@
 package com.zelix.framework.manifest;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.logging.AbstractLogger;
@@ -153,14 +154,14 @@ public abstract class AbstractManifestSection {
 		String remappedValue = valueBuilder.toString();
 		collapsedFlag.set(remappedValue.length() == 0 || remappedValue.length() == 1 && remappedValue.equals(";"));
 		if (warnOnCollapse && unmappedSegmentFound && (emptyTargetDetected || collapseDetected)) {
-			String warningMessage = "Package names were collapsed which may have caused invalid translation of the '"
+			String warningMessage = I18n.t("Package names were collapsed which may have caused invalid translation of the '")
 				+ attributeName
-				+ "' attribute line in manifest file in '"
+				+ I18n.t("' attribute line in manifest file in '")
 				+ TempFileManager.resolveTempPathInString(sourcePath)
 				+ "' : '"
 				+ attributeValue
-				+ (remappedValue.length() > 0 ? "' to '" + remappedValue + "'" : "'. Attribute now empty.");
-			logger.warn("WARNING:", warningMessage);
+				+ (remappedValue.length() > 0 ? "' to '" + remappedValue + "'" : I18n.t("'. Attribute now empty."));
+			logger.warn(I18n.t("WARNING:"), warningMessage);
 		}
 
 		return linePrefix + remappedValue;
@@ -326,12 +327,12 @@ public abstract class AbstractManifestSection {
 				this.attributes.add(attributeName, attributeValue);
 				return attributeName;
 			} else if (attributeName.equals("Name")) {
-				throw new ZKMException("Two 'Name' headers in the one manifest section.  Header '" + attributeLine + "' must be preceded by a blank line.");
+				throw new ZKMException(I18n.t("Two 'Name' headers in the one manifest section.  Header '") + attributeLine + I18n.t("' must be preceded by a blank line."));
 			} else {
-				throw new ZKMException("Two '" + attributeName + "' headers in the one manifest section: '" + attributeLine + "'");
+				throw new ZKMException("Two '" + attributeName + I18n.t("' headers in the one manifest section: '") + attributeLine + "'");
 			}
 		} else {
-			throw new ZKMException("Invalid Manifest attribute '" + attributeLine + "' - " + GlobalUtils.toBracedHexList(attributeLine.getBytes()));
+			throw new ZKMException(I18n.t("Invalid Manifest attribute '") + attributeLine + "' - " + GlobalUtils.toBracedHexList(attributeLine.getBytes()));
 		}
 	}
 }

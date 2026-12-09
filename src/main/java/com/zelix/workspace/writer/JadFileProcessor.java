@@ -1,5 +1,6 @@
 package com.zelix.workspace.writer;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.InvalidJadAttributeException;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.manifest.AbstractManifestSection;
@@ -39,7 +40,7 @@ public class JadFileProcessor {
 
 	public JadFileProcessor(ClasspathResource jadFileResource) {
 		if (jadFileResource == null) {
-			throw new IllegalArgumentException("Null JAD file");
+			throw new IllegalArgumentException(I18n.t("Null JAD file"));
 		} else {
 			this.fullPath = jadFileResource.getFullPath();
 			this.fileName = jadFileResource.getAsFile().getName();
@@ -68,13 +69,13 @@ public class JadFileProcessor {
 				this.checkRequiredAttribute("MIDlet-Jar-URL");
 				this.checkRequiredAttribute("MIDlet-Jar-Size");
 			} catch (IOException closeException) {
-				throw new ZKMException("IOException while reading JAD : '" + this.fullPath + "' : " + closeException);
+				throw new ZKMException(I18n.t("IOException while reading JAD : '") + this.fullPath + "' : " + closeException);
 			} finally {
 				if (jadReader != null) {
 					try {
 						jadReader.close();
 					} catch (IOException readException) {
-						throw new ZKMException("IOException while closing JAD : '" + this.fullPath + "' : " + readException);
+						throw new ZKMException(I18n.t("IOException while closing JAD : '") + this.fullPath + "' : " + readException);
 					}
 				}
 			}
@@ -85,7 +86,7 @@ public class JadFileProcessor {
 		File outputFile, ReadOnlyMap<String, String> packageRemappingMap, ReadOnlyMap<String, String> classRemappingMap, PathRemapper pathRemapper, String sourcePath, AbstractLogger logger
 	) {
 		if (outputFile == null) {
-			throw new IllegalArgumentException("Null output JAD file");
+			throw new IllegalArgumentException(I18n.t("Null output JAD file"));
 		} else {
 			boolean packageClashDetected = false;
 			HashSet<String> seenPackageNames = GlobalUtils.newHashSet(GlobalUtils.getInitialCapacity(packageRemappingMap.size()));
@@ -126,7 +127,7 @@ public class JadFileProcessor {
 
 				jadWriter.println();
 			} catch (IOException writeException) {
-				throw new ZKMException("IOException while writing JAD : '" + outputFile.getAbsolutePath() + "' : " + writeException);
+				throw new ZKMException(I18n.t("IOException while writing JAD : '") + outputFile.getAbsolutePath() + "' : " + writeException);
 			} finally {
 				if (jadWriter != null) {
 					jadWriter.close();
@@ -142,7 +143,7 @@ public class JadFileProcessor {
 			String jarFileName;
 			if (lastSeparatorIndex > -1) {
 				if (lastSeparatorIndex >= jarUrl.length()) {
-					throw new ZKMException("JAD file '" + this.fullPath + "' has an invalid MIDlet-Jar-URL value of '" + jarUrl + "'");
+					throw new ZKMException(I18n.t("JAD file '") + this.fullPath + I18n.t("' has an invalid MIDlet-Jar-URL value of '") + jarUrl + "'");
 				}
 
 				jarFileName = jarUrl.substring(lastSeparatorIndex + 1);
@@ -157,7 +158,7 @@ public class JadFileProcessor {
 
 			return jarFileName;
 		} else {
-			throw new ZKMException("JAD file '" + this.fullPath + "' has no MIDlet-Jar-URL attribute");
+			throw new ZKMException(I18n.t("JAD file '") + this.fullPath + I18n.t("' has no MIDlet-Jar-URL attribute"));
 		}
 	}
 
@@ -182,20 +183,20 @@ public class JadFileProcessor {
 			}
 
 			if (this.attributes.containsKey(attributeName)) {
-				throw new ZKMException("Two '" + attributeName + "' headers in the JAD: '" + attributeLine + "'");
+				throw new ZKMException("Two '" + attributeName + I18n.t("' headers in the JAD: '") + attributeLine + "'");
 			} else {
 				String attributeValue = attributeLine.substring(separatorIndex + 1).trim();
 				this.attributes.put(attributeName, attributeValue);
 				return attributeName;
 			}
 		} else {
-			throw new ZKMException("Invalid JAD attribute '" + attributeLine + "'");
+			throw new ZKMException(I18n.t("Invalid JAD attribute '") + attributeLine + "'");
 		}
 	}
 
 	private void checkRequiredAttribute(String attributeName) {
 		if (!this.attributes.containsKey(attributeName)) {
-			throw new ZKMException("JAD file '" + this.fullPath + "' does not contain a " + attributeName + " attribute.");
+			throw new ZKMException(I18n.t("JAD file '") + this.fullPath + I18n.t("' does not contain a ") + attributeName + " attribute.");
 		}
 	}
 
@@ -210,11 +211,11 @@ public class JadFileProcessor {
 				return Long.parseLong(jarSizeText);
 			} catch (NumberFormatException parseException) {
 				throw new InvalidJadAttributeException(
-					"JAD file '" + this.fullPath + "' has an invalid MIDlet-Jar-Size value of '" + jarSizeText + "' : " + parseException.toString()
+					I18n.t("JAD file '") + this.fullPath + I18n.t("' has an invalid MIDlet-Jar-Size value of '") + jarSizeText + "' : " + parseException.toString()
 				);
 			}
 		} else {
-			throw new InvalidJadAttributeException("JAD file '" + this.fullPath + "' has no MIDlet-Jar-Size attribute");
+			throw new InvalidJadAttributeException(I18n.t("JAD file '") + this.fullPath + I18n.t("' has no MIDlet-Jar-Size attribute"));
 		}
 	}
 
@@ -249,7 +250,7 @@ public class JadFileProcessor {
 								}
 								break;
 							default:
-								DebugUtils.assertTrue(false, new String[]{"'" + attributeName + "' has invalid value '" + midletAttributeValue + "' : " + midletFieldIndex});
+								DebugUtils.assertTrue(false, new String[]{"'" + attributeName + I18n.t("' has invalid value '") + midletAttributeValue + "' : " + midletFieldIndex});
 						}
 					}
 				}

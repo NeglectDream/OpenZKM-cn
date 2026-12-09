@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.PlatformType;
 import com.zelix.framework.reference.MultiLevelReferenceMap;
 import com.zelix.framework.reference.ReferenceGraph;
@@ -58,7 +59,7 @@ public class ResourceIndex {
 					try {
 						zipFile = new ZipFileWrapper(archiveFilePath);
 					} catch (IOException archiveOpenException) {
-						logger.error("ERROR:", "Could not open '" + archiveFilePath + "' as an archive file : " + archiveNode.getDisplayPath() + " : " + archiveOpenException.getMessage());
+						logger.error(I18n.t("ERROR:"), I18n.t("Could not open '") + archiveFilePath + I18n.t("' as an archive file : ") + archiveNode.getDisplayPath() + " : " + archiveOpenException.getMessage());
 						continue;
 					}
 
@@ -72,7 +73,7 @@ public class ResourceIndex {
 					try {
 						entryContent = XmlParser.readZipEntry(zipFile, zipEntry, entryEncoding, entrySkipBytes, entryBomLength, entryByteOrder);
 					} catch (IOException entryReadException) {
-						logger.error("ERROR:", "Could not get contents of  '" + zipEntry.getName() + "' in '" + archiveFilePath + "' : " + archiveNode.getDisplayPath() + " : " + entryReadException.getMessage());
+						logger.error(I18n.t("ERROR:"), I18n.t("Could not get contents of  '") + zipEntry.getName() + "' in '" + archiveFilePath + "' : " + archiveNode.getDisplayPath() + " : " + entryReadException.getMessage());
 						continue;
 					}
 
@@ -94,7 +95,7 @@ public class ResourceIndex {
 						resourceInfos.add(new ResourceIndex.XmlResourceInfo(fileEncoding, fileSkipBytes, fileBomLength, fileByteOrder, resourcePath, fileContent));
 					}
 				} catch (IOException fileReadException) {
-					logger.error("ERROR:", "Could not get read contents of  '" + resourcePath + "' : " + fileReadException.getMessage());
+					logger.error(I18n.t("ERROR:"), I18n.t("Could not get read contents of  '") + resourcePath + "' : " + fileReadException.getMessage());
 				}
 			}
 		}

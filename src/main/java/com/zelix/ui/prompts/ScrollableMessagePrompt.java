@@ -1,5 +1,6 @@
 package com.zelix.ui.prompts;
 
+import com.zelix.i18n.I18n;
 import com.zelix.ui.components.PlatformAdaptiveScrollPanel;
 import com.zelix.ui.layouts.PowerLayout;
 import com.zelix.ui.prompts.base.BaseLongContentPrompt;
@@ -82,7 +83,7 @@ public class ScrollableMessagePrompt extends BaseLongContentPrompt {
 		contentPane.add(super.messageLabel, "msgLbl");
 		super.contentArea = new JTextArea();
 		contentPane.add(new PlatformAdaptiveScrollPanel(super.contentArea), "viewArea");
-		this.okButton = new JButton("OK");
+		this.okButton = new JButton(I18n.t("OK"));
 		contentPane.add(this.okButton, "okBtn");
 		ScrollableMessagePrompt.PromptWindowListener promptWindowListener = new ScrollableMessagePrompt.PromptWindowListener(this);
 		this.addWindowListener(promptWindowListener);

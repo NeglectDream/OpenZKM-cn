@@ -1,5 +1,6 @@
 package com.zelix.ui.frames;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.framework.tree.ArchiveNode;
 import com.zelix.framework.tree.ClasspathResource;
@@ -92,7 +93,7 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 		this.fileSelectPanel = new FileSelectPanel(startDirectory, true, 3, fileFilters, 0, false);
 		contentPane.add(this.fileSelectPanel, "fileSelector");
 		this.fileSelectPanel.addPropertyChangeListener(this);
-		this.selectedDirLabel = new JLabel("Selected Folders and Archives");
+		this.selectedDirLabel = new JLabel(I18n.t("Selected Folders and Archives"));
 		this.dirPanel = new JPanel();
 		this.dirPanel.setLayout(new BorderLayout());
 		contentPane.add(this.dirPanel, "dirPanel");
@@ -111,7 +112,7 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 			}
 		}
 
-		this.openNestedArchivesCheckBox = new JCheckBox("open nested archives", false);
+		this.openNestedArchivesCheckBox = new JCheckBox(I18n.t("open nested archives"), false);
 		this.openNestedArchivesCheckBox.setToolTipText(HelpManager.getToolTip("OPEN_NESTED"));
 		contentPane.add(this.openNestedArchivesCheckBox, "openNestedArchivesChk");
 		this.selectedFilesListView.addListSelectionListener(e -> this.setRemoveEnabled(this.getSelectedCount() != 0));
@@ -209,12 +210,12 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 		this.okButton.addActionListener(this);
 		this.okButton.addKeyListener(this);
 		container.add(this.okButton, "okBtn");
-		this.cancelButton = new JButton("Cancel");
+		this.cancelButton = new JButton(I18n.t("Cancel"));
 		this.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		this.cancelButton.addActionListener(this);
 		this.cancelButton.addKeyListener(this);
 		container.add(this.cancelButton, "cancelBtn");
-		this.helpButton = new JButton("Help");
+		this.helpButton = new JButton(I18n.t("Help"));
 		this.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		this.helpButton.addActionListener(this);
 		this.helpButton.addKeyListener(this);
@@ -452,7 +453,7 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 							managedTempFile = FileUtils.copyToManagedTempFile(selectedFile);
 						} catch (IOException ioException) {
 							copyFailed = true;
-							new CopyablePrompt(this, "File Error", "Could not create temporary file in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : " + ioException + " (2)");
+							new CopyablePrompt(this, I18n.t("File Error"), I18n.t("Could not create temporary file in '") + TempFileManager.TEMP_DIRECTORY_PATH + "' : " + ioException + " (2)");
 						}
 
 						if (!copyFailed) {
@@ -484,7 +485,7 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 			}
 
 			if (allClassResources.size() == 0) {
-				new CopyablePrompt(this, "Error", "No class files were found in the selected directories or archives");
+				new CopyablePrompt(this, I18n.t("Error"), I18n.t("No class files were found in the selected directories or archives"));
 			} else {
 				ArchiveNode[] archiveNodes = new ArchiveNode[archiveCache.size()];
 				Iterator<ArchiveNode> archiveIterator = archiveCache.values().iterator();
@@ -503,7 +504,7 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 				this.notifySelection(archiveNodes, jadResources, xmlResources, nestedArchives);
 			}
 		} else {
-			new CopyablePrompt(this, "Error", "No directories or archives were selected");
+			new CopyablePrompt(this, I18n.t("Error"), I18n.t("No directories or archives were selected"));
 		}
 
 		this.setDefaultCursor();
@@ -531,7 +532,7 @@ public class OpenClassesFrame extends BaseFrame implements ActionListener, KeyLi
 			this.close();
 			this.notifySelection((ArchiveNode[])null, (ClasspathResource[])null, (ClasspathResource[])null, null);
 		} else {
-			new CopyablePrompt(this, "Error", "No directories or archives were selected");
+			new CopyablePrompt(this, I18n.t("Error"), I18n.t("No directories or archives were selected"));
 		}
 	}
 

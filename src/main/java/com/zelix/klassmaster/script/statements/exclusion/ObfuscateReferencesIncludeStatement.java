@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.exclusion;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.LexicalException;
 import com.zelix.exceptions.ParsingException;
 import com.zelix.exceptions.ProcessingException;
@@ -72,7 +73,7 @@ public class ObfuscateReferencesIncludeStatement extends DetailedExclusionStatem
 
 	@Override
 	protected void printStatementMessage(ScriptContext scriptContext) {
-		String message = AbstractScriptNode.getTimestampPrefix() + " Setting obfuscate reference inclusions...";
+		String message = AbstractScriptNode.getTimestampPrefix() + I18n.t(" Setting obfuscate reference inclusions...");
 		PrintWriter writer = scriptContext.getWriter();
 		writer.println(message);
 		System.out.println(message);

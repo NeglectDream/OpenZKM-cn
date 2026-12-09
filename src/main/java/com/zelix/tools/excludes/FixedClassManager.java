@@ -1,5 +1,6 @@
 package com.zelix.tools.excludes;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.wrappers.ClassNode;
 import com.zelix.framework.wrappers.FieldNode;
 import com.zelix.framework.wrappers.MethodNode;
@@ -43,7 +44,7 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		this.changedClassesByField = new DualKeyMap<>(classCount * 5, 13);
 		this.changedClassesByMethod = new DualKeyMap<>(classCount * 5, 13);
 		if (Options.ZKM_FIXED_TOTALLY_UNCHANGED) {
-			scriptContext.logMessage("Fixed classes will be saved completely unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set.");
+			scriptContext.logMessage(I18n.t("Fixed classes will be saved completely unchanged because 'ZKM_FIXED_TOTALLY_UNCHANGED' set."));
 		}
 
 		if (workspace.getWorkspaceClassesSize() > 0) {
@@ -100,12 +101,12 @@ public class FixedClassManager extends AbstractFixedClassManager {
 	}
 
 	public final void applyTrimExclusions(TrimExcludes trimExcludes, PrintWriter logWriter) {
-		logWriter.println("\tApplying trim exclusions specified by fixedClasses statement");
+		logWriter.println(I18n.t("\tApplying trim exclusions specified by fixedClasses statement"));
 		Enumeration<ClassNode> fixedClassEnumeration = this.enumerateFixedClasses();
 
 		while (fixedClassEnumeration.hasMoreElements()) {
 			ClassNode fixedClass = fixedClassEnumeration.nextElement();
-			String reason = "Fixed class '" + this.formatClassForDisplay(fixedClass) + "'";
+			String reason = I18n.t("Fixed class '") + this.formatClassForDisplay(fixedClass) + "'";
 			trimExcludes.excludeClass(fixedClass, reason);
 			HashSet<ClassNode> classReferences = GlobalUtils.newHashSet();
 			HashSet<ClassNode> signatureClassReferences = GlobalUtils.newHashSet();
@@ -175,19 +176,19 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		if (changedClasses != null) {
 			for (ClassNode changedClass : changedClasses.keySet()) {
 				if (!this.changeReasons.containsKey(changedClass)) {
-					String changeDescription = renamed ? "given a new name" : "given changed parameters";
-					this.changeReasons.put(changedClass, "Method '" + method.getDisplayName() + "' in class '" + method.getBinaryName() + "' " + changeDescription + " by the input change log '" + changeLogName + "'");
+					String changeDescription = renamed ? I18n.t("given a new name") : I18n.t("given changed parameters");
+					this.changeReasons.put(changedClass, I18n.t("Method '") + method.getDisplayName() + "' in class '" + method.getBinaryName() + "' " + changeDescription + I18n.t(" by the input change log '") + changeLogName + "'");
 					super.scriptContext
 						.logWarning(
-							"Class '"
+							I18n.t("Class '")
 								+ changedClass.getBinaryName()
-								+ "' was specified as 'fixed' but it has had to be changed because method '"
+								+ I18n.t("' was specified as 'fixed' but it has had to be changed because method '")
 								+ method.getDisplayName()
 								+ "' in class '"
 								+ method.getBinaryName()
 								+ "' "
 								+ changeDescription
-								+ " by the input change log '"
+								+ I18n.t(" by the input change log '")
 								+ changeLogName
 								+ "'"
 						);
@@ -276,14 +277,14 @@ public class FixedClassManager extends AbstractFixedClassManager {
 					ClassNode changedClass = entry.getKey();
 					ClassNode renamedClass = entry.getValue();
 					if (!this.changeReasons.containsKey(changedClass)) {
-						this.changeReasons.put(changedClass, "Class '" + renamedClass.getBinaryName() + "' has been given a new fully qualified name by the input change log '" + changeLogName + "'");
+						this.changeReasons.put(changedClass, I18n.t("Class '") + renamedClass.getBinaryName() + I18n.t("' has been given a new fully qualified name by the input change log '") + changeLogName + "'");
 						super.scriptContext
 							.logWarning(
-								"Class '"
+								I18n.t("Class '")
 									+ changedClass.getBinaryName()
-									+ "' was specified as 'fixed' but it has had to be changed because class '"
+									+ I18n.t("' was specified as 'fixed' but it has had to be changed because class '")
 									+ renamedClass.getBinaryName()
-									+ "' has been given a new fully qualified name by the input change log '"
+									+ I18n.t("' has been given a new fully qualified name by the input change log '")
 									+ changeLogName
 									+ "'"
 							);
@@ -298,16 +299,16 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		if (changedClasses != null) {
 			for (ClassNode changedClass : changedClasses.keySet()) {
 				if (!this.changeReasons.containsKey(changedClass)) {
-					this.changeReasons.put(changedClass, "Field '" + field.getDisplayName() + "' in class '" + field.getBinaryName() + "' given a new name by the input change log '" + changeLogName + "'");
+					this.changeReasons.put(changedClass, I18n.t("Field '") + field.getDisplayName() + "' in class '" + field.getBinaryName() + I18n.t("' given a new name by the input change log '") + changeLogName + "'");
 					super.scriptContext
 						.logWarning(
-							"Class '"
+							I18n.t("Class '")
 								+ changedClass.getBinaryName()
-								+ "' was specified as 'fixed' but it has had to be changed because field '"
+								+ I18n.t("' was specified as 'fixed' but it has had to be changed because field '")
 								+ field.getDisplayName()
 								+ "' in class '"
 								+ field.getBinaryName()
-								+ "' given a new name by the input change log '"
+								+ I18n.t("' given a new name by the input change log '")
 								+ changeLogName
 								+ "'"
 						);
@@ -339,7 +340,7 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		}
 
 		if (super.scriptContext.isVerbose() && distinctExclusionParameters.size() > 0) {
-			super.logWriter.println("\tFixed classes parameters:");
+			super.logWriter.println(I18n.t("\tFixed classes parameters:"));
 
 			for (int exclusionDisplayIndex = distinctExclusionParameters.size() - 1; exclusionDisplayIndex >= 0; exclusionDisplayIndex--) {
 				super.logWriter.println("\t\t" + distinctExclusionParameters.get(exclusionDisplayIndex));
@@ -350,12 +351,12 @@ public class FixedClassManager extends AbstractFixedClassManager {
 			RenameFilterParameter exclusionParameterToApply = distinctExclusionParameters.get(exclusionApplyIndex);
 			if (!exclusionParameterToApply.isClassTarget()) {
 				super.scriptContext
-					.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'fixedClasses' statement is not a class exclusion parameter. It will be ignored.", true);
+					.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'fixedClasses' statement is not a class exclusion parameter. It will be ignored."), true);
 			} else if (exclusionParameterToApply.isLinkClass()) {
-				super.scriptContext.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'fixedClasses' statement cannot use the '<link>' syntax. It will be ignored.", true);
+				super.scriptContext.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'fixedClasses' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			} else {
 				if (exclusionParameterToApply.isClassWildcard()) {
-					super.scriptContext.logWarningInternal("Parameter '" + exclusionParameterToApply + "' in 'fixedClasses' statement cannot use the '+' tag. The tag will be ignored.", true);
+					super.scriptContext.logWarningInternal(I18n.t("Parameter '") + exclusionParameterToApply + I18n.t("' in 'fixedClasses' statement cannot use the '+' tag. The tag will be ignored."), true);
 				}
 
 				exclusionParameterToApply.applyFixedClassExclusion(this);
@@ -383,8 +384,8 @@ public class FixedClassManager extends AbstractFixedClassManager {
 	public void recordClassRename(ClassNode classNode, String changeLogName) {
 		String binaryName = classNode.getBinaryName();
 		if (this.isInFixedClasses(classNode) && !this.changeReasons.containsKey(classNode)) {
-			this.changeReasons.put(classNode, "'" + binaryName + "' given a new name by the input change log '" + changeLogName + "'");
-			super.scriptContext.logWarning("Class '" + binaryName + "' was specified as 'fixed' but it has been given a new name by the input change log '" + changeLogName + "'");
+			this.changeReasons.put(classNode, "'" + binaryName + I18n.t("' given a new name by the input change log '") + changeLogName + "'");
+			super.scriptContext.logWarning(I18n.t("Class '") + binaryName + I18n.t("' was specified as 'fixed' but it has been given a new name by the input change log '") + changeLogName + "'");
 		}
 
 		if (this.hasAffectedClasses(classNode)) {
@@ -392,14 +393,14 @@ public class FixedClassManager extends AbstractFixedClassManager {
 			if (changedClasses != null) {
 				for (ClassNode changedClass : changedClasses.keySet()) {
 					if (!this.changeReasons.containsKey(changedClass)) {
-						this.changeReasons.put(changedClass, "Class '" + binaryName + "' given a new name by the input change log '" + changeLogName + "'");
+						this.changeReasons.put(changedClass, I18n.t("Class '") + binaryName + I18n.t("' given a new name by the input change log '") + changeLogName + "'");
 						super.scriptContext
 							.logWarning(
-								"Class '"
+								I18n.t("Class '")
 									+ changedClass.getBinaryName()
-									+ "' was specified as 'fixed' but it has had to be changed because class '"
+									+ I18n.t("' was specified as 'fixed' but it has had to be changed because class '")
 									+ classNode.getBinaryName()
-									+ "' given a new name by the input change log '"
+									+ I18n.t("' given a new name by the input change log '")
 									+ changeLogName
 									+ "'"
 							);
@@ -418,13 +419,13 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		LongEncryptionExcludes longEncryptionExclude,
 		PrintWriter logWriter
 	) {
-		logWriter.println("\tApplying exclusions specified by fixedClasses statement");
+		logWriter.println(I18n.t("\tApplying exclusions specified by fixedClasses statement"));
 		Enumeration<ClassNode> excludedClassEnumeration = this.getExcludedClasses();
 
 		while (excludedClassEnumeration.hasMoreElements()) {
 			ClassNode excludedClass = excludedClassEnumeration.nextElement();
 			ClassNode fixedClass = super.excludedClasses.get(excludedClass);
-			String classReason = "Fixed class '" + this.formatClassForDisplay(fixedClass) + "'";
+			String classReason = I18n.t("Fixed class '") + this.formatClassForDisplay(fixedClass) + "'";
 			String packageName = excludedClass.getPackageName();
 			if (packageName != null && packageName.length() > 0) {
 				defaultExcludes.excludePackage(packageName, classReason);
@@ -438,7 +439,7 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		while (excludedFieldEnumeration.hasMoreElements()) {
 			FieldNode excludedField = excludedFieldEnumeration.nextElement();
 			ClassNode fieldFixedClass = super.excludedFields.get(excludedField);
-			String fieldReason = "Fixed class '" + this.formatClassForDisplay(fieldFixedClass) + "'";
+			String fieldReason = I18n.t("Fixed class '") + this.formatClassForDisplay(fieldFixedClass) + "'";
 			defaultExcludes.excludeField(excludedField, fieldReason);
 		}
 
@@ -447,7 +448,7 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		while (excludedMethodEnumeration.hasMoreElements()) {
 			MethodNode excludedMethod = excludedMethodEnumeration.nextElement();
 			ClassNode methodFixedClass = this.excludedMethods.get(excludedMethod);
-			String methodReason = "Fixed class '" + this.formatClassForDisplay(methodFixedClass) + "'";
+			String methodReason = I18n.t("Fixed class '") + this.formatClassForDisplay(methodFixedClass) + "'";
 			defaultExcludes.excludeMethod(excludedMethod, methodReason);
 		}
 
@@ -455,7 +456,7 @@ public class FixedClassManager extends AbstractFixedClassManager {
 
 		while (fixedClassEnumeration.hasMoreElements()) {
 			ClassNode fixedClassToExclude = fixedClassEnumeration.nextElement();
-			String fixedClassReason = "Fixed class '" + this.formatClassForDisplay(fixedClassToExclude) + "'";
+			String fixedClassReason = I18n.t("Fixed class '") + this.formatClassForDisplay(fixedClassToExclude) + "'";
 			if (flowObfuscateExclude != null) {
 				flowObfuscateExclude.excludeClassAndMethods(fixedClassToExclude, fixedClassReason, true);
 			}

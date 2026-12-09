@@ -1,5 +1,6 @@
 package com.zelix.ui.frames.tools.obfuscate.references;
 
+import com.zelix.i18n.I18n;
 import com.zelix.HelpManager;
 import com.zelix.exceptions.DebugAssertFailedException;
 import com.zelix.klassmaster.config.ReferenceObfuscateConfig;
@@ -24,7 +25,7 @@ import java.util.Enumeration;
 import javax.swing.JButton;
 
 public class ObfuscateReferencesFrame extends StatementListFrame {
-	private static String emptyParamListExplanation = "You have selected \"obfuscate references\".\nYou now need to specify which references to obfuscate.\nOtherwise your selection will have no affect.\nClick on the <Add> button.";
+	private static String emptyParamListExplanation = I18n.t("You have selected \"obfuscate references\".\nYou now need to specify which references to obfuscate.\nOtherwise your selection will have no affect.\nClick on the <Add> button.");
 	public static String[] layoutProperties = new String[]{
 		"mainParamList.top=5",
 		"mainParamList.left=5",
@@ -130,13 +131,13 @@ public class ObfuscateReferencesFrame extends StatementListFrame {
 				ruleString = "*.* *";
 			}
 
-			new AddFieldFilterDialog(this, CopyrightConstants.NAME + " - Field Include Parameter", this.parseParameter(ruleString), 3, consumer);
+			new AddFieldFilterDialog(this, CopyrightConstants.NAME + I18n.t(" - Field Include Parameter"), this.parseParameter(ruleString), 3, consumer);
 		} else if (parameterType.equals("2")) {
 			if (ruleString == null) {
 				ruleString = "*.* *(*)";
 			}
 
-			new AddMethodFilterDialog(this, CopyrightConstants.NAME + " - Method Include Parameter", this.parseParameter(ruleString), 3, consumer);
+			new AddMethodFilterDialog(this, CopyrightConstants.NAME + I18n.t(" - Method Include Parameter"), this.parseParameter(ruleString), 3, consumer);
 		}
 	}
 
@@ -167,15 +168,15 @@ public class ObfuscateReferencesFrame extends StatementListFrame {
 
 	@Override
 	public void showParameterTypeDialog(ZKMConsumer consumer) {
-		new AddMembersDialog(this, CopyrightConstants.NAME + " Include Parameter Type", consumer);
+		new AddMembersDialog(this, CopyrightConstants.NAME + I18n.t(" Include Parameter Type"), consumer);
 	}
 
 	@Override
 	public void addFrameButtons(PowerLayout layout, Container container) {
-		this.previousButton = new JButton("Previous");
-		super.okButton = new JButton("Next");
-		super.cancelButton = new JButton("Cancel");
-		super.helpButton = new JButton("Help");
+		this.previousButton = new JButton(I18n.t("Previous"));
+		super.okButton = new JButton(I18n.t("Next"));
+		super.cancelButton = new JButton(I18n.t("Cancel"));
+		super.helpButton = new JButton(I18n.t("Help"));
 		ObfuscateReferencesFrame.ButtonActionListener buttonActionListener = new ObfuscateReferencesFrame.ButtonActionListener(
 			this
 		);

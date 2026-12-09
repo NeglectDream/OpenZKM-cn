@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.XMLParseException;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.utils.GlobalUtils;
@@ -70,7 +71,7 @@ public class XmlElement {
 
 	public void addAttribute(String value) {
 		if (this.currentNameRef == null) {
-			throw new XMLParseException("Element or attribute has no name : '" + value + "'");
+			throw new XMLParseException(I18n.t("Element or attribute has no name : '") + value + "'");
 		} else {
 			if (Options.ZKM_TRIM_XML_ATTRIBUTE_VALUES) {
 				value = value.trim();

@@ -1,5 +1,6 @@
 package com.zelix.repository;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClasspathException;
 import com.zelix.exceptions.FileException;
 import com.zelix.exceptions.ProcessingException;
@@ -32,7 +33,7 @@ public class ClassRepository {
 		String resourceName = classpathResource.getResourceName();
 		int classSuffixIndex = resourceName.lastIndexOf(".class");
 		if (classSuffixIndex == -1) {
-			throw new FileException("\"" + resourceName + "\" doesn't end with \".class\"");
+			throw new FileException("\"" + resourceName + I18n.t("\" doesn't end with \".class\""));
 		} else {
 			String internalName = resourceName.substring(0, classSuffixIndex);
 
@@ -44,7 +45,7 @@ public class ClassRepository {
 					return new LibraryClassNode(classDataBuffer, classpathResource);
 				} else {
 					throw new ClasspathException(
-						internalName, "Class '" + GlobalUtils.internalToBinaryName(internalName) + "' not found. Check the classpath option and reopen classes. (3a)"
+						internalName, I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' not found. Check the classpath option and reopen classes. (3a)")
 					);
 				}
 			} catch (IOException ioException) {
@@ -144,7 +145,7 @@ public class ClassRepository {
 				contextBuffer.append(" while ");
 				contextBuffer.append(context);
 				if (version != null) {
-					contextBuffer.append(" (multi-release version ");
+					contextBuffer.append(I18n.t(" (multi-release version "));
 					contextBuffer.append(version);
 					contextBuffer.append(")");
 				}
@@ -183,9 +184,9 @@ public class ClassRepository {
 				if (phantomClassManager != null && phantomClassManager.isClassIgnored(internalName, ignoreRuleRef)) {
 					phantomClassManager.getScriptContext()
 						.logMessageInternal(
-							"Class '"
+							I18n.t("Class '")
 								+ GlobalUtils.internalToBinaryName(internalName)
-								+ "' could not be found but it has been specified as able to be ignored. : '"
+								+ I18n.t("' could not be found but it has been specified as able to be ignored. : '")
 								+ ignoreRuleRef.get()
 								+ "'",
 							true
@@ -194,7 +195,7 @@ public class ClassRepository {
 				} else if (throwIfNotFound) {
 					throw new ClasspathException(
 						internalName,
-						"Class '" + GlobalUtils.internalToBinaryName(internalName) + "' not found" + contextBuffer + ". Check the classpath option and reopen classes. (1a)"
+						I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + "' not found" + contextBuffer + I18n.t(". Check the classpath option and reopen classes. (1a)")
 					);
 				} else {
 					return null;
@@ -228,11 +229,11 @@ public class ClassRepository {
 							if (containerPath != null) {
 								throw new FileException(
 									internalName,
-									"File '"
+									I18n.t("File '")
 										+ resourceName
 										+ "' in '"
 										+ containerPath
-										+ "' contains the class '"
+										+ I18n.t("' contains the class '")
 										+ classNode.getBinaryName()
 										+ "' rather than '"
 										+ GlobalUtils.internalToBinaryName(internalName)
@@ -241,9 +242,9 @@ public class ClassRepository {
 							} else {
 								throw new FileException(
 									internalName,
-									"File '"
+									I18n.t("File '")
 										+ resourceName
-										+ "' contains the class '"
+										+ I18n.t("' contains the class '")
 										+ classNode.getBinaryName()
 										+ "' rather than '"
 										+ GlobalUtils.internalToBinaryName(internalName)

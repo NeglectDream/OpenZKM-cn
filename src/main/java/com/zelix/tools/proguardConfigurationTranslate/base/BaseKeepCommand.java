@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate.base;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.statements.specifier.RenameFilterParameter;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardNode;
 import com.zelix.tools.proguardConfigurationTranslate.ProguardScriptTranslator;
@@ -82,7 +83,7 @@ public abstract class BaseKeepCommand extends BasePatternCommand implements Keep
 							signatureClassesSuffix = " +signatureClasses";
 						} else {
 							scriptTranslator.logWarning(
-								"ProGuard keep modifier 'includedescriptorclasses' is not supported for fields in '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + "."
+								I18n.t("ProGuard keep modifier 'includedescriptorclasses' is not supported for fields in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + "."
 							);
 						}
 					}

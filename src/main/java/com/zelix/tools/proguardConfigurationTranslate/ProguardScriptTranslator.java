@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AttributesNode;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.klassmaster.constant.CopyrightConstants;
@@ -276,11 +277,11 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 		File defaultDirectory = new File(FileUtils.resolveRelativePath(FileUtils.normalizePathSeparators(defaultDirectoryPath), null));
 		if (!defaultDirectory.exists()) {
 			if (!defaultDirectory.mkdirs()) {
-				errorRef.set("ERROR: Could not create default directory '" + defaultDirectory.getAbsolutePath() + "'.");
+				errorRef.set(I18n.t("ERROR: Could not create default directory '") + defaultDirectory.getAbsolutePath() + "'.");
 				return false;
 			}
 		} else if (!defaultDirectory.isDirectory()) {
-			errorRef.set("ERROR: Specified default directory '" + defaultDirectory.getAbsolutePath() + "' is not a directory.");
+			errorRef.set(I18n.t("ERROR: Specified default directory '") + defaultDirectory.getAbsolutePath() + I18n.t("' is not a directory."));
 			return false;
 		}
 
@@ -292,7 +293,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 				logWriter = new PrintWriter(new FileWriter(logFile));
 				break label69;
 			} catch (IOException ioException) {
-				errorRef.set("ERROR: Couldn't create preliminary log file '" + defaultDirectory.getAbsolutePath() + "' : '" + ioException.getMessage() + "'");
+				errorRef.set(I18n.t("ERROR: Couldn't create preliminary log file '") + defaultDirectory.getAbsolutePath() + "' : '" + ioException.getMessage() + "'");
 			} finally {
 				if (logWriter != null) {
 					logWriter.close();
@@ -312,7 +313,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 
 	private void appendUntranslatedStatement(String statementName, String statementText, StringBuilder builder) {
 		builder.append(Options.lineSeparator);
-		builder.append("//Using '" + statementName + "' statement found in '" + this.sourceFileName + "'");
+		builder.append("//Using '" + statementName + I18n.t("' statement found in '") + this.sourceFileName + "'");
 		builder.append(Options.lineSeparator);
 		builder.append(statementText);
 		builder.append(Options.lineSeparator);
@@ -338,14 +339,14 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 		boolean entriesAlreadyPresent = this.classpathEntries.size() > 0;
 		OrderedSet<String> statementEntries = new OrderedSet<>();
 		builder.append(Options.lineSeparator);
-		builder.append("//" + (entriesAlreadyPresent ? (Options.prependClasspathEntries ? "PREPENDING" : "Appending") : "Using") + " 'classpath' statement found in '" + this.sourceFileName + "'");
+		builder.append("//" + (entriesAlreadyPresent ? (Options.prependClasspathEntries ? "PREPENDING" : "Appending") : "Using") + I18n.t(" 'classpath' statement found in '") + this.sourceFileName + "'");
 		builder.append(Options.lineSeparator);
 		int quoteIndex = this.classpath.indexOf(34, 0);
 
 		while (quoteIndex > -1) {
 			int closingQuoteIndex = this.classpath.indexOf(34, quoteIndex + 1);
 			if (closingQuoteIndex <= -1) {
-				this.logMessage("Error in using 'classpath' statement found in '" + this.sourceFileName + "'. Unbalanced '\"' characters.");
+				this.logMessage(I18n.t("Error in using 'classpath' statement found in '") + this.sourceFileName + "'. Unbalanced '\"' characters.");
 				break;
 			}
 
@@ -364,7 +365,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPrintSeeds(String fileName) {
 		fileName = fileName.trim();
 		if (this.printSeedsFile != null && !this.printSeedsFile.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-printseeds'. '" + fileName + "' replacing '" + this.printSeedsFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-printseeds'. '") + fileName + "' replacing '" + this.printSeedsFile + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -429,12 +430,12 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 			}
 		}
 
-		this.logMessage("Will examine contents of file '" + fileName + "' for possible " + commandNamesBuffer.toString() + " statements.");
+		this.logMessage(I18n.t("Will examine contents of file '") + fileName + "' for possible " + commandNamesBuffer.toString() + " statements.");
 
 		for (String commandName : ZKMCommands.commandNames) {
 			String statementText = this.extractStatement(commandName, contents);
 			if (statementText != null) {
-				this.logMessage("Using '" + commandName + "' statement found in '" + fileName + "'");
+				this.logMessage(I18n.t("Using '") + commandName + I18n.t("' statement found in '") + fileName + "'");
 				if (commandName.equals("classpath")) {
 					this.classpath = statementText;
 				} else if (commandName.equals("ignoreMissingReferences")) {
@@ -518,7 +519,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPrintUsage(String fileName) {
 		fileName = fileName.trim();
 		if (this.printUsageFile != null && !this.printUsageFile.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-printusage'. '" + fileName + "' replacing '" + this.printUsageFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-printusage'. '") + fileName + "' replacing '" + this.printUsageFile + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -563,7 +564,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setObfuscationDictionary(String fileName) {
 		fileName = fileName.trim();
 		if (this.obfuscationDictionary != null && !this.obfuscationDictionary.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-classobfuscationdictionary'. '" + fileName + "' replacing '" + this.obfuscationDictionary + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-classobfuscationdictionary'. '") + fileName + "' replacing '" + this.obfuscationDictionary + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -582,7 +583,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPrintMapping(String fileName) {
 		fileName = fileName.trim();
 		if (this.printMappingFile != null && !this.printMappingFile.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-printmapping'. '" + fileName + "' replacing '" + this.printMappingFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-printmapping'. '") + fileName + "' replacing '" + this.printMappingFile + "'.");
 		}
 
 		this.printMappingFile = fileName;
@@ -651,7 +652,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 				summaryBuilder.append(this.getErrorCount() + " error" + (this.getErrorCount() > 1 ? "s" : ""));
 			}
 
-			messages.add(summaryBuilder.toString() + " reported during ProGuard command translation.");
+			messages.add(summaryBuilder.toString() + I18n.t(" reported during ProGuard command translation."));
 			messages.add("");
 			messages.addAll(messageList);
 			if (includeMessages) {
@@ -666,7 +667,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 			StringBuilder explanationBuilder = new StringBuilder(100);
 			StringBuilder commandLineBuilder = new StringBuilder(100);
 			commandLineBuilder.append("java -jar ZKM.jar ");
-			explanationBuilder.append("Some ProGuard options must appear as " + CopyrightConstants.NAME + " command line options as shown below.");
+			explanationBuilder.append(I18n.t("Some ProGuard options must appear as ") + CopyrightConstants.NAME + I18n.t(" command line options as shown below."));
 			if (this.verbose) {
 				commandLineBuilder.append("-v");
 				commandLineBuilder.append(' ');
@@ -756,7 +757,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 			}
 		} else if (this.trimUnexclude != null) {
 			scriptBuilder.append(Options.lineSeparator);
-			scriptBuilder.append("//Ignoring 'trimUnexclude' statement found in '" + this.sourceFileName + "' because '-dontshrink' specified.");
+			scriptBuilder.append(I18n.t("//Ignoring 'trimUnexclude' statement found in '") + this.sourceFileName + I18n.t("' because '-dontshrink' specified."));
 			scriptBuilder.append(Options.lineSeparator);
 		}
 
@@ -905,7 +906,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 
 	private void parseAndAppendStatement(String statementName, String statementText, OrderedSet<String> values, StringBuilder builder) {
 		builder.append(Options.lineSeparator);
-		builder.append("//Appending '" + statementName + "' statement found in '" + this.sourceFileName + "'");
+		builder.append("//Appending '" + statementName + I18n.t("' statement found in '") + this.sourceFileName + "'");
 		builder.append(Options.lineSeparator);
 		StringTokenizer tokenizer = new StringTokenizer(statementText);
 		if (tokenizer.hasMoreTokens() && tokenizer.nextToken().equals(statementName)) {
@@ -953,7 +954,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPackageNameDictionary(String fileName) {
 		fileName = fileName.trim();
 		if (this.packageNameDictionary != null && !this.packageNameDictionary.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-packageobfuscationdictionary'. '" + fileName + "' replacing '" + this.packageNameDictionary + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-packageobfuscationdictionary'. '") + fileName + "' replacing '" + this.packageNameDictionary + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -964,7 +965,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setClassNameDictionary(String fileName) {
 		fileName = fileName.trim();
 		if (this.classNameDictionary != null && !this.classNameDictionary.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-classobfuscationdictionary'. '" + fileName + "' replacing '" + this.classNameDictionary + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-classobfuscationdictionary'. '") + fileName + "' replacing '" + this.classNameDictionary + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -1021,7 +1022,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 		if ((this.retainedAttributeFlags & SIGNATURE_FLAG) == SIGNATURE_FLAG) {
 			if ((this.retainedAttributeFlags & GENERICS_INFO_FLAGS) != GENERICS_INFO_FLAGS) {
 				this.logMessage(
-					"'keepGenericsInfo' set to default to 'true' however both 'LocalVariableTypeTable' and 'Bridge' attributes were not specified to be retained."
+					I18n.t("'keepGenericsInfo' set to default to 'true' however both 'LocalVariableTypeTable' and 'Bridge' attributes were not specified to be retained.")
 				);
 			}
 		} else {
@@ -1032,7 +1033,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 			this.obfuscateOptions.add("keepInnerClassInfo=true");
 		} else {
 			if ((this.retainedAttributeFlags & INNER_CLASSES_FLAG) == INNER_CLASSES_FLAG && (this.retainedAttributeFlags & ENCLOSING_METHOD_FLAG) != ENCLOSING_METHOD_FLAG) {
-				this.logWarning("'keepInnerClassInfo' set to 'false' because 'EnclosingMethod' attribute not retained.");
+				this.logWarning(I18n.t("'keepInnerClassInfo' set to 'false' because 'EnclosingMethod' attribute not retained."));
 			}
 
 			this.obfuscateOptions.add("keepInnerClassInfo=false");
@@ -1073,7 +1074,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setApplyMapping(String fileName) {
 		fileName = fileName.trim();
 		if (this.applyMappingFile != null && !this.applyMappingFile.equals(fileName)) {
-			this.logWarning("More than one value for ProGuard '-applymapping'. '" + fileName + "' replacing '" + this.applyMappingFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-applymapping'. '") + fileName + "' replacing '" + this.applyMappingFile + "'.");
 		}
 
 		this.applyMappingFile = fileName;

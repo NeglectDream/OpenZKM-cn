@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractFieldNode;
 import com.zelix.framework.signature.FieldSignature;
@@ -214,7 +215,7 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 				}
 			}
 		} else if (tagName.equalsIgnoreCase("class")) {
-			String nameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'name' attribute";
+			String nameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'name' attribute");
 			AtomicReference<String> classNameOut = new AtomicReference<>();
 			ClassNode declaredClassNode = this.recordClassReference(element, this.defaultPackage, tagName, "name", classNameOut, nameRefDescription, classReferences);
 			if (!classNameOut.isNull()) {
@@ -226,9 +227,9 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 			}
 
 			classNameOut.set(null);
-			String persisterRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'persister' attribute";
+			String persisterRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'persister' attribute");
 			this.recordClassReference(element, this.defaultPackage, tagName, "persister", classNameOut, persisterRefDescription, classReferences);
-			String classTagEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'entity-name' attribute";
+			String classTagEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'entity-name' attribute");
 			this.recordClassReference(element, this.defaultPackage, tagName, "entity-name", classNameOut, classTagEntityNameRefDescription, classReferences);
 		} else if (tagName.equalsIgnoreCase("id")
 			|| tagName.equalsIgnoreCase("property")
@@ -238,7 +239,7 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 			this.registerPropertyReference(element, "name", fieldReferences, methodReferences, methodAccessorReferences);
 			ArrayList<ClassNode> referencedClassNodes = new ArrayList<>();
 			if (element.getAttributeValueRef("class") != null) {
-				String propertyTagClassRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'class' attribute";
+				String propertyTagClassRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'class' attribute");
 				ClassNode classAttributeClassNode = this.recordClassRef(element, this.defaultPackage, tagName, "class", propertyTagClassRefDescription, classReferences);
 				if (classAttributeClassNode != null) {
 					referencedClassNodes.add(classAttributeClassNode);
@@ -246,7 +247,7 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 			}
 
 			if ((tagName.equalsIgnoreCase("many-to-one") || tagName.equalsIgnoreCase("one-to-one")) && element.getAttributeValueRef("entity-name") != null) {
-				String propertyTagEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'entity-name' attribute";
+				String propertyTagEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'entity-name' attribute");
 				ClassNode entityNameAttributeClassNode = this.recordClassRef(element, this.defaultPackage, tagName, "entity-name", propertyTagEntityNameRefDescription, classReferences);
 				if (entityNameAttributeClassNode != null) {
 					referencedClassNodes.add(entityNameAttributeClassNode);
@@ -254,12 +255,12 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 			}
 
 			if (!tagName.equalsIgnoreCase("property") && element.getAttributeValueRef("access") != null) {
-				String accessRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'access' attribute";
+				String accessRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'access' attribute");
 				this.recordClassRef(element, this.defaultPackage, tagName, "access", accessRefDescription, classReferences);
 			}
 
 			if (element.getAttributeValueRef("type") != null) {
-				String typeRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'type' attribute";
+				String typeRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'type' attribute");
 				this.recordClassRef(element, this.defaultPackage, tagName, "type", typeRefDescription, classReferences);
 			}
 
@@ -267,7 +268,7 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 				AtomicReference<String> propertyRef = element.getAttributeValueRef("property-ref");
 				if (propertyRef != null && !propertyRef.isNull()) {
 					String propertyRefName = propertyRef.get();
-					String propertyRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'property-ref' attribute";
+					String propertyRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'property-ref' attribute");
 					if (referencedClassNodes.size() > 0) {
 						if (!this.fieldAccess) {
 							for (ClassNode classNode : referencedClassNodes) {
@@ -295,18 +296,18 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 				}
 			}
 		} else if (tagName.equalsIgnoreCase("one-to-many") || tagName.equalsIgnoreCase("map-key-many-to-many")) {
-			String oneToManyClassRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'class' attribute";
+			String oneToManyClassRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'class' attribute");
 			this.recordClassRef(element, this.defaultPackage, tagName, "class", oneToManyClassRefDescription, classReferences);
-			String oneToManyEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'entity-name' attribute";
+			String oneToManyEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'entity-name' attribute");
 			this.recordClassRef(element, this.defaultPackage, tagName, "entity-name", oneToManyEntityNameRefDescription, classReferences);
 		} else if (tagName.equalsIgnoreCase("many-to-many")) {
 			AtomicReference<String> entityNameRef = element.getAttributeValueRef("entity-name");
 			if (entityNameRef != null && !entityNameRef.isNull()) {
-				String manyToManyEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'entity-name' attribute";
+				String manyToManyEntityNameRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'entity-name' attribute");
 				this.recordClassRef(element, this.defaultPackage, tagName, "entity-name", manyToManyEntityNameRefDescription, classReferences);
 			}
 		} else if (tagName.equalsIgnoreCase("generator")) {
-			String generatorClassRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'class' attribute";
+			String generatorClassRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'class' attribute");
 			AtomicReference<String> classRef = element.getAttributeValueRef("class");
 			if (classRef != null) {
 				String generatorClassName = classRef.get();
@@ -323,7 +324,7 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 			this.registerPropertyReference(element, "name", fieldReferences, methodReferences, methodAccessorReferences);
 			AtomicReference<String> sortRef = element.getAttributeValueRef("sort");
 			if (sortRef != null && !sortRef.isNull() && !sortRef.get().equals("unsorted") && !sortRef.get().equals("natural")) {
-				String sortRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag 'sort' attribute";
+				String sortRefDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'sort' attribute");
 				this.recordClassRef(element, this.defaultPackage, tagName, "sort", sortRefDescription, classReferences);
 			}
 		} else if (!tagName.equalsIgnoreCase("subclass") && !tagName.equalsIgnoreCase("joined-subclass") && !tagName.equalsIgnoreCase("union-subclass")) {
@@ -370,10 +371,10 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 				if (setterFieldName == null) {
 					super.logger
 						.error(
-							"ERROR:",
-							"Could not retain bean format for property '"
+							I18n.t("ERROR:"),
+							I18n.t("Could not retain bean format for property '")
 								+ propertyName
-								+ "' in  XML file '"
+								+ I18n.t("' in  XML file '")
 								+ super.fullResourcePath
 								+ "' : '"
 								+ setterName
@@ -396,10 +397,10 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 				if (getterFieldName == null) {
 					super.logger
 						.error(
-							"ERROR:",
-							"Could not retain bean format for property '"
+							I18n.t("ERROR:"),
+							I18n.t("Could not retain bean format for property '")
 								+ propertyName
-								+ "' in  XML file '"
+								+ I18n.t("' in  XML file '")
 								+ super.fullResourcePath
 								+ "' : '"
 								+ getterName
@@ -416,11 +417,11 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 						DebugUtils.assertTrue(
 							resolvedFieldName.equals(getterFieldName),
 							new String[]{
-								"Could not retain bean format for property '"
+								I18n.t("Could not retain bean format for property '")
 									+ propertyName
-									+ "' in  XML file '"
+									+ I18n.t("' in  XML file '")
 									+ super.fullResourcePath
-									+ "' : Clashing new values '"
+									+ I18n.t("' : Clashing new values '")
 									+ resolvedFieldName
 									+ "' '"
 									+ getterFieldName
@@ -443,10 +444,10 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 				if (booleanGetterFieldName == null) {
 					super.logger
 						.error(
-							"ERROR:",
-							"Could not retain bean format for property '"
+							I18n.t("ERROR:"),
+							I18n.t("Could not retain bean format for property '")
 								+ propertyName
-								+ "' in  XML file '"
+								+ I18n.t("' in  XML file '")
 								+ super.fullResourcePath
 								+ "' : '"
 								+ booleanGetterName
@@ -461,11 +462,11 @@ public class HibernateMappingXmlHandler extends BeanPropertyXmlHandler {
 						DebugUtils.assertTrue(
 							resolvedFieldName.equals(booleanGetterFieldName),
 							new String[]{
-								"Could not retain bean format for property '"
+								I18n.t("Could not retain bean format for property '")
 									+ propertyName
-									+ "' in  XML file '"
+									+ I18n.t("' in  XML file '")
 									+ super.fullResourcePath
-									+ "' : Clashing new values '"
+									+ I18n.t("' : Clashing new values '")
 									+ resolvedFieldName
 									+ "' '"
 									+ booleanGetterFieldName

@@ -1,0 +1,4 @@
+'keepGenericsInfo' set to default to 'true' however both 'LocalVariableTypeTable' and 'Bridge' attributes were not specified to be retained.	'keepGenericsInfo' 默认为 'true'，但 'LocalVariableTypeTable' 和 'Bridge' 属性均未指定要保留。
+'keepInnerClassInfo' set to 'false' because 'EnclosingMethod' attribute not retained.	'keepInnerClassInfo' 设为 'false'，因为 'EnclosingMethod' 属性未保留。
+More than one value for ProGuard '-applymapping'. '	ProGuard '-applymapping' 存在多个值。'
+More than one value for ProGuard '-packageobfuscationdictionary'. '	ProGuard '-packageobfuscationdictionary' 存在多个值。'

@@ -1,5 +1,6 @@
 package com.zelix.workspace;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.ChangeListener;
 import com.zelix.event.INotifier;
 import com.zelix.exceptions.ClasspathException;
@@ -154,11 +155,11 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 					relationVerb = "implemented";
 			}
 
-			return "Class '"
+			return I18n.t("Class '")
 				+ openedClass.getBinaryName()
 				+ "' in file '"
 				+ openedClass.getSourcePath()
-				+ "' has been opened and is "
+				+ I18n.t("' has been opened and is ")
 				+ relationVerb
 				+ " by class '"
 				+ unopenedClass.getBinaryName()
@@ -166,11 +167,11 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 				+ unopenedClass.getSourcePath()
 				+ "'. Class '"
 				+ unopenedClass.getBinaryName()
-				+ "' is used by the opened classes but it has not been opened.  Either '"
+				+ I18n.t("' is used by the opened classes but it has not been opened.  Either '")
 				+ openedClass.getBinaryName()
-				+ "' should not be opened or '"
+				+ I18n.t("' should not be opened or '")
 				+ unopenedClass.getBinaryName()
-				+ "' must also be opened for obfuscation. (B)";
+				+ I18n.t("' must also be opened for obfuscation. (B)");
 		} else {
 			return null;
 		}
@@ -410,7 +411,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 		if (newClassName != null) {
 			classNameRemap.put(this.internalName, newClassName);
 			String previousInternalName = internalNameRemap.put(newClassName, this.internalName);
-			DebugUtils.assertNull(previousInternalName, "Duplicate class '" + this.internalName + "' '" + newClassName + "' '" + previousInternalName + "' (A)");
+			DebugUtils.assertNull(previousInternalName, I18n.t("Duplicate class '") + this.internalName + "' '" + newClassName + "' '" + previousInternalName + "' (A)");
 			nodeIterator.remove();
 			return true;
 		} else {
@@ -473,7 +474,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 
 		classNameRemap.put(this.internalName, newClassName);
 		String previousInternalName = internalNameRemap.put(newClassName, this.internalName);
-		DebugUtils.assertNull(previousInternalName, "Duplicate new class name. Both '" + this.internalName + "' and '" + previousInternalName + "' mapped to '" + newClassName + "'");
+		DebugUtils.assertNull(previousInternalName, I18n.t("Duplicate new class name. Both '") + this.internalName + "' and '" + previousInternalName + "' mapped to '" + newClassName + "'");
 		newClassNames.add(newClassName);
 		if (!this.getClassNode().isFromFilesystem()) {
 			nonFilesystemPackageNames.add(newClassName.toLowerCase());
@@ -490,7 +491,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 		String newClassName = renamer.generateClassName(this, this.classNode != null ? this.classNode.isFromFilesystem() : false);
 		classNameRemap.put(this.internalName, newClassName);
 		String previousInternalName = internalNameRemap.put(newClassName, this.internalName);
-		DebugUtils.assertNull(previousInternalName, "Duplicate class '" + this.internalName + "' '" + newClassName + "' '" + previousInternalName + "' (B)");
+		DebugUtils.assertNull(previousInternalName, I18n.t("Duplicate class '") + this.internalName + "' '" + newClassName + "' '" + previousInternalName + "' (B)");
 	}
 
 	public final String getName() {
@@ -586,7 +587,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 						workspace
 					);
 			} catch (MethodAnalyzerException classAnalyzerException) {
-				scriptContext.logMessage("Couldn't encrypt Integer Constants in '" + this.classNode.getBinaryName() + "' : \"" + classAnalyzerException.getMessage() + "\" (A)");
+				scriptContext.logMessage(I18n.t("Couldn't encrypt Integer Constants in '") + this.classNode.getBinaryName() + "' : \"" + classAnalyzerException.getMessage() + "\" (A)");
 			}
 
 			if (this.classNode.hasInnerClasses()) {
@@ -612,7 +613,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 								workspace
 							);
 					} catch (MethodAnalyzerException innerClassAnalyzerException) {
-						scriptContext.logMessage("Couldn't encrypt Integer Constants in '" + innerClass.getSourcePath() + "' : \"" + innerClassAnalyzerException.getMessage() + "\" (B)");
+						scriptContext.logMessage(I18n.t("Couldn't encrypt Integer Constants in '") + innerClass.getSourcePath() + "' : \"" + innerClassAnalyzerException.getMessage() + "\" (B)");
 					}
 				}
 			}
@@ -691,7 +692,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 						workspace
 					);
 			} catch (MethodAnalyzerException classAnalyzerException) {
-				scriptContext.logMessage("Couldn't encrypt Longs Constants in '" + this.classNode.getBinaryName() + "' : \"" + classAnalyzerException.getMessage() + "\" (A)");
+				scriptContext.logMessage(I18n.t("Couldn't encrypt Longs Constants in '") + this.classNode.getBinaryName() + "' : \"" + classAnalyzerException.getMessage() + "\" (A)");
 			}
 
 			if (this.classNode.hasInnerClasses()) {
@@ -717,7 +718,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 								workspace
 							);
 					} catch (MethodAnalyzerException innerClassAnalyzerException) {
-						scriptContext.logMessage("Couldn't encrypt Long Constants in '" + innerClass.getSourcePath() + "' : \"" + innerClassAnalyzerException.getMessage() + "\" (B)");
+						scriptContext.logMessage(I18n.t("Couldn't encrypt Long Constants in '") + innerClass.getSourcePath() + "' : \"" + innerClassAnalyzerException.getMessage() + "\" (B)");
 					}
 				}
 			}
@@ -853,7 +854,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 				String repackagedClassName = repackagedPrefix + simpleName;
 				classNameRemap.put(this.internalName, repackagedClassName);
 				String previousInternalName = internalNameRemap.put(repackagedClassName, this.internalName);
-				DebugUtils.assertNull(previousInternalName, "Duplicate class '" + this.internalName + "' '" + repackagedClassName + "' '" + previousInternalName + "' (C)");
+				DebugUtils.assertNull(previousInternalName, I18n.t("Duplicate class '") + this.internalName + "' '" + repackagedClassName + "' '" + previousInternalName + "' (C)");
 			} else {
 				HashMap<ClassHierarchyNode, String> simpleNamesByAncestor = null;
 				if (renamer.getKeepInnerClassInfo() != 1 && this.superClassLink != null) {
@@ -873,7 +874,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 				if (newClassName != null) {
 					classNameRemap.put(this.internalName, newClassName);
 					String conflictingInternalName = internalNameRemap.put(newClassName, this.internalName);
-					DebugUtils.assertNull(conflictingInternalName, "Duplicate class '" + this.internalName + "' '" + newClassName + "' '" + conflictingInternalName + "' (D)");
+					DebugUtils.assertNull(conflictingInternalName, I18n.t("Duplicate class '") + this.internalName + "' '" + newClassName + "' '" + conflictingInternalName + "' (D)");
 				} else {
 					pendingNodes.add(this);
 				}
@@ -897,12 +898,12 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 				ClassHierarchyNode subclassNode = this.directSubclasses.get(i);
 				AbstractClassNode subclassClassNode = subclassNode.getClassNode();
 				if (subclassClassNode == null) {
-					String analysisContext = "analyzing subclasses of '" + this.getName() + "'" + (this.classNode != null ? " : '" + this.classNode.getRawSourcePath() + "'" : "");
+					String analysisContext = I18n.t("analyzing subclasses of '") + this.getName() + "'" + (this.classNode != null ? " : '" + this.classNode.getRawSourcePath() + "'" : "");
 
 					try {
 						subclassClassNode = classProvider.getClassNode(subclassNode.getInternalName(), analysisContext);
 					} catch (ClasspathException classpathException) {
-						throw new HierarchyClassNotFoundException("Class '" + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found while " + analysisContext + ". (3)");
+						throw new HierarchyClassNotFoundException(I18n.t("Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found while ") + analysisContext + ". (3)");
 					} catch (FileException fileException) {
 						throw new HierarchyClassNotFoundException(fileException.getMessage());
 					}
@@ -1094,7 +1095,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 						workspace
 					);
 			} catch (MethodAnalyzerException classAnalyzerException) {
-				scriptContext.logMessage("Couldn't encrypt Strings in '" + this.classNode.getBinaryName() + "' : \"" + classAnalyzerException.getMessage() + "\" (A)");
+				scriptContext.logMessage(I18n.t("Couldn't encrypt Strings in '") + this.classNode.getBinaryName() + "' : \"" + classAnalyzerException.getMessage() + "\" (A)");
 			}
 
 			if (this.classNode.hasInnerClasses()) {
@@ -1125,7 +1126,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 								workspace
 							);
 					} catch (MethodAnalyzerException innerClassAnalyzerException) {
-						scriptContext.logMessage("Couldn't encrypt Strings in '" + innerClass.getSourcePath() + "' : \"" + innerClassAnalyzerException.getMessage() + "\" (B)");
+						scriptContext.logMessage(I18n.t("Couldn't encrypt Strings in '") + innerClass.getSourcePath() + "' : \"" + innerClassAnalyzerException.getMessage() + "\" (B)");
 					}
 				}
 			}

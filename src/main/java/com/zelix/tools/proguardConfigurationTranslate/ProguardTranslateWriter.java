@@ -1,5 +1,6 @@
 package com.zelix.tools.proguardConfigurationTranslate;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.klassmaster.config.Options;
 import com.zelix.klassmaster.constant.CopyrightConstants;
@@ -47,7 +48,7 @@ public class ProguardTranslateWriter {
 	public void addPackageMapping(String oldPackageName, String newPackageName) {
 		String previousNewPackageName = this.packageMappings.put(oldPackageName, newPackageName);
 		if (previousNewPackageName != null && !previousNewPackageName.equals(newPackageName)) {
-			this.addWarning("Old package name '" + oldPackageName + "' is mapped to more than one new package name. : '" + previousNewPackageName + "' and '" + newPackageName + "'");
+			this.addWarning(I18n.t("Old package name '") + oldPackageName + I18n.t("' is mapped to more than one new package name. : '") + previousNewPackageName + "' and '" + newPackageName + "'");
 		}
 	}
 
@@ -65,7 +66,7 @@ public class ProguardTranslateWriter {
 		outputBuffer.append(Options.lineSeparator);
 		if (this.warnings.size() > 0) {
 			ArrayList<String> warningLines = new ArrayList<>(this.warnings.size() + 2);
-			warningLines.add(this.warnings.size() + " warnings reported during ProGuard mapping file translation.");
+			warningLines.add(this.warnings.size() + I18n.t(" warnings reported during ProGuard mapping file translation."));
 			warningLines.add("");
 			warningLines.addAll(this.warnings);
 			String[] warningLinesArray = new String[warningLines.size()];
@@ -128,7 +129,7 @@ public class ProguardTranslateWriter {
 	}
 
 	public void addWarning(String message) {
-		String warningLine = "WARNING: " + message;
+		String warningLine = I18n.t("WARNING: ") + message;
 		this.warnings.add(warningLine);
 	}
 
@@ -165,9 +166,9 @@ public class ProguardTranslateWriter {
 		String previousNewClassName = this.classMappings.put(oldClassName, newClassName);
 		if (previousNewClassName != null) {
 			if (!previousNewClassName.equals(newClassName)) {
-				this.addWarning("Old class name '" + oldClassName + "' is mapped to more than one new class name. : '" + previousNewClassName + "' and '" + newClassName + "'");
+				this.addWarning(I18n.t("Old class name '") + oldClassName + I18n.t("' is mapped to more than one new class name. : '") + previousNewClassName + "' and '" + newClassName + "'");
 			} else {
-				this.addWarning("Class mapping '" + oldClassName + " -> " + newClassName + "' appears more than once.");
+				this.addWarning(I18n.t("Class mapping '") + oldClassName + " -> " + newClassName + I18n.t("' appears more than once."));
 			}
 		}
 

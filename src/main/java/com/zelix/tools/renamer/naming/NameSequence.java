@@ -1,4 +1,6 @@
 package com.zelix.tools.renamer.naming;
+import com.zelix.i18n.I18n;
+
 
 public class NameSequence {
 	private final char[] chars;
@@ -27,7 +29,7 @@ public class NameSequence {
 
 	public void setParent(NameSequence parent) {
 		if (parent == this) {
-			throw new IllegalArgumentException("Cannot specify same Object");
+			throw new IllegalArgumentException(I18n.t("Cannot specify same Object"));
 		} else {
 			this.parentSequence = parent;
 			parent.setChild(this);

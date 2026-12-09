@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.annotations;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.annotation.AnnotationElementNode;
@@ -41,7 +42,7 @@ public class AnnotationDefaultAttribute extends AbstractOwnedAttributeNode {
 			this.defaultValue = AnnotationElementNode.createAnnotationElement(this, attributeBuffer, utf8References);
 			if (!this.defaultValue.isValid()) {
 				super.isParsedSuccessfully = false;
-				this.errorMessage = "Invalid default value : " + this.defaultValue.getErrorMessage();
+				this.errorMessage = I18n.t("Invalid default value : ") + this.defaultValue.getErrorMessage();
 			}
 		} finally {
 			attributeBuffer.close();

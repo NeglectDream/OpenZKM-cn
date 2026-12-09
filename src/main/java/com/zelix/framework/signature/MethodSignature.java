@@ -1,5 +1,6 @@
 package com.zelix.framework.signature;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.hierarchy.ClassHierarchy;
 import com.zelix.framework.writer.base.TypeWriter;
 import com.zelix.utils.DebugUtils;
@@ -55,7 +56,7 @@ public class MethodSignature extends AbstractMethodKey {
 		} else if (methodKey instanceof MethodParameterKey) {
 			MethodParameterKey methodParameterKey = (MethodParameterKey)methodKey;
 			this.returnDescriptor = methodParameterKey.getReturnDescriptor();
-			DebugUtils.assertNotNull(this.returnDescriptor, "Null return type in '" + this.name + this.parameterDescriptor + "'");
+			DebugUtils.assertNotNull(this.returnDescriptor, I18n.t("Null return type in '") + this.name + this.parameterDescriptor + "'");
 		} else {
 			this.returnDescriptor = null;
 		}

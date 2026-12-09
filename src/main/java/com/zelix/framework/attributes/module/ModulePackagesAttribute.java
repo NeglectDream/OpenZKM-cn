@@ -1,5 +1,6 @@
 package com.zelix.framework.attributes.module;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ClassParseFailedException;
 import com.zelix.framework.StructureNode;
 import com.zelix.framework.attributes.base.AbstractAttributeNode;
@@ -37,14 +38,14 @@ public class ModulePackagesAttribute extends AbstractAttributeNode implements Si
 				if (packageNameWriter == null) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Illegal constant pool index in attribute : " + packageNameIndex + " : File is probably corrupt (AD)"
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Illegal constant pool index in attribute : ") + packageNameIndex + I18n.t(" : File is probably corrupt (AD)")
 					);
 				}
 
 				if (!(packageNameWriter instanceof PackageNameWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + packageNameIndex + " : '" + packageNameWriter.getClass().getName() + "' : File is probably corrupt (AE)"
+						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + packageNameIndex + " : '" + packageNameWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AE)")
 					);
 				}
 
@@ -54,9 +55,9 @@ public class ModulePackagesAttribute extends AbstractAttributeNode implements Si
 
 		if (!GlobalUtils.isUnique(this.packages)) {
 			StringBuilder errorMessageBuilder = new StringBuilder();
-			errorMessageBuilder.append("Invalid 'Module' attribute in class '");
+			errorMessageBuilder.append(I18n.t("Invalid 'Module' attribute in class '"));
 			errorMessageBuilder.append(this.getRawSourcePath());
-			errorMessageBuilder.append("' : Duplicate package names : ");
+			errorMessageBuilder.append(I18n.t("' : Duplicate package names : "));
 
 			for (int i = 0; i < this.packages.length; i++) {
 				errorMessageBuilder.append(this.packages[i].getValueAsString());

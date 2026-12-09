@@ -1,5 +1,6 @@
 package com.zelix.utils;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.DebugAssertFailedException;
 import java.io.PrintWriter;
 import java.util.LinkedHashMap;
@@ -21,7 +22,7 @@ public class DebugUtils {
 	public static void assertTrue(boolean value, String[] messages) {
 		if (!value) {
 			if (messages.length == 1) {
-				throw new DebugAssertFailedException("Assert Failed: " + messages[0]);
+				throw new DebugAssertFailedException(I18n.t("Assert Failed: ") + messages[0]);
 			} else {
 				StringBuilder sb = new StringBuilder();
 				sb.append('\'');
@@ -38,7 +39,7 @@ public class DebugUtils {
 					}
 				}
 
-				throw new DebugAssertFailedException("Assert Failed: " + sb);
+				throw new DebugAssertFailedException(I18n.t("Assert Failed: ") + sb);
 			}
 		}
 	}
@@ -55,13 +56,13 @@ public class DebugUtils {
 				sb.append(message.toString());
 			}
 
-			throw new DebugAssertFailedException("Assert Failed: " + sb.toString());
+			throw new DebugAssertFailedException(I18n.t("Assert Failed: ") + sb.toString());
 		}
 	}
 
 	public static void assertNull(Object object, String message) {
 		if (object != null) {
-			throw new DebugAssertFailedException("Assert Failed: " + message);
+			throw new DebugAssertFailedException(I18n.t("Assert Failed: ") + message);
 		}
 	}
 
@@ -99,7 +100,7 @@ public class DebugUtils {
 
 	public static void assertTrue(boolean value, int message) {
 		if (!value) {
-			throw new DebugAssertFailedException("Assert Failed: " + String.valueOf(message));
+			throw new DebugAssertFailedException(I18n.t("Assert Failed: ") + String.valueOf(message));
 		}
 	}
 
@@ -111,13 +112,13 @@ public class DebugUtils {
 				sb.append(message.toString());
 			}
 
-			throw new DebugAssertFailedException("Assert Failed: " + sb.toString());
+			throw new DebugAssertFailedException(I18n.t("Assert Failed: ") + sb.toString());
 		}
 	}
 
 	public static void assertNotNull(Object object, String message) {
 		if (object == null) {
-			throw new DebugAssertFailedException("Assert Not Null Failed: " + message);
+			throw new DebugAssertFailedException(I18n.t("Assert Not Null Failed: ") + message);
 		}
 	}
 }

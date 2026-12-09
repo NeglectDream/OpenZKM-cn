@@ -1,5 +1,6 @@
 package com.zelix.workspace.index;
 
+import com.zelix.i18n.I18n;
 import com.zelix.exceptions.ZKMException;
 import com.zelix.framework.reference.ReferenceGraph;
 import com.zelix.framework.tree.ArchiveNode;
@@ -99,8 +100,8 @@ public class IndexListSection {
 
 				if (matchesByPath.size() > 1) {
 					StringBuilder errorMessageBuilder = new StringBuilder();
-					errorMessageBuilder.append("ERROR:");
-					errorMessageBuilder.append(" More than one matching JAR file for name '");
+					errorMessageBuilder.append(I18n.t("ERROR:"));
+					errorMessageBuilder.append(I18n.t(" More than one matching JAR file for name '"));
 					errorMessageBuilder.append(sectionHeader);
 					errorMessageBuilder.append("' : '");
 					int appendedPathCount = 0;

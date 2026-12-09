@@ -1,5 +1,6 @@
 package com.zelix.klassmaster.script.statements.exclusion;
 
+import com.zelix.i18n.I18n;
 import com.zelix.klassmaster.script.ScriptContext;
 import com.zelix.klassmaster.script.statements.base.ExclusionInclusionStatement;
 
@@ -10,7 +11,7 @@ public class DefaultMethodParameterObfuscationExcludeStatement extends Exclusion
 
 	@Override
 	public String getCommandName() {
-		return "default method parameter obfuscation exclude";
+		return I18n.t("default method parameter obfuscation exclude");
 	}
 
 	@Override

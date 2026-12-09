@@ -1,5 +1,6 @@
 package com.zelix.framework.annotation;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.AbstractMethodNode;
 import com.zelix.framework.StructureNode;
@@ -40,11 +41,11 @@ public class AnnotationParameterNode extends StructureNode implements SimpleRefe
 			this.element = AnnotationElementNode.createAnnotationElement(this, dataBuffer, utf8References);
 			if (!this.element.isValid()) {
 				this.valid = false;
-				this.errorMessage = "Invalid component value : " + this.element.getErrorMessage();
+				this.errorMessage = I18n.t("Invalid component value : ") + this.element.getErrorMessage();
 			}
 		} else {
 			this.valid = false;
-			this.errorMessage = "Invalid component name index : " + nameIndex + (nameEntry != null ? " : tag=" + nameEntry.getTypeTag() + " : \"" + nameEntry.toDisplayString() + "\"" : "");
+			this.errorMessage = I18n.t("Invalid component name index : ") + nameIndex + (nameEntry != null ? " : tag=" + nameEntry.getTypeTag() + " : \"" + nameEntry.toDisplayString() + "\"" : "");
 		}
 	}
 

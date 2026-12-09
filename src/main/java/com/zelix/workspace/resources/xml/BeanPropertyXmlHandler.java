@@ -1,5 +1,6 @@
 package com.zelix.workspace.resources.xml;
 
+import com.zelix.i18n.I18n;
 import com.zelix.framework.AbstractClassNode;
 import com.zelix.framework.signature.FieldSignature;
 import com.zelix.framework.signature.MethodSignature;
@@ -51,10 +52,10 @@ public class BeanPropertyXmlHandler extends GenericXmlHandler {
 			if (setterFieldName == null) {
 				super.logger
 					.error(
-						"ERROR:",
-						"Could not retain bean format for property '"
+						I18n.t("ERROR:"),
+						I18n.t("Could not retain bean format for property '")
 							+ propertyName
-							+ "' in  XML file '"
+							+ I18n.t("' in  XML file '")
 							+ super.fullResourcePath
 							+ "' : '"
 							+ setterName
@@ -77,10 +78,10 @@ public class BeanPropertyXmlHandler extends GenericXmlHandler {
 			if (getterFieldName == null) {
 				super.logger
 					.error(
-						"ERROR:",
-						"Could not retain bean format for property '"
+						I18n.t("ERROR:"),
+						I18n.t("Could not retain bean format for property '")
 							+ propertyName
-							+ "' in  XML file '"
+							+ I18n.t("' in  XML file '")
 							+ super.fullResourcePath
 							+ "' : '"
 							+ getterName
@@ -97,11 +98,11 @@ public class BeanPropertyXmlHandler extends GenericXmlHandler {
 					DebugUtils.assertTrue(
 						agreedPropertyName.equals(getterFieldName),
 						new String[]{
-							"Could not retain bean format for property '"
+							I18n.t("Could not retain bean format for property '")
 								+ propertyName
-								+ "' in  XML file '"
+								+ I18n.t("' in  XML file '")
 								+ super.fullResourcePath
-								+ "' : Clashing new values '"
+								+ I18n.t("' : Clashing new values '")
 								+ agreedPropertyName
 								+ "' '"
 								+ getterFieldName
@@ -124,10 +125,10 @@ public class BeanPropertyXmlHandler extends GenericXmlHandler {
 			if (isAccessorFieldName == null) {
 				super.logger
 					.error(
-						"ERROR:",
-						"Could not retain bean format for property '"
+						I18n.t("ERROR:"),
+						I18n.t("Could not retain bean format for property '")
 							+ propertyName
-							+ "' in  XML file '"
+							+ I18n.t("' in  XML file '")
 							+ super.fullResourcePath
 							+ "' : '"
 							+ isAccessorName
@@ -142,11 +143,11 @@ public class BeanPropertyXmlHandler extends GenericXmlHandler {
 					DebugUtils.assertTrue(
 						agreedPropertyName.equals(isAccessorFieldName),
 						new String[]{
-							"Could not retain bean format for property '"
+							I18n.t("Could not retain bean format for property '")
 								+ propertyName
-								+ "' in  XML file '"
+								+ I18n.t("' in  XML file '")
 								+ super.fullResourcePath
-								+ "' : Clashing new values '"
+								+ I18n.t("' : Clashing new values '")
 								+ agreedPropertyName
 								+ "' '"
 								+ isAccessorFieldName

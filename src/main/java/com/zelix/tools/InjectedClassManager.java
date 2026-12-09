@@ -1,5 +1,6 @@
 package com.zelix.tools;
 
+import com.zelix.i18n.I18n;
 import com.zelix.enums.MixCaseType;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
@@ -156,7 +157,7 @@ public class InjectedClassManager {
 	}
 
 	public static String logCreatedAuxiliaryClasses(String optionName, Set<ClassNode> createdClasses, MultiMap<ClassNode, ArchiveNode> archivesByClass) {
-		String headerLine = "\t" + optionName + " : Created special lookup class" + (createdClasses.size() == 1 ? "" : "es") + " as ";
+		String headerLine = "\t" + optionName + I18n.t(" : Created special lookup class") + (createdClasses.size() == 1 ? "" : "es") + " as ";
 		String continuationLine = StringUtils.justificateString("\t", 76, headerLine.length(), 32);
 		StringBuilder textBuffer = new StringBuilder();
 
@@ -304,7 +305,7 @@ public class InjectedClassManager {
 	private static void ensureCommonPackages(ArchiveNode archiveNode, ReferenceGraph<ArchiveNode, ArchiveNode> moduleReferenceGraph, ReferenceGraph<ArchiveNode, String> modulePackageGraph) {
 		if (modulePackageGraph.getReferences(archiveNode).isEmpty()) {
 			StringBuilder messageBuffer = new StringBuilder();
-			messageBuffer.append("There are modules that have packages in common but there is no one package that is common to them all : '");
+			messageBuffer.append(I18n.t("There are modules that have packages in common but there is no one package that is common to them all : '"));
 
 			for (ArchiveNode referencedModule : moduleReferenceGraph.getReferences(archiveNode)) {
 				messageBuffer.append(referencedModule.getModuleName());
@@ -396,21 +397,21 @@ public class InjectedClassManager {
 		String internalClassName = GlobalUtils.binaryToInternalName(configuredClassName);
 		if (internalToBinaryNameMap.containsKey(internalClassName)) {
 			changeLogContext.logError(
-				"The class '"
+				I18n.t("The class '")
 					+ configuredClassName
-					+ "' appears in the change log as a "
+					+ I18n.t("' appears in the change log as a ")
 					+ featureName
-					+ " lookup class but that name is already used. Another name will be used. You must distribute this application as a whole. (1)"
+					+ I18n.t(" lookup class but that name is already used. Another name will be used. You must distribute this application as a whole. (1)")
 			);
 			return null;
 		} else if (ClassHierarchyNode.getNodeByInternalName(internalClassName) != null) {
 			ClassNode existingClassNode = ClassHierarchyNode.getWorkspaceClassNode(internalClassName);
 			changeLogContext.logError(
-				"The class '"
+				I18n.t("The class '")
 					+ configuredClassName
-					+ "' appears in the change log as a "
+					+ I18n.t("' appears in the change log as a ")
 					+ featureName
-					+ " lookup class but that name is already used. Another name will be used. You must distribute this application as a whole."
+					+ I18n.t(" lookup class but that name is already used. Another name will be used. You must distribute this application as a whole.")
 					+ (existingClassNode == null ? "" : " : " + existingClassNode.getClassType())
 					+ " (2)"
 			);
@@ -427,15 +428,15 @@ public class InjectedClassManager {
 				if (newPackageName == null || !newPackageName.equals(internalPackageName)) {
 					String warningMessage = "'"
 						+ packageParameterName
-						+ "' parameter in 'obfuscate' statement specifies package name '"
+						+ I18n.t("' parameter in 'obfuscate' statement specifies package name '")
 						+ configuredPackageName
-						+ "' but input change log '"
+						+ I18n.t("' but input change log '")
 						+ changeLogContext.getLogFileName()
 						+ "' contains a '"
 						+ changelogClauseName
-						+ "' clause specifying package name '"
+						+ I18n.t("' clause specifying package name '")
 						+ GlobalUtils.internalToBinaryName(internalPackageName)
-						+ "' which will be used.";
+						+ I18n.t("' which will be used.");
 					changeLogContext.logWarning(warningMessage);
 				}
 			}
@@ -443,13 +444,13 @@ public class InjectedClassManager {
 			if (!packageNames.contains(internalPackageName)) {
 				String packageNamesText = GlobalUtils.toQuotedString(packageNames);
 				changeLogContext.logError(
-					"The class '"
+					I18n.t("The class '")
 						+ configuredClassName
-						+ "' appears in the change log '"
+						+ I18n.t("' appears in the change log '")
 						+ changelogClauseName
 						+ "' clause as a "
 						+ featureName
-						+ " lookup class but it is not in a suitable package. Another name will be used. You must distribute this application as a whole. : {"
+						+ I18n.t(" lookup class but it is not in a suitable package. Another name will be used. You must distribute this application as a whole. : {")
 						+ packageNamesText
 						+ "}"
 				);
@@ -505,7 +506,7 @@ public class InjectedClassManager {
 	}
 
 	public static String logCreatedTripletClasses(String optionName, MultiMap<Triplet, ArchiveNode> archivesByTriplet, Set<Triplet> createdTriplets) {
-		String headerLine = "\t" + optionName + " : Created special lookup classes as ";
+		String headerLine = "\t" + optionName + I18n.t(" : Created special lookup classes as ");
 		String continuationLine = StringUtils.justificateString("\t", 76, headerLine.length(), 32);
 		StringBuilder textBuffer = new StringBuilder();
 
@@ -581,7 +582,7 @@ public class InjectedClassManager {
 			if (mappedPackageName != null) {
 				selectedPackageName = mappedPackageName;
 			} else {
-				scriptContext.logWarning("Package '" + configuredPackageName + "' specified in '" + packageParameterName + "' parameter but the package does not exist.  Another package will be used.");
+				scriptContext.logWarning(I18n.t("Package '") + configuredPackageName + "' specified in '" + packageParameterName + I18n.t("' parameter but the package does not exist.  Another package will be used."));
 			}
 		}
 
@@ -611,7 +612,7 @@ public class InjectedClassManager {
 									moduleDataClassName = archiveToDataClassNameMap.get(referencedModule);
 									DebugUtils.assertTrue(
 										modulePackageGraph.getReferences(moduleNode).contains(AbstractClassNode.getPackageName(moduleDataClassName)),
-										new String[]{"No common package names : '" + moduleNode.getModuleName() + "' and '" + referencedModule.getModuleName() + "'"}
+										new String[]{I18n.t("No common package names : '") + moduleNode.getModuleName() + "' and '" + referencedModule.getModuleName() + "'"}
 									);
 									break;
 								}

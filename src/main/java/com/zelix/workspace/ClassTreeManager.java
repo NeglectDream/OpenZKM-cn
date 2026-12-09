@@ -1,5 +1,6 @@
 package com.zelix.workspace;
 
+import com.zelix.i18n.I18n;
 import com.zelix.event.ChangeTrackingNotifier;
 import com.zelix.exceptions.ProcessingException;
 import com.zelix.framework.AbstractClassNode;
@@ -46,7 +47,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 				AbstractClassNode superclassNode = ClassHierarchyNode.getClassNodeByInternalName(superclassName);
 				if (superclassNode != null) {
 					if (superclassNode.isInterface()) {
-						errorMessage.set("Class '" + currentClass.getSourcePath() + "' extends '" + superclassNode.getSourcePath() + "' but '" + superclassNode.getSimpleNameInternal() + "' is now an interface.");
+						errorMessage.set(I18n.t("Class '") + currentClass.getSourcePath() + "' extends '" + superclassNode.getSourcePath() + "' but '" + superclassNode.getSimpleNameInternal() + I18n.t("' is now an interface."));
 						return false;
 					}
 
@@ -59,7 +60,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 						return false;
 					}
 				} else {
-					String superclassLookupContext = "looking for the superclass of '" + currentClass.getSourcePath() + "'";
+					String superclassLookupContext = I18n.t("looking for the superclass of '") + currentClass.getSourcePath() + "'";
 					AbstractClassNode resolvedSuperclassNode = classProvider.getClassNode(superclassName, superclassLookupContext);
 					if (!this.validateClassHierarchy(openedClass, resolvedSuperclassNode, errorMessage, classProvider, false)) {
 						return false;
@@ -75,7 +76,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 				if (interfaceNode != null) {
 					if (!interfaceNode.isInterface()) {
 						errorMessage.set(
-							"Class '" + currentClass.getSourcePath() + "' implements '" + interfaceNode.getSourcePath() + "' but '" + interfaceNode.getSimpleNameInternal() + "' is no longer an interface."
+							I18n.t("Class '") + currentClass.getSourcePath() + "' implements '" + interfaceNode.getSourcePath() + "' but '" + interfaceNode.getSimpleNameInternal() + I18n.t("' is no longer an interface.")
 						);
 						return false;
 					}
@@ -89,7 +90,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 						return false;
 					}
 				} else {
-					String interfaceLookupContext = "looking for an implemented interface of '" + currentClass.getRawSourcePath() + "'";
+					String interfaceLookupContext = I18n.t("looking for an implemented interface of '") + currentClass.getRawSourcePath() + "'";
 					AbstractClassNode resolvedInterfaceNode = classProvider.getClassNode(interfaceName, interfaceLookupContext);
 					if (!this.validateClassHierarchy(openedClass, resolvedInterfaceNode, errorMessage, classProvider, false)) {
 						return false;
@@ -315,7 +316,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 					if (enclosingClassNode != null) {
 						innerClassNode.setSuperClassLink(enclosingClassNode);
 					} else {
-						DebugUtils.noop(DebugUtils.getSimpleName(this) + " AZZERT DISABLED! " + innerClass.getSourceName());
+						DebugUtils.noop(DebugUtils.getSimpleName(this) + I18n.t(" AZZERT DISABLED! ") + innerClass.getSourceName());
 					}
 				}
 			} else {
@@ -335,23 +336,23 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 	}
 
 	private String buildNotOpenedMessage(AbstractClassNode openedSuperclass, String relation, AbstractClassNode notOpenedClass, AbstractClassNode openedSubclass) {
-		return "Class '"
+		return I18n.t("Class '")
 			+ openedSuperclass.getSourcePath()
 			+ "' is "
 			+ relation
 			+ " by '"
 			+ notOpenedClass.getSourcePath()
-			+ "' which has not been opened inside "
+			+ I18n.t("' which has not been opened inside ")
 			+ CopyrightConstants.NAME
 			+ ". '"
 			+ notOpenedClass.getBinaryName()
-			+ "' is then extended or implemented by '"
+			+ I18n.t("' is then extended or implemented by '")
 			+ openedSubclass.getSourcePath()
-			+ "'. There must be no gaps in the opened inheritance and implementation hierarchies. Either '"
+			+ I18n.t("'. There must be no gaps in the opened inheritance and implementation hierarchies. Either '")
 			+ openedSuperclass.getBinaryName()
-			+ "' should not be opened or '"
+			+ I18n.t("' should not be opened or '")
 			+ notOpenedClass.getSourcePath()
-			+ "' must also be opened for obfuscation. (A)";
+			+ I18n.t("' must also be opened for obfuscation. (A)");
 	}
 
 	public boolean validateOpenedHierarchy(AtomicReference<String> errorMessage, ClassProvider classProvider) {
@@ -456,7 +457,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 				AbstractClassNode outerClass = outerClassNode.getClassNode();
 				if (!ancestorClasses.add(outerClass)) {
 					StringBuffer messageBuffer = new StringBuffer();
-					messageBuffer.append("Class '" + classNode.getBinaryName() + "' has a loop in its inheritance hierarchy : ");
+					messageBuffer.append(I18n.t("Class '") + classNode.getBinaryName() + I18n.t("' has a loop in its inheritance hierarchy : "));
 					Iterator<AbstractClassNode> ancestorIterator = ancestorClasses.iterator();
 
 					while (ancestorIterator.hasNext()) {
@@ -495,7 +496,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 			return true;
 		} else {
 			StringBuffer messageBuffer = new StringBuffer();
-			messageBuffer.append("Loop in it implementation hierarchy : ");
+			messageBuffer.append(I18n.t("Loop in it implementation hierarchy : "));
 			Iterator<ClassHierarchyNode> pathIterator = visitedPath.iterator();
 
 			while (pathIterator.hasNext()) {

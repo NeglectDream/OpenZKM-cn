@@ -1,5 +1,6 @@
 package com.zelix.utils.collections;
 
+import com.zelix.i18n.I18n;
 import com.zelix.utils.GlobalUtils;
 
 import java.io.Serializable;
@@ -42,7 +43,7 @@ public class OrderedSet<E> implements Serializable, Set<E> {
 		if (index >= 0 && index < this.list.size()) {
 			return this.list.get(index);
 		} else {
-			throw new IllegalArgumentException("Index " + index + " out of range : " + this.list.size());
+			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.list.size());
 		}
 	}
 

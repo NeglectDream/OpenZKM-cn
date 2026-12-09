@@ -1,5 +1,6 @@
 package com.zelix.ui.dialogs;
 
+import com.zelix.i18n.I18n;
 import lombok.SneakyThrows;
 
 import com.zelix.HelpManager;
@@ -23,22 +24,22 @@ public class BuildHelperClasspathDialog extends ClasspathFileListDialog {
 
 	@Override
 	public void createButtons(String okButtonText, String okButtonToolTip, StringBuffer layoutProperties, Container container) {
-		this.previousButton = new JButton("Previous");
+		this.previousButton = new JButton(I18n.t("Previous"));
 		this.previousButton.setToolTipText(HelpManager.getToolTip("PREVIOUS_SCREEN"));
 		container.add(this.previousButton, "previousBtn");
 		super.okButton = new JButton(okButtonText);
 		super.okButton.setToolTipText(okButtonToolTip);
 		container.add(super.okButton, "okBtn");
-		super.cancelButton = new JButton("Cancel");
+		super.cancelButton = new JButton(I18n.t("Cancel"));
 		super.cancelButton.setToolTipText(HelpManager.getToolTip("CANCEL_DIALOG"));
 		container.add(super.cancelButton, "cancelBtn");
-		super.importButton = new JButton("Import");
+		super.importButton = new JButton(I18n.t("Import"));
 		super.importButton.setToolTipText(HelpManager.getToolTip("IMPORT_DIALOG"));
 		container.add(super.importButton, "importBtn");
-		super.exportButton = new JButton("Export");
+		super.exportButton = new JButton(I18n.t("Export"));
 		super.exportButton.setToolTipText(HelpManager.getToolTip("EXPORT_DIALOG"));
 		container.add(super.exportButton, "exportBtn");
-		super.helpButton = new JButton("Help");
+		super.helpButton = new JButton(I18n.t("Help"));
 		super.helpButton.setToolTipText(HelpManager.getToolTip("SCREEN_HELP"));
 		container.add(super.helpButton, "helpBtn");
 		this.previousButton.addKeyListener(this);
