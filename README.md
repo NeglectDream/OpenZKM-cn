@@ -18,3 +18,6 @@
 ## 联系
 
 - 如果有任何问题，请联系`cubk80@gmail.com`
+
+## 汉化
+<img width="943" height="715" alt="image" src="https://github.com/user-attachments/assets/11155e88-0a7a-42e3-be66-83790aa4e220" />
