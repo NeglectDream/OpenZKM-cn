@@ -140,8 +140,7 @@ public class ObfuscateParameterBuilder {
 						+ (methodCount == 1 ? "" : 's')
 						+ I18n.t(" in ")
 						+ classCount
-						+ " class"
-						+ (classCount == 1 ? "" : "es")
+						+ I18n.t(" class") + (classCount == 1 ? "" : I18n.t("es"))
 						+ "."
 				);
 		}

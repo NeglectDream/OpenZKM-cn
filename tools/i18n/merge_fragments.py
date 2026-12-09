@@ -61,6 +61,11 @@ MANUAL_FRAGMENTS = {
     # 复数标记：中文无复数，映射为空串避免拼出「在模块s」「的版本为s」
     "s": "",
     "s '": " '",
+    "es": "",
+    # 计数单位：count + " class" + (count == 1 ? "" : "es") -> 「77 个类」
+    " class": " 个类",
+    # 原译文丢了前导空格，拼接后与数字粘连
+    " module-info.class class": " 个 module-info.class 类",
     # 与 `s '` 配对的片段，组 0 因复数问题保留了原文
     " in module": " 在模块",
 }

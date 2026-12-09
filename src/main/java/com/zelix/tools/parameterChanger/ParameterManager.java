@@ -610,8 +610,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 								+ I18n.t(" in ")
 								+ (controlFlowBuilder != null ? "" : " ")
 								+ classCount
-								+ " class"
-								+ (classCount == 1 ? "" : "es")
+								+ I18n.t(" class") + (classCount == 1 ? "" : I18n.t("es"))
 								+ "."
 						);
 				}

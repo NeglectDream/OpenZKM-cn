@@ -65,6 +65,11 @@ public class I18nCheck {
         expect("in module 复数", modulePlural, "s", "在模块");
         String msgPlural = I18n.t(" message") + I18n.t(2 > 1 ? "s" : "");
         expect("message 复数", msgPlural, "s", "条消息");
+        // `count + " class" + (count == 1 ? "" : "es")` -> 「77 个类」
+        String clsPlural = "77" + I18n.t(" class") + I18n.t(77 > 1 ? "es" : "");
+        expect("class 复数", clsPlural, "classes", "77 个类");
+        String modPlural = "5" + I18n.t(" module-info.class class") + I18n.t(5 > 1 ? "es" : "");
+        expect("module-info 复数", modPlural, "es", "5 个 module-info.class 类");
         String verPlural = I18n.t(") has version") + I18n.t(2 > 1 ? "s" : "");
         expect("has version 复数", verPlural, "s", "的版本为");
 

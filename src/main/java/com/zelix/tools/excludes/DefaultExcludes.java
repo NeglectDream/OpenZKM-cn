@@ -64,7 +64,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      *._<link>_Stub extends javax.rmi.CORBA.Stub and //RMI with iiop "
 		+ Options.lineSeparator
-		+ I18n.t("      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop ")
+		+ "      *._<link>_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop "
 		+ Options.lineSeparator
 		+ "      interface *.* implements java.rmi.Remote *(*) throws java.rmi.RemoteException +signatureClasses and //RMI "
 		+ Options.lineSeparator
@@ -84,9 +84,9 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      *.* readObjectNoData() throws java.io.ObjectStreamException and //Serialization "
 		+ Options.lineSeparator
-		+ I18n.t("      *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization ")
+		+ "      *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization "
 		+ Options.lineSeparator
-		+ I18n.t("      *.* extends java.lang.Enum public * and     //enum ")
+		+ "      *.* extends java.lang.Enum public * and     //enum "
 		+ Options.lineSeparator
 		+ "      *.* extends java.lang.Enum public values() and  //enum "
 		+ Options.lineSeparator
@@ -106,7 +106,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      *.* implements javax.ejb.EnterpriseBean public *(*) and          //EJB Bean "
 		+ Options.lineSeparator
-		+ I18n.t("      *.*Key implements java.io.Serializable public * and              //EJB Primary Key ")
+		+ "      *.*Key implements java.io.Serializable public * and              //EJB Primary Key "
 		+ Options.lineSeparator
 		+ "      @javax.ejb.Remote *.^*^ public *(*) and                       "
 		+ Options.lineSeparator
@@ -158,7 +158,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		+ Options.lineSeparator
 		+ "      @javax.xml.bind.annotation.XmlRootElement *.* public is<link>() and"
 		+ Options.lineSeparator
-		+ I18n.t("      @javax.xml.bind.annotation.XmlRootElement *.* public set<link>(*) and")
+		+ "      @javax.xml.bind.annotation.XmlRootElement *.* public set<link>(*) and"
 		+ Options.lineSeparator
 		+ "      *.<link>MBean and      //JMX"
 		+ Options.lineSeparator

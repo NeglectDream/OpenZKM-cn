@@ -2954,8 +2954,7 @@ public class Obfuscator extends AbstractObfuscator {
 								+ (obfuscatedMethodCount.get() == 1 ? "" : 's')
 								+ I18n.t(" in ")
 								+ obfuscatedClassCount.get()
-								+ " class"
-								+ (obfuscatedClassCount.get() == 1 ? "" : "es")
+								+ I18n.t(" class") + (obfuscatedClassCount.get() == 1 ? "" : I18n.t("es"))
 								+ "."
 						);
 				}

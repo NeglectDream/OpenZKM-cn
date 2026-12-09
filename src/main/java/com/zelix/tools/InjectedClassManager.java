@@ -157,7 +157,7 @@ public class InjectedClassManager {
 	}
 
 	public static String logCreatedAuxiliaryClasses(String optionName, Set<ClassNode> createdClasses, MultiMap<ClassNode, ArchiveNode> archivesByClass) {
-		String headerLine = "\t" + optionName + I18n.t(" : Created special lookup class") + (createdClasses.size() == 1 ? "" : "es") + I18n.t(" as ");
+		String headerLine = "\t" + optionName + I18n.t(" : Created special lookup class") + (createdClasses.size() == 1 ? "" : I18n.t("es")) + I18n.t(" as ");
 		String continuationLine = StringUtils.justificateString("\t", 76, headerLine.length(), 32);
 		StringBuilder textBuffer = new StringBuilder();
 

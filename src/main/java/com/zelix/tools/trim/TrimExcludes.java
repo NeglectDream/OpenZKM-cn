@@ -71,7 +71,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		+ Options.lineSeparator
 		+ "             *.*_Stub extends javax.rmi.CORBA.Stub and //RMI with iiop "
 		+ Options.lineSeparator
-		+ I18n.t("             *.*_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop ")
+		+ "             *.*_Tie implements javax.rmi.CORBA.Tie and //RMI with iiop "
 		+ Options.lineSeparator
 		+ "             interface *.*^ implements java.rmi.Remote *(*) throws java.rmi.RemoteException and //RMI "
 		+ Options.lineSeparator
@@ -79,7 +79,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		+ Options.lineSeparator
 		+ "             *.* private writeObject(java.io.ObjectOutputStream) and //Serialization "
 		+ Options.lineSeparator
-		+ I18n.t("             *.* static final long serialVersionUID and              //Serialization ")
+		+ "             *.* static final long serialVersionUID and              //Serialization "
 		+ Options.lineSeparator
 		+ "             *.* writeReplace() and                                  //Serialization "
 		+ Options.lineSeparator
@@ -89,7 +89,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		+ Options.lineSeparator
 		+ "             *.* java.io.ObjectStreamField[] serialPersistentFields and  //Serialization "
 		+ Options.lineSeparator
-		+ I18n.t("             *.* implements javax.servlet.Servlet and  //Servlets ")
+		+ "             *.* implements javax.servlet.Servlet and  //Servlets "
 		+ Options.lineSeparator
 		+ "             *.* extends java.lang.Enum public * and     //enum "
 		+ Options.lineSeparator

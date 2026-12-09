@@ -2337,7 +2337,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 				}
 
 				outputPrintWriter.println(
-					I18n.t("Prepending skipped class") + (pathBuffer.indexOf(", ") == -1 ? "" : "es") + " '" + pathBuffer + I18n.t("' to classpath within temporary file '") + skippedClassesTempFilePath + "'"
+					I18n.t("Prepending skipped class") + (pathBuffer.indexOf(", ") == -1 ? "" : I18n.t("es")) + " '" + pathBuffer + I18n.t("' to classpath within temporary file '") + skippedClassesTempFilePath + "'"
 				);
 			}
 		}
@@ -2626,7 +2626,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 		long endTimeMillis = System.currentTimeMillis();
 		StringBuilder statusBuffer = new StringBuilder();
 		if (this.workspaceClasses.length > 0) {
-			statusBuffer.append(this.workspaceClasses.length + " class" + (this.workspaceClasses.length > 1 ? "es" : ""));
+			statusBuffer.append(this.workspaceClasses.length + I18n.t(" class") + (this.workspaceClasses.length > 1 ? I18n.t("es") : ""));
 		}
 
 		if (this.moduleInfoNodes.length > 0) {
@@ -2634,7 +2634,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 				statusBuffer.append(I18n.t(" and "));
 			}
 
-			statusBuffer.append(this.moduleInfoNodes.length + I18n.t(" module-info.class class") + (this.moduleInfoNodes.length > 1 ? "es" : ""));
+			statusBuffer.append(this.moduleInfoNodes.length + I18n.t(" module-info.class class") + (this.moduleInfoNodes.length > 1 ? I18n.t("es") : ""));
 		}
 
 		if (statusBuffer.length() > 0) {
