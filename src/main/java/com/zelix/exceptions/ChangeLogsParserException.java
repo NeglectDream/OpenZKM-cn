@@ -115,7 +115,7 @@ public class ChangeLogsParserException extends RuntimeException implements Chang
 			messageBuffer = messageBuffer
 				+ "\" "
 				+ this.lineSeparator
-				+ (afterText != null && afterText.length() > 0 ? "\tafter \"" + afterText + "\"" + this.lineSeparator : "")
+				+ (afterText != null && afterText.length() > 0 ? I18n.t("\tafter \"") + afterText + "\"" + this.lineSeparator : "")
 				+ I18n.t("\tat line ")
 				+ this.currentToken.next.beginLine
 				+ I18n.t(", column ")

@@ -49,7 +49,7 @@ public class ClassRepository {
 					);
 				}
 			} catch (IOException ioException) {
-				throw new FileException(internalName, "'" + internalName + "' : File error (D) : '" + ioException + "'");
+				throw new FileException(internalName, "'" + internalName + I18n.t("' : File error (D) : '") + ioException + "'");
 			} catch (ClasspathException classpathException) {
 				throw classpathException;
 			} catch (ProcessingException processingException) {
@@ -165,7 +165,7 @@ public class ClassRepository {
 							streamSize = classBytes.length;
 						}
 					} catch (IOException ioExceptionJrtRead) {
-						throw new FileException(internalName, "'" + internalName + "' : File error (A) : '" + ioExceptionJrtRead + "'");
+						throw new FileException(internalName, "'" + internalName + I18n.t("' : File error (A) : '") + ioExceptionJrtRead + "'");
 					}
 				}
 			} else {
@@ -175,7 +175,7 @@ public class ClassRepository {
 					classInputStream = resource.getInputStream(streamSizeRef);
 					streamSize = streamSizeRef.get();
 				} catch (IOException ioExceptionResourceRead) {
-					throw new FileException(internalName, "'" + internalName + "' : File error (B) : '" + ioExceptionResourceRead + "'");
+					throw new FileException(internalName, "'" + internalName + I18n.t("' : File error (B) : '") + ioExceptionResourceRead + "'");
 				}
 			}
 
@@ -205,7 +205,7 @@ public class ClassRepository {
 				try {
 					classDataBuffer = ByteDataBuffer.fromStream((InputStream)classInputStream, streamSize);
 				} catch (IOException ioExceptionBufferRead) {
-					throw new FileException(internalName, "'" + internalName + "' : File error (C) : " + ioExceptionBufferRead + "'");
+					throw new FileException(internalName, "'" + internalName + I18n.t("' : File error (C) : ") + ioExceptionBufferRead + "'");
 				}
 
 				synchronized (VersionedClasspathCache.getClassCacheMap(selectedCache)) {

@@ -69,7 +69,7 @@ public class ConstantDynamicInfoWriter extends BaseDynamicInfoWriter {
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-				+ " entry";
+				+ I18n.t(" entry");
 			throw new ClassParseFailedException(outOfRangeMessage);
 		}
 	}

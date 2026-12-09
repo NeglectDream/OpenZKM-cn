@@ -228,7 +228,7 @@ public class HelpFrame extends BaseFrame implements ActionListener, ComponentLis
 	}
 
 	public void initScreenContent() {
-		this.setTitle(CopyrightConstants.NAME + " - Help");
+		this.setTitle(CopyrightConstants.NAME + I18n.t(" - Help"));
 		Container contentPane = this.getContentPane();
 		PowerLayout layout = new PowerLayout(contentPane);
 		contentPane.setLayout(layout);

@@ -528,7 +528,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 							while (methodEnumeration.hasMoreElements()) {
 								MethodNode methodNode = methodEnumeration.nextElement();
 								if (this.matchesMethod(excludes, methodNode)) {
-									excludes.includeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+									excludes.includeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									this.includeClassIfWildcard(excludes, classNode);
 								}
 							}
@@ -566,7 +566,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 							while (methodEnumeration.hasMoreElements()) {
 								MethodNode methodNode = methodEnumeration.nextElement();
 								if (ParameterChangerExcludes.isProcessableMethod(methodNode) && this.matchesMethod(excludes, methodNode)) {
-									excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+									excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									this.excludeClass(excludes, classNode);
 								}
 							}
@@ -611,7 +611,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			if (i == names.size() - 1) {
 				namesBuffer.append(names.elementAt(i));
 			} else if (i == names.size() - 2) {
-				namesBuffer.append(names.elementAt(i) + " and ");
+				namesBuffer.append(names.elementAt(i) + I18n.t(" and "));
 			} else {
 				namesBuffer.append(names.elementAt(i) + ", ");
 			}
@@ -628,7 +628,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeField(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeField(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					this.warnPackageExclusionIgnored(excludes, packageName);
 					this.excludeClass(excludes, ownerClass);
 				}
@@ -726,7 +726,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		}
 
 		if (this.searchPaths.size() > 0) {
-			ruleStringBuffer.append(" search ");
+			ruleStringBuffer.append(I18n.t(" search "));
 
 			for (int searchPathIndex = 0; searchPathIndex < this.searchPaths.size(); searchPathIndex++) {
 				ruleStringBuffer.append(this.searchPaths.get(searchPathIndex).replace('/', '.'));
@@ -799,7 +799,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (fieldEnumeration.hasMoreElements()) {
 										FieldNode fieldNode = fieldEnumeration.nextElement();
 										if (this.isFieldMatch(fieldNode, excludes)) {
-											excludes.excludeFieldBecause(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+											excludes.excludeFieldBecause(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 											this.excludeClass(excludes, fieldClassNode);
 										}
 									}
@@ -826,7 +826,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.excludeMethodBecause(methodNode, "exclusion parameter '" + this.ruleString + "'");
+											excludes.excludeMethodBecause(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 											this.excludeClass(excludes, methodClassNode);
 										}
 									}
@@ -856,8 +856,8 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		for (int i = 0; i < descriptorClasses.size(); i++) {
 			ClassNode classNode = descriptorClasses.get(i);
 			String packageName = classNode.getPackageName();
-			excludes.unexcludePackage(packageName, "unexclusion parameter '" + this.ruleString + "'");
-			excludes.includeClassWithReason(classNode, "unexclusion parameter '" + this.ruleString + "'", false);
+			excludes.unexcludePackage(packageName, I18n.t("unexclusion parameter '") + this.ruleString + "'");
+			excludes.includeClassWithReason(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'", false);
 		}
 	}
 
@@ -867,8 +867,8 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		for (int i = 0; i < descriptorClasses.size(); i++) {
 			ClassNode classNode = descriptorClasses.get(i);
 			String packageName = classNode.getPackageName();
-			excludes.excludePackage(packageName, "exclusion parameter '" + this.ruleString + "'");
-			excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludePackage(packageName, I18n.t("exclusion parameter '") + this.ruleString + "'");
+			excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -897,7 +897,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (fieldEnumeration.hasMoreElements()) {
 									FieldNode fieldNode = fieldEnumeration.nextElement();
 									if (this.isFieldMatch(fieldNode, excludes)) {
-										excludes.includeFieldConstants(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+										excludes.includeFieldConstants(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -921,7 +921,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (methodEnumeration.hasMoreElements()) {
 									MethodNode methodNode = methodEnumeration.nextElement();
 									if (this.matchesMethod(excludes, methodNode)) {
-										excludes.includeMethodConstants(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+										excludes.includeMethodConstants(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -958,7 +958,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (fieldEnumeration.hasMoreElements()) {
 									FieldNode fieldNode = fieldEnumeration.nextElement();
 									if (this.isFieldMatch(fieldNode, excludes)) {
-										excludes.excludeFieldConstants(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+										excludes.excludeFieldConstants(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -982,7 +982,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (methodEnumeration.hasMoreElements()) {
 									MethodNode methodNode = methodEnumeration.nextElement();
 									if (this.matchesMethod(excludes, methodNode)) {
-										excludes.excludeMethodConstants(methodNode, "exclusion parameter '" + this.ruleString + "'");
+										excludes.excludeMethodConstants(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -1002,7 +1002,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwner);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwner);
 				if (this.matchesClass(methodOwner, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.unexcludeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.unexcludeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 					this.warnPackageExclusionIgnored(excludes, packageName);
 					this.includeClassIfWildcard(excludes, methodOwner);
 				}
@@ -1053,11 +1053,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 				if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.containedInClause == null) {
-						excludes.includeMethod(methodNode, null, "inclusion parameter '" + this.ruleString + "'");
+						excludes.includeMethod(methodNode, null, I18n.t("inclusion parameter '") + this.ruleString + "'");
 					} else {
 						for (InstructionListNode callSite : excludes.getCallSites(methodNode)) {
 							if (this.matchesContainedInMethod(excludes, callSite)) {
-								excludes.includeMethod(methodNode, callSite, "inclusion parameter '" + this.ruleString + "'");
+								excludes.includeMethod(methodNode, callSite, I18n.t("inclusion parameter '") + this.ruleString + "'");
 							}
 						}
 					}
@@ -1108,7 +1108,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 
 	public void unexcludePackage(DefaultExcludes excludes, String packageName) {
 		if (this.packageSpecifier != null && this.packageSpecifier.isPackageRecursive()) {
-			excludes.unexcludePackage(packageName, "unexclusion parameter '" + this.ruleString + "'");
+			excludes.unexcludePackage(packageName, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -1118,7 +1118,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 
 	public void excludePackage(DefaultExcludes excludes, String packageName) {
 		if (this.packageSpecifier != null && this.packageSpecifier.isPackageRecursive()) {
-			excludes.excludePackage(packageName, "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludePackage(packageName, I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -1145,9 +1145,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwner);
 				if (this.matchesClass(methodOwner, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.hasLinkMethodNamePattern()) {
-						excludes.matchMethodToField(methodNode, this.linkMethodNamePrefix, null, "exclusion parameter '" + this.ruleString + "'");
+						excludes.matchMethodToField(methodNode, this.linkMethodNamePrefix, null, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					} else {
-						excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+						excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 						this.excludePackage(excludes, excludedPackageName);
 						this.excludeClass(excludes, methodOwner);
 						if (this.includeSignatureClasses) {
@@ -1167,7 +1167,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwner);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwner);
 				if (this.matchesClass(methodOwner, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.unexcludeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.unexcludeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 					this.unexcludePackage(excludes, packageName);
 					this.includeClassIfWildcard(excludes, methodOwner);
 					if (this.includeSignatureClasses) {
@@ -1186,7 +1186,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.unexcludeField(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.unexcludeField(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 					this.unexcludePackage(excludes, packageName);
 					this.includeClassIfWildcard(excludes, ownerClass);
 				}
@@ -1204,7 +1204,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeField(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeField(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					this.excludePackage(excludes, excludedPackageName);
 					this.excludeClass(excludes, ownerClass);
 				}
@@ -1273,7 +1273,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (fieldEnumeration.hasMoreElements()) {
 										FieldNode fieldNode = fieldEnumeration.nextElement();
 										if (this.isFieldMatch(fieldNode, excludes)) {
-											excludes.includeFieldBecause(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+											excludes.includeFieldBecause(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 											this.includeClassIfWildcard(excludes, fieldOwnerClass);
 										}
 									}
@@ -1300,7 +1300,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.includeMethodBecause(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+											excludes.includeMethodBecause(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 											this.includeClassIfWildcard(excludes, methodOwnerClass);
 										}
 									}
@@ -1324,7 +1324,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 		String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 		if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-			excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			if (this.classSpecifier.includesMembers()) {
 				this.excludeAllMembersFromTrim(excludes, classNode);
 			}
@@ -1335,7 +1335,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 		String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 		if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-			excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+			excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			if (this.classSpecifier.includesMembers()) {
 				this.includeAllMembersInTrim(excludes, classNode);
 			}
@@ -1377,7 +1377,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		FieldNode[] fieldNodes = classNode.getFieldNodes();
 
 		for (int fieldIndex = 0; fieldIndex < fieldNodes.length; fieldIndex++) {
-			excludes.excludeFieldBecause(fieldNodes[fieldIndex], "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludeFieldBecause(fieldNodes[fieldIndex], I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 
 		MethodNode[] methodNodes = classNode.getMethodNodes();
@@ -1385,7 +1385,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		for (int methodIndex = 0; methodIndex < methodNodes.length; methodIndex++) {
 			MethodNode methodNode = methodNodes[methodIndex];
 			if (!methodNode.isConstructor() && !methodNode.isClinit()) {
-				excludes.excludeMethodBecause(methodNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeMethodBecause(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -1398,7 +1398,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.includeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -1408,7 +1408,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		FieldNode[] fieldNodes = classNode.getFieldNodes();
 
 		for (int fieldIndex = 0; fieldIndex < fieldNodes.length; fieldIndex++) {
-			excludes.includeFieldBecause(fieldNodes[fieldIndex], "unexclusion parameter '" + this.ruleString + "'");
+			excludes.includeFieldBecause(fieldNodes[fieldIndex], I18n.t("unexclusion parameter '") + this.ruleString + "'");
 		}
 
 		MethodNode[] methodNodes = classNode.getMethodNodes();
@@ -1416,7 +1416,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		for (int methodIndex = 0; methodIndex < methodNodes.length; methodIndex++) {
 			MethodNode methodNode = methodNodes[methodIndex];
 			if (!methodNode.isConstructor() && !methodNode.isClinit()) {
-				excludes.includeMethodBecause(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeMethodBecause(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -1495,7 +1495,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, fixedClassManager)) {
-				fixedClassManager.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				fixedClassManager.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -1517,7 +1517,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeMethodConstants(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeMethodConstants(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -1615,7 +1615,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethodConstants(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethodConstants(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -1657,7 +1657,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -1670,7 +1670,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeFieldConstants(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeFieldConstants(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -1684,7 +1684,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeMethodConstants(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeMethodConstants(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -1700,7 +1700,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, stringEncryptionManager)) {
-				stringEncryptionManager.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				stringEncryptionManager.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -1778,7 +1778,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeFieldBecause(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeFieldBecause(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					this.excludeClass(excludes, ownerClass);
 				}
 			}
@@ -1802,11 +1802,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.containedInClause == null) {
-						excludes.excludeMethod(methodNode, null, "exclusion parameter '" + this.ruleString + "'");
+						excludes.excludeMethod(methodNode, null, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					} else {
 						for (InstructionListNode callSite : excludes.getCallSites(methodNode)) {
 							if (this.matchesContainedInMethod(excludes, callSite)) {
-								excludes.excludeMethod(methodNode, callSite, "exclusion parameter '" + this.ruleString + "'");
+								excludes.excludeMethod(methodNode, callSite, I18n.t("exclusion parameter '") + this.ruleString + "'");
 							}
 						}
 					}
@@ -1865,7 +1865,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeMethodBecause(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeMethodBecause(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 					this.includeClassIfWildcard(excludes, methodOwnerClass);
 				}
 			}
@@ -1874,7 +1874,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 
 	public void includeClassIfWildcard(InclusionExclusionManager inclusionManager, ClassNode classNode) {
 		if (this.classSpecifier.isRecursive()) {
-			inclusionManager.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+			inclusionManager.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -1886,7 +1886,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethodBecause(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethodBecause(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					this.excludeClass(excludes, methodOwnerClass);
 				}
 			}
@@ -1899,7 +1899,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				if (this.classSpecifier != null && this.classSpecifier.includesMembers()) {
 					this.includeAllMembersInAutoReflection(excludes, classNode);
 				}
@@ -1915,7 +1915,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeFieldBecause(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeFieldBecause(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 					this.includeClassIfWildcard(excludes, ownerClass);
 				}
 			}
@@ -1928,7 +1928,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				if (this.classSpecifier != null && this.classSpecifier.includesMembers()) {
 					this.excludeAllMembersFromAutoReflection(excludes, classNode);
 				}
@@ -1961,7 +1961,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (fieldEnumeration.hasMoreElements()) {
 									FieldNode fieldNode = fieldEnumeration.nextElement();
 									if (this.isFieldMatch(fieldNode, stringEncryptionManager)) {
-										stringEncryptionManager.includeFieldStrings(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+										stringEncryptionManager.includeFieldStrings(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -1985,7 +1985,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (methodEnumeration.hasMoreElements()) {
 									MethodNode methodNode = methodEnumeration.nextElement();
 									if (this.matchesMethod(stringEncryptionManager, methodNode)) {
-										stringEncryptionManager.includeMethodStrings(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+										stringEncryptionManager.includeMethodStrings(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -2016,7 +2016,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 					while (excludedPackageNames.hasMoreElements()) {
 						String excludedPackageName = excludedPackageNames.nextElement();
 						if (this.matchesPackage(excludedPackageName)) {
-							excludes.unexcludePackage(excludedPackageName, "unexclusion parameter '" + this.ruleString + "'");
+							excludes.unexcludePackage(excludedPackageName, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 						}
 					}
 					break;
@@ -2049,7 +2049,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 										while (fieldEnumeration.hasMoreElements()) {
 											FieldNode fieldNode = fieldEnumeration.nextElement();
 											if (this.isFieldMatch(fieldNode, excludes)) {
-												excludes.unexcludeField(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+												excludes.unexcludeField(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 												this.unexcludePackage(excludes, fieldOwnerPackageName);
 												this.includeClassIfWildcard(excludes, fieldOwnerClass);
 											}
@@ -2084,7 +2084,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 										while (methodEnumeration.hasMoreElements()) {
 											MethodNode methodNode = methodEnumeration.nextElement();
 											if (this.matchesMethod(excludes, methodNode)) {
-												excludes.unexcludeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+												excludes.unexcludeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 												this.unexcludePackage(excludes, methodOwnerPackageName);
 												this.includeClassIfWildcard(excludes, methodOwnerClass);
 												if (this.includeSignatureClasses) {
@@ -2125,7 +2125,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 					while (moduleInfoEnumeration.hasMoreElements()) {
 						ModuleInfoNode moduleInfoNode = moduleInfoEnumeration.nextElement();
 						if (this.isModuleMatch(moduleInfoNode)) {
-							excludes.excludeModule(moduleInfoNode, "exclusion parameter '" + this.ruleString + "'");
+							excludes.excludeModule(moduleInfoNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 						}
 					}
 					break;
@@ -2135,7 +2135,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 					while (packageNameEnumeration.hasMoreElements()) {
 						String packageName = packageNameEnumeration.nextElement();
 						if (this.matchesPackage(packageName)) {
-							excludes.excludePackage(packageName, "exclusion parameter '" + this.ruleString + "'");
+							excludes.excludePackage(packageName, I18n.t("exclusion parameter '") + this.ruleString + "'");
 						}
 					}
 					break;
@@ -2169,7 +2169,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 										while (fieldEnumeration.hasMoreElements()) {
 											FieldNode fieldNode = fieldEnumeration.nextElement();
 											if (this.isFieldMatch(fieldNode, excludes)) {
-												excludes.excludeField(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+												excludes.excludeField(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 												this.excludePackage(excludes, fieldExcludedPackageName);
 												this.excludeClass(excludes, fieldOwnerClass);
 											}
@@ -2207,7 +2207,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 										while (methodEnumeration.hasMoreElements()) {
 											MethodNode methodNode = methodEnumeration.nextElement();
 											if (this.matchesMethod(excludes, methodNode)) {
-												excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+												excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 												this.excludePackage(excludes, methodExcludedPackageName);
 												this.excludeClass(excludes, methodOwnerClass);
 												if (this.includeSignatureClasses) {
@@ -2252,7 +2252,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2277,7 +2277,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2289,7 +2289,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2300,7 +2300,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2313,7 +2313,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2325,7 +2325,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClassForFlowFields(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClassForFlowFields(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2336,7 +2336,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClassForFlowFields(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClassForFlowFields(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2349,7 +2349,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, stringEncryptionManager)) {
-					stringEncryptionManager.excludeFieldStrings(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+					stringEncryptionManager.excludeFieldStrings(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2385,7 +2385,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		FieldNode[] fieldNodes = classNode.getFieldNodes();
 
 		for (int fieldIndex = 0; fieldIndex < fieldNodes.length; fieldIndex++) {
-			excludes.unexcludeField(fieldNodes[fieldIndex], "unexclusion parameter '" + this.ruleString + "'");
+			excludes.unexcludeField(fieldNodes[fieldIndex], I18n.t("unexclusion parameter '") + this.ruleString + "'");
 		}
 
 		MethodNode[] methodNodes = classNode.getMethodNodes();
@@ -2393,7 +2393,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		for (int methodIndex = 0; methodIndex < methodNodes.length; methodIndex++) {
 			MethodNode methodNode = methodNodes[methodIndex];
 			if (!methodNode.isConstructor() && !methodNode.isClinit()) {
-				excludes.unexcludeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.unexcludeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2412,7 +2412,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		FieldNode[] fieldNodes = classNode.getFieldNodes();
 
 		for (int fieldIndex = 0; fieldIndex < fieldNodes.length; fieldIndex++) {
-			excludes.excludeField(fieldNodes[fieldIndex], "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludeField(fieldNodes[fieldIndex], I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 
 		MethodNode[] methodNodes = classNode.getMethodNodes();
@@ -2420,7 +2420,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		for (int methodIndex = 0; methodIndex < methodNodes.length; methodIndex++) {
 			MethodNode methodNode = methodNodes[methodIndex];
 			if (!methodNode.isConstructor() && !methodNode.isClinit()) {
-				excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2431,7 +2431,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = annotationType.getPackageName();
 			String simpleName = annotationType.getSimpleNameInternal();
 			if (this.matchesClass(annotationType, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeAnnotationType(annotationType, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeAnnotationType(annotationType, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2444,7 +2444,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				String internalName = classNode.getInternalName();
 				if (simpleName.length() > this.linkClassNameSuffix.length()) {
 					String baseName = internalName.substring(0, internalName.length() - this.linkClassNameSuffix.length());
@@ -2460,7 +2460,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String workspaceClassInternalName = workspaceClassNode.getInternalName();
 			if (linkedClassesByBaseName.containsKey(workspaceClassInternalName)) {
 				ClassNode linkedClassNode = linkedClassesByBaseName.get(workspaceClassInternalName);
-				excludes.excludeClass(workspaceClassNode, "exclusion parameter '" + this.ruleString + "' matching class '" + linkedClassNode.getBinaryName() + "'");
+				excludes.excludeClass(workspaceClassNode, I18n.t("exclusion parameter '") + this.ruleString + I18n.t("' matching class '") + linkedClassNode.getBinaryName() + "'");
 			}
 		}
 	}
@@ -2471,7 +2471,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2484,7 +2484,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.unexcludeField(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.unexcludeField(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 					this.warnPackageExclusionIgnored(excludes, packageName);
 					this.includeClassIfWildcard(excludes, ownerClass);
 				}
@@ -2498,7 +2498,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = annotationType.getPackageName();
 			String simpleName = annotationType.getSimpleNameInternal();
 			if (this.matchesClass(annotationType, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeAnnotationType(annotationType, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeAnnotationType(annotationType, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2511,7 +2511,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2530,7 +2530,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				if (this.classSpecifier.includesMembers()) {
 					this.includeAllMembersInTrim(excludes, classNode);
 				}
@@ -2546,7 +2546,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2566,7 +2566,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, stringEncryptionManager)) {
-				stringEncryptionManager.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				stringEncryptionManager.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -2579,7 +2579,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, stringEncryptionManager)) {
-					stringEncryptionManager.excludeMethodStrings(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					stringEncryptionManager.excludeMethodStrings(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2593,7 +2593,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, stringEncryptionManager)) {
-					stringEncryptionManager.includeFieldStrings(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+					stringEncryptionManager.includeFieldStrings(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2607,7 +2607,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, stringEncryptionManager)) {
-					stringEncryptionManager.includeMethodStrings(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+					stringEncryptionManager.includeMethodStrings(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2653,7 +2653,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (fieldEnumeration.hasMoreElements()) {
 									FieldNode fieldNode = fieldEnumeration.nextElement();
 									if (this.isFieldMatch(fieldNode, excludes)) {
-										excludes.excludeFieldConstants(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+										excludes.excludeFieldConstants(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -2677,7 +2677,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (methodEnumeration.hasMoreElements()) {
 									MethodNode methodNode = methodEnumeration.nextElement();
 									if (this.matchesMethod(excludes, methodNode)) {
-										excludes.excludeMethodConstants(methodNode, "exclusion parameter '" + this.ruleString + "'");
+										excludes.excludeMethodConstants(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -2756,7 +2756,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (fieldEnumeration.hasMoreElements()) {
 									FieldNode fieldNode = fieldEnumeration.nextElement();
 									if (this.isFieldMatch(fieldNode, excludes)) {
-										excludes.includeFieldConstants(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+										excludes.includeFieldConstants(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -2780,7 +2780,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (methodEnumeration.hasMoreElements()) {
 									MethodNode methodNode = methodEnumeration.nextElement();
 									if (this.matchesMethod(excludes, methodNode)) {
-										excludes.includeMethodConstants(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+										excludes.includeMethodConstants(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -2804,7 +2804,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeFieldConstants(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeFieldConstants(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -2838,11 +2838,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 				if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.containedInClause == null) {
-						excludes.excludeFieldReference(fieldNode, null, "exclusion parameter '" + this.ruleString + "'");
+						excludes.excludeFieldReference(fieldNode, null, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					} else {
 						for (InstructionListNode referencingInstruction : excludes.getReferencingInstructions(fieldNode)) {
 							if (this.matchesContainedInMethod(excludes, referencingInstruction)) {
-								excludes.excludeFieldReference(fieldNode, referencingInstruction, "exclusion parameter '" + this.ruleString + "'");
+								excludes.excludeFieldReference(fieldNode, referencingInstruction, I18n.t("exclusion parameter '") + this.ruleString + "'");
 							}
 						}
 					}
@@ -2869,11 +2869,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 				if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.containedInClause == null) {
-						excludes.includeFieldReference(fieldNode, null, "inclusion parameter '" + this.ruleString + "'");
+						excludes.includeFieldReference(fieldNode, null, I18n.t("inclusion parameter '") + this.ruleString + "'");
 					} else {
 						for (InstructionListNode referencingInstruction : excludes.getReferencingInstructions(fieldNode)) {
 							if (this.matchesContainedInMethod(excludes, referencingInstruction)) {
-								excludes.includeFieldReference(fieldNode, referencingInstruction, "inclusion parameter '" + this.ruleString + "'");
+								excludes.includeFieldReference(fieldNode, referencingInstruction, I18n.t("inclusion parameter '") + this.ruleString + "'");
 							}
 						}
 					}
@@ -2884,7 +2884,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 
 	public void excludeClass(AbstractClassExcludeManager excludeManager, ClassNode classNode) {
 		if (this.classSpecifier.isRecursive()) {
-			excludeManager.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+			excludeManager.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -2897,11 +2897,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 				if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.containedInClause == null) {
-						excludes.includeMethodReference(methodNode, null, "inclusion parameter '" + this.ruleString + "'");
+						excludes.includeMethodReference(methodNode, null, I18n.t("inclusion parameter '") + this.ruleString + "'");
 					} else {
 						for (InstructionListNode referencingInstruction : excludes.getReferencingInstructions(methodNode)) {
 							if (this.matchesContainedInMethod(excludes, referencingInstruction)) {
-								excludes.includeMethodReference(methodNode, referencingInstruction, "inclusion parameter '" + this.ruleString + "'");
+								excludes.includeMethodReference(methodNode, referencingInstruction, I18n.t("inclusion parameter '") + this.ruleString + "'");
 							}
 						}
 					}
@@ -2919,11 +2919,11 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 				if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
 					if (this.containedInClause == null) {
-						excludes.excludeMethodReference(methodNode, null, "exclusion parameter '" + this.ruleString + "'");
+						excludes.excludeMethodReference(methodNode, null, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					} else {
 						for (InstructionListNode referencingInstruction : excludes.getReferencingInstructions(methodNode)) {
 							if (this.matchesContainedInMethod(excludes, referencingInstruction)) {
-								excludes.excludeMethodReference(methodNode, referencingInstruction, "exclusion parameter '" + this.ruleString + "'");
+								excludes.excludeMethodReference(methodNode, referencingInstruction, I18n.t("exclusion parameter '") + this.ruleString + "'");
 							}
 						}
 					}
@@ -2994,7 +2994,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+											excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 										}
 									}
 								}
@@ -3048,7 +3048,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (fieldEnumeration.hasMoreElements()) {
 										FieldNode fieldNode = fieldEnumeration.nextElement();
 										if (this.isFieldMatch(fieldNode, excludes)) {
-											excludes.excludeField(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+											excludes.excludeField(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 											this.warnPackageExclusionIgnored(excludes, fieldOwnerPackageName);
 											this.excludeClass(excludes, fieldOwnerClass);
 										}
@@ -3074,7 +3074,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+											excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 											this.warnPackageExclusionIgnored(excludes, methodOwnerPackageName);
 											this.excludeClass(excludes, methodOwnerClass);
 										}
@@ -3122,7 +3122,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.includeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+											excludes.includeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 										}
 									}
 								}
@@ -3174,7 +3174,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (fieldEnumeration.hasMoreElements()) {
 										FieldNode fieldNode = fieldEnumeration.nextElement();
 										if (this.isFieldMatch(fieldNode, excludes)) {
-											excludes.unexcludeField(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+											excludes.unexcludeField(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 											this.warnPackageIgnoredForTrim(excludes, fieldOwnerPackageName);
 											this.includeClassIfWildcard(excludes, fieldOwnerClass);
 										}
@@ -3200,7 +3200,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.unexcludeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+											excludes.unexcludeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 											this.warnPackageIgnoredForTrim(excludes, methodOwnerPackageName);
 											this.includeClassIfWildcard(excludes, methodOwnerClass);
 										}
@@ -3247,7 +3247,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethodConstants(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethodConstants(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -3334,7 +3334,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 					this.warnPackageExclusionIgnored(excludes, packageName);
 					this.excludeClass(excludes, ownerClass);
 				}
@@ -3376,7 +3376,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.includeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+											excludes.includeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 										}
 									}
 								}
@@ -3415,7 +3415,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 									while (methodEnumeration.hasMoreElements()) {
 										MethodNode methodNode = methodEnumeration.nextElement();
 										if (this.matchesMethod(excludes, methodNode)) {
-											excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+											excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 										}
 									}
 								}
@@ -3436,7 +3436,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeFieldConstants(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+					excludes.excludeFieldConstants(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -3450,7 +3450,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 		String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 		if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-			excludes.includeClassWithReason(classNode, "unexclusion parameter '" + this.ruleString + "'", false);
+			excludes.includeClassWithReason(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'", false);
 			this.unexcludePackage(excludes, packageName);
 			if (this.classSpecifier != null && this.classSpecifier.includesMembers()) {
 				this.includeAllMembersInRename(excludes, classNode);
@@ -3472,14 +3472,14 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		FieldNode[] fieldNodes = classNode.getFieldNodes();
 
 		for (int fieldIndex = 0; fieldIndex < fieldNodes.length; fieldIndex++) {
-			excludes.unexcludeField(fieldNodes[fieldIndex], "unexclusion parameter '" + this.ruleString + "'");
+			excludes.unexcludeField(fieldNodes[fieldIndex], I18n.t("unexclusion parameter '") + this.ruleString + "'");
 		}
 
 		MethodNode[] methodNodes = classNode.getMethodNodes();
 
 		for (int methodIndex = 0; methodIndex < methodNodes.length; methodIndex++) {
 			MethodNode methodNode = methodNodes[methodIndex];
-			excludes.unexcludeMethod(methodNode, "unexclusion parameter '" + this.ruleString + "'");
+			excludes.unexcludeMethod(methodNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -3487,14 +3487,14 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		FieldNode[] fieldNodes = classNode.getFieldNodes();
 
 		for (int fieldIndex = 0; fieldIndex < fieldNodes.length; fieldIndex++) {
-			excludes.excludeField(fieldNodes[fieldIndex], "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludeField(fieldNodes[fieldIndex], I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 
 		MethodNode[] methodNodes = classNode.getMethodNodes();
 
 		for (int methodIndex = 0; methodIndex < methodNodes.length; methodIndex++) {
 			MethodNode methodNode = methodNodes[methodIndex];
-			excludes.excludeMethod(methodNode, "exclusion parameter '" + this.ruleString + "'");
+			excludes.excludeMethod(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 		}
 	}
 
@@ -3695,7 +3695,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (fieldEnumeration.hasMoreElements()) {
 									FieldNode fieldNode = fieldEnumeration.nextElement();
 									if (this.isFieldMatch(fieldNode, stringEncryptionManager)) {
-										stringEncryptionManager.excludeFieldStrings(fieldNode, "exclusion parameter '" + this.ruleString + "'");
+										stringEncryptionManager.excludeFieldStrings(fieldNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -3719,7 +3719,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 								while (methodEnumeration.hasMoreElements()) {
 									MethodNode methodNode = methodEnumeration.nextElement();
 									if (this.matchesMethod(stringEncryptionManager, methodNode)) {
-										stringEncryptionManager.excludeMethodStrings(methodNode, "exclusion parameter '" + this.ruleString + "'");
+										stringEncryptionManager.excludeMethodStrings(methodNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 									}
 								}
 							}
@@ -3741,7 +3741,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.includeClass(classNode, "unexclusion parameter '" + this.ruleString + "'");
+				excludes.includeClass(classNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -3758,7 +3758,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(ownerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(ownerClass);
 				if (this.matchesClass(ownerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.includeFieldConstants(fieldNode, "unexclusion parameter '" + this.ruleString + "'");
+					excludes.includeFieldConstants(fieldNode, I18n.t("unexclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -3770,7 +3770,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -3789,7 +3789,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 			String packageName = ExcludeStatementManager.getPackageNameForMatching(classNode);
 			String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 			if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 		}
 	}
@@ -3800,9 +3800,9 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 		String simpleName = ExcludeStatementManager.getSimpleNameForMatching(classNode);
 		if (this.matchesClass(classNode, annotationClasses, packageName, simpleName, excludes)) {
 			if (this.isLinkClass()) {
-				excludes.matchClassToLinkedClass(classNode, this.linkClassNamePrefix, this.linkClassNameSuffix, this.searchPaths, "exclusion parameter '" + this.ruleString + "'");
+				excludes.matchClassToLinkedClass(classNode, this.linkClassNamePrefix, this.linkClassNameSuffix, this.searchPaths, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			} else {
-				excludes.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+				excludes.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 			}
 
 			this.excludePackage(excludes, excludedPackageName);
@@ -3820,7 +3820,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 				String packageName = ExcludeStatementManager.getPackageNameForMatching(methodOwnerClass);
 				String simpleName = ExcludeStatementManager.getSimpleNameForMatching(methodOwnerClass);
 				if (this.matchesClass(methodOwnerClass, annotationClasses, packageName, simpleName, excludes)) {
-					excludes.excludeMethod(methodNode, "inclusion parameter '" + this.ruleString + "'");
+					excludes.excludeMethod(methodNode, I18n.t("inclusion parameter '") + this.ruleString + "'");
 				}
 			}
 		}
@@ -4078,7 +4078,7 @@ public class RenameFilterParameter extends AbstractScriptNode implements FieldSp
 							|| serializedClassManager.isSubclassOf(useOriginalName ? className : internalName, "java/io/Serializable")
 							|| serializedClassManager.isSubclassOf(useOriginalName ? className : internalName, "java/io/Externalizable")
 					)) {
-					serializedClassManager.excludeClass(classNode, "exclusion parameter '" + this.ruleString + "'");
+					serializedClassManager.excludeClass(classNode, I18n.t("exclusion parameter '") + this.ruleString + "'");
 				}
 			} catch (ClasspathException classpathException) {
 				this.scriptContext

@@ -426,11 +426,11 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 			if (commandIndex < ZKMCommands.commandNames.length - 2) {
 				commandNamesBuffer.append(", ");
 			} else if (commandIndex < ZKMCommands.commandNames.length - 1) {
-				commandNamesBuffer.append(" or ");
+				commandNamesBuffer.append(I18n.t(" or "));
 			}
 		}
 
-		this.logMessage(I18n.t("Will examine contents of file '") + fileName + I18n.t("' for possible ") + commandNamesBuffer.toString() + " statements.");
+		this.logMessage(I18n.t("Will examine contents of file '") + fileName + I18n.t("' for possible ") + commandNamesBuffer.toString() + I18n.t(" statements."));
 
 		for (String commandName : ZKMCommands.commandNames) {
 			String statementText = this.extractStatement(commandName, contents);
@@ -633,23 +633,23 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 		if (messageList.size() > 0) {
 			StringBuilder summaryBuilder = new StringBuilder();
 			if (this.getMessageCount() > 0) {
-				summaryBuilder.append(this.getMessageCount() + " message" + (this.getMessageCount() > 1 ? "s" : ""));
+				summaryBuilder.append(this.getMessageCount() + I18n.t(" message") + (this.getMessageCount() > 1 ? I18n.t("s") : ""));
 			}
 
 			if (this.getWarningCount() > 0) {
 				if (summaryBuilder.length() > 0) {
-					summaryBuilder.append(" and ");
+					summaryBuilder.append(I18n.t(" and "));
 				}
 
-				summaryBuilder.append(this.getWarningCount() + " warning" + (this.getWarningCount() > 1 ? "s" : ""));
+				summaryBuilder.append(this.getWarningCount() + I18n.t(" warning") + (this.getWarningCount() > 1 ? I18n.t("s") : ""));
 			}
 
 			if (this.getErrorCount() > 0) {
 				if (summaryBuilder.length() > 0) {
-					summaryBuilder.append(" and ");
+					summaryBuilder.append(I18n.t(" and "));
 				}
 
-				summaryBuilder.append(this.getErrorCount() + " error" + (this.getErrorCount() > 1 ? "s" : ""));
+				summaryBuilder.append(this.getErrorCount() + I18n.t(" error") + (this.getErrorCount() > 1 ? I18n.t("s") : ""));
 			}
 
 			messages.add(summaryBuilder.toString() + I18n.t(" reported during ProGuard command translation."));

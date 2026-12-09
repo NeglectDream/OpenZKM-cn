@@ -40,7 +40,7 @@ public class EvaluationAgreementPrompt extends BasePrompt implements ActionListe
 		this.completionCallback = completionCallback;
 		this.ownerFrame = ownerFrame;
 		this.initComponents(
-			"version 27.0.0", "Copyright 1997-2026 Zelix Pty Ltd (47 078 740 093) All rights reserved", "www.zelix.com", klassMaster
+			I18n.t("version 27.0.0"), "Copyright 1997-2026 Zelix Pty Ltd (47 078 740 093) All rights reserved", "www.zelix.com", klassMaster
 		);
 		this.positionPrompt(0, 0, false);
 	}

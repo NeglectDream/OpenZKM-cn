@@ -57,7 +57,7 @@ public abstract class AbstractScriptLogger {
 	}
 
 	public final void logMessageInternal(String message, boolean indented) {
-		String logLine = (indented ? "\t" : "") + "MESSAGE: " + message + this.getIndentationSuffix();
+		String logLine = (indented ? "\t" : "") + I18n.t("MESSAGE: ") + message + this.getIndentationSuffix();
 		if (this.uniqueLogMessages == null) {
 			this.uniqueLogMessages = new OrderedSet<>();
 		}

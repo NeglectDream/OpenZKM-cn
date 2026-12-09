@@ -291,7 +291,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 				alsoExcludePrefix = I18n.t("Also exclude the name of ");
 				break;
 			case 2:
-				excludePrefix = "Exclude ";
+				excludePrefix = I18n.t("Exclude ");
 				alsoExcludePrefix = I18n.t("Also exclude ");
 				break;
 			case 3:
@@ -308,11 +308,11 @@ public class ParameterModel extends ChangeTrackingNotifier {
 		StringBuilder explanationBuilder = new StringBuilder();
 		switch (this.targetType) {
 			case 1:
-				explanationBuilder.append(excludePrefix + "all packages:" + Options.lineSeparator);
+				explanationBuilder.append(excludePrefix + I18n.t("all packages:") + Options.lineSeparator);
 				if (this.packageNameParts != null && this.packageNameParts.size() > 0) {
 					StringBuilder packageMatchBuilder = new StringBuilder().append("\t");
 					itemNumber++;
-					explanationBuilder.append(packageMatchBuilder.append(1).append(") that match \"").append(this.getPackageNamePrefix()).append("\"").append(Options.lineSeparator).toString());
+					explanationBuilder.append(packageMatchBuilder.append(1).append(I18n.t(") that match \"")).append(this.getPackageNamePrefix()).append("\"").append(Options.lineSeparator).toString());
 				}
 				break;
 			case 2:
@@ -361,15 +361,15 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 					String linkedClassExtendsText = this.getExtendsClassName();
 					if (linkedClassExtendsText.length() > 0) {
-						explanationBuilder.append("\t" + itemNumber++ + ") that extend \"" + linkedClassExtendsText + "\"" + Options.lineSeparator);
+						explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that extend \"") + linkedClassExtendsText + "\"" + Options.lineSeparator);
 					}
 
 					String linkedClassImplementsText = this.getImplementsClassNames();
 					if (linkedClassImplementsText.length() > 0) {
-						explanationBuilder.append("\t" + itemNumber++ + ") that implement \"" + linkedClassImplementsText + "\"" + Options.lineSeparator);
+						explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that implement \"") + linkedClassImplementsText + "\"" + Options.lineSeparator);
 					}
 				} else {
-					explanationBuilder.append(excludePrefix + "all classes:" + Options.lineSeparator);
+					explanationBuilder.append(excludePrefix + I18n.t("all classes:") + Options.lineSeparator);
 					if (this.classAnnotationName != null) {
 						StringBuilder classAnnotationBuilder = new StringBuilder().append("\t");
 						itemNumber++;
@@ -385,7 +385,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 					String classAccessFlagsText = this.getClassAccessFlagsString();
 					if (classAccessFlagsText.length() > 0) {
-						explanationBuilder.append("\t" + itemNumber++ + ") that are \"" + classAccessFlagsText + "\"" + Options.lineSeparator);
+						explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that are \"") + classAccessFlagsText + "\"" + Options.lineSeparator);
 					}
 
 					if (this.packageNameParts != null && this.packageNameParts.size() > 0) {
@@ -402,12 +402,12 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 					String classExtendsText = this.getExtendsClassName();
 					if (classExtendsText.length() > 0) {
-						explanationBuilder.append("\t" + itemNumber++ + ") that extend \"" + classExtendsText + "\"" + Options.lineSeparator);
+						explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that extend \"") + classExtendsText + "\"" + Options.lineSeparator);
 					}
 
 					String classImplementsText = this.getImplementsClassNames();
 					if (classImplementsText.length() > 0) {
-						explanationBuilder.append("\t" + itemNumber++ + ") that implement \"" + classImplementsText + "\"" + Options.lineSeparator);
+						explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that implement \"") + classImplementsText + "\"" + Options.lineSeparator);
 					}
 				}
 
@@ -416,7 +416,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 				}
 				break;
 			case 3:
-				explanationBuilder.append(excludePrefix + "all fields:" + Options.lineSeparator);
+				explanationBuilder.append(excludePrefix + I18n.t("all fields:") + Options.lineSeparator);
 				String fieldAccessFlagsText = this.getMemberAccessFlagsString();
 				if (this.memberAnnotationName != null) {
 					StringBuilder fieldAnnotationBuilder = new StringBuilder().append("\t");
@@ -432,7 +432,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 				}
 
 				if (fieldAccessFlagsText.length() > 0) {
-					explanationBuilder.append("\t" + itemNumber++ + ") that are \"" + fieldAccessFlagsText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that are \"") + fieldAccessFlagsText + "\"" + Options.lineSeparator);
 				}
 
 				if (this.fieldTypeDescriptor != null && this.fieldTypeDescriptor.length() > 0) {
@@ -456,7 +456,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 				String fieldOwnerAccessText = this.getClassAccessFlagsString();
 				if (fieldOwnerAccessText.length() > 0) {
-					explanationBuilder.append("\t\t" + itemLetter++ + ") that is \"" + fieldOwnerAccessText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t\t" + itemLetter++ + I18n.t(") that is \"") + fieldOwnerAccessText + "\"" + Options.lineSeparator);
 				}
 
 				if (this.packageNameParts != null && this.packageNameParts.size() > 0) {
@@ -468,14 +468,14 @@ public class ParameterModel extends ChangeTrackingNotifier {
 				explanationBuilder.append("\t\t" + itemLetter++ + I18n.t(") with a name that matches \"") + this.classNamePattern + "\"" + Options.lineSeparator);
 				String fieldOwnerExtendsText = this.getExtendsClassName();
 				if (fieldOwnerExtendsText.length() > 0) {
-					explanationBuilder.append("\t\t" + itemLetter++ + ") that extends \"" + fieldOwnerExtendsText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t\t" + itemLetter++ + I18n.t(") that extends \"") + fieldOwnerExtendsText + "\"" + Options.lineSeparator);
 				}
 
 				String fieldOwnerImplementsText = this.getImplementsClassNames();
 				if (fieldOwnerImplementsText.length() > 0) {
 					StringBuilder fieldOwnerImplementsBuilder = new StringBuilder().append("\t\t");
 					char discardedNextFieldLetter = (char)(itemLetter + 1);
-					explanationBuilder.append(fieldOwnerImplementsBuilder.append(itemLetter).append(") that implements \"").append(fieldOwnerImplementsText).append("\"").append(Options.lineSeparator).toString());
+					explanationBuilder.append(fieldOwnerImplementsBuilder.append(itemLetter).append(I18n.t(") that implements \"")).append(fieldOwnerImplementsText).append("\"").append(Options.lineSeparator).toString());
 				}
 
 				if (this.packageNameParts != null && this.packageNameParts.size() > 0 && this.packageRecursive) {
@@ -490,7 +490,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 				if (this.isMethodLinkPattern()) {
 					explanationBuilder.append(I18n.t("Exclude the suffix \"") + this.getLinkPrefix(this.methodLinkPattern) + I18n.t("\" from being renamed in all methods:") + Options.lineSeparator);
 				} else {
-					explanationBuilder.append(excludePrefix + "all methods:" + Options.lineSeparator);
+					explanationBuilder.append(excludePrefix + I18n.t("all methods:") + Options.lineSeparator);
 				}
 
 				if (this.memberAnnotationName != null) {
@@ -508,7 +508,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 				String methodAccessFlagsText = this.getMemberAccessFlagsString();
 				if (methodAccessFlagsText.length() > 0) {
-					explanationBuilder.append("\t" + itemNumber++ + ") that are \"" + methodAccessFlagsText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that are \"") + methodAccessFlagsText + "\"" + Options.lineSeparator);
 				}
 
 				if (this.methodLinkPattern != null) {
@@ -530,7 +530,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 				String throwsClassNamesText = this.getThrowsClassNames();
 				if (throwsClassNamesText.length() > 0) {
-					explanationBuilder.append("\t" + itemNumber++ + ") that throw \"" + throwsClassNamesText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that throw \"") + throwsClassNamesText + "\"" + Options.lineSeparator);
 				}
 
 				explanationBuilder.append("\t" + itemNumber++ + I18n.t(") that are contained within a class:") + Options.lineSeparator);
@@ -549,7 +549,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 
 				String methodOwnerAccessText = this.getClassAccessFlagsString();
 				if (methodOwnerAccessText.length() > 0) {
-					explanationBuilder.append("\t\t" + itemLetter++ + ") that is \"" + methodOwnerAccessText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t\t" + itemLetter++ + I18n.t(") that is \"") + methodOwnerAccessText + "\"" + Options.lineSeparator);
 				}
 
 				if (this.packageNameParts != null && this.packageNameParts.size() > 0) {
@@ -561,14 +561,14 @@ public class ParameterModel extends ChangeTrackingNotifier {
 				explanationBuilder.append("\t\t" + itemLetter++ + I18n.t(") with a name that matches \"") + this.classNamePattern + "\"" + Options.lineSeparator);
 				String methodOwnerExtendsText = this.getExtendsClassName();
 				if (methodOwnerExtendsText.length() > 0) {
-					explanationBuilder.append("\t\t" + itemLetter++ + ") that extends \"" + methodOwnerExtendsText + "\"" + Options.lineSeparator);
+					explanationBuilder.append("\t\t" + itemLetter++ + I18n.t(") that extends \"") + methodOwnerExtendsText + "\"" + Options.lineSeparator);
 				}
 
 				String methodOwnerImplementsText = this.getImplementsClassNames();
 				if (methodOwnerImplementsText.length() > 0) {
 					StringBuilder methodOwnerImplementsBuilder = new StringBuilder().append("\t\t");
 					char discardedNextMethodLetter = (char)(itemLetter + 1);
-					explanationBuilder.append(methodOwnerImplementsBuilder.append(itemLetter).append(") that implements \"").append(methodOwnerImplementsText).append("\"").append(Options.lineSeparator).toString());
+					explanationBuilder.append(methodOwnerImplementsBuilder.append(itemLetter).append(I18n.t(") that implements \"")).append(methodOwnerImplementsText).append("\"").append(Options.lineSeparator).toString());
 				}
 
 				if (this.packageNameParts != null && this.packageNameParts.size() > 0 && this.packageRecursive) {
@@ -1098,7 +1098,7 @@ public class ParameterModel extends ChangeTrackingNotifier {
 		}
 
 		if (this.searchPaths.size() > 0) {
-			ruleBuilder.append(" search ");
+			ruleBuilder.append(I18n.t(" search "));
 
 			for (int searchPathIndex = 0; searchPathIndex < this.searchPaths.size(); searchPathIndex++) {
 				ruleBuilder.append(this.searchPaths.get(searchPathIndex));

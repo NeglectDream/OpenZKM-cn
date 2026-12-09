@@ -58,6 +58,6 @@ public class RemoveMethodCallsStatement extends ScriptCommand {
 			scriptContext.logFatalError(processingException.getMessage());
 		}
 
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 	}
 }

@@ -113,7 +113,7 @@ public class ClasspathResource {
 			case 2:
 				return null;
 			default:
-				throw new RuntimeException(I18n.t("Bad type=") + this.resourceType + " in " + this.getClass().getName());
+				throw new RuntimeException(I18n.t("Bad type=") + this.resourceType + I18n.t(" in ") + this.getClass().getName());
 		}
 	}
 
@@ -176,7 +176,7 @@ public class ClasspathResource {
 
 				return zipInputStream;
 			default:
-				throw new RuntimeException(I18n.t("Bad type=") + this.resourceType + " in " + this.getClass().getName());
+				throw new RuntimeException(I18n.t("Bad type=") + this.resourceType + I18n.t(" in ") + this.getClass().getName());
 		}
 	}
 

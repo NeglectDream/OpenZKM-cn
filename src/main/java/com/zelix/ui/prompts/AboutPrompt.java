@@ -25,7 +25,7 @@ public class AboutPrompt extends BasePrompt implements ActionListener {
 
 	public AboutPrompt(JFrame parent, String title, KlassMaster klassMaster) {
 		super(parent, title, true);
-		this.initComponents("version " + CopyrightConstants.VERSION + CopyrightConstants.SUFFIX, CopyrightConstants.COPYRIGHT_FULL, CopyrightConstants.WEBSITE, klassMaster);
+		this.initComponents(I18n.t("version ") + CopyrightConstants.VERSION + CopyrightConstants.SUFFIX, CopyrightConstants.COPYRIGHT_FULL, CopyrightConstants.WEBSITE, klassMaster);
 		this.centerOnParent();
 	}
 

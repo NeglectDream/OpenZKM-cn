@@ -614,7 +614,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 				if (firstExcludedField != null) {
 					if (reasonBuilder.length() > 0) {
-						reasonBuilder.append(" and ");
+						reasonBuilder.append(I18n.t(" and "));
 					}
 
 					reasonBuilder.append(I18n.t("Field '"));
@@ -624,7 +624,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 				if (excludedMethod != null) {
 					if (reasonBuilder.length() > 0) {
-						reasonBuilder.append(" and ");
+						reasonBuilder.append(I18n.t(" and "));
 					}
 
 					reasonBuilder.append(I18n.t("Method '"));
@@ -634,7 +634,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 
 				if (nonWorkspaceMethod != null) {
 					if (reasonBuilder.length() > 0) {
-						reasonBuilder.append(" and ");
+						reasonBuilder.append(I18n.t(" and "));
 					}
 
 					reasonBuilder.append(I18n.t("Method '"));
@@ -924,7 +924,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 								+ ExcludeStatementManager.formatFieldForDisplay(matchedField, this)
 								+ "\""
 								+ (namePrefix.length() > 0 ? I18n.t(" with the prefix \"") + namePrefix + "\" retained" : "")
-								+ " because of \""
+								+ I18n.t(" because of \"")
 								+ reason
 								+ "\""
 						);

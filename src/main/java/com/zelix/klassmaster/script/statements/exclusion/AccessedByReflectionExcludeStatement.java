@@ -27,6 +27,6 @@ public class AccessedByReflectionExcludeStatement extends ExclusionInclusionStat
 	@Override
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		scriptContext.addAccessedByReflectionExcludeStatement(this);
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 	}
 }

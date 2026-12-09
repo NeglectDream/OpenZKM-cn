@@ -164,7 +164,7 @@ public class ArchiveUtils {
 
 				if (false) {
 					System.out.println(I18n.t("Create ArchiveNode for: ") + archivePath);
-					System.out.println(" - parent: " + (parentArchiveNode != null ? parentArchiveNode.getFullPath() : "null"));
+					System.out.println(I18n.t(" - parent: ") + (parentArchiveNode != null ? parentArchiveNode.getFullPath() : "null"));
 					System.out.println(" - tempFilePath: " + node.getFilePath()
 							+ ", relativePath: " + node.getRelativePath()
 							+ ", fullPath: " + node.getFullPath()

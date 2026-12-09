@@ -70,7 +70,7 @@ public class SelectBootstrapRuntimePrompt extends BasePrompt implements ActionLi
 		PowerLayout rootLayout = new PowerLayout(contentPane);
 		contentPane.setLayout(rootLayout);
 		ErrorCanvas errorCanvas = new ErrorCanvas(
-			CopyrightConstants.NAME + " could not find the class java.lang.Object. Please select the archive file that contains the Java bootstrap classes that you wish " + CopyrightConstants.NAME + " to use.",
+			CopyrightConstants.NAME + I18n.t(" could not find the class java.lang.Object. Please select the archive file that contains the Java bootstrap classes that you wish ") + CopyrightConstants.NAME + I18n.t(" to use."),
 			250,
 			KlassMaster.getFont()
 		);

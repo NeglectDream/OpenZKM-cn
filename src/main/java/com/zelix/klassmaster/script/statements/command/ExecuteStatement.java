@@ -76,7 +76,7 @@ public class ExecuteStatement extends ScriptCommand {
 				}
 			}
 		} catch (IOException ioException) {
-			scriptContext.logFatalError(this.getCommandName() + " failed: '" + shellPrefix + this.commandLine + "' : '" + ioException.toString() + "'");
+			scriptContext.logFatalError(this.getCommandName() + I18n.t(" failed: '") + shellPrefix + this.commandLine + "' : '" + ioException.toString() + "'");
 		}
 
 		try {

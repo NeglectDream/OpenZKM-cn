@@ -47,7 +47,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 					I18n.t("Could not create directory \"") + directory.getAbsolutePath() + I18n.t("\" in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + "."
 				);
 			} else if (scriptContext.isVerbose()) {
-				writer.println("\tCreated directory " + directory.getAbsolutePath() + "\"");
+				writer.println(I18n.t("\tCreated directory ") + directory.getAbsolutePath() + "\"");
 			}
 		}
 	}
@@ -336,14 +336,14 @@ public abstract class OutputStatement extends OutputStatementBase {
 
 		writer.println(
 			AbstractScriptNode.getTimestampPrefix()
-				+ " Saving "
+				+ I18n.t(" Saving ")
 				+ workspace.getClassesCount()
-				+ " classes in "
+				+ I18n.t(" classes in ")
 				+ (baseOutputFile == null ? "" : "\"" + baseOutputFile.getAbsolutePath() + "\"")
 				+ pathBuffer.toString()
 				+ (AnalyzingNode.getIntegrityStatus() == -1 ? ' ' : "")
 		);
-		System.out.println(AbstractScriptNode.getTimestampPrefix() + " Saving " + workspace.getClassesCount() + " classes...");
+		System.out.println(AbstractScriptNode.getTimestampPrefix() + I18n.t(" Saving ") + workspace.getClassesCount() + I18n.t(" classes..."));
 		if (baseOutputFile == null) {
 			baseOutputFile = scriptContext.getDefaultDirectory();
 		}
@@ -360,7 +360,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 		workspace.setCustomYamlOutputPaths(outputFilesByYamlResource);
 		workspace.setCustomPropertiesOutputPaths(outputFilesByPropertiesResource);
 		this.saveWorkspace(workspace, baseOutputFile, logger, scriptContext, emptyConsumer);
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 	}
 
 	public boolean isDeleteXMLComments() {

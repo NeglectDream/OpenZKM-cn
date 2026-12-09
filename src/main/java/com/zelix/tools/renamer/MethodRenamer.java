@@ -495,7 +495,7 @@ public class MethodRenamer {
 				AbstractMethodKey clashingMethodKey = clashingMethodRef.get();
 				String clashDescription = "";
 				if (clashingMethodKey != null) {
-					clashDescription = " with method '" + clashingMethodKey.getSignature(this.classNameMappings) + "'";
+					clashDescription = I18n.t(" with method '") + clashingMethodKey.getSignature(this.classNameMappings) + "'";
 				}
 
 				if (hierarchyNode.isWorkspaceClass()) {

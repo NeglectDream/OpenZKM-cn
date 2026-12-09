@@ -429,7 +429,7 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 										+ newLineNumber
 										+ I18n.t(" is mapped to by ")
 										+ otherOldLineNumber
-										+ " and "
+										+ I18n.t(" and ")
 										+ thisLineNumbers.get(newLineNumber)
 								);
 							}

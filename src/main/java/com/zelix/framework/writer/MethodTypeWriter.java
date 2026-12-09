@@ -59,7 +59,7 @@ public class MethodTypeWriter extends BaseMethodTypeWriter implements Writer {
 							+ descriptor
 							+ " : "
 							+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-							+ " entry"
+							+ I18n.t(" entry")
 					);
 				}
 			} else {
@@ -69,7 +69,7 @@ public class MethodTypeWriter extends BaseMethodTypeWriter implements Writer {
 						+ this.descriptorIndex
 						+ " : "
 						+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-						+ " entry"
+						+ I18n.t(" entry")
 				);
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
@@ -78,7 +78,7 @@ public class MethodTypeWriter extends BaseMethodTypeWriter implements Writer {
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-				+ " entry";
+				+ I18n.t(" entry");
 			throw new ClassParseFailedException(outOfRangeMessage);
 		}
 	}

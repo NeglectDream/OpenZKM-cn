@@ -110,15 +110,15 @@ public class ExceptionEntryNode extends StructureNode implements ReferenceUpdate
 		writer.println("");
 		String catchDescription;
 		if (this.targetException != null) {
-			catchDescription = "catch " + this.targetException.getInternalName();
+			catchDescription = I18n.t("catch ") + this.targetException.getInternalName();
 		} else {
 			catchDescription = I18n.t("catch ANY (finally)");
 		}
 
 		writer.println(indent + catchDescription);
-		writer.println(indent + "\tStart offset   : " + this.getName(0));
-		writer.println(indent + "\tEnd offset     : " + this.getName(1));
-		writer.println(indent + "\tHandler offset : " + this.getName(2));
+		writer.println(indent + I18n.t("\tStart offset   : ") + this.getName(0));
+		writer.println(indent + I18n.t("\tEnd offset     : ") + this.getName(1));
+		writer.println(indent + I18n.t("\tHandler offset : ") + this.getName(2));
 	}
 
 	@Override

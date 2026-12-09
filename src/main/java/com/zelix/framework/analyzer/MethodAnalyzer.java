@@ -123,7 +123,7 @@ public class MethodAnalyzer {
 					+ " : "
 					+ parameterTypeNames
 					+ " : "
-					+ (this.isStatic ? "static " : "instance ")
+					+ (this.isStatic ? "static " : I18n.t("instance "))
 					+ indexOutOfBoundsException.getMessage()
 			);
 		}
@@ -573,7 +573,7 @@ public class MethodAnalyzer {
 
 							references.addAll(readReferences);
 						} catch (ZKMException zkmException) {
-							analysisContext.currentReferences.add(new ErrorReference(insn, "Exception '" + zkmException.getMessage() + "'"));
+							analysisContext.currentReferences.add(new ErrorReference(insn, I18n.t("Exception '") + zkmException.getMessage() + "'"));
 						}
 					}
 				}
@@ -1150,7 +1150,7 @@ public class MethodAnalyzer {
 									analysisContext.methodAnalysisResults.put(methodId, returnSourceResult);
 								} catch (ZKMException analysisException) {
 									analysisContext.currentReferences
-										.add(new ErrorReference(methodCallInstruction, "Exception '" + analysisException.getMessage() + "' : " + targetMethodNode.getInternalName() + "." + targetMethodNode.getName()));
+										.add(new ErrorReference(methodCallInstruction, I18n.t("Exception '") + analysisException.getMessage() + "' : " + targetMethodNode.getInternalName() + "." + targetMethodNode.getName()));
 								}
 							} else {
 								analysisContext.methodAnalysisResults.put(methodId, null);
@@ -1189,7 +1189,7 @@ public class MethodAnalyzer {
 															methodCallInstruction,
 															I18n.t("Method Parameter : ")
 																+ elementParameterReference.getSlotIndex()
-																+ " in "
+																+ I18n.t(" in ")
 																+ elementParameterReference.getInstructionList().getMethodNode().toDeclarationWithParamNames()
 																+ " : "
 																+ methodCallInstruction.getTypeWriter().getValueAsString()
@@ -1760,7 +1760,7 @@ public class MethodAnalyzer {
 							analysisResult = new MethodAnalysisResult(parameterReference.getSlotIndex(), this.instructionListNode);
 						} else {
 							analysisResult = new MethodAnalysisResult(
-								I18n.t("NESTING TOO DEEP. ") + this.instructionListNode.getParentString() + " calls " + parameterReference.getInstructionList().getParentString(), this.instructionListNode
+								I18n.t("NESTING TOO DEEP. ") + this.instructionListNode.getParentString() + I18n.t(" calls ") + parameterReference.getInstructionList().getParentString(), this.instructionListNode
 							);
 						}
 					} else if (sourceReference instanceof StringReference) {
@@ -1773,7 +1773,7 @@ public class MethodAnalyzer {
 						analysisResult = new MethodAnalysisResult(errorReference.getErrorMessage(), this.instructionListNode);
 					} else if (sourceReference instanceof PendingReference) {
 						PendingReference pendingReference = (PendingReference)sourceReference;
-						analysisResult = new MethodAnalysisResult("Pending '" + pendingReference.getParentString() + "'", this.instructionListNode);
+						analysisResult = new MethodAnalysisResult(I18n.t("Pending '") + pendingReference.getParentString() + "'", this.instructionListNode);
 					} else {
 						analysisResult = new MethodAnalysisResult(I18n.t("UNEXPECTED NAME SOURCE"), this.instructionListNode);
 					}
@@ -2036,7 +2036,7 @@ public class MethodAnalyzer {
 							}
 						}
 					} catch (ZKMException ignored) {
-						analysisContext.currentReferences.add(new ErrorReference(null, "Exception '" + ignored.getMessage() + "' : " + callerNode.getInternalName()));
+						analysisContext.currentReferences.add(new ErrorReference(null, I18n.t("Exception '") + ignored.getMessage() + "' : " + callerNode.getInternalName()));
 					}
 				}
 			}

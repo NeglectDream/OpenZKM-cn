@@ -46,7 +46,7 @@ public class RawClassInfoWriter extends AbstractClassInfoWriter implements Write
 					+ this.nameIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-					+ " entry";
+					+ I18n.t(" entry");
 				throw new ClassParseFailedException(invalidIndexMessage);
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
@@ -55,7 +55,7 @@ public class RawClassInfoWriter extends AbstractClassInfoWriter implements Write
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-				+ " entry";
+				+ I18n.t(" entry");
 			throw new ClassParseFailedException(outOfRangeMessage);
 		}
 	}

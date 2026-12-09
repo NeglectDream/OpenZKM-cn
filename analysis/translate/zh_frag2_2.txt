@@ -1,0 +1,120 @@
+   -de <defaultExcludeFileName>	   -de <defaultExcludeFileName>
+   -l <logFileName>	   -l <logFileName>
+   -tl <trimLogFileName>	   -tl <trimLogFileName>
+ (B)	 (B)
+ (E) 	 (E) 
+ - Trim Options	 - 裁剪选项
+ CHARS>...	 CHARS>...
+ Saving 	 正在保存 
+ as	 为
+ at line 	 位于行号 
+ calling 	 正在调用 
+ classes...	 个类...
+ entry	 条目
+ exclusions	 排除项
+ had 	 有 
+ in 	 在 
+ is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM with different 'java.io.tmpdir' System property values.	 不是线程安全的。如果你需要同时运行多个实例，那么每个实例都必须在单独的 JVM 中运行，并使用不同的 'java.io.tmpdir' 系统属性值。
+&GT;	&GT;
+' (2a)	' (2a)
+' (5a)	' (5a)
+' (A) : 	' (A) : 
+' (C) : 	' (C) : 
+' : File error (B) : '	' : 文件错误 (B) : '
+' <clinit> : 	' <clinit> : 
+' by 	' 由 
+' not found (A)	' 未找到 (A)
+'. (A)	'. (A)
+'. (F)	'. (F)
+'. (d)	'. (d)
+(J)	(J)
+) has version	) 的版本为
+) that implement \"	) 实现了 \"
+) that throw \"	) 抛出了 \"
+, expectedInitialHash: 	, expectedInitialHash: 
+, sizeInBytes: 	, sizeInBytes: 
+-dd 	-dd 
+// Translated from '	// 翻译自 '
+<EOF> 	<EOF> 
+@interface	@interface
+A0A'A)A~zzz7zzzfzzz[zyzzz*zyzzzDzyzzzYzyzzz#zyzzz6zmzzz7zzz`zmzzzhzzzlzmzzzAzzzjzmzzz)zzz0z+zzzAzzz?z+zzzAzzzEz+zzzAzzzBz+zzzAzzzTzmzzzhzzzZzazzz_zzz{z+zzzAzzz1z5zzzLzzzsz5zzzSzzz3z5zzz@zzz-z5zzzuzzztz5zzz&zzzPz5zzz@zzzfz5zzzVzzzxz5zzz]zzz,z5zzz$zzzwz5zzzVzzzdz5zzz zzzvz_zzz7z8z*z!z_zzz)z8z*_zzUz_zzz)z8z/z*z/z_zzz)z8z/z*z!z_zzzmz8zXzU_OzU_OzUz=z*z!z_zzzmz8zXzU_OzU_OzUz=z*z|z_zzzBz8zXzU_OzU_OzUz=zXzU_OzU_OzUz=z*zXzU_OzU_OzUz=z_zzz?z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zUz_zzz(z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z_zzz6z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z_zzz)z8z|z*z!z_zzzFz _O_j_O_Zz[z_zzz)zJ_0_+_mz_zzzhzU_OzU_OzUz_zzz_z/z_zzzyzXzU_OzU_OzUz=z_zzzyzXzX_`zX_`zXz=z_zzz?zX_2_F_1_FzP_{_Z_O_`zPz'_F_T_R_Z_F_y_`_mz=z_zzzhzX_`zX_`zXz_zzz_z|z_zzzA_zzUz_zzz7_5_m_Zz_zzz__yz_zzz__Fz_zzzG_O_+_m_j_Z_O_Z_oz'_F_T_RzJ_0_+_mz_zzz__mz_zzzG_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz_zzzG_2_F_1_FzP_`_F_j_5zPzr_o_T_Z_m_lz_zzzj_2_F_1_FzP_{_Z_O_`zPz'_F_T_R_Z_F_y_`_mz_zzz__~z_zzz7_?_{_Zz_zzz__+z_zzz__az_zzz__5zzz_zzzAzzz7zzz_zzz_zzzFzzzmzzz&zzzPzzzzzzzmzzzVzzzxzzzzzzzAzzz@zzzfzzzzzzzAzzz]zzz,zzzzzzzAzzz<zzzHzzzzzzzAzzz zzzvzzzzzzzazzz~zzzVzzz(zzz_zzz8zzzzzzz`zzz_zzz_zzzzzzzhz{_pzzzm_!zzzzzzzzzzz~zzzVzzz-zzz_zzz8zzzzzzzBzzz7zzz7zzzzzzza_ezzz5zvz,A_zzz~zkzx_:zzzzzzzzzzzAzzz@zzz-zzz_zzz8zzzzzzzvzzz7zzz)zzzzzzzozv_9zzzaz,AzzzzyAmzzz_zCzfA`zzzhzvzCzv_9zzzazxz,AzzzzOzezf_:zzzzzzzzzzzzzzz=zzzszzz_zzz8zzzzzzzRzzzzzzz_zzzzzzz__!zzzzzzzzzzzzzzz]zzzszzz_zzz8zzzzzzzRzzzzzzz_zzzzzzz__!zzzzzzzzzzz_zzzVzzzdzzz_zzz8zzzzzzz*zzzAzzzAzzzzzzz4zvz,_/zzz{zv_9zzzRA`zzz+zvz,_|zzzR_!zv_9zzzRz,A7zzz2zAzz_!zzzzzzzzzzz_zzzVzzzozzz_zzz8zzzzzzzOzzzAzzz7zzzzzzzAz+_gzzzzzzzzzzz_zzz@zzz4zzz_zzz8zzzzzzzOzzz_zzz_zzzzzzzAz__:zzzzzzzzzzz_zzz@zzz}zzz_zzz8zzzzzzzxzzzAzzzAzzzzzzzdzvz,_czzzhz)_Qz,AazzzA_[zzzjzvAAzzz+z,AAzzz+_+_Jzzzhz7_Qz)_Qz7_Qzzzzzzzzzzz_zzz@zzzWzzz_zzz8zzzzzzzlzzz7zzz7zzzzzzzFzvzW_|zzzG_!zzzzzzzzzzz_zzzLzzzszzz_zzz8zzzzzzz`zzz_zzz_zzzzzzzhzvA_zzzF_!zzzzzzzzzzzz	A0A'A)A~zzz7zzzfzzz[zyzzz*zyzzzDzyzzzYzyzzz#zyzzz6zmzzz7zzz`zmzzzhzzzlzmzzzAzzzjzmzzz)zzz0z+zzzAzzz?z+zzzAzzzEz+zzzAzzzBz+zzzAzzzTzmzzzhzzzZzazzz_zzz{z+zzzAzzz1z5zzzLzzzsz5zzzSzzz3z5zzz@zzz-z5zzzuzzztz5zzz&zzzPz5zzz@zzzfz5zzzVzzzxz5zzz]zzz,z5zzz$zzzwz5zzzVzzzdz5zzz zzzvz_zzz7z8z*z!z_zzz)z8z*_zzUz_zzz)z8z/z*z/z_zzz)z8z/z*z!z_zzzmz8zXzU_OzU_OzUz=z*z!z_zzzmz8zXzU_OzU_OzUz=z*z|z_zzzBz8zXzU_OzU_OzUz=zXzU_OzU_OzUz=z*zXzU_OzU_OzUz=z_zzz?z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zUz_zzz(z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z_zzz6z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z_zzz)z8z|z*z!z_zzzFz _O_j_O_Zz[z_zzz)zJ_0_+_mz_zzzhzU_OzU_OzUz_zzz_z/z_zzzyzXzU_OzU_OzUz=z_zzzyzXzX_`zX_`zXz=z_zzz?zX_2_F_1_FzP_{_Z_O_`zPz'_F_T_R_Z_F_y_`_mz=z_zzzhzX_`zX_`zXz_zzz_z|z_zzzA_zzUz_zzz7_5_m_Zz_zzz__yz_zzz__Fz_zzzG_O_+_m_j_Z_O_Z_oz'_F_T_RzJ_0_+_mz_zzz__mz_zzzG_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz_zzzG_2_F_1_FzP_`_F_j_5zPzr_o_T_Z_m_lz_zzzj_2_F_1_FzP_{_Z_O_`zPz'_F_T_R_Z_F_y_`_mz_zzz__~z_zzz7_?_{_Zz_zzz__+z_zzz__az_zzz__5zzz_zzzAzzz7zzz_zzz_zzzFzzzmzzz&zzzPzzzzzzzmzzzVzzzxzzzzzzzAzzz@zzzfzzzzzzzAzzz]zzz,zzzzzzzAzzz<zzzHzzzzzzzAzzz zzzvzzzzzzzazzz~zzzVzzz(zzz_zzz8zzzzzzz`zzz_zzz_zzzzzzzhz{_pzzzm_!zzzzzzzzzzz~zzzVzzz-zzz_zzz8zzzzzzzBzzz7zzz7zzzzzzza_ezzz5zvz,A_zzz~zkzx_:zzzzzzzzzzzAzzz@zzz-zzz_zzz8zzzzzzzvzzz7zzz)zzzzzzzozv_9zzzaz,AzzzzyAmzzz_zCzfA`zzzhzvzCzv_9zzzazxz,AzzzzOzezf_:zzzzzzzzzzzzzzz=zzzszzz_zzz8zzzzzzzRzzzzzzz_zzzzzzz__!zzzzzzzzzzzzzzz]zzzszzz_zzz8zzzzzzzRzzzzzzz_zzzzzzz__!zzzzzzzzzzz_zzzVzzzdzzz_zzz8zzzzzzz*zzzAzzzAzzzzzzz4zvz,_/zzz{zv_9zzzRA`zzz+zvz,_|zzzR_!zv_9zzzRz,A7zzz2zAzz_!zzzzzzzzzzz_zzzVzzzozzz_zzz8zzzzzzzOzzzAzzz7zzzzzzzAz+_gzzzzzzzzzzz_zzz@zzz4zzz_zzz8zzzzzzzOzzz_zzz_zzzzzzzAz__:zzzzzzzzzzz_zzz@zzz}zzz_zzz8zzzzzzzxzzzAzzzAzzzzzzzdzvz,_czzzhz)_Qz,AazzzA_[zzzjzvAAzzz+z,AAzzz+_+_Jzzzhz7_Qz)_Qz7_Qzzzzzzzzzzz_zzz@zzzWzzz_zzz8zzzzzzzlzzz7zzz7zzzzzzzFzvzW_|zzzG_!zzzzzzzzzzz_zzzLzzzszzz_zzz8zzzzzzz`zzz_zzz_zzzzzzzhzvA_zzzF_!zzzzzzzzzzzz
+AutoReflection (A) : 	AutoReflection (A) : 
+AutoReflection (B) : 	AutoReflection (B) : 
+AutoReflectionClass:	AutoReflectionClass:
+Class: 	Class: 
+Classes 	类 
+Copying 	复制 
+Duplicate 	重复的 
+ERROR: '	错误: '
+Exception '	异常 '
+Exclude 	排除 
+ForwardClass:	ForwardClass:
+IOException: 	IOException: 
+Index 	索引 
+J2ME MIDlet	J2ME MIDlet
+JarIndex-Version: 	JarIndex-Version: 
+K. 	K. 
+Loop : 	循环 : 
+MANIFEST.MF 	MANIFEST.MF 
+MESSAGE: 	消息: 
+MemberClass: '	MemberClass: '
+MethodParameterChangeClasses:	MethodParameterChangeClasses:
+None                                               	无                                               
+ObfuscateReferences (B) : 	ObfuscateReferences (B) : 
+Only 	只有 
+Opening 	正在打开 
+Package: 	Package: 
+ProGuard '	ProGuard '
+The 	该 
+UNRESOLVED 	未解析 
+Windows 9	Windows 9
+Windows NT	Windows NT
+ZKM Script	ZKM Script
+[CDA	[CDA
+[CDAT	[CDAT
+[CDATA[	[CDATA[
+\" (B)	\" (B)
+\" contained in \"	\" 包含于 \"
+\" statement	\" 语句
+\". Change log '	\"。变更日志 '
+\"<clinit>\"	\"<clinit>\"
+\"<fields>\"	\"<fields>\"
+\"<methods>\"	\"<methods>\"
+\"\\ufeff\"	\"\\ufeff\"
+\tClass file '	\t类文件 '
+\tEnd offset     : 	\t结束偏移量     : 
+\tGrouping \"	\t分组 \"
+\tJAD file '	\tJAD 文件 '
+\tMatched groupings:	\t匹配的分组:
+\tSleeping for 	\t休眠 
+\tStackMap algorithm=	\tStackMap 算法=
+\t\tVersion 	\t\t版本 
+\t\tmethod '	\t\t方法 '
+\tfrom\t\"	\t来自\t\"
+a%78 _$	a%78 _$
+all fields:	所有字段:
+all packages:	所有包:
+cast to %	转换为 %
+cmd /c 	cmd /c 
+do nothing	什么都不做
+goto %	goto %
+h!s8^\r66?{	h!s8^\r66?{
+in method 	在方法 
+inclusion parameter '	包含参数 '
+instance 	实例 
+java -jar ZKM.jar 	java -jar ZKM.jar 
+negate a float	对一个 float 取负
+new %	新建 %
+pop 1 word	弹出 1 个字
+public static main(java.lang.String[])	public static main(java.lang.String[])
+push double 1.0	将 double 1.0 压入栈
+push float 2.0	将 float 2.0 压入栈
+push long 1	将 long 1 压入栈
+return float	返回 float
+return int	返回 int
+return reference	返回引用
+specified in a \"	指定于 \"
+trim log	裁剪日志
+version 	版本 
+version 27.0.0	版本 27.0.0
+z_A7)hFy~+ma5RO2G`lj0?EBTZ{1s4oWd}-t3w(L8*v,xfDPHS@Vu&Y#6]$= <[.qKiJbn>M'U/cXkC;IQgrN:!ep9|	z_A7)hFy~+ma5RO2G`lj0?EBTZ{1s4oWd}-t3w(L8*v,xfDPHS@Vu&Y#6]$= <[.qKiJbn>M'U/cXkC;IQgrN:!ep9|

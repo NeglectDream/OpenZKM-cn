@@ -29,7 +29,7 @@ public class ZKMProGuardTranslate {
 			if (errorMessage.isNull()) {
 				System.out.println(I18n.t("Translated contents of '") + configFile.getAbsolutePath() + I18n.t("' written to '") + outputFile.getAbsolutePath() + "'");
 			} else {
-				System.out.println("ERROR: '" + errorMessage.get() + "'");
+				System.out.println(I18n.t("ERROR: '") + errorMessage.get() + "'");
 			}
 		}
 	}

@@ -14,7 +14,7 @@ public class CopyrightConstants {
 	public static final String COPYRIGHT_FULL = COPYRIGHT + " " + COPYRIGHT2;
 	private final String[] licenseInfo = new String[]{
 		I18n.t("License No.:                                         "),
-		"None                                               ",
+		I18n.t("None                                               "),
 		I18n.t("License Type:                                        "),
 		I18n.t("Bug demonstration only                                               "),
 		I18n.t("Licensee:                                            "),

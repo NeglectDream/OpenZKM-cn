@@ -87,7 +87,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 			messageBuilder.append(I18n.t("\" in class \""));
 			messageBuilder.append(this.formatClassForDisplay(field.getClassNode()));
 			if (referencingInstruction != null) {
-				messageBuilder.append("\" referenced from \"");
+				messageBuilder.append(I18n.t("\" referenced from \""));
 				messageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(referencingInstruction.getMethodNode(), this));
 				messageBuilder.append(I18n.t("\" in class \""));
 				messageBuilder.append(this.formatClassForDisplay(referencingInstruction.getClassNode()));
@@ -96,7 +96,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 				messageBuilder.append(I18n.t("\" referenced from any methods"));
 			}
 
-			messageBuilder.append(" because of \"");
+			messageBuilder.append(I18n.t(" because of \""));
 			messageBuilder.append(reason);
 			messageBuilder.append("\"");
 			super.logWriter.println(messageBuilder.toString());
@@ -284,12 +284,12 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 					specificMethodMessageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(method, this));
 					specificMethodMessageBuilder.append(I18n.t("\" in class \""));
 					specificMethodMessageBuilder.append(this.formatClassForDisplay(method.getClassNode()));
-					specificMethodMessageBuilder.append("\" referenced from \"");
+					specificMethodMessageBuilder.append(I18n.t("\" referenced from \""));
 					specificMethodMessageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(referencingInstruction.getMethodNode(), this));
 					specificMethodMessageBuilder.append(I18n.t("\" in class \""));
 					specificMethodMessageBuilder.append(this.formatClassForDisplay(referencingInstruction.getClassNode()));
 					specificMethodMessageBuilder.append("\"");
-					specificMethodMessageBuilder.append(" because of \"");
+					specificMethodMessageBuilder.append(I18n.t(" because of \""));
 					specificMethodMessageBuilder.append(reason);
 					specificMethodMessageBuilder.append("\"");
 					super.logWriter.println(specificMethodMessageBuilder.toString());
@@ -392,7 +392,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 			messageBuilder.append(I18n.t("\" in class \""));
 			messageBuilder.append(this.formatClassForDisplay(method.getClassNode()));
 			if (referencingInstruction != null) {
-				messageBuilder.append("\" referenced from \"");
+				messageBuilder.append(I18n.t("\" referenced from \""));
 				messageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(referencingInstruction.getMethodNode(), this));
 				messageBuilder.append(I18n.t("\" in class \""));
 				messageBuilder.append(this.formatClassForDisplay(referencingInstruction.getClassNode()));
@@ -401,7 +401,7 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 				messageBuilder.append(I18n.t("\" referenced from any methods"));
 			}
 
-			messageBuilder.append(" because of \"");
+			messageBuilder.append(I18n.t(" because of \""));
 			messageBuilder.append(reason);
 			messageBuilder.append("\"");
 			super.logWriter.println(messageBuilder.toString());
@@ -450,12 +450,12 @@ public class ObfuscateReferenceExcludes extends AbstractReferenceExcludeManager 
 					specificMethodMessageBuilder.append(ExcludeStatementManager.formatFieldForDisplay(field, this));
 					specificMethodMessageBuilder.append(I18n.t("\" in class \""));
 					specificMethodMessageBuilder.append(this.formatClassForDisplay(field.getClassNode()));
-					specificMethodMessageBuilder.append("\" referenced from \"");
+					specificMethodMessageBuilder.append(I18n.t("\" referenced from \""));
 					specificMethodMessageBuilder.append(ExcludeStatementManager.formatMethodForDisplay(referencingInstruction.getMethodNode(), this));
 					specificMethodMessageBuilder.append(I18n.t("\" in class \""));
 					specificMethodMessageBuilder.append(this.formatClassForDisplay(referencingInstruction.getClassNode()));
 					specificMethodMessageBuilder.append("\"");
-					specificMethodMessageBuilder.append(" because of \"");
+					specificMethodMessageBuilder.append(I18n.t(" because of \""));
 					specificMethodMessageBuilder.append(reason);
 					specificMethodMessageBuilder.append("\"");
 					super.logWriter.println(specificMethodMessageBuilder.toString());

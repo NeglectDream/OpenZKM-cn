@@ -54,12 +54,12 @@ public class ProguardTranslateWriter {
 
 	public String buildTranslation() {
 		StringBuilder outputBuffer = new StringBuilder(1000);
-		outputBuffer.append("// Translated from '");
+		outputBuffer.append(I18n.t("// Translated from '"));
 		outputBuffer.append(this.sourceFileName);
-		outputBuffer.append("' by ");
+		outputBuffer.append(I18n.t("' by "));
 		outputBuffer.append(CopyrightConstants.NAME);
 		outputBuffer.append(' ');
-		outputBuffer.append("version " + CopyrightConstants.VERSION + "");
+		outputBuffer.append(I18n.t("version ") + CopyrightConstants.VERSION + "");
 		outputBuffer.append(' ');
 		outputBuffer.append(GlobalUtils.getCurrentTime());
 		outputBuffer.append(Options.lineSeparator);

@@ -280,7 +280,7 @@ public class ScriptPreprocessor {
 		} catch (FileNotFoundException ignoredFileNotFound) {
 			throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: Couldn't find file ") + this.buildIncludeChainPath(includeChain));
 		} catch (IOException ioException) {
-			throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: ") + ioException + " in " + this.buildIncludeChainPath(includeChain));
+			throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: ") + ioException + I18n.t(" in ") + this.buildIncludeChainPath(includeChain));
 		} finally {
 			if (reader != null) {
 				try {

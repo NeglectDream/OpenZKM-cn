@@ -1679,7 +1679,7 @@ public class Obfuscator extends AbstractObfuscator {
 					aggressiveMethodRenaming
 				);
 				if (super.enableVerbose && preverify) {
-					scriptContext.getWriter().println("\tStackMap algorithm=" + Options.ZKM_STACK_MAP_ALGORITHM);
+					scriptContext.getWriter().println(I18n.t("\tStackMap algorithm=") + Options.ZKM_STACK_MAP_ALGORITHM);
 				}
 
 				if (preverify) {
@@ -2946,13 +2946,13 @@ public class Obfuscator extends AbstractObfuscator {
 						.println(
 							I18n.t("\tReference Obfuscation : Obfuscated ")
 								+ obfuscatedReferenceCount.get()
-								+ " reference"
+								+ I18n.t(" reference")
 								+ (obfuscatedReferenceCount.get() == 1 ? "" : 's')
-								+ " in "
+								+ I18n.t(" in ")
 								+ obfuscatedMethodCount.get()
-								+ " method"
+								+ I18n.t(" method")
 								+ (obfuscatedMethodCount.get() == 1 ? "" : 's')
-								+ " in "
+								+ I18n.t(" in ")
 								+ obfuscatedClassCount.get()
 								+ " class"
 								+ (obfuscatedClassCount.get() == 1 ? "" : "es")

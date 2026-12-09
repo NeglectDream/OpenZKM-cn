@@ -68,7 +68,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 									+ this.referenceIndex
 									+ " : "
 									+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-									+ " entry"
+									+ I18n.t(" entry")
 							);
 						case REF_INVOKE_VIRTUAL:
 						case REF_INVOKE_STATIC:
@@ -84,7 +84,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 											+ ((MethodCallWriter)referencedEntry).getName()
 											+ " : "
 											+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-											+ " entry"
+											+ I18n.t(" entry")
 									);
 								}
 
@@ -100,7 +100,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 												+ ((InterfaceMethodCallWriter)referencedEntry).getName()
 												+ " : "
 												+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-												+ " entry"
+												+ I18n.t(" entry")
 										);
 									}
 
@@ -113,7 +113,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 										+ this.referenceIndex
 										+ " : "
 										+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-										+ " entry"
+										+ I18n.t(" entry")
 								);
 							}
 						case REF_INVOKE_INTERFACE:
@@ -127,7 +127,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 											+ ((InterfaceMethodCallWriter)referencedEntry).getName()
 											+ " : "
 											+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-											+ " entry"
+											+ I18n.t(" entry")
 									);
 								}
 
@@ -140,7 +140,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 									+ this.referenceIndex
 									+ " : "
 									+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-									+ " entry"
+									+ I18n.t(" entry")
 							);
 						default:
 							throw new ClassParseFailedException(this.constantPool.getOwnerSourcePath() + I18n.t(" : Invalid reference kind : ") + this.referenceKind + " (2)");
@@ -151,7 +151,7 @@ public class MethodHandleInfoWriter extends BaseMethodHandleWriter implements Wr
 						+ ignored.getMessage()
 						+ " : "
 						+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-						+ " entry";
+						+ I18n.t(" entry");
 					throw new ClassParseFailedException(outOfRangeMessage);
 				}
 			}

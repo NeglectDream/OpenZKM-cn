@@ -383,7 +383,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 				return false;
 			}
 
-			if (this.checkFileNameClash(changeLogInFile.getAbsolutePath(), this.scriptContext.getTrimLogFilePath(), "trim log", this.changeLogFileInField)) {
+			if (this.checkFileNameClash(changeLogInFile.getAbsolutePath(), this.scriptContext.getTrimLogFilePath(), I18n.t("trim log"), this.changeLogFileInField)) {
 				return false;
 			}
 
@@ -411,7 +411,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 				} else if (this.checkFileNameClash(changeLogOutFile.getAbsolutePath(), this.scriptContext.getLogFilePath(), I18n.t("ZKM log"), this.changeLogFileOutField)) {
 					return false;
 				} else {
-					return this.checkFileNameClash(changeLogOutFile.getAbsolutePath(), this.scriptContext.getTrimLogFilePath(), "trim log", this.changeLogFileOutField) ? false : this.openChangeLogOut(changeLogOutFileName, changeLogOutFile);
+					return this.checkFileNameClash(changeLogOutFile.getAbsolutePath(), this.scriptContext.getTrimLogFilePath(), I18n.t("trim log"), this.changeLogFileOutField) ? false : this.openChangeLogOut(changeLogOutFileName, changeLogOutFile);
 				}
 			}
 		} else {

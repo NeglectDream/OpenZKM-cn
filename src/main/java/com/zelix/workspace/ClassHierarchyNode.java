@@ -313,7 +313,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 					}
 
 					ancestorChainBuffer.append(']');
-					DebugUtils.assertTrue(false, new String[]{"Loop : " + ancestorChainBuffer.toString()});
+					DebugUtils.assertTrue(false, new String[]{I18n.t("Loop : ") + ancestorChainBuffer.toString()});
 				}
 
 				currentAncestor = currentAncestor.getSuperClassLink();

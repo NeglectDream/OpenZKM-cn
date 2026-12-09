@@ -151,7 +151,7 @@ public class TrimStatement extends ProcessStepStatement {
 			trimLogWriter.close();
 		}
 
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 		if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
 			logger.fatalErrorWithDetails(I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during ") + this.getCommandName(), scriptContext.getSpecialErrorsAsString());
 		}

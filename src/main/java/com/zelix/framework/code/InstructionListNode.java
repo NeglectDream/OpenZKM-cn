@@ -108,7 +108,7 @@ public class InstructionListNode extends StructureNode {
 				operationName
 					+ I18n.t(" : Bytecode length greater than ")
 					+ '\uffff'
-					+ " in "
+					+ I18n.t(" in ")
 					+ this.getParentString()
 					+ I18n.t(" in file '")
 					+ this.getRawSourcePath()
@@ -1215,7 +1215,7 @@ public class InstructionListNode extends StructureNode {
 			try {
 				insnNode = AbstractInsnNode.readInstruction(dataBuffer, instructionOffset, elementsByOffset, stringReferences, integerReferences, longReferences, classReferences, memberReferences, dynamicCallReferences, constantPoolWriter, localVariableTable);
 			} catch (UnknownOpcodeException unknownOpcodeException) {
-				throw new ProcessingException(unknownOpcodeException.getMessage() + " in " + this.getParentString() + " : " + this.getRawSourcePath(), unknownOpcodeException);
+				throw new ProcessingException(unknownOpcodeException.getMessage() + I18n.t(" in ") + this.getParentString() + " : " + this.getRawSourcePath(), unknownOpcodeException);
 			}
 
 			if (insnNode.isString()) {
@@ -1329,7 +1329,7 @@ public class InstructionListNode extends StructureNode {
 						+ this.getRawSourcePath()
 						+ I18n.t("' (3). (original=")
 						+ originalBytecodeLength
-						+ ", new="
+						+ I18n.t(", new=")
 						+ this.getByteCodeLength()
 						+ I18n.t(") : 'Flow Obfuscation'")
 				);
@@ -3888,13 +3888,13 @@ public class InstructionListNode extends StructureNode {
 						reason
 							+ I18n.t(" : Bytecode length greater than ")
 							+ '\uffff'
-							+ " in "
+							+ I18n.t(" in ")
 							+ this.getParentString()
 							+ I18n.t(" in file '")
 							+ this.getRawSourcePath()
 							+ "' (4). (original="
 							+ originalByteCodeLength
-							+ ", new="
+							+ I18n.t(", new=")
 							+ this.getByteCodeLength()
 							+ ") : '"
 							+ reason
@@ -4325,13 +4325,13 @@ public class InstructionListNode extends StructureNode {
 				reason
 					+ I18n.t(" : Bytecode length greater than ")
 					+ '\uffff'
-					+ " in "
+					+ I18n.t(" in ")
 					+ this.getParentString()
 					+ I18n.t(" in file '")
 					+ this.getRawSourcePath()
 					+ I18n.t("' (5). (original=")
 					+ originalByteCodeLength
-					+ ", new="
+					+ I18n.t(", new=")
 					+ this.getByteCodeLength()
 					+ ") : '"
 					+ reason
@@ -4578,11 +4578,11 @@ public class InstructionListNode extends StructureNode {
 				reason
 					+ I18n.t(" : Bytecode length greater than ")
 					+ '\uffff'
-					+ " in "
+					+ I18n.t(" in ")
 					+ this.getParentString()
 					+ I18n.t(" in file '")
 					+ this.getRawSourcePath()
-					+ "' (2). (new="
+					+ I18n.t("' (2). (new=")
 					+ this.getByteCodeLength()
 					+ ") : '"
 					+ reason
@@ -5089,7 +5089,7 @@ public class InstructionListNode extends StructureNode {
 						resolvedNodes.add(methodNode);
 						processedStringNodes.add(methodNameStringReference.getStringNode());
 					} else {
-						errorMessage.set("'" + classInternalName + "' not found (A)");
+						errorMessage.set("'" + classInternalName + I18n.t("' not found (A)"));
 						resolved = false;
 					}
 				} else {
@@ -5100,7 +5100,7 @@ public class InstructionListNode extends StructureNode {
 							resolved = false;
 						}
 					} catch (FileException ignored) {
-						errorMessage.set("'" + classInternalName + "' not found (B)");
+						errorMessage.set("'" + classInternalName + I18n.t("' not found (B)"));
 						resolved = false;
 					}
 				}
@@ -5562,7 +5562,7 @@ public class InstructionListNode extends StructureNode {
 						}
 					}
 				} else if (reflectionPattern.isMemberAccessOrCreation()) {
-					messagesByCallAndEntry.put(methodCallWriter, callEntry, "UNRESOLVED " + processingErrorMessage);
+					messagesByCallAndEntry.put(methodCallWriter, callEntry, I18n.t("UNRESOLVED ") + processingErrorMessage);
 					if (reflectionPattern.hasRewriteSnippet()) {
 						WideConstantPoolInsnNode untrackedInvokeInsn = (WideConstantPoolInsnNode)this.instructions.get(callEntry.getPriority());
 						invocationsByInstruction.put(untrackedInvokeInsn, new MethodInvocation(this, reflectionPattern, untrackedInvokeInsn, this.getRawSourcePath(), this.getParentString(), null, null));

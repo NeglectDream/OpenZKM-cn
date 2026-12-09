@@ -401,7 +401,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			}
 		}
 
-		throw new ProcessingException(I18n.t("Unable to automatically handle Reflection calls after ") + ReflectionRewriteSnippet.NAME_SUFFIX_CHARS.length + " attempts.");
+		throw new ProcessingException(I18n.t("Unable to automatically handle Reflection calls after ") + ReflectionRewriteSnippet.NAME_SUFFIX_CHARS.length + I18n.t(" attempts."));
 	}
 
 	private void addLookupInstructions(List<AbstractInsnNode[]> lookupInstructions, List<String> packedLookupStrings, MethodCallWriter methodCallWriter, ConstantPoolManager constantPoolManager, List<TypeWriter> cpEntries) {
@@ -640,7 +640,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			if (originalSimpleName.length() < minNameLength) {
 				scriptContext.logWarning(
 					I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-						+ (originalSimpleName.length() < 8 ? "very " : "")
+						+ (originalSimpleName.length() < 8 ? I18n.t("very ") : "")
 						+ I18n.t("vulnerable to brute force attack : Class mapping '")
 						+ GlobalUtils.internalToBinaryName(originalClassName)
 						+ "'=>'"
@@ -683,7 +683,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 				if (maxPackageGuessableLength < minNameLength) {
 					scriptContext.logWarning(
 						I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-							+ (maxPackageGuessableLength < 8 ? "very " : "")
+							+ (maxPackageGuessableLength < 8 ? I18n.t("very ") : "")
 							+ I18n.t("vulnerable to brute force attack : Class mapping '")
 							+ GlobalUtils.internalToBinaryName(originalClassName)
 							+ "'=>'"
@@ -698,7 +698,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 				if (maxGuessableWithClassName < minNameLength) {
 					scriptContext.logWarning(
 						I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-							+ (maxGuessableWithClassName < 8 ? "very " : "")
+							+ (maxGuessableWithClassName < 8 ? I18n.t("very ") : "")
 							+ I18n.t("vulnerable to brute force attack : Class mapping '")
 							+ GlobalUtils.internalToBinaryName(originalClassName)
 							+ "'=>'"
@@ -768,7 +768,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 				String mappedClassName = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 				scriptContext.logWarning(
 					I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-						+ (fieldNameLength < 8 ? "very " : "")
+						+ (fieldNameLength < 8 ? I18n.t("very ") : "")
 						+ I18n.t("vulnerable to brute force attack : Field mapping '")
 						+ originalSignature.toRemappedString(inverseClassMappings)
 						+ "'=>'"
@@ -786,7 +786,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			String mappedClassNameNoPrefix = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 			scriptContext.logWarning(
 				I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-					+ (fieldNameLength < 8 ? "very " : "")
+					+ (fieldNameLength < 8 ? I18n.t("very ") : "")
 					+ I18n.t("vulnerable to brute force attack : Field mapping '")
 					+ originalSignature.toRemappedString(inverseClassMappings)
 					+ "'=>'"
@@ -1142,7 +1142,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 				String mappedClassName = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 				scriptContext.logWarning(
 					I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-						+ (nameLengthWithoutPrefix < 8 ? "very " : "")
+						+ (nameLengthWithoutPrefix < 8 ? I18n.t("very ") : "")
 						+ I18n.t("vulnerable to brute force attack : Method mapping '")
 						+ originalSignature.getSignature(inverseClassMappings)
 						+ "'=>'"
@@ -1160,7 +1160,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 			String mappedClassNameNoPrefix = GlobalUtils.getMappedOrDefault(className, inverseClassMappings);
 			scriptContext.logWarning(
 				I18n.t("Auto Reflection Handling : AutoReflection hash is ")
-					+ (methodNameLength < 8 ? "very " : "")
+					+ (methodNameLength < 8 ? I18n.t("very ") : "")
 					+ I18n.t("vulnerable to brute force attack : Method mapping '")
 					+ originalSignature.getSignature(inverseClassMappings)
 					+ "'=>'"

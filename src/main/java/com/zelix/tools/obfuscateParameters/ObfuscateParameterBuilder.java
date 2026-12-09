@@ -103,7 +103,7 @@ public class ObfuscateParameterBuilder {
 				if (scriptContext.isVerbose()) {
 					String obfuscatedParameters = MethodSignature.formatRemappedParameters(methodNode.getDescriptor(), classNameRemap);
 					StringBuilder messageBuilder = new StringBuilder();
-					messageBuilder.append("\t\tmethod '" + methodNode.getAccessFlagsString() + methodNode.getOriginalName() + originalParameters + "' => '" + methodNode.getOriginalName() + obfuscatedParameters + "'");
+					messageBuilder.append(I18n.t("\t\tmethod '") + methodNode.getAccessFlagsString() + methodNode.getOriginalName() + originalParameters + "' => '" + methodNode.getOriginalName() + obfuscatedParameters + "'");
 					if (methodNode.isNameChanged()) {
 						messageBuilder.append(" (");
 						messageBuilder.append(methodNode.getDisplayName());
@@ -136,9 +136,9 @@ public class ObfuscateParameterBuilder {
 				.println(
 					I18n.t("\tMethod Parameter Obfuscation : Obfuscated parameters in ")
 						+ methodCount
-						+ " method"
+						+ I18n.t(" method")
 						+ (methodCount == 1 ? "" : 's')
-						+ " in "
+						+ I18n.t(" in ")
 						+ classCount
 						+ " class"
 						+ (classCount == 1 ? "" : "es")

@@ -1161,7 +1161,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 					if (scriptContext.isVerbose()) {
 						scriptContext.getWriter()
 							.println(
-								"Overriding "
+								I18n.t("Overriding ")
 									+ (isParameterChanging ? I18n.t("Method Parameter Changing's ") : "")
 									+ I18n.t("Flow Obfuscation setting in method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(this, true, classHierarchy)

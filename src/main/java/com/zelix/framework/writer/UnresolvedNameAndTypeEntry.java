@@ -47,7 +47,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 					+ this.nameIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-					+ " entry";
+					+ I18n.t(" entry");
 				throw new ClassParseFailedException(invalidNameIndexMessage);
 			} else {
 				TypeWriter descriptorUtf8Entry = this.constantPool.getConstantPoolEntry(this.descriptorIndex);
@@ -57,7 +57,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 						+ this.descriptorIndex
 						+ " : "
 						+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-						+ " entry";
+						+ I18n.t(" entry");
 					throw new ClassParseFailedException(invalidDescriptorIndexMessage);
 				} else {
 					String descriptor = ((UTFStringWriter)descriptorUtf8Entry).getValue();
@@ -67,7 +67,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 							+ descriptor
 							+ "' : "
 							+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-							+ " entry";
+							+ I18n.t(" entry");
 						throw new ClassParseFailedException(invalidTypeDescriptorMessage);
 					} else {
 						NameAndTypeWriter nameAndTypeWriter = new NameAndTypeWriter(this, (UTFStringWriter)nameUtf8Entry, (UTFStringWriter)descriptorUtf8Entry);
@@ -86,7 +86,7 @@ public class UnresolvedNameAndTypeEntry extends TypeWriter implements Writer {
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-				+ " entry";
+				+ I18n.t(" entry");
 			throw new ClassParseFailedException(outOfRangeMessage);
 		}
 	}

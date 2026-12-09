@@ -337,7 +337,7 @@ public class WorkspaceWriter {
 
 		try {
 			if (this.scriptContext.isVerbose()) {
-				this.scriptContext.getWriter().println("\tClass file '" + classNode.getRawSourcePath() + "' saved as '" + classFilePath + "'.");
+				this.scriptContext.getWriter().println(I18n.t("\tClass file '") + classNode.getRawSourcePath() + I18n.t("' saved as '") + classFilePath + "'.");
 			}
 
 			FileOutputStream fileOutputStream = new FileOutputStream(classFilePath);
@@ -348,7 +348,7 @@ public class WorkspaceWriter {
 				classNode.write(dataOutputStream, this.typeResolver, this.workspace, this.scriptContext);
 			}
 		} catch (IOException ioException) {
-			this.logger.error(I18n.t("FILE ERROR:"), "Saving " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Saving ") + ioException.getMessage());
 		} catch (MethodAnalyzerException methodAnalyzerException) {
 			this.logger.error(I18n.t("ERROR:"), I18n.t("Method '") + methodAnalyzerException.getMethodName() + I18n.t("' could not be analyzed (H). Consider excluding it from Flow and Exception Obfuscation."));
 		} catch (ProcessingException processingException) {
@@ -438,7 +438,7 @@ public class WorkspaceWriter {
 					String absoluteOutputPath = outputFile.getAbsolutePath();
 					outputPath = outputFile.getName();
 					if (this.scriptContext.isVerbose()) {
-						this.scriptContext.getWriter().println("\tArchive file '" + archiveNode.getRelativePath() + I18n.t("' saved to '") + outputFile.getAbsolutePath() + "'.");
+						this.scriptContext.getWriter().println(I18n.t("\tArchive file '") + archiveNode.getRelativePath() + I18n.t("' saved to '") + outputFile.getAbsolutePath() + "'.");
 					}
 
 					this.registerOutputArchive(absoluteOutputPath, archiveNode, outputPathToArchiveMap, "A");
@@ -568,12 +568,12 @@ public class WorkspaceWriter {
 
 		try {
 			if (this.scriptContext.isVerbose()) {
-				this.scriptContext.getWriter().println("\tClass file '" + sourceFilePath + "' saved as '" + classFilePath + "'.");
+				this.scriptContext.getWriter().println(I18n.t("\tClass file '") + sourceFilePath + I18n.t("' saved as '") + classFilePath + "'.");
 			}
 
 			FileUtils.copyFile(sourceFilePath, classFilePath);
 		} catch (IOException ioException) {
-			this.logger.error(I18n.t("FILE ERROR:"), "Copying " + ioException.getMessage());
+			this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Copying ") + ioException.getMessage());
 		}
 	}
 
@@ -680,7 +680,7 @@ public class WorkspaceWriter {
 						StringBuilder warningBuffer = new StringBuilder();
 						this.buildCaseClashWarning(warningBuffer, nonFilesystemClasses, I18n.t("the file system"));
 						if (filesystemClasses.size() > 0) {
-							this.buildCaseClashWarning(warningBuffer, filesystemClasses, "archive files");
+							this.buildCaseClashWarning(warningBuffer, filesystemClasses, I18n.t("archive files"));
 						}
 
 						if (nonFilesystemClasses.size() + filesystemClasses.size() > 2) {
@@ -910,7 +910,7 @@ public class WorkspaceWriter {
 						&& !this.isNestedArchive(zipFile, zipEntry, this.logger)) {
 						String upperEntryName = entryName.toUpperCase();
 						String lowerEntryName = entryName.toLowerCase();
-						this.statusReporter.set("Saving " + entryName);
+						this.statusReporter.set(I18n.t("Saving ") + entryName);
 						if (zipEntry.isDirectory()) {
 							if (Options.ZKM_COPY_ARCHIVE_DIRECTORIES) {
 								String remappedPath = this.pathRemapper.remapPathWithCache(entryName);
@@ -1488,7 +1488,7 @@ public class WorkspaceWriter {
 					String originalName = TempFileManager.getOriginalName(outputFile.getAbsolutePath());
 					this.scriptContext
 						.getWriter()
-						.println("\tClass file '" + classNode.getSourcePath() + I18n.t("' saved to '") + (originalName == null ? outputFile.getAbsolutePath() : originalName) + "' as '" + entryName + "'.");
+						.println(I18n.t("\tClass file '") + classNode.getSourcePath() + I18n.t("' saved to '") + (originalName == null ? outputFile.getAbsolutePath() : originalName) + I18n.t("' as '") + entryName + "'.");
 				}
 
 				if (classBytes != null) {
@@ -1549,7 +1549,7 @@ public class WorkspaceWriter {
 				if (this.customJadOutputPaths != null && this.customJadOutputPaths.containsKey(jadFileProcessor)) {
 					jadOutputFile = this.customJadOutputPaths.get(jadFileProcessor);
 					if (this.scriptContext.isVerbose()) {
-						this.scriptContext.getWriter().println("\tJAD file '" + jadFileProcessor.getFullPath() + I18n.t("' saved to '") + jadOutputFile.getAbsolutePath() + "'.");
+						this.scriptContext.getWriter().println(I18n.t("\tJAD file '") + jadFileProcessor.getFullPath() + I18n.t("' saved to '") + jadOutputFile.getAbsolutePath() + "'.");
 					}
 				} else {
 					jadOutputFile = new File(this.outputTarget, jadFileProcessor.getFileName());
@@ -1577,7 +1577,7 @@ public class WorkspaceWriter {
 
 	private void buildCaseClashWarning(StringBuilder warning, List<ClassNode> clashingClasses, String saveLocation) {
 		if (clashingClasses.size() > 1) {
-			warning.append("Classes ");
+			warning.append(I18n.t("Classes "));
 		} else {
 			warning.append(I18n.t("Class "));
 		}
@@ -1597,7 +1597,7 @@ public class WorkspaceWriter {
 
 		warning.append(I18n.t(" will be saved to "));
 		warning.append(saveLocation);
-		warning.append(" as ");
+		warning.append(I18n.t(" as "));
 		warning.append(GlobalUtils.stringArrayToQuotedList(binaryNames));
 		warning.append(". ");
 	}

@@ -185,7 +185,7 @@ public class LoadStatement extends ScriptCommand {
 					}
 				} else {
 					scriptContext.logFatalError(
-						"'" + this.getCommandName() + "' statement had " + child.getClass().getName() + " as child " + i + " at line " + this.getLineNumber() + ". (1)"
+						"'" + this.getCommandName() + I18n.t("' statement had ") + child.getClass().getName() + I18n.t(" as child ") + i + I18n.t(" at line ") + this.getLineNumber() + ". (1)"
 					);
 				}
 			} else if (child instanceof FileFilter) {
@@ -229,7 +229,7 @@ public class LoadStatement extends ScriptCommand {
 				}
 			} else {
 				scriptContext.logFatalError(
-					"'" + this.getCommandName() + "' statement had " + child.getClass().getName() + " as child " + i + " at line " + this.getLineNumber() + ". (2)"
+					"'" + this.getCommandName() + I18n.t("' statement had ") + child.getClass().getName() + I18n.t(" as child ") + i + I18n.t(" at line ") + this.getLineNumber() + ". (2)"
 				);
 			}
 		}
@@ -256,7 +256,7 @@ public class LoadStatement extends ScriptCommand {
 
 	private void logClasspathResources(ClasspathResource[] resources, PrintWriter writer) {
 		for (ClasspathResource resource : resources) {
-			writer.println("\t" + resource.getResourceName() + (resource.isZipEntry() ? " opened from " + resource.getContainerPath() : ""));
+			writer.println("\t" + resource.getResourceName() + (resource.isZipEntry() ? I18n.t(" opened from ") + resource.getContainerPath() : ""));
 		}
 	}
 
@@ -322,7 +322,7 @@ public class LoadStatement extends ScriptCommand {
 			writer.println(message);
 
 			for (ClasspathResource resource : resources) {
-				writer.println("\t" + resource.getFullPath() + " opened");
+				writer.println("\t" + resource.getFullPath() + I18n.t(" opened"));
 			}
 		}
 	}
@@ -440,16 +440,16 @@ public class LoadStatement extends ScriptCommand {
 		errorWriter.close();
 		warningWriter.close();
 		infoWriter.close();
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 		String warningText = warningBuffer.toString();
 		String errorText = errorBuffer.toString();
 		String infoText = infoBuffer.toString();
-		System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + "Opened " + openedClassCount + (openedClassCount > 1 ? " classes" : " class"));
+		System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + I18n.t("Opened ") + openedClassCount + (openedClassCount > 1 ? I18n.t(" classes") : " class"));
 		if (errorText.length() > 0) {
 			int errorLineCount = StringUtils.countOccurrences(errorText, Options.lineSeparator);
 			writer.println(I18n.t("Errors detected during open..."));
 			writer.println(errorText);
-			System.err.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + errorLineCount + (errorLineCount > 1 ? " errors" : " error") + I18n.t(" detected during open!"));
+			System.err.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + errorLineCount + (errorLineCount > 1 ? I18n.t(" errors") : I18n.t(" error")) + I18n.t(" detected during open!"));
 		}
 
 		if (apiWarningCounter.get() > 0) {
@@ -457,7 +457,7 @@ public class LoadStatement extends ScriptCommand {
 				int apiWarningCount = apiWarningCounter.get();
 				writer.println(I18n.t("API calls detected that may not be handled automatically..."));
 				writer.println(warningText);
-				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + apiWarningCount + (apiWarningCount > 1 ? I18n.t(" API warnings") : " warning") + I18n.t(" detected during open."));
+				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + apiWarningCount + (apiWarningCount > 1 ? I18n.t(" API warnings") : I18n.t(" warning")) + I18n.t(" detected during open."));
 			} else {
 				writer.println(I18n.t("API call warnings disabled."));
 				System.out.println(StringUtils.repeat(timestampPrefix.length() + 1, 32) + I18n.t("API call warnings disabled."));

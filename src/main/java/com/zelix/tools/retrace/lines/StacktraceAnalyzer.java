@@ -125,7 +125,7 @@ public class StacktraceAnalyzer {
 			outputBuffer.append(Options.lineSeparator);
 
 			for (int translationIndex = 0; translationIndex < translatedStacktraces.length; translationIndex++) {
-				String traceHeader = I18n.t("Possible stack trace ") + (translationIndex + 1) + " of " + translatedStacktraces.length + "...";
+				String traceHeader = I18n.t("Possible stack trace ") + (translationIndex + 1) + I18n.t(" of ") + translatedStacktraces.length + "...";
 				outputBuffer.append(traceHeader + Options.lineSeparator);
 				outputBuffer.append(StringUtils.repeat(traceHeader.length(), 61) + Options.lineSeparator);
 				outputBuffer.append(translatedStacktraces[translationIndex]);

@@ -614,9 +614,9 @@ public class ScriptContext extends AbstractScriptLogger {
 
 	private void validateLogFilePaths(String logFilePath, String trimLogFilePath) {
 		if (logFilePath == null) {
-			throw new LookupException("The " + CopyrightConstants.NAME + I18n.t(" log file name cannot be null"));
+			throw new LookupException(I18n.t("The ") + CopyrightConstants.NAME + I18n.t(" log file name cannot be null"));
 		} else if (FileUtils.IS_UNIX && logFilePath.equals(trimLogFilePath) || !FileUtils.IS_UNIX && logFilePath.equalsIgnoreCase(trimLogFilePath)) {
-			throw new LookupException("The " + CopyrightConstants.NAME + I18n.t(" log file name cannot be the same as the Trim log file name. : ") + FileUtils.OS_NAME);
+			throw new LookupException(I18n.t("The ") + CopyrightConstants.NAME + I18n.t(" log file name cannot be the same as the Trim log file name. : ") + FileUtils.OS_NAME);
 		}
 	}
 

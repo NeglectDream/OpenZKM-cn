@@ -87,7 +87,7 @@ public class ClasspathStatement extends ScriptCommand {
 					this.classpathEntries.add(classpathEntry);
 				}
 			} else {
-				scriptContext.logFatalError(this.getClass().getName() + " had " + child.getClass().getName() + " as child " + i + " at line " + this.getLineNumber() + ".");
+				scriptContext.logFatalError(this.getClass().getName() + I18n.t(" had ") + child.getClass().getName() + I18n.t(" as child ") + i + I18n.t(" at line ") + this.getLineNumber() + ".");
 			}
 		}
 
@@ -164,11 +164,11 @@ public class ClasspathStatement extends ScriptCommand {
 			writer.println(I18n.t("\tAdding '") + legacyBootCp + I18n.t("' to classpath. Must be able to find java.lang.Object."));
 		}
 
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 		if (scriptContext.isVerbose()) {
 			writer.println(I18n.t("\tChanging classpath") + (this.multiReleaseVersion == null ? "" : I18n.t(" for multi-release version ") + this.multiReleaseVersion) + "...");
-			writer.println("\tfrom\t\"" + oldClasspath + "\"");
-			writer.println("\tto\t\"" + classpathManager.getResolvedClasspath() + "\"");
+			writer.println(I18n.t("\tfrom\t\"") + oldClasspath + "\"");
+			writer.println(I18n.t("\tto\t\"") + classpathManager.getResolvedClasspath() + "\"");
 		}
 	}
 }

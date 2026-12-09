@@ -446,7 +446,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 		BufferedReader reader;
 		try {
 			reader = FileUtils.createBufferedReader(new File(defaultExclusionsPath), Options.ZKM_SCRIPT_ENCODING);
-			scriptContext.logRaw(I18n.t("Using '") + defaultExclusionsPath + I18n.t("' for default method parameter ") + (this.isObfuscationMode ? "obfuscation" : "changes") + " exclusions", true);
+			scriptContext.logRaw(I18n.t("Using '") + defaultExclusionsPath + I18n.t("' for default method parameter ") + (this.isObfuscationMode ? "obfuscation" : "changes") + I18n.t(" exclusions"), true);
 		} catch (IOException ioException) {
 			reader = new BufferedReader(
 				new StringReader(
@@ -665,7 +665,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 		}
 
 		if (super.scriptContext.isVerbose() && distinctInclusionParameters.size() > 0) {
-			super.logWriter.println("\t" + (this.isObfuscationMode ? "methodParameterObfuscationInclude" : "methodParameterChangesInclude") + " parameters:");
+			super.logWriter.println("\t" + (this.isObfuscationMode ? "methodParameterObfuscationInclude" : "methodParameterChangesInclude") + I18n.t(" parameters:"));
 
 			for (int inclusionDisplayIndex = distinctInclusionParameters.size() - 1; inclusionDisplayIndex >= 0; inclusionDisplayIndex--) {
 				super.logWriter.println("\t\t" + distinctInclusionParameters.get(inclusionDisplayIndex));
@@ -702,7 +702,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 		}
 
 		if (super.scriptContext.isVerbose() && distinctExclusionParameters.size() > 0) {
-			super.logWriter.println("\t" + (this.isObfuscationMode ? "methodParameterObfuscationExclude" : "methodParameterChangesExclude") + " parameters:");
+			super.logWriter.println("\t" + (this.isObfuscationMode ? "methodParameterObfuscationExclude" : "methodParameterChangesExclude") + I18n.t(" parameters:"));
 
 			for (int exclusionDisplayIndex = distinctExclusionParameters.size() - 1; exclusionDisplayIndex >= 0; exclusionDisplayIndex--) {
 				super.logWriter.println("\t\t\"" + distinctExclusionParameters.get(exclusionDisplayIndex) + "\"");

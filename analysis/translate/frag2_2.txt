@@ -1,0 +1,120 @@
+   -de <defaultExcludeFileName>
+   -l <logFileName>
+   -tl <trimLogFileName>
+ (B)
+ (E) 
+ - Trim Options
+ CHARS>...
+ Saving 
+ as
+ at line 
+ calling 
+ classes...
+ entry
+ exclusions
+ had 
+ in 
+ is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM with different 'java.io.tmpdir' System property values.
+&GT;
+' (2a)
+' (5a)
+' (A) : 
+' (C) : 
+' : File error (B) : '
+' <clinit> : 
+' by 
+' not found (A)
+'. (A)
+'. (F)
+'. (d)
+(J)
+) has version
+) that implement \"
+) that throw \"
+, expectedInitialHash: 
+, sizeInBytes: 
+-dd 
+// Translated from '
+<EOF> 
+@interface
+A0A'A)A~zzz7zzzfzzz[zyzzz*zyzzzDzyzzzYzyzzz#zyzzz6zmzzz7zzz`zmzzzhzzzlzmzzzAzzzjzmzzz)zzz0z+zzzAzzz?z+zzzAzzzEz+zzzAzzzBz+zzzAzzzTzmzzzhzzzZzazzz_zzz{z+zzzAzzz1z5zzzLzzzsz5zzzSzzz3z5zzz@zzz-z5zzzuzzztz5zzz&zzzPz5zzz@zzzfz5zzzVzzzxz5zzz]zzz,z5zzz$zzzwz5zzzVzzzdz5zzz zzzvz_zzz7z8z*z!z_zzz)z8z*_zzUz_zzz)z8z/z*z/z_zzz)z8z/z*z!z_zzzmz8zXzU_OzU_OzUz=z*z!z_zzzmz8zXzU_OzU_OzUz=z*z|z_zzzBz8zXzU_OzU_OzUz=zXzU_OzU_OzUz=z*zXzU_OzU_OzUz=z_zzz?z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zUz_zzz(z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z_zzz6z8zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z*zX_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz=z_zzz)z8z|z*z!z_zzzFz _O_j_O_Zz[z_zzz)zJ_0_+_mz_zzzhzU_OzU_OzUz_zzz_z/z_zzzyzXzU_OzU_OzUz=z_zzzyzXzX_`zX_`zXz=z_zzz?zX_2_F_1_FzP_{_Z_O_`zPz'_F_T_R_Z_F_y_`_mz=z_zzzhzX_`zX_`zXz_zzz_z|z_zzzA_zzUz_zzz7_5_m_Zz_zzz__yz_zzz__Fz_zzzG_O_+_m_j_Z_O_Z_oz'_F_T_RzJ_0_+_mz_zzz__mz_zzzG_2_F_1_FzP_`_F_j_5zPz;_y_2_m_~_Zz_zzzG_2_F_1_FzP_`_F_j_5zPzr_o_T_Z_m_lz_zzzj_2_F_1_FzP_{_Z_O_`zPz'_F_T_R_Z_F_y_`_mz_zzz__~z_zzz7_?_{_Zz_zzz__+z_zzz__az_zzz__5zzz_zzzAzzz7zzz_zzz_zzzFzzzmzzz&zzzPzzzzzzzmzzzVzzzxzzzzzzzAzzz@zzzfzzzzzzzAzzz]zzz,zzzzzzzAzzz<zzzHzzzzzzzAzzz zzzvzzzzzzzazzz~zzzVzzz(zzz_zzz8zzzzzzz`zzz_zzz_zzzzzzzhz{_pzzzm_!zzzzzzzzzzz~zzzVzzz-zzz_zzz8zzzzzzzBzzz7zzz7zzzzzzza_ezzz5zvz,A_zzz~zkzx_:zzzzzzzzzzzAzzz@zzz-zzz_zzz8zzzzzzzvzzz7zzz)zzzzzzzozv_9zzzaz,AzzzzyAmzzz_zCzfA`zzzhzvzCzv_9zzzazxz,AzzzzOzezf_:zzzzzzzzzzzzzzz=zzzszzz_zzz8zzzzzzzRzzzzzzz_zzzzzzz__!zzzzzzzzzzzzzzz]zzzszzz_zzz8zzzzzzzRzzzzzzz_zzzzzzz__!zzzzzzzzzzz_zzzVzzzdzzz_zzz8zzzzzzz*zzzAzzzAzzzzzzz4zvz,_/zzz{zv_9zzzRA`zzz+zvz,_|zzzR_!zv_9zzzRz,A7zzz2zAzz_!zzzzzzzzzzz_zzzVzzzozzz_zzz8zzzzzzzOzzzAzzz7zzzzzzzAz+_gzzzzzzzzzzz_zzz@zzz4zzz_zzz8zzzzzzzOzzz_zzz_zzzzzzzAz__:zzzzzzzzzzz_zzz@zzz}zzz_zzz8zzzzzzzxzzzAzzzAzzzzzzzdzvz,_czzzhz)_Qz,AazzzA_[zzzjzvAAzzz+z,AAzzz+_+_Jzzzhz7_Qz)_Qz7_Qzzzzzzzzzzz_zzz@zzzWzzz_zzz8zzzzzzzlzzz7zzz7zzzzzzzFzvzW_|zzzG_!zzzzzzzzzzz_zzzLzzzszzz_zzz8zzzzzzz`zzz_zzz_zzzzzzzhzvA_zzzF_!zzzzzzzzzzzz
+AutoReflection (A) : 
+AutoReflection (B) : 
+AutoReflectionClass:
+Class: 
+Classes 
+Copying 
+Duplicate 
+ERROR: '
+Exception '
+Exclude 
+ForwardClass:
+IOException: 
+Index 
+J2ME MIDlet
+JarIndex-Version: 
+K. 
+Loop : 
+MANIFEST.MF 
+MESSAGE: 
+MemberClass: '
+MethodParameterChangeClasses:
+None                                               
+ObfuscateReferences (B) : 
+Only 
+Opening 
+Package: 
+ProGuard '
+The 
+UNRESOLVED 
+Windows 9
+Windows NT
+ZKM Script
+[CDA
+[CDAT
+[CDATA[
+\" (B)
+\" contained in \"
+\" statement
+\". Change log '
+\"<clinit>\"
+\"<fields>\"
+\"<methods>\"
+\"\\ufeff\"
+\tClass file '
+\tEnd offset     : 
+\tGrouping \"
+\tJAD file '
+\tMatched groupings:
+\tSleeping for 
+\tStackMap algorithm=
+\t\tVersion 
+\t\tmethod '
+\tfrom\t\"
+a%78 _$
+all fields:
+all packages:
+cast to %
+cmd /c 
+do nothing
+goto %
+h!s8^\r66?{
+in method 
+inclusion parameter '
+instance 
+java -jar ZKM.jar 
+negate a float
+new %
+pop 1 word
+public static main(java.lang.String[])
+push double 1.0
+push float 2.0
+push long 1
+return float
+return int
+return reference
+specified in a \"
+trim log
+version 
+version 27.0.0
+z_A7)hFy~+ma5RO2G`lj0?EBTZ{1s4oWd}-t3w(L8*v,xfDPHS@Vu&Y#6]$= <[.qKiJbn>M'U/cXkC;IQgrN:!ep9|

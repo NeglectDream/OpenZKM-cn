@@ -171,7 +171,7 @@ public class FieldNode extends AbstractFieldNode {
 						+ GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(internalClassName, mappedClassNames))
 						+ I18n.t(". Both ")
 						+ oldSignature.getName()
-						+ " and "
+						+ I18n.t(" and ")
 						+ previousOldSignature.getName()
 						+ I18n.t(" renamed to '")
 						+ newSignature.getName()

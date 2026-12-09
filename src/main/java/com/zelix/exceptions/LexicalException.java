@@ -30,7 +30,7 @@ public class LexicalException extends Error implements ZKMScriptTokenList {
 				lexStateDescription = "comment";
 				break;
 			case 4:
-				lexStateDescription = "string literal";
+				lexStateDescription = I18n.t("string literal");
 				if (curChar == 10 || curChar == 13) {
 					detailMessage = I18n.t("String not terminated at the end of the line.");
 				}
@@ -39,7 +39,7 @@ public class LexicalException extends Error implements ZKMScriptTokenList {
 				lexStateDescription = I18n.t("unknown lexical state");
 		}
 
-		return CopyrightConstants.NAME + " encountered "
+		return CopyrightConstants.NAME + I18n.t(" encountered ")
 			+ (eofSeen ? I18n.t("unexpected <EOF> ") : "\"" + escapeString(String.valueOf((char)curChar)) + I18n.t("\" (ascii ") + curChar + "),")
 			+ lineSeparator
 			+ I18n.t("\tat line ")

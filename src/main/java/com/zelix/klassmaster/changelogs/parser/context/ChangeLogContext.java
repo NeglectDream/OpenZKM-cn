@@ -2097,16 +2097,16 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 															+ className
 															+ I18n.t("\" while merging with \"")
 															+ other.logFileName
-															+ "\". Change log '"
+															+ I18n.t("\". Change log '")
 															+ this.getLogFileName()
 															+ I18n.t("' says ")
-															+ (existingMethodMapping.isParameterObfuscated() ? "" : "not ")
+															+ (existingMethodMapping.isParameterObfuscated() ? "" : I18n.t("not "))
 															+ I18n.t("parameter obfuscated but '")
 															+ other.logFileName
 															+ I18n.t("' says ")
-															+ (otherMethodMapping.isParameterObfuscated() ? "" : "not ")
+															+ (otherMethodMapping.isParameterObfuscated() ? "" : I18n.t("not "))
 															+ I18n.t("parameter obfuscated. Will be treated as ")
-															+ (existingMethodMapping.isParameterObfuscated() ? "" : "not ")
+															+ (existingMethodMapping.isParameterObfuscated() ? "" : I18n.t("not "))
 															+ I18n.t("parameter obfuscated.")
 													);
 												}
@@ -2469,7 +2469,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 
 	private void parseFlowObfuscationEntry(String className, List<String> data, boolean isClassEntry, String entryType, String packageName) {
 		this.sawFlowObfuscationEntry = true;
-		String packageSuffix = isClassEntry ? "" : " for package '" + packageName + "'";
+		String packageSuffix = isClassEntry ? "" : I18n.t(" for package '") + packageName + "'";
 		if (this.oldToNewClassNameMap != null && this.oldToNewClassNameMap.containsKey(className)) {
 			String newInternalClassName = GlobalUtils.binaryToInternalName(GlobalUtils.getMappedOrDefault(className, this.oldToNewClassNameMap));
 			boolean corruptData = false;
@@ -2581,12 +2581,12 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 				if (isClassEntry) {
 					if (!this.flowObfuscationEntries.add(flowObfuscationEntry)) {
 						this.logSpecialError(
-							"Duplicate " + entryType + " '" + GlobalUtils.internalToBinaryName(className) + I18n.t("' entries with field name '") + flowObfuscationEntry.getOriginalFieldName() + "'"
+							I18n.t("Duplicate ") + entryType + " '" + GlobalUtils.internalToBinaryName(className) + I18n.t("' entries with field name '") + flowObfuscationEntry.getOriginalFieldName() + "'"
 						);
 					}
 				} else if (!this.flowObfuscationReferenceGraph.addReference(packageName, flowObfuscationEntry)) {
 					this.logSpecialError(
-						"Duplicate " + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + I18n.t("' entries with field name '") + flowObfuscationEntry.getOriginalFieldName() + "'"
+						I18n.t("Duplicate ") + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + I18n.t("' entries with field name '") + flowObfuscationEntry.getOriginalFieldName() + "'"
 					);
 				}
 

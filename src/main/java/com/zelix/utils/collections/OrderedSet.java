@@ -43,7 +43,7 @@ public class OrderedSet<E> implements Serializable, Set<E> {
 		if (index >= 0 && index < this.list.size()) {
 			return this.list.get(index);
 		} else {
-			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.list.size());
+			throw new IllegalArgumentException(I18n.t("Index ") + index + I18n.t(" out of range : ") + this.list.size());
 		}
 	}
 

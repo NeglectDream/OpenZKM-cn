@@ -56,7 +56,7 @@ public class GarbageCollectStatement extends ScriptCommand {
 		int usedMemoryBeforeKb = (int)(runtime.totalMemory() - runtime.freeMemory()) / 1024;
 		runtime.gc();
 		if (scriptContext.isVerbose()) {
-			writer.println("\tSleeping for " + this.sleepMillis + " milliseconds");
+			writer.println(I18n.t("\tSleeping for ") + this.sleepMillis + I18n.t(" milliseconds"));
 		}
 
 		try {

@@ -286,7 +286,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 			AtomicReference<String> classNameRef = element.getAttributeValueRef("class");
 			if (classNameRef != null) {
 				String className = classNameRef.get();
-				binaryClassName = this.findAndRegisterClassName(className, classReferences, referenceReason + " 'class' attribute");
+				binaryClassName = this.findAndRegisterClassName(className, classReferences, referenceReason + I18n.t(" 'class' attribute"));
 				if (binaryClassName != null) {
 					classNode = ClassHierarchyNode.getWorkspaceClassNode(GlobalUtils.binaryToInternalName(binaryClassName));
 				}
@@ -317,7 +317,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 			while (attributeNames.hasMoreElements()) {
 				String currentAttributeName = attributeNames.nextElement();
 				String existingMethodName = element.getAttributeValueRef(currentAttributeName).get();
-				String attributeReferenceDescription = referenceReason + " '" + currentAttributeName + "' attribute";
+				String attributeReferenceDescription = referenceReason + " '" + currentAttributeName + I18n.t("' attribute");
 				if (!currentAttributeName.equalsIgnoreCase("class") && !currentAttributeName.equalsIgnoreCase("id") && !currentAttributeName.equalsIgnoreCase("factory-ref")) {
 					if (currentAttributeName.equalsIgnoreCase("init-method")) {
 						MethodSignature initMethodSignature = new MethodSignature(existingMethodName, "()V");
@@ -415,7 +415,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 			if (interfaceValueRef != null) {
 				String interfaceName = interfaceValueRef.get();
 				String interfaceReferenceDescription = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
-				this.findAndRegisterClassName(interfaceName, classReferences, interfaceReferenceDescription + " 'class' attribute");
+				this.findAndRegisterClassName(interfaceName, classReferences, interfaceReferenceDescription + I18n.t(" 'class' attribute"));
 			}
 		} else if (tagName.equalsIgnoreCase("property") && parentTagName != null && parentTagName.equalsIgnoreCase("bean")) {
 			AtomicReference<String> nameAttributeRef = element.getAttributeValueRef("name");

@@ -157,7 +157,7 @@ public class InjectedClassManager {
 	}
 
 	public static String logCreatedAuxiliaryClasses(String optionName, Set<ClassNode> createdClasses, MultiMap<ClassNode, ArchiveNode> archivesByClass) {
-		String headerLine = "\t" + optionName + I18n.t(" : Created special lookup class") + (createdClasses.size() == 1 ? "" : "es") + " as ";
+		String headerLine = "\t" + optionName + I18n.t(" : Created special lookup class") + (createdClasses.size() == 1 ? "" : "es") + I18n.t(" as ");
 		String continuationLine = StringUtils.justificateString("\t", 76, headerLine.length(), 32);
 		StringBuilder textBuffer = new StringBuilder();
 
@@ -176,7 +176,7 @@ public class InjectedClassManager {
 				for (int archiveIndex = 0; archiveIndex < archives.size(); archiveIndex++) {
 					ArchiveNode archiveNode = archives.get(archiveIndex);
 					if (archiveIndex == 0) {
-						textBuffer.append(" in module" + (archives.size() > 1 ? "s '" : " '"));
+						textBuffer.append(I18n.t(" in module") + (archives.size() > 1 ? I18n.t("s '") : " '"));
 					}
 
 					textBuffer.append(archiveNode.getModuleName());
@@ -529,7 +529,7 @@ public class InjectedClassManager {
 				for (int archiveIndex = 0; archiveIndex < archives.size(); archiveIndex++) {
 					ArchiveNode archiveNode = archives.get(archiveIndex);
 					if (archiveIndex == 0) {
-						textBuffer.append(" in module" + (archives.size() > 1 ? "s '" : " '"));
+						textBuffer.append(I18n.t(" in module") + (archives.size() > 1 ? I18n.t("s '") : " '"));
 					}
 
 					textBuffer.append(archiveNode.getModuleName());

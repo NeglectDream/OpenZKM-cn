@@ -180,7 +180,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 				if (i < possibleMethods.length - 2) {
 					methodsBuffer.append(", ");
 				} else if (i < possibleMethods.length - 1) {
-					methodsBuffer.append(" or ");
+					methodsBuffer.append(I18n.t(" or "));
 				}
 			}
 

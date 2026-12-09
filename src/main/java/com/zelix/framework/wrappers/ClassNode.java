@@ -140,7 +140,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 		int classType
 	) throws IOException {
 		super(classpathResource, dataBuffer.getSha1Hash(), classType);
-		progressMessage.set("Opening " + classpathResource.getResourceName());
+		progressMessage.set(I18n.t("Opening ") + classpathResource.getResourceName());
 		this.progressMessage = progressMessage;
 		this.eventRegistry = eventRegistry;
 
@@ -255,7 +255,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 		} catch (LookupException lookupException) {
 			throw new ClassParseFailedException(classpathResource.getFullPath() + I18n.t(" : File is probably corrupt. (F) : ") + lookupException.getMessage());
 		} catch (IOException ignored4) {
-			throw new ClassParseFailedException(classpathResource.getFullPath() + " : IO error");
+			throw new ClassParseFailedException(classpathResource.getFullPath() + I18n.t(" : IO error"));
 		} finally {
 			if (dataBuffer != null) {
 				try {
@@ -1418,7 +1418,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 							classHeaderWritten = true;
 						}
 
-						printWriter.write(indent + "in method " + this.methods[methodIndex].toDeclarationStringSimple(false) + Options.lineSeparator);
+						printWriter.write(indent + I18n.t("in method ") + this.methods[methodIndex].toDeclarationStringSimple(false) + Options.lineSeparator);
 						Enumeration<AbstractMethodCallWriter> callWriterEnumeration = notesByCallWriter.keys();
 
 						while (callWriterEnumeration.hasMoreElements()) {
@@ -2306,7 +2306,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 				}
 
 				if (scriptContext.isVerbose()) {
-					writer.println("\t\tmethod '" + ExcludeStatementManager.getFormattedMethodSignature(patchedInstructionList.getMethodNode(), false, workspace) + "'");
+					writer.println(I18n.t("\t\tmethod '") + ExcludeStatementManager.getFormattedMethodSignature(patchedInstructionList.getMethodNode(), false, workspace) + "'");
 					obfuscatedMethodsCount.increaseAndGet();
 					if (memberContextsByInstruction.containsKey(patchedInstructionList)) {
 						for (MemberContext referencedMemberContext : memberContextsByInstruction.get(patchedInstructionList)) {
@@ -2321,9 +2321,9 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 							writer.println(
 								"\t\t\t"
 									+ referenceCount
-									+ " reference"
-									+ (referenceCount > 1 ? "s" : "")
-									+ " to "
+									+ I18n.t(" reference")
+									+ (referenceCount > 1 ? I18n.t("s") : "")
+									+ I18n.t(" to ")
 									+ (referencedMemberContext.isField() ? "field" : "method")
 									+ " '"
 									+ memberSignature
@@ -2391,7 +2391,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 	}
 
 	public void write(DataOutputStream dataOutputStream, TypeResolver typeResolver, ClassHierarchy classHierarchy, ScriptContext scriptContext) throws IOException {
-		this.progressMessage.set("Saving " + this.getBinaryName());
+		this.progressMessage.set(I18n.t("Saving ") + this.getBinaryName());
 		int attemptCount = 0;
 
 		int stackMapsChanged;

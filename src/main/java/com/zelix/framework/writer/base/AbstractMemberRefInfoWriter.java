@@ -57,7 +57,7 @@ public abstract class AbstractMemberRefInfoWriter extends TypeWriter implements 
 					+ this.classIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-					+ " entry";
+					+ I18n.t(" entry");
 				throw new ClassParseFailedException(invalidClassIndexMessage);
 			} else if (!(nameAndTypeEntry instanceof NameAndTypeWriter)) {
 				String invalidNameAndTypeIndexMessage = this.constantPool.getOwnerRawSourcePath()
@@ -65,7 +65,7 @@ public abstract class AbstractMemberRefInfoWriter extends TypeWriter implements 
 					+ this.nameAndTypeIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-					+ " entry";
+					+ I18n.t(" entry");
 				throw new ClassParseFailedException(invalidNameAndTypeIndexMessage);
 			} else {
 				MemberTypeWriter resolvedMemberWriter = this.createResolvedMemberWriter(this, (ClassInfoWriter)classEntry, (NameAndTypeWriter)nameAndTypeEntry, classReferences);
@@ -81,7 +81,7 @@ public abstract class AbstractMemberRefInfoWriter extends TypeWriter implements 
 				+ indexOutOfRangeException.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-				+ " entry";
+				+ I18n.t(" entry");
 			throw new ClassParseFailedException(indexOutOfRangeMessage);
 		}
 	}

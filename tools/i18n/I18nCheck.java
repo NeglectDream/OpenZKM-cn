@@ -58,6 +58,22 @@ public class I18nCheck {
         expect("Cancel", I18n.t("Cancel"), "Cancel", "取消");
         expect("Next", I18n.t("Next"), "Next", "下一步");
 
+        // 复数标记必须映射为空串，否则会拼出「在模块s」「的版本为s」
+        System.out.println("=== 复数标记 ===");
+        expect("s 为空", I18n.t("s"), "s", "");
+        String modulePlural = I18n.t(" in module") + I18n.t(2 > 1 ? "s '" : " '");
+        expect("in module 复数", modulePlural, "s", "在模块");
+        String msgPlural = I18n.t(" message") + I18n.t(2 > 1 ? "s" : "");
+        expect("message 复数", msgPlural, "s", "条消息");
+        String verPlural = I18n.t(") has version") + I18n.t(2 > 1 ? "s" : "");
+        expect("has version 复数", verPlural, "s", "的版本为");
+
+        // not 片段：保留英文会拼出「显示 not 参数已混淆」
+        System.out.println("=== not 片段 ===");
+        String notMsg = I18n.t("' says ") + I18n.t("not ")
+                + I18n.t("parameter obfuscated but '");
+        expect("not 拼接", notMsg, "not ", "未参数已混淆");
+
         System.out.println(fail == 0 ? "\n全部通过" : "\n失败 " + fail + " 项");
         System.exit(fail == 0 ? 0 : 1);
     }

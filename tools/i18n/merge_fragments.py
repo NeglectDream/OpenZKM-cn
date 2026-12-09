@@ -9,6 +9,7 @@
 
 键与值在翻译文件中是 Java 字面量形式，写入前统一解码为运行时字符串。
 """
+import json
 import os
 import sys
 
@@ -17,10 +18,11 @@ from build_messages import java_unescape, props_escape_key, props_escape_value  
 from check_key_fragments import load  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TRANS_DIR = os.path.join(BASE, "analysis", "translate")
 PROPS = os.path.join(BASE, "src", "main", "resources", "com", "zelix", "i18n",
                      "messages_zh_CN.properties")
-REUSED = os.path.join(BASE, "analysis", "translate", "zh_frag_reused.txt")
-MANUAL = os.path.join(BASE, "analysis", "translate", "zh_frag_manual.txt")
+REUSED = os.path.join(TRANS_DIR, "zh_frag_reused.txt")
+MANUAL = os.path.join(TRANS_DIR, "zh_frag_manual.txt")
 
 # 拼接后语序不成立 / 与相邻片段重复的译文
 FIXES = {
@@ -46,14 +48,56 @@ ADDITIONS = {
     " : Class '": "：类 '",
 }
 
-# 复查后补充的 5 条（Java 字面量形式）
+# 复查后补充的片段（Java 字面量形式）
 MANUAL_FRAGMENTS = {
     "\\tAdding '": "\\t正在添加 '",
     "\\tClass '": "\\t类 '",
     "\\tFile '": "\\t文件 '",
     "\\tXML file '": "\\tXML 文件 '",
     "\\tafter : \\\"": "\\t之后 : \\\"",
+    # `... ' says ` + (obf ? "" : "not ") + `parameter obfuscated but '`
+    # 保留英文会拼出「显示 not 参数已混淆」，译为「未」后通顺
+    "not ": "未",
+    # 复数标记：中文无复数，映射为空串避免拼出「在模块s」「的版本为s」
+    "s": "",
+    "s '": " '",
+    # 与 `s '` 配对的片段，组 0 因复数问题保留了原文
+    " in module": " 在模块",
 }
+
+
+def parse_group_pairs(prefix, groups, valid=None):
+    """按行对应解析 fragN/zh_fragN。
+
+    子代理保证两份文件行数相同、顺序一致，因此用 frag 文件的第 i 行作为原文，
+    从 zh 文件第 i 行剥离「原文 + 制表符」前缀得到译文。
+    不用 split 猜分隔符：原文可能含制表符，按制表符切分会错配键。
+
+    valid 给出时只保留原文在清单中的条目，避免把误识别的代码行并入翻译表。
+    """
+    pairs = {}
+    for n in range(groups):
+        frag_path = os.path.join(TRANS_DIR, "%s_%d.txt" % (prefix, n))
+        zh_path = os.path.join(TRANS_DIR, "zh_%s_%d.txt" % (prefix, n))
+        if not (os.path.exists(frag_path) and os.path.exists(zh_path)):
+            continue
+        with open(frag_path, encoding="utf-8") as f:
+            frag = f.read().split("\n")
+        with open(zh_path, encoding="utf-8") as f:
+            zh = f.read().split("\n")
+        for i, key in enumerate(frag):
+            if not key or i >= len(zh):
+                continue
+            if valid is not None and key not in valid:
+                continue
+            line = zh[i]
+            head = key + "\t"
+            if not line.startswith(head):
+                continue
+            val = line[len(head):]
+            if val:
+                pairs[key] = val
+    return pairs
 
 
 def main():
@@ -72,37 +116,49 @@ def main():
     frag_skipped_same = 0
     frag_fixed = []
 
-    sources = []
+    pairs = {}
     if os.path.exists(REUSED):
-        sources.append(REUSED)
-    if os.path.exists(MANUAL):
-        sources.append(MANUAL)
-
-    for path in sources:
-        with open(path, encoding="utf-8") as f:
+        with open(REUSED, encoding="utf-8") as f:
             for line in f:
                 line = line.rstrip("\r\n")
-                if not line or "\t" not in line:
-                    continue
-                en_lit, zh_lit = line.split("\t", 1)
-                key = java_unescape(en_lit)
-                val = java_unescape(zh_lit)
-                if not key or not val:
-                    continue
-                if key == val:
-                    frag_skipped_same += 1
-                    continue
-                if key in table:
-                    if table[key] != val:
-                        frag_fixed.append((key, table[key], val))
-                        table[key] = val
-                    continue
+                if line and "\t" in line:
+                    en_lit, zh_lit = line.split("\t", 1)
+                    pairs[en_lit] = zh_lit
+    if os.path.exists(MANUAL):
+        with open(MANUAL, encoding="utf-8") as f:
+            for line in f:
+                line = line.rstrip("\r\n")
+                if line and "\t" in line:
+                    en_lit, zh_lit = line.split("\t", 1)
+                    pairs[en_lit] = zh_lit
+    # 第一轮 453 条已在 zh_frag_reused.txt 中（已按清单过滤），
+    # 不再重复解析 frag_*.txt —— 那是含伪片段的原始分组。
+    with open(os.path.join(BASE, "analysis", "bare_fragments.json"), encoding="utf-8") as f:
+        valid = set(json.load(f).keys())
+    pairs.update(parse_group_pairs("frag2", 4, valid))
+
+    for en_lit, zh_lit in pairs.items():
+        key = java_unescape(en_lit)
+        val = java_unescape(zh_lit)
+        if not key or not val:
+            continue
+        if key == val:
+            frag_skipped_same += 1
+            continue
+        if key in table:
+            if table[key] != val:
+                frag_fixed.append((key, table[key], val))
                 table[key] = val
-                frag_added += 1
+            continue
+        table[key] = val
+        frag_added += 1
 
     for en_lit, zh_lit in MANUAL_FRAGMENTS.items():
         key = java_unescape(en_lit)
         val = java_unescape(zh_lit)
+        # 允许空值：复数标记 "s" 需映射为空串才能消除中英混杂
+        if not key:
+            continue
         if key in table and table[key] != val:
             frag_fixed.append((key, table[key], val))
         if key not in table or table[key] != val:

@@ -89,12 +89,12 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 					callSiteMessageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(methodNode, this));
 					callSiteMessageBuffer.append(I18n.t("\" in class \""));
 					callSiteMessageBuffer.append(this.formatClassForDisplay(methodNode.getClassNode()));
-					callSiteMessageBuffer.append("\" contained in \"");
+					callSiteMessageBuffer.append(I18n.t("\" contained in \""));
 					callSiteMessageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(callSite.getMethodNode(), this));
 					callSiteMessageBuffer.append(I18n.t("\" in class \""));
 					callSiteMessageBuffer.append(this.formatClassForDisplay(callSite.getClassNode()));
 					callSiteMessageBuffer.append("\"");
-					callSiteMessageBuffer.append(" because of \"");
+					callSiteMessageBuffer.append(I18n.t(" because of \""));
 					callSiteMessageBuffer.append(reason);
 					callSiteMessageBuffer.append("\"");
 					super.logWriter.println(callSiteMessageBuffer.toString());
@@ -241,7 +241,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 			messageBuffer.append(I18n.t("\" in class \""));
 			messageBuffer.append(this.formatClassForDisplay(methodNode.getClassNode()));
 			if (callSite != null) {
-				messageBuffer.append("\" contained in \"");
+				messageBuffer.append(I18n.t("\" contained in \""));
 				messageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(callSite.getMethodNode(), this));
 				messageBuffer.append(I18n.t("\" in class \""));
 				messageBuffer.append(this.formatClassForDisplay(callSite.getClassNode()));
@@ -250,7 +250,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 				messageBuffer.append(I18n.t("\" contained in any methods"));
 			}
 
-			messageBuffer.append(" because of \"");
+			messageBuffer.append(I18n.t(" because of \""));
 			messageBuffer.append(reason);
 			messageBuffer.append("\"");
 			super.logWriter.println(messageBuffer.toString());

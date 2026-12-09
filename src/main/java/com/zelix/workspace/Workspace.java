@@ -2631,14 +2631,14 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 
 		if (this.moduleInfoNodes.length > 0) {
 			if (statusBuffer.length() > 0) {
-				statusBuffer.append(" and ");
+				statusBuffer.append(I18n.t(" and "));
 			}
 
 			statusBuffer.append(this.moduleInfoNodes.length + I18n.t(" module-info.class class") + (this.moduleInfoNodes.length > 1 ? "es" : ""));
 		}
 
 		if (statusBuffer.length() > 0) {
-			statusBuffer.append(" opened in " + String.format("%d seconds. ", (endTimeMillis - currentTimeMillis) / 1000L));
+			statusBuffer.append(I18n.t(" opened in ") + String.format(I18n.t("%d seconds. "), (endTimeMillis - currentTimeMillis) / 1000L));
 		} else {
 			statusBuffer.append(I18n.t("No classes opened. "));
 		}
@@ -2987,12 +2987,12 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 
 			for (ModuleInfoNode moduleWithVersions : new TreeSet<>(acceptedVersionsByModule.keySet())) {
 				List<KeyValuePair<ModuleInfoNode, Integer>> versionsForModule = acceptedVersionsByModule.get(moduleWithVersions);
-				verbosePrintWriter.println("\tModule '" + moduleWithVersions.getModuleName() + "' (" + moduleWithVersions.getSourcePath() + ") has version" + (versionsForModule.size() > 0 ? "s" : ""));
+				verbosePrintWriter.println(I18n.t("\tModule '") + moduleWithVersions.getModuleName() + "' (" + moduleWithVersions.getSourcePath() + I18n.t(") has version") + (versionsForModule.size() > 0 ? I18n.t("s") : ""));
 				Workspace.ModuleVersionComparator versionComparator = new Workspace.ModuleVersionComparator(this);
 				Collections.sort(versionsForModule, versionComparator);
 
 				for (KeyValuePair<ModuleInfoNode, Integer> versionedModulePair : versionsForModule) {
-					verbosePrintWriter.println("\t\tVersion " + versionedModulePair.getValue() + " '" + versionedModulePair.getKey().getPrimaryClassSource().getResourceName() + "'");
+					verbosePrintWriter.println(I18n.t("\t\tVersion ") + versionedModulePair.getValue() + " '" + versionedModulePair.getKey().getPrimaryClassSource().getResourceName() + "'");
 				}
 			}
 		}
@@ -3140,12 +3140,12 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 
 			for (ClassNode classWithVersions : new TreeSet<>(acceptedVersionsByClass.keySet())) {
 				List<KeyValuePair<ClassNode, Integer>> versionsForClass = acceptedVersionsByClass.get(classWithVersions);
-				verbosePrintWriter.println(I18n.t("\tClass '") + classWithVersions.getSourcePath() + "' has version" + (versionsForClass.size() > 0 ? "s" : ""));
+				verbosePrintWriter.println(I18n.t("\tClass '") + classWithVersions.getSourcePath() + I18n.t("' has version") + (versionsForClass.size() > 0 ? I18n.t("s") : ""));
 				ClassVersionComparator versionComparator = new ClassVersionComparator(this);
 				Collections.sort(versionsForClass, versionComparator);
 
 				for (KeyValuePair<ClassNode, Integer> versionedClassPair : versionsForClass) {
-					verbosePrintWriter.println("\t\tVersion " + versionedClassPair.getValue() + " '" + versionedClassPair.getKey().getPrimaryClassSource().getResourceName() + "'");
+					verbosePrintWriter.println(I18n.t("\t\tVersion ") + versionedClassPair.getValue() + " '" + versionedClassPair.getKey().getPrimaryClassSource().getResourceName() + "'");
 				}
 			}
 		}
@@ -3643,7 +3643,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 								ClasspathResource existingModuleSource = duplicateModule.getPrimaryClassSource();
 								if (resource.isFileSystemResource() && existingModuleSource.isFileSystemResource()) {
 									throw new ClassParseFailedException(
-										I18n.t("Module '") + moduleNode.getModuleName() + I18n.t("' found more than once. File ") + existingModuleSource.getResourceName() + I18n.t(" used. File ") + resource.getResourceName() + " ignored."
+										I18n.t("Module '") + moduleNode.getModuleName() + I18n.t("' found more than once. File ") + existingModuleSource.getResourceName() + I18n.t(" used. File ") + resource.getResourceName() + I18n.t(" ignored.")
 									);
 								}
 
@@ -3656,7 +3656,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 											+ existingModuleSource.getFullPath()
 											+ I18n.t(" used. File ")
 											+ resource.getFullPath()
-											+ " ignored."
+											+ I18n.t(" ignored.")
 									);
 								}
 							} else {
@@ -3690,7 +3690,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 											+ existingClassSource.getResourceName()
 											+ I18n.t(" used. File ")
 											+ resource.getResourceName()
-											+ " ignored."
+											+ I18n.t(" ignored.")
 									);
 								}
 
@@ -3703,7 +3703,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 											+ existingClassSource.getFullPath()
 											+ I18n.t(" used. File ")
 											+ resource.getFullPath()
-											+ " ignored."
+											+ I18n.t(" ignored.")
 									);
 								}
 							} else {
@@ -3906,7 +3906,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 								+ newSuffixType
 								+ I18n.t(" which will be given different names. The ")
 								+ existingSuffixType
-								+ " and "
+								+ I18n.t(" and ")
 								+ newSuffixType
 								+ I18n.t(" names '")
 								+ linkedClassName

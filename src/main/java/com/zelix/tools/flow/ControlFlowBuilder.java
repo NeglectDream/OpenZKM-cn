@@ -227,11 +227,11 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 				groupingsHierarchy.printGroupingParameters();
 				Collections.sort(groupKeys);
 				PrintWriter writer = groupingsHierarchy.getWriter();
-				writer.println("\tMatched groupings:");
+				writer.println(I18n.t("\tMatched groupings:"));
 
 				for (int matchedGroupKeyIndex = 0; matchedGroupKeyIndex < groupKeys.size(); matchedGroupKeyIndex++) {
 					String matchedGroupKey = groupKeys.get(matchedGroupKeyIndex);
-					writer.println("\tGrouping \"" + matchedGroupKey + "\"");
+					writer.println(I18n.t("\tGrouping \"") + matchedGroupKey + "\"");
 					ReadOnlyMap<ClassNode, ClassNode> readOnlyGroup = groupingsRegistryView.getReadOnlyGroup(matchedGroupKey);
 					ArrayList<RenameProperty> renameProperties = new ArrayList<>();
 					Enumeration<ClassNode> listedClassEnumeration = readOnlyGroup.getKeyEnumeration();

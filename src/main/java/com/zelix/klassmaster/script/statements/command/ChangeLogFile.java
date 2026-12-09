@@ -85,7 +85,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 					String zkmLogFilePath = scriptContext.getLogFilePath();
 					this.checkFileNameClash(changeLogInAbsolutePath, zkmLogFilePath, I18n.t("ZKM log"), scriptContext);
 					String trimLogFilePath = scriptContext.getTrimLogFilePath();
-					this.checkFileNameClash(changeLogInAbsolutePath, trimLogFilePath, "trim log", scriptContext);
+					this.checkFileNameClash(changeLogInAbsolutePath, trimLogFilePath, I18n.t("trim log"), scriptContext);
 					ChangeLogFileData changeLogFileData;
 					if (scriptContext.isImplementsClauseMatching() && this.isProguardMappingFile(changeLogInAbsolutePath, scriptContext)) {
 						String translatedFilePath = this.translateMappingFile(changeLogInAbsolutePath, scriptContext);
@@ -243,7 +243,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 		PrintWriter writer = scriptContext.getWriter();
 		LogContextLogger logger = new LogContextLogger(scriptContext, AbstractScriptNode.getTimestampPrefix().length());
 		EmptyConsumer completionConsumer = EmptyConsumer.create();
-		String startMessage = AbstractScriptNode.getTimestampPrefix() + " " + this.getActionName() + " classes...";
+		String startMessage = AbstractScriptNode.getTimestampPrefix() + " " + this.getActionName() + I18n.t(" classes...");
 		writer.println(startMessage);
 		System.out.println(startMessage);
 		ObfuscateConfig config = new ObfuscateConfig();
@@ -307,7 +307,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 			config.changeLogPrintWriter = null;
 		}
 
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 		if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
 			logger.fatalErrorWithDetails(
 				I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during execution of '") + this.getCommandName() + I18n.t("' statement."), scriptContext.getSpecialErrorsAsString()
@@ -425,7 +425,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 				String zkmLogFilePath = scriptContext.getLogFilePath();
 				this.checkFileNameClash(changeLogOutAbsolutePath, zkmLogFilePath, I18n.t("ZKM log"), scriptContext);
 				String trimLogFilePath = scriptContext.getTrimLogFilePath();
-				this.checkFileNameClash(changeLogOutAbsolutePath, trimLogFilePath, "trim log", scriptContext);
+				this.checkFileNameClash(changeLogOutAbsolutePath, trimLogFilePath, I18n.t("trim log"), scriptContext);
 				String encoding = AbstractChangeLogContext.getEncoding();
 				if (encoding != null) {
 					config.changeLogPrintWriter = new PrintWriter(new BufferedWriter(new OutputStreamWriter(new FileOutputStream(changeLogOutFile), encoding), 2048));

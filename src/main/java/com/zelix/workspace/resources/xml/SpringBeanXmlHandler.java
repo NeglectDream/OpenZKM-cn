@@ -375,7 +375,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 			if (classAttributeRef != null) {
 				String className = classAttributeRef.get();
 				AtomicReference<ClassNode> classNodeRef = new AtomicReference<>();
-				beanClassName = this.registerClassName(className, classReferences, classNodeRef, referencePrefix + " 'class' attribute");
+				beanClassName = this.registerClassName(className, classReferences, classNodeRef, referencePrefix + I18n.t(" 'class' attribute"));
 				if (!classNodeRef.isNull() && beanNames != null) {
 					for (String beanName : beanNames) {
 						super.beanClasses.put(beanName, classNodeRef.get());
@@ -460,7 +460,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 			while (attributeNames.hasMoreElements()) {
 				String attributeName = attributeNames.nextElement();
 				String attributeValue = element.getAttributeValueRef(attributeName).get();
-				String attributeReferenceDescription = referencePrefix + " '" + attributeName + "' attribute";
+				String attributeReferenceDescription = referencePrefix + " '" + attributeName + I18n.t("' attribute");
 				if (!attributeName.equalsIgnoreCase("class")) {
 					if (attributeName.equalsIgnoreCase("init-method")) {
 						MethodSignature initMethodSignature = new MethodSignature(attributeValue, "()V");

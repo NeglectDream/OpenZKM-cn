@@ -77,16 +77,16 @@ public class ClasspathManager extends ChangeTrackingNotifier {
 			if (pathIndex + 2 < pathCount) {
 				messageBuilder.append(", ");
 			} else if (pathIndex + 1 < pathCount) {
-				messageBuilder.append(" and ");
+				messageBuilder.append(I18n.t(" and "));
 			}
 
 			pathIndex++;
 		}
 
 		if (invalidPaths.size() > 1) {
-			messageBuilder.append(" are not valid paths.");
+			messageBuilder.append(I18n.t(" are not valid paths."));
 		} else {
-			messageBuilder.append(" is not a valid path.");
+			messageBuilder.append(I18n.t(" is not a valid path."));
 		}
 
 		if (hasManifestDerivedPaths(invalidPaths)) {

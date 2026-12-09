@@ -60,7 +60,7 @@ public class Trim {
 	public void handleTrimExclusionsResult(Integer choice, ZKMConsumer resultConsumer) {
 		if (choice == 1) {
 			this.ruleFilterConfig.saveToFile(SystemConstants.userDirectory, "ZKM_TEX.ser");
-			this.showTrimOptionsFrame(CopyrightConstants.NAME + " - Trim Options", this.gui, this.trimConfig, resultConsumer);
+			this.showTrimOptionsFrame(CopyrightConstants.NAME + I18n.t(" - Trim Options"), this.gui, this.trimConfig, resultConsumer);
 		}
 	}
 

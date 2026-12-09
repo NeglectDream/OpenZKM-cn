@@ -27,6 +27,6 @@ public class LongEncryptionUnexcludeStatement extends ExclusionInclusionStatemen
 	@Override
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		scriptContext.addLongEncryptionUnexcludeStatement(this);
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 	}
 }

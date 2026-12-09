@@ -42,7 +42,7 @@ public class PackageConstantWriter extends TypeWriter implements Writer {
 					+ this.moduleNameIndex
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-					+ " entry";
+					+ I18n.t(" entry");
 				throw new ClassParseFailedException(invalidIndexMessage);
 			}
 		} catch (ArrayIndexOutOfBoundsException ignored) {
@@ -51,7 +51,7 @@ public class PackageConstantWriter extends TypeWriter implements Writer {
 				+ ignored.getMessage()
 				+ " : "
 				+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-				+ " entry";
+				+ I18n.t(" entry");
 			throw new ClassParseFailedException(outOfRangeMessage);
 		}
 	}

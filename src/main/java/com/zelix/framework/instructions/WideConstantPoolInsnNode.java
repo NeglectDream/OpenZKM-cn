@@ -330,7 +330,7 @@ public class WideConstantPoolInsnNode
 								+ expectedParameterType.getDescriptor()
 								+ I18n.t(" :  parameter ")
 								+ parameterIndex
-								+ " calling "
+								+ I18n.t(" calling ")
 								+ methodCallWriter.toDisplayString()
 								+ I18n.t(" in class ")
 								+ methodCallWriter.getOwnerRawSourcePath()
@@ -764,7 +764,7 @@ public class WideConstantPoolInsnNode
 									+ expectedParameterType.getDescriptor()
 									+ I18n.t(" :  parameter ")
 									+ parameterIndex
-									+ " calling "
+									+ I18n.t(" calling ")
 									+ nameAndTypeWriter.toDisplayString()
 									+ I18n.t(" while ")
 									+ debugContext

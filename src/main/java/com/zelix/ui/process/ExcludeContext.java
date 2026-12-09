@@ -47,7 +47,7 @@ public abstract class ExcludeContext {
 		if (choice == 1) {
 			this.obfuscateConfig = new ObfuscateConfig(SystemConstants.userDirectory, this.getObfuscateConfigFileName());
 			this.excludeConfig.saveToFile(SystemConstants.userDirectory, "ZKM_EX.ser");
-			this.showObfuscateOptions(CopyrightConstants.NAME + " - " + this.getToolName() + " Options", this.gui, this.obfuscateConfig, listener);
+			this.showObfuscateOptions(CopyrightConstants.NAME + " - " + this.getToolName() + I18n.t(" Options"), this.gui, this.obfuscateConfig, listener);
 		}
 	}
 

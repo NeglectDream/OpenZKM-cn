@@ -50,7 +50,7 @@ public class OrderedMap<K, V> implements Serializable, Map<K, V> {
 
 	public synchronized V setEntryAt(int index, K key, V value) {
 		if (index < 0 || index >= this.orderedEntryList.size()) {
-			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
+			throw new IllegalArgumentException(I18n.t("Index ") + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
 		} else if (this.backingMap.containsKey(key)) {
 			if (this.backingMap.get(key).equals(this.orderedEntryList.get(index))) {
 				return this.orderedEntryList.get(index).getValue();
@@ -83,7 +83,7 @@ public class OrderedMap<K, V> implements Serializable, Map<K, V> {
 			KeyValuePair<K, V> removedEntry = this.orderedEntryList.remove(index);
 			return this.backingMap.remove(removedEntry.getKey()).getValue();
 		} else {
-			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
+			throw new IllegalArgumentException(I18n.t("Index ") + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
 		}
 	}
 
@@ -218,7 +218,7 @@ public class OrderedMap<K, V> implements Serializable, Map<K, V> {
 		if (index >= 0 && index < this.orderedEntryList.size()) {
 			return this.orderedEntryList.get(index).getKey();
 		} else {
-			throw new IllegalArgumentException("Index " + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
+			throw new IllegalArgumentException(I18n.t("Index ") + index + I18n.t(" out of range : ") + this.orderedEntryList.size());
 		}
 	}
 

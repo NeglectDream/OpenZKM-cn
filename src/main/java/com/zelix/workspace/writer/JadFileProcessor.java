@@ -196,7 +196,7 @@ public class JadFileProcessor {
 
 	private void checkRequiredAttribute(String attributeName) {
 		if (!this.attributes.containsKey(attributeName)) {
-			throw new ZKMException(I18n.t("JAD file '") + this.fullPath + I18n.t("' does not contain a ") + attributeName + " attribute.");
+			throw new ZKMException(I18n.t("JAD file '") + this.fullPath + I18n.t("' does not contain a ") + attributeName + I18n.t(" attribute."));
 		}
 	}
 

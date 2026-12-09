@@ -365,7 +365,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 				AbstractMethodKey conflictingMethodKey = conflictingKeyRef.get();
 				String clashDetail = "";
 				if (conflictingMethodKey != null) {
-					clashDetail = " with method '" + conflictingMethodKey.getSignature(this.classNameRemap) + "'";
+					clashDetail = I18n.t(" with method '") + conflictingMethodKey.getSignature(this.classNameRemap) + "'";
 				}
 
 				if (classHierarchyNode.isWorkspaceClass()) {
@@ -587,7 +587,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 						methodCount++;
 						String remappedParameters = MethodSignature.formatRemappedParameters(this.parameterPatternByMethod.get(changedMethod).getDescriptor(), this.classNameRemap);
 						StringBuilder lineBuilder = new StringBuilder();
-						lineBuilder.append("\t\tmethod '" + changedMethod.getAccessFlagsString() + changedMethod.getSignature() + "' => '" + changedMethod.getOriginalName() + remappedParameters + "'");
+						lineBuilder.append(I18n.t("\t\tmethod '") + changedMethod.getAccessFlagsString() + changedMethod.getSignature() + "' => '" + changedMethod.getOriginalName() + remappedParameters + "'");
 						if (changedMethod.isNameChanged()) {
 							lineBuilder.append(" (");
 							lineBuilder.append(changedMethod.getDisplayName());
@@ -605,9 +605,9 @@ public class ParameterManager extends LicenseCheckConstants2 {
 							I18n.t("\tMethod Parameter List Changing : Changed parameter lists in ")
 								+ (isLargeProject ? "" : " ")
 								+ methodCount
-								+ " method"
+								+ I18n.t(" method")
 								+ (methodCount == 1 ? "" : 's')
-								+ " in "
+								+ I18n.t(" in ")
 								+ (controlFlowBuilder != null ? "" : " ")
 								+ classCount
 								+ " class"

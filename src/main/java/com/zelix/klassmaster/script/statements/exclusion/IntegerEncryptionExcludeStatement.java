@@ -27,6 +27,6 @@ public class IntegerEncryptionExcludeStatement extends ExclusionInclusionStateme
 	@Override
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		scriptContext.addIntegerEncryptionExcludeStatement(this);
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 	}
 }

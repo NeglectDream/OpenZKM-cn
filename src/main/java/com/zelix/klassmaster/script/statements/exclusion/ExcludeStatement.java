@@ -50,7 +50,7 @@ public class ExcludeStatement extends ExclusionInclusionStatement {
 
 				textBuffer.append(ruleText);
 				if (ruleIndex < ruleCount - 1) {
-					textBuffer.append(" and" + Options.lineSeparator);
+					textBuffer.append(I18n.t(" and") + Options.lineSeparator);
 				} else {
 					textBuffer.append(";" + Options.lineSeparator);
 				}
@@ -78,6 +78,6 @@ public class ExcludeStatement extends ExclusionInclusionStatement {
 	@Override
 	protected void executeCommand(ScriptContext scriptContext, int initialMessageCount, int initialWarningCount, int initialErrorCount) {
 		scriptContext.addExcludeStatement(this);
-		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
+		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, I18n.t("while executing"));
 	}
 }

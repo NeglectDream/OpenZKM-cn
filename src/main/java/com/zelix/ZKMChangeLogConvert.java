@@ -260,7 +260,7 @@ public class ZKMChangeLogConvert {
 			rootNode = ChangeLogsParser.parseInput();
 			rootNode.interpret(null, this.changeLogContext);
 			if (rootNode.getChildCount() == 0) {
-				System.out.println("ERROR: '" + this.inputFile.getAbsolutePath() + "' is empty.");
+				System.out.println(I18n.t("ERROR: '") + this.inputFile.getAbsolutePath() + I18n.t("' is empty."));
 				System.exit(1);
 			} else {
 				this.changeLogContext.checkPackageMappings();

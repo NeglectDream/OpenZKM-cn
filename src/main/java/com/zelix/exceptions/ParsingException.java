@@ -179,7 +179,7 @@ public class ParsingException extends RuntimeException implements ZKMScriptToken
 			String afterText = this.currentToken.image;
 			ZKMScriptToken tokenCursor = this.currentToken.next;
 			StringBuilder parseContextBuffer = new StringBuilder();
-			parseContextBuffer.append(I18n.t("While parsing ") + this.tokenImages[this.statementKind] + " statement");
+			parseContextBuffer.append(I18n.t("While parsing ") + this.tokenImages[this.statementKind] + I18n.t(" statement"));
 			String tokenDescription = this.currentToken.getDescription();
 			if (tokenDescription.length() > 0) {
 				parseContextBuffer.append(tokenDescription);
@@ -204,7 +204,7 @@ public class ParsingException extends RuntimeException implements ZKMScriptToken
 			messageBuffer = messageBuffer
 				+ "\" "
 				+ this.lineSeparator
-				+ (afterText != null && afterText.length() > 0 ? "\tafter \"" + afterText + "\"" + this.lineSeparator : "")
+				+ (afterText != null && afterText.length() > 0 ? I18n.t("\tafter \"") + afterText + "\"" + this.lineSeparator : "")
 				+ I18n.t("\tat line ")
 				+ this.currentToken.next.beginLine
 				+ I18n.t(", column ")

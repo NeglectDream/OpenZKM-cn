@@ -1920,7 +1920,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 								.logRaw(
 									I18n.t("Setting initialization of class '")
 										+ dependentClassNode.getClassNameBinary()
-										+ " as"
+										+ I18n.t(" as")
 										+ (falseDependency ? " FALSELY" : "")
 										+ I18n.t(" dependent upon initialization of '")
 										+ dominantClassNode.getClassNameBinary()
@@ -2177,7 +2177,7 @@ public class ParameterChangerBuilder extends LicenseCheckConstants2 implements A
 
 		if (this.classInitOrderBuilder != null) {
 			ReferenceGraph<ClassNode, ClassNode> initOrderReferenceGraph = this.classInitOrderBuilder.getReferenceGraph();
-			String initOrderSpecSource = "specified in a \"" + ClassInitializationOrderStatement.COMMAND_NAME + "\" statement";
+			String initOrderSpecSource = I18n.t("specified in a \"") + ClassInitializationOrderStatement.COMMAND_NAME + I18n.t("\" statement");
 
 			for (Entry<ClassNode, Set<ClassNode>> initOrderRefEntry : initOrderReferenceGraph.getAdjacencyEntries()) {
 				ClassNode orderPrerequisiteClassNode = initOrderRefEntry.getKey();

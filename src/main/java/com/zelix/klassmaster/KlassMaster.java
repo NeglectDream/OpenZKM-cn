@@ -115,7 +115,7 @@ public class KlassMaster extends CopyrightConstants {
 			FileConsoleLogger fileConsoleLogger = new FileConsoleLogger(writer, currentDate.length(), true, scriptContext);
 			EmptyConsumer consumer = EmptyConsumer.create();
 			writer.println(currentDate + I18n.t(" Saving all classes into \"") + outputJarFile + "\"");
-			System.out.println(currentDate + " Saving " + workspace.getClassesCount() + " classes...");
+			System.out.println(currentDate + I18n.t(" Saving ") + workspace.getClassesCount() + I18n.t(" classes..."));
 			workspace.writeWorkspace(3, false, false, null, outputJarFile.getParentFile(), fileConsoleLogger, scriptContext, consumer);
 		} catch (IOException ioException) {
 			ScriptContext ioScriptContext = scriptContextRef.get();
@@ -515,7 +515,7 @@ public class KlassMaster extends CopyrightConstants {
 		long threadId = GlobalUtils.getThreadId();
 		if (currentThreadId != -1L && threadId != currentThreadId) {
 			throw new LookupException(
-				CopyrightConstants.NAME + " is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM with different 'java.io.tmpdir' System property values."
+				CopyrightConstants.NAME + I18n.t(" is not thread safe. If you need to run more than once instance concurrently then each instance must run in a separate JVM with different 'java.io.tmpdir' System property values.")
 			);
 		} else {
 			currentThreadId = threadId;
@@ -553,7 +553,7 @@ public class KlassMaster extends CopyrightConstants {
 				writer.println(I18n.t("Parallel processing active. ") + Options.threadCount + I18n.t(" processors available."));
 				writer.println();
 			} else {
-				writer.println("Only " + Options.threadCount + I18n.t(" processors available."));
+				writer.println(I18n.t("Only ") + Options.threadCount + I18n.t(" processors available."));
 				writer.println();
 			}
 		}
@@ -567,7 +567,7 @@ public class KlassMaster extends CopyrightConstants {
 		String headerLine = GlobalUtils.getTimestampPrefix()
 			+ " "
 			+ versionTitle
-			+ (licenseNumber != null && !licenseNumber.equals("none") ? " - License #" + licenseNumber : "");
+			+ (licenseNumber != null && !licenseNumber.equals("none") ? I18n.t(" - License #") + licenseNumber : "");
 		String licenseType = this.getLicenseInfoLine(3);
 		String licensee = this.getLicenseInfoLine(5);
 		String licenseLocation = this.getLicenseInfoLine(7);
@@ -863,7 +863,7 @@ public class KlassMaster extends CopyrightConstants {
 		stream.println(I18n.t("   If all options and <scriptFileName> are missing then start in GUI mode."));
 		stream.println();
 		stream.println(I18n.t("Where the options are:"));
-		stream.println("   -?\tDisplay usage");
+		stream.println(I18n.t("   -?\tDisplay usage"));
 		stream.println(I18n.t("   -p\tOnly parse the ZKM Script file (Don't execute it)"));
 		stream.println(I18n.t("   -v\tTurn on verbose mode"));
 		stream.println("   -l <logFileName>");
@@ -914,7 +914,7 @@ public class KlassMaster extends CopyrightConstants {
 	private void initUI(AtomicReference<PrintWriter> logPrinterRef) {
 		String licenseNumber = this.getLicenseInfoLine(1);
 		if (licenseNumber != null) {
-			new StringBuilder().append(" - License #").append(licenseNumber).append(".").toString();
+			new StringBuilder().append(I18n.t(" - License #")).append(licenseNumber).append(".").toString();
 		} else {
 			String emptyString = "";
 		}
@@ -1000,7 +1000,7 @@ public class KlassMaster extends CopyrightConstants {
 				out.println(I18n.t("Parallel processing active. ") + Options.threadCount + I18n.t(" processors available."));
 				out.println();
 			} else {
-				out.println("Only " + Options.threadCount + I18n.t(" processors available."));
+				out.println(I18n.t("Only ") + Options.threadCount + I18n.t(" processors available."));
 				out.println();
 			}
 		}
@@ -1249,7 +1249,7 @@ public class KlassMaster extends CopyrightConstants {
 		if (this.firstLog == null || this.licenseInfos == null) {
 			String title = CopyrightConstants.NAME + SUFFIX + " " + CopyrightConstants.VERSION;
 			String licenseNumber = this.getLicenseInfoLine(1);
-			this.firstLog = GlobalUtils.getTimestampPrefix() + " " + title + (licenseNumber != null && !licenseNumber.equals("none") ? " - License #" + licenseNumber : "");
+			this.firstLog = GlobalUtils.getTimestampPrefix() + " " + title + (licenseNumber != null && !licenseNumber.equals("none") ? I18n.t(" - License #") + licenseNumber : "");
 			String licenseType = this.getLicenseInfoLine(3);
 			String licensee = this.getLicenseInfoLine(5);
 			String licenseLocation = this.getLicenseInfoLine(7);
