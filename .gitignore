@@ -122,3 +122,20 @@ fabric.properties
 # Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
 
+# Local workspace state and ZKM runtime output
+/.idea/
+/.narrafork/
+/ZKM_*.ser
+/ZKM_*Log.txt
+/ZKM_log.txt
+/ZKM_PG_log.txt
+
+# Generated localization analysis
+__pycache__/
+/analysis/candidates.json
+/analysis/missing.json
+/analysis/strings_functional.json
+/analysis/strings_user.json
+/analysis/translated_keys.json
+/analysis/wrap_plan.json
+
