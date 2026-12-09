@@ -23,7 +23,6 @@ import com.zelix.logging.AbstractLogger;
 import com.zelix.tools.excludes.FixedClassManager;
 import com.zelix.utils.*;
 import com.zelix.utils.collections.DualKeyMap;
-import com.zelix.utils.collections.KeyValuePair;
 import com.zelix.utils.collections.MultiMap;
 import com.zelix.utils.collections.readOnly.ReadOnlyMap;
 import com.zelix.utils.collections.readOnly.ReadOnlyRegistryView;
@@ -179,6 +178,9 @@ public class WorkspaceWriter {
 			this.globalTimestamp = null;
 		}
 
+		Map<ClassNode, byte[]> classBytesByClassNode = Options.ZKM_USE_PARALLEL && Options.threadCount >= 2
+			? generateClassBytes(this.allClassNodes, this.typeResolver, this.workspace, this.scriptContext)
+			: Collections.emptyMap();
 		if (FileUtils.isArchiveExtensionLenient(outputTarget.getAbsolutePath())) {
 			if (jadFileMap != null && jadFileMap.size() > 0) {
 				this.isOutputToArchive = false;
@@ -213,7 +215,7 @@ public class WorkspaceWriter {
 			ReferenceGraph<ZipOutputStream, String> writtenEntryGraph = new ReferenceGraph<>();
 			this.processManifestFiles();
 			this.processServiceFiles();
-			this.processAndSaveAllClasses(generatedClassGraph, classEntryPaths, writtenEntryGraph, classDirPaths, rootEntryGraph, directoryEntryGraph);
+			this.processAndSaveAllClasses(generatedClassGraph, classEntryPaths, writtenEntryGraph, classDirPaths, rootEntryGraph, directoryEntryGraph, classBytesByClassNode);
 			this.processAndCopyAllResources(writtenEntryGraph, rootEntryGraph, directoryEntryGraph);
 			this.processExternalXmlFiles();
 			this.processExternalTextFiles(yamlFileResources, customYamlOutputPaths, false);
@@ -1632,48 +1634,32 @@ public class WorkspaceWriter {
 		}
 	}
 
+	static Map<ClassNode, byte[]> generateClassBytes(ClassNode[] classNodes, TypeResolver typeResolver, AbstractWorkspace workspace, ScriptContext scriptContext) {
+		return Arrays.stream(classNodes).parallel().collect(Collectors.toMap(classNode -> classNode, classNode -> {
+			ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+			try (DataOutputStream output = new DataOutputStream(bytes)) {
+				classNode.write(output, typeResolver, workspace, scriptContext);
+				return bytes.toByteArray();
+			} catch (MethodAnalyzerException error) {
+				throw new ProcessingException(
+					I18n.t("Method '") + error.getMethodName() + I18n.t("' could not be analyzed (I). Consider excluding it from Flow and Exception Obfuscation.")
+						+ " : " + error.getMessage(), error
+				);
+			} catch (IOException error) {
+				throw new ProcessingException(I18n.t("Saving ") + classNode.getBinaryName() + " : " + error.getMessage(), error);
+			}
+		}));
+	}
+
 	private void processAndSaveAllClasses(
 		IReferenceGraph<ClassNode, ClassNode> generatedClassGraph,
 		Map<ClasspathResource, String> classEntryPaths,
 		ReferenceGraph<ZipOutputStream, String> writtenEntryGraph,
 		Map<ClasspathResource, String> classDirPaths,
 		ReferenceGraph<ArchiveNode, String> rootEntryGraph,
-		ReferenceGraph<ArchiveNode, String> directoryEntryGraph
+		ReferenceGraph<ArchiveNode, String> directoryEntryGraph,
+		Map<ClassNode, byte[]> classBytesByClassNode
 	) {
-		Map<ClassNode, byte[]> classBytesByClassNode = GlobalUtils.newHashMap(this.allClassNodes.length);
-		if (Options.ZKM_USE_PARALLEL && Options.threadCount >= 2) {
-			List<KeyValuePair<ClassNode, byte[]>> classBytesPairs = Arrays.stream(this.allClassNodes).map(classNode -> new KeyValuePair<ClassNode, byte[]>(classNode, null)).collect(Collectors.toList());
-			Vector<Exception> generationExceptions = new Vector<>();
-			classBytesByClassNode = classBytesPairs.parallelStream().map(classBytesPair -> {
-				try {
-					ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-					DataOutputStream dataOutputStream = new DataOutputStream(byteArrayOutputStream);
-					classBytesPair.getKey().write(dataOutputStream, this.typeResolver, this.workspace, this.scriptContext);
-					dataOutputStream.flush();
-					classBytesPair.setValue(byteArrayOutputStream.toByteArray());
-					dataOutputStream.close();
-				} catch (IOException ioException) {
-					generationExceptions.add(ioException);
-				} catch (ProcessingException processingException) {
-					generationExceptions.add(processingException);
-				}
-
-				return classBytesPair;
-			}).collect(Collectors.toMap(KeyValuePair::getKey, KeyValuePair::getValue));
-			if (!generationExceptions.isEmpty()) {
-				for (Exception generationException : generationExceptions) {
-					if (generationException instanceof MethodAnalyzerException) {
-						this.logger
-							.fatal(
-								I18n.t("ERROR:"),
-								I18n.t("Method '") + ((MethodAnalyzerException)generationException).getMethodName() + I18n.t("' could not be analyzed (I). Consider excluding it from Flow and Exception Obfuscation.")
-							);
-					} else {
-						this.logger.fatal(I18n.t("ERROR:"), generationException.getMessage());
-					}
-				}
-			}
-		}
 
 		for (int classNodeIndex = 0; classNodeIndex < this.allClassNodes.length; classNodeIndex++) {
 			ClassNode classNode = this.allClassNodes[classNodeIndex];

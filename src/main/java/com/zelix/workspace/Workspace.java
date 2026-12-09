@@ -786,44 +786,49 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 		);
 		mergedReferenceGraph.mergeWith((BitSetReferenceGraph<ClassNode, ClassNode>)this.autoReflectionReferenceGraph);
 		mergedReferenceGraph.mergeWith((BitSetReferenceGraph<ClassNode, ClassNode>)this.mpcReferenceGraph);
-		new WorkspaceWriter(
-			this.workspaceClasses,
-			this.moduleInfoNodes,
-			this.allArchiveNodes,
-			this.nestedArchives,
-			this.skippedClassResources,
-			this.skippedXmlResources,
-			this.skippedYamlResources,
-			this.skippedPropertiesResources,
-			this.deletedResources,
-			this.jadFileToArchiveNodeMap,
-			this.xmlResources,
-			this.yamlResources,
-			this.propertiesResources,
-			this.archiveToOutputFileMap,
-			this.customJadOutputPaths,
-			this.customXmlOutputPaths,
-			this.customYamlOutputPaths,
-			this.customPropertiesOutputPaths,
-			this.getPackageRenameMap(),
-			this.getClassNameToInternalNameMap(),
-			this.getInternalToBinaryNameMap(),
-			this.getFieldRegistryReadOnlyView(),
-			this.getMethodRegistryReadOnlyView(),
-			this,
-			outputTarget,
-			compressionFlag,
-			deleteEmptyDirectories,
-			useUtf8Bom,
-			globalTimestamp,
-			logger,
-			scriptContext,
-			resolver,
-			scriptContext.getFixedClassManager(),
-			mergedReferenceGraph,
-			this.fileAdaptor,
-			this.status
-		);
+		try {
+			new WorkspaceWriter(
+				this.workspaceClasses,
+				this.moduleInfoNodes,
+				this.allArchiveNodes,
+				this.nestedArchives,
+				this.skippedClassResources,
+				this.skippedXmlResources,
+				this.skippedYamlResources,
+				this.skippedPropertiesResources,
+				this.deletedResources,
+				this.jadFileToArchiveNodeMap,
+				this.xmlResources,
+				this.yamlResources,
+				this.propertiesResources,
+				this.archiveToOutputFileMap,
+				this.customJadOutputPaths,
+				this.customXmlOutputPaths,
+				this.customYamlOutputPaths,
+				this.customPropertiesOutputPaths,
+				this.getPackageRenameMap(),
+				this.getClassNameToInternalNameMap(),
+				this.getInternalToBinaryNameMap(),
+				this.getFieldRegistryReadOnlyView(),
+				this.getMethodRegistryReadOnlyView(),
+				this,
+				outputTarget,
+				compressionFlag,
+				deleteEmptyDirectories,
+				useUtf8Bom,
+				globalTimestamp,
+				logger,
+				scriptContext,
+				resolver,
+				scriptContext.getFixedClassManager(),
+				mergedReferenceGraph,
+				this.fileAdaptor,
+				this.status
+			);
+		} catch (ProcessingException saveError) {
+			logger.fatal(I18n.t("ERROR:"), saveError.getMessage());
+			return;
+		}
 		consumer.accept();
 	}
 

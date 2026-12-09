@@ -2361,6 +2361,7 @@ public class InstructionListNode extends StructureNode {
 					if (endFrame != null
 						&& nextFrame != null
 						&& targetLabel != this.instructions.get(nextInstructionIndex)
+						&& endFrame.getStackSize() == nextFrame.getStackSize()
 						&& (endFrame.isFullyCompatibleWith(typeResolver, nextFrame, monitorStackTypes, keepBalancedLocks, analysisContext) || !licenseVerified)
 						&& endFrame.getInitializationLabel() == nextFrame.getInitializationLabel()) {
 						LabeledInstructionBlockPatch gotoPatch = new LabeledInstructionBlockPatch(true, targetLabel, null, gotoNode.getEndIndex() - 1, 1, 0);

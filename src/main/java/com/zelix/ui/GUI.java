@@ -509,15 +509,12 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 					GUI.this.resetCursorSafety();
 					if (completionCallback == null) {
 						GUI.this.setDisable(false);
+					} else {
+						completionCallback.accept();
 					}
 				}
 			};
-			new Thread(() -> {
-				this.workspace.writeWorkspace(1, false, false, null, outputFile, logger, script, writeCallback);
-				if (completionCallback != null) {
-					completionCallback.accept();
-				}
-			}).start();
+			new Thread(() -> this.workspace.writeWorkspace(1, false, false, null, outputFile, logger, script, writeCallback)).start();
 		}
 	}
 
