@@ -1,0 +1,453 @@
+ (A)	 (A)
+ (A) 	 (A) 
+ (B)	 (B)
+ (B) : length=	 (B) : 长度=
+ (C)	 (C)
+ (C) 	 (C) 
+ (D)	 (D)
+ (D) : length=	 (D) : 长度=
+ (E) 	 (E) 
+ (F) : length=	 (F) : 长度=
+ :  Invalid tag '	 :  无效标签 '
+ :  parameter 	 :  参数 
+ : Class 	 : 类 
+ : Invalid attribute : 	 : 无效的属性 : 
+ : Parameter '	 : 参数 '
+ : length=	 : 长度=
+ : tag=	 : 标签=
+ See \"	 参见 \"
+ Using \"	 使用 \"
+ and a 	 和一个 
+ because \"	 因为 \"
+ by '	 由 '
+ by class '	，由类 '
+ bytes shown	 字节已显示
+ class '	 类 '
+ class \"	 类 \"
+ classpath or class file selections.	 类路径或类文件选择。
+ clause '	 子句 '
+ could not be found.	 无法找到。
+ dependent on '	 依赖于 '
+ detected. File 	 已被检测到。文件 
+ does not appear in '	 未出现在 '
+ entry at 	 条目，位于 
+ exclusion parameters:	 排除参数：
+ fields named \"	 个字段名为 \"
+ file '	 文件 '
+ file name.	 文件名。
+ followed by '	，后接 '
+ format : '	 格式 : '
+ in '	 在 '
+ in a '	 在某个 '
+ in class 	，位于类 
+ in class '	 在类 '
+ in file '	，文件 '
+ in interface '	 在接口 '
+ in method '	，位于方法 '
+ is invalid (1)	 无效 (1)
+ is invalid (2)	 无效 (2)
+ method '	 方法 '
+ method \"	 方法 \"
+ must not be null	 不能为 null
+ name '	 名称 '
+ names '	 名称 '
+ no corresponding 	 没有对应的 
+ processors available.	 个处理器可用。
+ renamed to '	 重命名为 '
+ specification. \"+\" ignored.	 规范中。 \"+\" 已忽略。
+ statement and ignore \"	 语句，并忽略 \"
+ to '	 改为 '
+ used. File 	 已使用。文件 
+ while analysing '	 当时正在分析 '
+ with length 	 长度为 
+' (1). (new=	' (1)。(new=
+' (2). (new=	' (2). (new=
+' (2a)	' (2a)
+' (3). (original=	' (3)。(原始值=
+' (3a)	' (3a)
+' (4). (original=	' (4). (original=
+' (4a)	' (4a)
+' (5). (original=	' (5)。(original=
+' (5a)	' (5a)
+' (6a)	' (6a)
+' (7a)	' (7a)
+' (A)	' (A)
+' (A) : 	' (A) : 
+' (A)'. See '	' (A)'。参见 '
+' (B)	' (B)
+' (B) : 	' (B) : 
+' (C)	' (C)
+' (C) : 	' (C) : 
+' (D)	' (D)
+' (E)	' (E)
+' (G)	' (G)
+' : Related to '	'：与 '
+' : class '	' : 类 '
+' : java.home='	' : java.home='
+' <clinit> : 	' <clinit> : 
+' accesses a 	' 访问了 
+' accesses it	' 访问了它
+' already exists	' 已存在
+' already exists. : 	' 已存在。 : 
+' and 	' 和 
+' and '	' 与 '
+' appear as '	' 显示为 '
+' appears in a '	' 出现在一个 '
+' as expected.	'，这与预期不符。
+' as specified.	'，与规范一致。
+' at 	' 位于 
+' at line 	'，位于行 
+' attribute in 	' 属性，位于 
+' because '	'，因为 '
+' because : \"	' 因为 : \"
+' because of '	'，因为 '
+' but 	'，但是 
+' but '	'，但 '
+' by '	' 由 '
+' call	' 调用
+' changed to '	' 更改为 '
+' character : '	' 字符 : '
+' clause as a 	' 子句作为 
+' command : '	' 命令：'
+' contains a '	' 包含一个 '
+' contains the '	' 包含 '
+' contents.	' 的内容。
+' deleted.	' 已删除。
+' detected. File 	' 已检测到。文件 
+' extends '	' 继承自 '
+' for 	' 用于 
+' for '	' 用于 '
+' for MemberClass: '	' 用于 MemberClass: '
+' for possible 	'，以查找可能的 
+' from 	'，从 
+' from '	' 来自 '
+' has type '	'，其类型为 '
+' ignored in '	' 被忽略，位于 '
+' ignored.	' 已忽略。
+' implements '	' 实现了 '
+' in 	'，位于 
+' in '	'，位于 '
+' in class 	'，位于类 
+' in class '	'，位于类 '
+' in file 	'，位于文件 
+' in file '	'，位于文件 '
+' in files '	'，位于文件 '
+' in manifest	' 在 Manifest 文件中
+' in method '	'，位于方法 '
+' into 	' 转换为 
+' into '	' 到 '
+' is 	' 是 
+' is a directory	' 是一个目录
+' is excluded. (1)	' 已被排除。 (1)
+' is excluded. (2)	' 已被排除。 (2)
+' is present.	' 存在。
+' mapped to '	' 映射到 '
+' maps to '	' 映射到 '
+' not found	' 未找到
+' not found.	' 未找到。
+' not found. (A)	' 未找到。(A)
+' not found. (B)	' 未找到。 (B)
+' not found. (C)	' 未找到。(C)
+' not found. (D)	' 未找到。 (D)
+' not found. (E)	' 未找到。(E)
+' not found. (G)	' 未找到。 (G)
+' of class '	'，属于类 '
+' opened from 	'，打开自 
+' or '	' 或 '
+' parameter : '	' 参数：'
+' rather than '	' 而不是 '
+' renamed to '	' 重命名为 '
+' replacing '	' 替换了 '
+' saved to '	' 已保存到 '
+' says 	' 显示 
+' specified as a	' 被指定为
+' specified by '	'，由 '
+' specified in '	' 被指定于 '
+' specifies class '	' 指定了类 '
+' statement : '	' 语句 : '
+' statement.	' 语句。
+' statement. (5)	' 语句。(5)
+' statement. (6)	' 语句。 (6)
+' suffix.	' 后缀。
+' tag	' 标签
+' tag '	' 标签 '
+' to '	' 改为 '
+' was created 	' 在创建时 
+' will replace '	' 将替换 '
+' without a matching '	'，没有匹配的 '
+' would clash	' 将会冲突
+' would clash (A)	' 将会冲突 (A)
+' would clash (B)	' 会冲突 (B)
+' written to '	' 写入到 '
+'.  Class '	'。类 '
+'. (A)	'. (A)
+'. (B)	'. (B)
+'. (C)	'。(C)
+'. (D)	'。(D)
+'. (E)	'. (E)
+'. (F)	'. (F)
+'. (G)	'。(G)
+'. (H)	'。(H)
+'. (I)	'. (I)
+'. (J)	'. (J)
+'. (a)	'。(a)
+'. (b)	'。(b)
+'. (c)	'. (c)
+'. (d)	'. (d)
+'. Both '	'。两者 '
+'. Clash with '	'。与以下项冲突: '
+'. Class '	'。类 '
+'. Line number 	'。行号 
+'. Only 	'。仅 
+'. Renaming to '	'。正在重命名为 '
+'. String '	'。String '
+'. Unbalanced '\"' characters.	'。'\"' 字符不成对。
+'container.	'container.
+'d.	'd.
+()' in '	()'，位于 '
+()' in class '	()'，位于类 '
+(IJ)I	(IJ)I
+(IJ)J	(IJ)J
+) : 'Flow Obfuscation'	)：'Flow Obfuscation'
+)' in '	)'，在 '
+)' in class '	)'，位于类 '
+)\" in class \"	)\"，位于类 \"
+, base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], I18n.t(	, base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], I18n.t(
+, column 	，列 
+, desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, I18n.t(	, desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, I18n.t(
+, encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], I18n.t(	, encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], I18n.t(
+, instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t(
+, instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(
+, instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, I18n.t(
+, instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(
+, new=	, new=
+.  Encountered: 	.  遇到: 
+. '**' not supported.	. '**' 不受支持。
+. Both 	. 两者 
+. Both '	。两者 '
+//Appending '	//正在附加 '
+//Using '	//使用 '
+<ALPHANUMERIC_LITERAL>	<ALPHANUMERIC_LITERAL>
+<DIGIT>	<DIGIT>
+<EOF>	<EOF>
+<EOF> 	<EOF> 
+<INTEGER>	<INTEGER>
+<INTEGER_LITERAL>	<INTEGER_LITERAL>
+<LETTER>	<LETTER>
+<NAME>	<NAME>
+<PART_LETTER>	<PART_LETTER>
+<SINGLE_LINE_COMMENT>	<SINGLE_LINE_COMMENT>
+<WILDCARD_NAME>	<WILDCARD_NAME>
+<WILDCARD_TYPE>	<WILDCARD_TYPE>
+<token of kind 10>	<token of kind 10>
+<token of kind 74>	<种类 74 的记号>
+AutoReflectionClass:	AutoReflectionClass:
+Classes \"	类 \"
+Component '	组件 '
+Directory '	文件夹 '
+Fields \"	字段 \"
+Files '	文件 '
+ForwardClass:	ForwardClass:
+Invalid '	无效的 '
+Licensee:                                            	被许可方:                                            
+MemberClass: '	MemberClass: '
+MethodParameterChangeClasses:	MethodParameterChangeClasses:
+Methods '	方法 '
+NOTE: 	注意：
+ObfuscateReferencesClass:	ObfuscateReferencesClass:
+Package \"	包 \"
+Path '	路径 '
+ProGuard '	ProGuard '
+Property '	属性 '
+Reading '	正在读取 '
+See '	请参阅 '
+TraceBackClass:	TraceBackClass:
+Two '	两个 '
+Type '	类型 '
+Value '	值 '
+ZKM Script	ZKM Script
+\" (A)	\" (A)
+\" (B)	\" (B)
+\" (ascii 	\" (ASCII 
+\" and \"	\" 和 \"
+\" and not \"	\"，而不是 \"
+\" and package \"	\" 和包 \"
+\" appears 	\" 出现了 
+\" appears after \"	\" 晚于 \"
+\" because method \"	\"，因为方法 \"
+\" because of \"	\"，原因在于 \"
+\" but package '	\"，但包 '
+\" changed to +\"	\" 更改为 +\"
+\" changed to -\"	\" 更改为 -\"
+\" clashes with \"	\" 与 \" 冲突
+\" clashing with \"	\" 与 \" 冲突
+\" converted to \"	\" 转换为 \"
+\" for class \"	\"，所属类为 \"
+\" for possible 	\"，以便找出可能的 
+\" ignored.	\" 被忽略。
+\" in '	\" 在 '
+\" in \"	\"，位于 \"
+\" in class \"	\"，位于类 \"
+\" in log \"	\"，位于日志 \"
+\" in log.	\" 在日志中。
+\" not found. : \"	\" 未找到。：\"
+\" to \"	\" 为 \"
+\" whose fields 	\" 的字段 
+\" whose methods 	\"，其方法 
+\"-adaptclassstrings\"	\"-adaptclassstrings\"
+\"-adaptkotlinmetadata\"	\"-adaptkotlinmetadata\"
+\"-adaptresourcefilecontents\"	\"-adaptresourcefilecontents\"
+\"-adaptresourcefilenames\"	\"-adaptresourcefilenames\"
+\"-addconfigurationdebugging\"	\"-addconfigurationdebugging\"
+\"-allowaccessmodification\"	\"-allowaccessmodification\"
+\"-android\"	\"-android\"
+\"-applymapping\"	\"-applymapping\"
+\"-assumenoescapingparameters\"	\"-assumenoescapingparameters\"
+\"-assumenoexternalreturnvalues\"	\"-assumenoexternalreturnvalues\"
+\"-assumenoexternalsideeffects\"	\"-assumenoexternalsideeffects\"
+\"-assumenosideeffects\"	\"-assumenosideeffects\"
+\"-assumevalues\"	\"-assumevalues\"
+\"-basedirectory\"	\"-basedirectory\"
+\"-classobfuscationdictionary\"	\"-classobfuscationdictionary\"
+\"-dontcompress\"	\"-dontcompress\"
+\"-dontnote\"	\"-dontnote\"
+\"-dontobfuscate\"	\"-dontobfuscate\"
+\"-dontoptimize\"	\"-dontoptimize\"
+\"-dontpreverify\"	\"-dontpreverify\"
+\"-dontprocesskotlinmetadata\"	\"-dontprocesskotlinmetadata\"
+\"-dontshrink\"	\"-dontshrink\"
+\"-dontskipnonpubliclibraryclasses\"	\"-dontskipnonpubliclibraryclasses\"
+\"-dontskipnonpubliclibraryclassmembers\"	\"-dontskipnonpubliclibraryclassmembers\"
+\"-dontusemixedcaseclassnames\"	\"-dontusemixedcaseclassnames\"
+\"-dontwarn\"	\"-dontwarn\"
+\"-dump\"	\"-dump\"
+\"-flattenpackagehierarchy\"	\"-flattenpackagehierarchy\"
+\"-forceprocessing\"	\"-forceprocessing\"
+\"-if\"	\"-if\"
+\"-ignorewarnings\"	\"-ignorewarnings\"
+\"-include\"	\"-include\"
+\"-injars\"	\"-injars\"
+\"-keep\"	\"-keep\"
+\"-keepattributes\"	\"-keepattributes\"
+\"-keepclasseswithmembernames\"	\"-keepclasseswithmembernames\"
+\"-keepclasseswithmembers\"	\"-keepclasseswithmembers\"
+\"-keepclassmembernames\"	\"-keepclassmembernames\"
+\"-keepclassmembers\"	\"-keepclassmembers\"
+\"-keepcode\"	\"-keepcode\"
+\"-keepdirectories\"	\"-keepdirectories\"
+\"-keepkotlinmetadata\"	\"-keepkotlinmetadata\"
+\"-keepnames\"	\"-keepnames\"
+\"-keeppackagenames\"	\"-keeppackagenames\"
+\"-keepparameternames\"	\"-keepparameternames\"
+\"-libraryjars\"	\"-libraryjars\"
+\"-mergeinterfacesaggressively\"	\"-mergeinterfacesaggressively\"
+\"-microedition\"	\"-microedition\"
+\"-obfuscationdictionary\"	\"-obfuscationdictionary\"
+\"-optimizationpasses\"	\"-optimizationpasses\"
+\"-optimizations\"	\"-optimizations\"
+\"-outjars\"	\"-outjars\"
+\"-overloadaggressively\"	\"-overloadaggressively\"
+\"-packageobfuscationdictionary\"	\"-packageobfuscationdictionary\"
+\"-printconfiguration\"	\"-printconfiguration\"
+\"-printmapping\"	\"-printmapping\"
+\"-printseeds\"	\"-printseeds\"
+\"-printusage\"	\"-printusage\"
+\"-renamesourcefileattribute\"	\"-renamesourcefileattribute\"
+\"-repackageclasses\"	\"-repackageclasses\"
+\"-skipnonpubliclibraryclasses\"	\"-skipnonpubliclibraryclasses\"
+\"-target\"	\"-target\"
+\"-useuniqueclassmembernames\"	\"-useuniqueclassmembernames\"
+\"-verbose\"	\"-verbose\"
+\"-whyareyoukeeping\"	\"-whyareyoukeeping\"
+\"-zipalign\"	\"-zipalign\"
+\". Change log '	\". Change log '
+\". Class name \"	\"。类名 \"
+\"<clinit>\"	\"<clinit>\"
+\"<fields>\"	\"<fields>\"
+\"<init>\"	\"<init>\"
+\"<methods>\"	\"<methods>\"
+\"@interface\"	\"@interface\"
+\"AutoReflectionClass:\"	\"AutoReflectionClass:\"
+\"Class:\"	\"Class:\"
+\"Data:\"	\"Data:\"
+\"FieldsOf:\"	\"FieldsOf:\"
+\"ForwardClass:\"	\"ForwardClass:\"
+\"LineNumbersOf:\"	\"LineNumbersOf:\"
+\"Manufactured:\"	\"Manufactured:\"
+\"MemberClass:\"	\"MemberClass:\"
+\"MethodParameterChangeClasses:\"	\"MethodParameterChangeClasses:\"
+\"MethodsOf:\"	\"MethodsOf:\"
+\"Module:\"	\"Module:\"
+\"NameNotChanged\"	\"NameNotChanged\"
+\"ObfuscateReferencesClass:\"	\"ObfuscateReferencesClass:\"
+\"Package:\"	\"Package:\"
+\"SignatureNotChanged:\"	\"SignatureNotChanged:\"
+\"SignatureNotChanged\"	\"SignatureNotChanged\"
+\"Source:\"	\"Source:\"
+\"TraceBackClass:\"	\"TraceBackClass:\"
+\"\\f\"	\"\\f\"
+\"\\n\"	\"\\n\"
+\"\\r\"	\"\\r\"
+\"\\t\"	\"\\t\"
+\"\\ufeff\"	\"\\ufeff\"
+\"abstract\"	\"abstract\"
+\"aggressive\"	\"aggressive\"
+\"allowobfuscation\"	\"allowobfuscation\"
+\"allowoptimization\"	\"allowoptimization\"
+\"allowshrinking\"	\"allowshrinking\"
+\"and\"	\"and\"
+\"annotation\"	\"annotation\"
+\"bridge\"	\"bridge\"
+\"class\"	\"class\"
+\"enhanced\"	\"enhanced\"
+\"enum\"	\"enum\"
+\"exclude\"	\"exclude\"
+\"execute\"	\"execute\"
+\"extends\"	\"extends\"
+\"false\"	\"false\"
+\"final\"	\"final\"
+\"heavy\"	\"heavy\"
+\"implements\"	\"implements\"
+\"includecode\"	\"includecode\"
+\"includedescriptorclasses\"	\"includedescriptorclasses\"
+\"interface\"	\"interface\"
+\"light\"	\"light\"
+\"module-info\"	\"module-info\"
+\"native\"	\"native\"
+\"none\"	\"none\"
+\"normal\"	\"normal\"
+\"package-info\"	\"package-info\"
+\"private\"	\"private\"
+\"protected\"	\"protected\"
+\"public\"	\"public\"
+\"static\"	\"static\"
+\"strictfp\"	\"strictfp\"
+\"synchronized\"	\"synchronized\"
+\"synthetic\"	\"synthetic\"
+\"transient\"	\"transient\"
+\"true\"	\"true\"
+\"volatile\"	\"volatile\"
+\tAdding '	\t正在添加 '
+\tChanging class '	\t正在更改类 '
+\tChanging classpath	\t正在更改类路径
+\tClass '	\t类 '
+\tFile '		文件 '
+\tMatching class \"	\t正在匹配类 \"
+\tXML file '	\tXML 文件 '
+\tafter : \"		之后 : \"
+\tat line 	\t位于行 
+after : \"	之后为：\"
+another class	另一个类
+bytes used.	字节已使用。
+class '	类 '
+file '	文件 '
+has a type	有类型
+have types	具有类型
+is not	不是
+other classes	其他类
+parameter obfuscated.	参数已混淆。
+reference in '	引用，位于 '
+unexpected <EOF> 	意外的 <EOF> 
+while inside a 	，当前处于 
+}\" clash with \"{	}\" 发生冲突，与 \"{
+}\" in '	}\"，在 '

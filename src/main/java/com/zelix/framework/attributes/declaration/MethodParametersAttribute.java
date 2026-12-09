@@ -45,7 +45,7 @@ public class MethodParametersAttribute extends AbstractAttributeNode {
 			} else {
 				super.isParsedSuccessfully = false;
 				super.rawData = attributeBytes;
-				printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + " : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + I18n.t(" : length=") + this.length);
 			}
 		} catch (IOException ignored) {
 			super.isParsedSuccessfully = false;

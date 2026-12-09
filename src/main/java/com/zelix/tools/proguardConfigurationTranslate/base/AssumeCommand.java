@@ -33,7 +33,7 @@ public abstract class AssumeCommand extends BasePatternCommand {
 		for (BasePatternCommand.TranslatedClassSpec translatedSpec : super.translatedSpecs) {
 			String classPattern = translatedSpec.getPattern();
 			if (super.memberSpecs.size() == 0) {
-				scriptTranslator.logWarning("ProGuard '" + this.getProguardCommandName() + "' at line " + this.getLineNumber() + I18n.t(" requires a method specification."));
+				scriptTranslator.logWarning("ProGuard '" + this.getProguardCommandName() + I18n.t("' at line ") + this.getLineNumber() + I18n.t(" requires a method specification."));
 			} else {
 				for (String memberSpec : super.memberSpecs) {
 					String classMemberPattern = classPattern + ' ' + memberSpec + "";

@@ -25,7 +25,7 @@ public class OutJars extends KeepCommand {
 			Set<String> jarPaths = classPathEntry.getJarPaths();
 			scriptTranslator.addOutputArchives(jarPaths);
 			if (classPathEntry.hasFileFilters()) {
-				scriptTranslator.logWarning(I18n.t("Filters not supported in ProGuard '") + this.getProguardCommandName() + "' command : '" + classPathEntry.buildJarPathsAndFilters() + "'");
+				scriptTranslator.logWarning(I18n.t("Filters not supported in ProGuard '") + this.getProguardCommandName() + I18n.t("' command : '") + classPathEntry.buildJarPathsAndFilters() + "'");
 			}
 		}
 	}

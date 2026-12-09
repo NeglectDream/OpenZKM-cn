@@ -133,9 +133,9 @@ public class ClasspathStatement extends ScriptCommand {
 		AtomicReference<String> jrtFsRef = new AtomicReference<>();
 		if (classpathManager.initializeBootClasspath(jrtFsRef, legacyBootCpRef)) {
 			if (!jrtFsRef.isNull()) {
-				writer.println(AbstractScriptNode.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (E)"));
+				writer.println(AbstractScriptNode.getTimestampPrefix() + I18n.t(" Using \"") + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (E)"));
 			} else if (!legacyBootCpRef.isNull()) {
-				writer.println(AbstractScriptNode.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (F)"));
+				writer.println(AbstractScriptNode.getTimestampPrefix() + I18n.t(" Using \"") + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (F)"));
 			}
 		}
 
@@ -161,12 +161,12 @@ public class ClasspathStatement extends ScriptCommand {
 			);
 		} else if (!legacyBootCpRef.isNull()) {
 			String legacyBootCp = legacyBootCpRef.get();
-			writer.println("\tAdding '" + legacyBootCp + I18n.t("' to classpath. Must be able to find java.lang.Object."));
+			writer.println(I18n.t("\tAdding '") + legacyBootCp + I18n.t("' to classpath. Must be able to find java.lang.Object."));
 		}
 
 		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
 		if (scriptContext.isVerbose()) {
-			writer.println("\tChanging classpath" + (this.multiReleaseVersion == null ? "" : I18n.t(" for multi-release version ") + this.multiReleaseVersion) + "...");
+			writer.println(I18n.t("\tChanging classpath") + (this.multiReleaseVersion == null ? "" : I18n.t(" for multi-release version ") + this.multiReleaseVersion) + "...");
 			writer.println("\tfrom\t\"" + oldClasspath + "\"");
 			writer.println("\tto\t\"" + classpathManager.getResolvedClasspath() + "\"");
 		}

@@ -335,7 +335,7 @@ public class ObfuscateStatement extends ChangeLogFile {
 						+ this.getCommandName()
 						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()
-						+ " could not be found."
+						+ I18n.t(" could not be found.")
 				);
 			}
 		}
@@ -439,7 +439,7 @@ public class ObfuscateStatement extends ChangeLogFile {
 					scriptContext.logWarning(
 						I18n.t("\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionPackage\" has a value of \"")
 							+ config.autoReflectionPackage
-							+ "\" in \""
+							+ I18n.t("\" in \"")
 							+ this.getCommandName()
 							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
@@ -451,7 +451,7 @@ public class ObfuscateStatement extends ChangeLogFile {
 					scriptContext.logWarning(
 						I18n.t("\"autoReflectionHandling\" is set to \"none\" but \"autoReflectionHash\" has a value of \"")
 							+ config.autoReflectionHash
-							+ "\" in \""
+							+ I18n.t("\" in \"")
 							+ this.getCommandName()
 							+ I18n.t("\" statement at line ")
 							+ this.getLineNumber()
@@ -464,7 +464,7 @@ public class ObfuscateStatement extends ChangeLogFile {
 				scriptContext.logWarning(
 					I18n.t("\"obfuscateReferences\" is set to \"none\" but \"obfuscateReferencesPackage\" has a value of \"")
 						+ config.obfuscateReferencesPackage
-						+ "\" in \""
+						+ I18n.t("\" in \"")
 						+ this.getCommandName()
 						+ I18n.t("\" statement at line ")
 						+ this.getLineNumber()

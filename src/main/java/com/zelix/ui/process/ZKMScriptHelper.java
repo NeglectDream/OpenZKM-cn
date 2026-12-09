@@ -691,7 +691,7 @@ public class ZKMScriptHelper extends ScriptWriterContext {
 				new CopyablePrompt(
 					this.zkmscriptHelper.gui,
 					I18n.t("Classpath Error"),
-					I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found"
+					I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found")
 				);
 				this.zkmscriptHelper.restoreGui();
 			} catch (FileException fileException) {

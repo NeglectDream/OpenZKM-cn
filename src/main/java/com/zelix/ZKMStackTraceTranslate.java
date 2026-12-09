@@ -228,7 +228,7 @@ public class ZKMStackTraceTranslate extends ErrorMessages {
 
 		for (String changeLogFileName : changeLogFileNames) {
 			if (changeLogFileName == null) {
-				throw new IllegalArgumentException(I18n.t("Change log file name ") + fileIndex + " must not be null");
+				throw new IllegalArgumentException(I18n.t("Change log file name ") + fileIndex + I18n.t(" must not be null"));
 			}
 
 			this.changeLogFileNames.add(changeLogFileName);

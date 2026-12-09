@@ -83,7 +83,7 @@ public abstract class BaseKeepCommand extends BasePatternCommand implements Keep
 							signatureClassesSuffix = " +signatureClasses";
 						} else {
 							scriptTranslator.logWarning(
-								I18n.t("ProGuard keep modifier 'includedescriptorclasses' is not supported for fields in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + "."
+								I18n.t("ProGuard keep modifier 'includedescriptorclasses' is not supported for fields in '") + this.getProguardCommandName() + I18n.t("' at line ") + this.getLineNumber() + "."
 							);
 						}
 					}

@@ -174,7 +174,7 @@ public class StylesExpression implements LayoutExpression {
 
 				this.operands.add(operand);
 				if (this.operands.size() > 1 && operand.isContainerReference()) {
-					return I18n.t("Parse error. Only the first operand can be container relative : '") + token + "' in '" + this.expression + "'";
+					return I18n.t("Parse error. Only the first operand can be container relative : '") + token + I18n.t("' in '") + this.expression + "'";
 				}
 			}
 		}

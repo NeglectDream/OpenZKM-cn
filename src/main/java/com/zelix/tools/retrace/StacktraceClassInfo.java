@@ -45,14 +45,14 @@ public class StacktraceClassInfo implements StacktraceLine {
 				MethodNode methodNode = this.classNode.findMethodNode(methodSignature);
 				if (methodNode == null) {
 					if (classNotInChangeLog) {
-						element.setError(I18n.t("Method '") + methodSignature.toHumanReadableString() + "' in class '" + binaryClassName + "' not found.");
+						element.setError(I18n.t("Method '") + methodSignature.toHumanReadableString() + I18n.t("' in class '") + binaryClassName + I18n.t("' not found."));
 						return;
 					}
 
 					throw new StacktraceAnalysisException(
 						I18n.t("Error analyzing '")
 							+ element.getLine()
-							+ "'. Class '"
+							+ I18n.t("'. Class '")
 							+ this.classNode.getBinaryName()
 							+ I18n.t("' contains no matching method '")
 							+ methodSignature.toHumanReadableString()
@@ -113,7 +113,7 @@ public class StacktraceClassInfo implements StacktraceLine {
 				throw new StacktraceAnalysisException(
 					I18n.t("Error analyzing '")
 						+ this.element.getLine()
-						+ "'. Class '"
+						+ I18n.t("'. Class '")
 						+ classNode.getBinaryName()
 						+ I18n.t("' contains no matching method '")
 						+ this.element.getMethodName()

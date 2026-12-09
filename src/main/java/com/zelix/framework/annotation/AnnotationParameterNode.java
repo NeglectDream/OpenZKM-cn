@@ -45,7 +45,7 @@ public class AnnotationParameterNode extends StructureNode implements SimpleRefe
 			}
 		} else {
 			this.valid = false;
-			this.errorMessage = I18n.t("Invalid component name index : ") + nameIndex + (nameEntry != null ? " : tag=" + nameEntry.getTypeTag() + " : \"" + nameEntry.toDisplayString() + "\"" : "");
+			this.errorMessage = I18n.t("Invalid component name index : ") + nameIndex + (nameEntry != null ? I18n.t(" : tag=") + nameEntry.getTypeTag() + " : \"" + nameEntry.toDisplayString() + "\"" : "");
 		}
 	}
 

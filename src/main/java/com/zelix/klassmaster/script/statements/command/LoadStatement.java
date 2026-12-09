@@ -103,7 +103,7 @@ public class LoadStatement extends ScriptCommand {
 					"\""
 						+ pathFile.getAbsolutePath()
 						+ I18n.t("\" does not exist")
-						+ (normalizedPath.endsWith("**") ? ". '**' not supported." : "")
+						+ (normalizedPath.endsWith("**") ? I18n.t(". '**' not supported.") : "")
 						+ I18n.t(" Specified path was '")
 						+ path
 						+ I18n.t("' Default directory was '")
@@ -167,7 +167,7 @@ public class LoadStatement extends ScriptCommand {
 					} else {
 						String normalizedSkipPath = StringUtils.replace(pathText.replace('\\', '/'), "!/", "!");
 						if (!normalizedSkipPath.equals(pathText)) {
-							scriptContext.logMessage("-\"" + pathText + "\" changed to -\"" + normalizedSkipPath + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
+							scriptContext.logMessage("-\"" + pathText + I18n.t("\" changed to -\"") + normalizedSkipPath + I18n.t("\" in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
 						}
 
 						this.addPathToSet(normalizedSkipPath, complexSkipPaths, scriptContext);
@@ -178,7 +178,7 @@ public class LoadStatement extends ScriptCommand {
 					} else {
 						String normalizedUnskipPath = StringUtils.replace(pathText.replace('\\', '/'), "!/", "!");
 						if (!normalizedUnskipPath.equals(pathText)) {
-							scriptContext.logMessage("+\"" + pathText + "\" changed to +\"" + normalizedUnskipPath + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
+							scriptContext.logMessage("+\"" + pathText + I18n.t("\" changed to +\"") + normalizedUnskipPath + I18n.t("\" in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
 						}
 
 						this.addPathToSet(normalizedUnskipPath, complexUnskipPaths, scriptContext);
@@ -198,7 +198,7 @@ public class LoadStatement extends ScriptCommand {
 						scriptContext.logWarning(
 							I18n.t("Extra 'expectedInitial_SHA256' value '")
 								+ loadParameter.getValue(0)
-								+ "' in '"
+								+ I18n.t("' in '")
 								+ this.getCommandName()
 								+ I18n.t("' statement. First value '")
 								+ existingInitialHash
@@ -213,7 +213,7 @@ public class LoadStatement extends ScriptCommand {
 						scriptContext.logWarning(
 							I18n.t("Extra 'expectedFinal_SHA256' value '")
 								+ loadParameter.getValue(0)
-								+ "' in '"
+								+ I18n.t("' in '")
 								+ this.getCommandName()
 								+ I18n.t("' statement. First value '")
 								+ existingFinalHash
@@ -275,7 +275,7 @@ public class LoadStatement extends ScriptCommand {
 
 	private void addPathToSet(String path, Set<String> pathSet, ScriptContext scriptContext) {
 		if (path.length() == 0) {
-			scriptContext.logFatalError(I18n.t("Empty file path \"") + path + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
+			scriptContext.logFatalError(I18n.t("Empty file path \"") + path + I18n.t("\" in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + ".");
 		} else if (!pathSet.add(path)) {
 			scriptContext.logWarning(
 				"\"" + path + I18n.t("\" appears more than once in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + I18n.t(". First occurrence will be used.")
@@ -505,7 +505,7 @@ public class LoadStatement extends ScriptCommand {
 			} else {
 				if (Options.ZKM_REPRODUCIBLE_RANDOM && !Options.ZKM_USE_PARALLEL && scriptContext.isVerbose()) {
 					String sha256Hash = this.calculateSha256(file, scriptContext);
-					scriptContext.getWriter().println("\tFile '" + file.getAbsolutePath() + I18n.t("' has SHA256 hash '") + sha256Hash + "'");
+					scriptContext.getWriter().println(I18n.t("\tFile '") + file.getAbsolutePath() + I18n.t("' has SHA256 hash '") + sha256Hash + "'");
 				}
 
 				boolean archiveDetected = false;
@@ -666,9 +666,9 @@ public class LoadStatement extends ScriptCommand {
 
 	private void logUnmatchedPatternWarning(String pattern, String clauseName, AbstractLogger logger) {
 		if (pattern.toLowerCase().endsWith(".class")) {
-			logger.warn(I18n.t("WARNING:"), clauseName + " clause '" + pattern + I18n.t("' not matched to any class"));
+			logger.warn(I18n.t("WARNING:"), clauseName + I18n.t(" clause '") + pattern + I18n.t("' not matched to any class"));
 		} else {
-			logger.warn(I18n.t("WARNING:"), clauseName + " clause '" + pattern + I18n.t("' not matched to any file"));
+			logger.warn(I18n.t("WARNING:"), clauseName + I18n.t(" clause '") + pattern + I18n.t("' not matched to any file"));
 		}
 	}
 }

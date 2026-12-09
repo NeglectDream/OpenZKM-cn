@@ -42,7 +42,7 @@ public class InJars extends KeepCommand {
 								+ filter
 								+ I18n.t("' preceded by negated filter with '")
 								+ previousNegatedSuffix
-								+ "' suffix."
+								+ I18n.t("' suffix.")
 						);
 					}
 				} else {
@@ -111,7 +111,7 @@ public class InJars extends KeepCommand {
 
 		if (classPathEntry.hasArchiveFilters()) {
 			scriptTranslator.logWarning(
-				I18n.t("Archive level filters not supported in ProGuard '") + this.getProguardCommandName() + "' command : '" + classPathEntry.buildArchiveFilterString() + "' ignored in '" + classPathEntry.buildJarPathsAndFilters() + "'"
+				I18n.t("Archive level filters not supported in ProGuard '") + this.getProguardCommandName() + I18n.t("' command : '") + classPathEntry.buildArchiveFilterString() + I18n.t("' ignored in '") + classPathEntry.buildJarPathsAndFilters() + "'"
 			);
 		}
 	}

@@ -67,12 +67,12 @@ public class ZKMChangeLogConvert {
 		if (!this.inputFile.exists() || this.inputFile.isDirectory()) {
 			System.out.println(I18n.t("File '") + this.inputFile.getAbsolutePath() + I18n.t("' doesn't exist or is a directory"));
 		} else if (this.outputFile.isDirectory()) {
-			System.out.println(I18n.t("File '") + this.outputFile.getAbsolutePath() + "' is a directory");
+			System.out.println(I18n.t("File '") + this.outputFile.getAbsolutePath() + I18n.t("' is a directory"));
 		} else {
 			AtomicReference<String> errorMessage = new AtomicReference<>();
 			this.convertChangeLog(errorMessage);
 			if (errorMessage.isNull()) {
-				System.out.println(I18n.t("Converted contents of '") + this.inputFile.getAbsolutePath() + "' written to '" + this.outputFile.getAbsolutePath() + "'");
+				System.out.println(I18n.t("Converted contents of '") + this.inputFile.getAbsolutePath() + I18n.t("' written to '") + this.outputFile.getAbsolutePath() + "'");
 			} else {
 				System.out.println(I18n.t("ERROR: ") + errorMessage.get());
 			}

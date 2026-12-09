@@ -41,7 +41,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				super.logWriter
-					.println(I18n.t("\tUNEXCLUDING from getting flow obfuscation fields class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+					.println(I18n.t("\tUNEXCLUDING from getting flow obfuscation fields class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 	}
@@ -53,9 +53,9 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				ClassNode methodOwner = methodNode.getMethodOwner();
 				String exclusionMessage = ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-					+ "\" in class \""
+					+ I18n.t("\" in class \"")
 					+ this.formatClassForDisplay(methodOwner)
-					+ "\" because of \""
+					+ I18n.t("\" because of \"")
 					+ reason
 					+ "\"";
 				super.logWriter.println(I18n.t("\tExcluding from flow obfuscation method \"") + exclusionMessage);
@@ -76,7 +76,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println(I18n.t("\tUNEXCLUDING from flow obfuscation class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from flow obfuscation class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -113,7 +113,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 			ClassNode removedClass = super.processableClasses.remove(classNode);
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tExcluding from getting flow obfuscation fields class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from getting flow obfuscation fields class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 	}
@@ -128,9 +128,9 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tUNEXCLUDING from flow obfuscation method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodOwner)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -161,7 +161,7 @@ public class FlowObfuscateExclude extends InclusionExclusionManager {
 		if (removedProcessableClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				String exclusionMessage = this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"";
+				String exclusionMessage = this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"";
 				super.logWriter.println(I18n.t("\tExcluding from flow obfuscation class \"") + exclusionMessage);
 				if (alsoExcludeExceptions || Options.ZKM_TREAT_EXCEPTION_OBFUSCATION_AS_FLOW_OBFUSCATION) {
 					super.logWriter.println(I18n.t("\tExcluding from exception obfuscation class \"") + exclusionMessage);

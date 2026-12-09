@@ -128,7 +128,7 @@ public class ClasspathScanner {
 							if (logger != null) {
 								logger.fatal(
 									I18n.t("FATAL ERROR:"),
-									I18n.t("Could not open ZipFile '") + nestedArchiveFile.getAbsolutePath() + "' in '" + TempFileManager.TEMP_DIRECTORY_PATH + "' : '" + entryPath + "' : " + zipFileException
+									I18n.t("Could not open ZipFile '") + nestedArchiveFile.getAbsolutePath() + I18n.t("' in '") + TempFileManager.TEMP_DIRECTORY_PATH + "' : '" + entryPath + "' : " + zipFileException
 								);
 							}
 						}

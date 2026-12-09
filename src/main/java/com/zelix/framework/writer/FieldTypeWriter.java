@@ -69,7 +69,7 @@ public class FieldTypeWriter extends MemberTypeWriter {
 
 		String lookupMessage = I18n.t("looking for field '")
 			+ fieldSignature.toRemappedString(null)
-			+ "' in class '"
+			+ I18n.t("' in class '")
 			+ GlobalUtils.internalToBinaryName(ownerName)
 			+ I18n.t("' which is referenced in class '")
 			+ this.getOwnerRawSourcePath()

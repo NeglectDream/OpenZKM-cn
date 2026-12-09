@@ -1,0 +1,141 @@
+ (A)
+ (C)
+ (E) 
+ : Class 
+ : length=
+ because \"
+ class '
+ could not be found.
+ does not appear in '
+ file name.
+ in a '
+ in interface '
+ method '
+ names '
+ specification. \"+\" ignored.
+ while analysing '
+' (2a)
+' (4a)
+' (7a)
+' (B)
+' (C) : 
+' : Related to '
+' accesses it
+' and '
+' as specified.
+' because '
+' but 
+' call
+' command : '
+' deleted.
+' for '
+' from '
+' ignored.
+' in '
+' in file '
+' into 
+' is excluded. (1)
+' maps to '
+' not found. (B)
+' not found. (G)
+' parameter : '
+' saved to '
+' specifies class '
+' statement. (6)
+' was created 
+' would clash (A)
+'. (A)
+'. (E)
+'. (I)
+'. (c)
+'. Class '
+'. Renaming to '
+()' in '
+) : 'Flow Obfuscation'
+),
+									cpEntries,
+									inheritance,
+									workspace,
+									1
+								),
+							cpEntries
+						)
+), cpEntries, inheritance, workspace, 1),
+						cpEntries
+					)
+,
+							bootstrapInstructions,
+							7,
+							5,
+							1,
+							bootstrapLocalVariables,
+							bootstrapTryCatchBlocks,
+							I18n.t(
+,
+							callSiteInstructions,
+							7,
+							5,
+							1,
+							callSiteLocalVariables,
+							callSiteTryCatchBlocks,
+							I18n.t(
+, desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, I18n.t(
+, instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(
+//Appending '
+<EOF> 
+<NAME>
+<SINGLE_LINE_COMMENT>
+Classes \"
+Directory '
+Invalid '
+Methods '
+ObfuscateReferencesClass:
+See '
+Value '
+\" (ascii 
+\" appears 
+\" because of \"
+\" clashes with \"
+\" for possible 
+\" in log \"
+\" whose fields 
+\"-adaptresourcefilecontents\"
+\"-android\"
+\"-assumenoescapingparameters\"
+\"-assumevalues\"
+\"-dontnote\"
+\"-dontprocesskotlinmetadata\"
+\"-dontwarn\"
+\"-forceprocessing\"
+\"-injars\"
+\"-keepclasseswithmembers\"
+\"-keepcode\"
+\"-keeppackagenames\"
+\"-microedition\"
+\"-outjars\"
+\"-printmapping\"
+\"-printusage\"
+\"-target\"
+\"-whyareyoukeeping\"
+\"<clinit>\"
+\"@interface\"
+\"FieldsOf:\"
+\"MemberClass:\"
+\"NameNotChanged\"
+\"SignatureNotChanged\"
+\"\\n\"
+\"abstract\"
+\"allowshrinking\"
+\"enhanced\"
+\"extends\"
+\"implements\"
+\"light\"
+\"none\"
+\"protected\"
+\"synchronized\"
+\"volatile\"
+\tFile '
+\tafter : \"
+another class
+is not
+parameter obfuscated.

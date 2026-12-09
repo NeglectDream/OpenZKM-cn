@@ -109,7 +109,7 @@ public class E4XmiHandler extends GenericXmlHandler {
 						String className = attributeValue.substring(classSeparatorIndex + 1);
 						ClassNode classNode = this.getWorkspaceClassNode(className);
 						if (classNode != null) {
-							String referenceContext = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag '" + attributeName + I18n.t("' attribute with value '") + attributeValue + "'";
+							String referenceContext = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag '") + attributeName + I18n.t("' attribute with value '") + attributeValue + "'";
 							classReferences.put(classNode, referenceContext);
 						}
 					}

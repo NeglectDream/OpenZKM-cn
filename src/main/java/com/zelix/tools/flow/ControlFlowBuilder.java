@@ -675,7 +675,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 					changeLogContext.logError(
 						I18n.t("The field '")
 							+ originalFieldName
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ classNode.getBinaryName()
 							+ I18n.t("' appears in the change log more than once but with different types.  You must distribute this application as a whole.")
 					);
@@ -936,7 +936,7 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 						AbstractClassNode fieldTypeClass = ClassHierarchyNode.getClassNodeByInternalName(fieldTypeInternalName);
 						if (fieldTypeClass == null || !grouping.containsCommonClass(fieldTypeClass)) {
 							errorMessage.set(
-								"Type '"
+								I18n.t("Type '")
 									+ GlobalUtils.internalToBinaryName(fieldTypeInternalName)
 									+ I18n.t("' appears in Flow Obfuscation ")
 									+ (traceBackClass ? "TraceBackClass:" : "ForwardClass:")
@@ -1060,22 +1060,22 @@ public class ControlFlowBuilder extends LicenseCheckConstants4 {
 			Set<FieldSignature> fieldSignatures = inheritance.getFieldSignatures(classNode);
 			Set<MethodParameterKey> methodParameterKeys = inheritance.getMethodParameterKeys(classNode);
 			if (fieldSignatures != null && fieldSignatures.contains(new FieldSignature(entry.getOriginalFieldName(), fieldDescriptor))) {
-				errorMessage.set(I18n.t("Field '") + humanReadableDescriptor + " " + entry.getOriginalFieldName() + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Field '") + humanReadableDescriptor + " " + entry.getOriginalFieldName() + I18n.t("' in class '") + originalClassName + alreadyUsedMessage);
 				return true;
 			} else if (entry.getOriginalSetterName() != null
 				&& methodParameterKeys != null
 				&& methodParameterKeys.contains(new MethodParameterKey(entry.getOriginalSetterName(), Condition.buildSetterMethodDescriptor(fieldDescriptor)))) {
-				errorMessage.set(I18n.t("Method '") + entry.getOriginalSetterName() + Condition.buildSetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Method '") + entry.getOriginalSetterName() + Condition.buildSetterMethodDescriptor(fieldDescriptor) + I18n.t("' in class '") + originalClassName + alreadyUsedMessage);
 				return true;
 			} else if (entry.getOriginalGetterName() != null
 				&& methodParameterKeys != null
 				&& methodParameterKeys.contains(new MethodParameterKey(entry.getOriginalGetterName(), Condition.buildGetterMethodDescriptor(fieldDescriptor)))) {
-				errorMessage.set(I18n.t("Method '") + entry.getOriginalGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Method '") + entry.getOriginalGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + I18n.t("' in class '") + originalClassName + alreadyUsedMessage);
 				return true;
 			} else if (entry.getOriginalBooleanGetterName() != null
 				&& methodParameterKeys != null
 				&& methodParameterKeys.contains(new MethodParameterKey(entry.getOriginalBooleanGetterName(), Condition.buildGetterMethodDescriptor(fieldDescriptor)))) {
-				errorMessage.set(I18n.t("Method '") + entry.getOriginalBooleanGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + "' in class '" + originalClassName + alreadyUsedMessage);
+				errorMessage.set(I18n.t("Method '") + entry.getOriginalBooleanGetterName() + Condition.buildGetterMethodDescriptor(fieldDescriptor) + I18n.t("' in class '") + originalClassName + alreadyUsedMessage);
 				return true;
 			} else {
 				return false;

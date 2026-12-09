@@ -198,7 +198,7 @@ public abstract class BaseChangeLogInputFrame extends BaseFrame {
 
 	private boolean checkFileNameClash(String fileName, String otherFileName, String otherFileLabel, JTextField field) {
 		if (fileName.equals(otherFileName) || !FileUtils.IS_UNIX && fileName.equalsIgnoreCase(otherFileName)) {
-			new CopyablePrompt(this, I18n.t("Error"), I18n.t("Output change log file \"") + fileName + I18n.t("\" clashes with ") + otherFileLabel + " file name.");
+			new CopyablePrompt(this, I18n.t("Error"), I18n.t("Output change log file \"") + fileName + I18n.t("\" clashes with ") + otherFileLabel + I18n.t(" file name."));
 			field.selectAll();
 			GuiUtils.requestFocusInWindow(field);
 			return true;

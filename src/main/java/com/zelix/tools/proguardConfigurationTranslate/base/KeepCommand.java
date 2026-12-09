@@ -16,7 +16,7 @@ public abstract class KeepCommand extends BaseCommand {
 		if (previousCommand != null && previousCommand instanceof If && !(this instanceof BaseKeepCommand)) {
 			If ifCommand = (If)previousCommand;
 			scriptTranslator.logError(
-				"ProGuard '" + ifCommand.getProguardCommandName() + I18n.t("' command at line ") + ifCommand.getLineNumber() + " followed by '" + this.getProguardCommandName() + I18n.t("' rather than a keep command.")
+				"ProGuard '" + ifCommand.getProguardCommandName() + I18n.t("' command at line ") + ifCommand.getLineNumber() + I18n.t(" followed by '") + this.getProguardCommandName() + I18n.t("' rather than a keep command.")
 			);
 		}
 

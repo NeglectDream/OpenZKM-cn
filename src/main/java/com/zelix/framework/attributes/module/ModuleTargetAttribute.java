@@ -39,7 +39,7 @@ public class ModuleTargetAttribute extends AbstractAttributeNode implements Simp
 				if (!(targetPlatformWriter instanceof UTFStringWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + targetPlatformIndex + " : '" + targetPlatformWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AQ)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + targetPlatformIndex + " : '" + targetPlatformWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AQ)")
 					);
 				}
 

@@ -53,7 +53,7 @@ public class EnclosingMethodAttribute extends AbstractAttributeNode implements R
 			} else {
 				super.isParsedSuccessfully = false;
 				printWriter.println(
-					I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (A) : index=") + classIndex + (classEntry != null ? " : tag=" + classEntry.getTypeTag() : "")
+					I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (A) : index=") + classIndex + (classEntry != null ? I18n.t(" : tag=") + classEntry.getTypeTag() : "")
 				);
 			}
 
@@ -66,7 +66,7 @@ public class EnclosingMethodAttribute extends AbstractAttributeNode implements R
 				} else {
 					super.isParsedSuccessfully = false;
 					printWriter.println(
-						I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (B) : index=") + methodIndex + (methodEntry != null ? " : tag=" + methodEntry.getTypeTag() : "")
+						I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" : Invalid EnclosingMethod Attribute (B) : index=") + methodIndex + (methodEntry != null ? I18n.t(" : tag=") + methodEntry.getTypeTag() : "")
 					);
 				}
 			}

@@ -38,7 +38,7 @@ public class ModuleVersionAttribute extends AbstractAttributeNode implements Sim
 			if (!(moduleVersionWriter instanceof UTFStringWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AU)")
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleVersionIndex + " : '" + moduleVersionWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AU)")
 				);
 			}
 

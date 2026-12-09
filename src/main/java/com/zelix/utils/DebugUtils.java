@@ -33,7 +33,7 @@ public class DebugUtils {
 					if (i < messages.length - 2) {
 						sb.append("', '");
 					} else if (i == messages.length - 2) {
-						sb.append("' and '");
+						sb.append(I18n.t("' and '"));
 					} else {
 						sb.append('\'');
 					}

@@ -243,11 +243,11 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 					.logWarning(
 						I18n.t("Including method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodNode.getMethodOwner())
-							+ "\" for possible "
+							+ I18n.t("\" for possible ")
 							+ this.modeLowerCase
-							+ " because \""
+							+ I18n.t(" because \"")
 							+ reason
 							+ "\""
 					);
@@ -285,7 +285,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 					if (accessedMethods != null) {
 						for (AbstractMethodNode accessedMethod : accessedMethods) {
 							if (accessedMethod.isWorkspaceNode() && !fixedClassManager.isInFixedClasses((ClassNode)accessedMethod.getClassNode())) {
-								String accessReason = I18n.t("Fixed class '") + this.formatClassForDisplay(fixedClassNode) + "' accesses it";
+								String accessReason = I18n.t("Fixed class '") + this.formatClassForDisplay(fixedClassNode) + I18n.t("' accesses it");
 								this.includeMethod((MethodNode)accessedMethod, accessReason);
 							}
 						}
@@ -318,25 +318,25 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 		if (!filterParameter.isMethodTarget()) {
 			super.scriptContext
 				.logWarningInternal(
-					this.modeDisplayName + " : Parameter '" + filterParameter + "' in '" + statementName + I18n.t("' statement is not a method exclusion parameter. It will be ignored."), true
+					this.modeDisplayName + I18n.t(" : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' statement is not a method exclusion parameter. It will be ignored."), true
 				);
 			return false;
 		} else if (filterParameter.isClassTarget() && filterParameter.isLinkClass()) {
 			super.scriptContext
 				.logWarningInternal(
-					this.modeDisplayName + " : Parameter '" + filterParameter + "' in '" + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true
+					this.modeDisplayName + I18n.t(" : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true
 				);
 			return false;
 		} else if (filterParameter.isMethodTarget() && filterParameter.hasLinkMethodNamePattern()) {
 			super.scriptContext
 				.logWarningInternal(
-					this.modeDisplayName + " : Parameter '" + filterParameter + "' in '" + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true
+					this.modeDisplayName + I18n.t(" : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true
 				);
 			return false;
 		} else if (filterParameter.isMethodTarget() && filterParameter.hasIncludeSignatureClasses()) {
 			super.scriptContext
 				.logWarningInternal(
-					this.modeDisplayName + " : Parameter '" + filterParameter + "' in '" + statementName + I18n.t("' cannot use the '+signatureClasses' keyword. It will be ignored."), true
+					this.modeDisplayName + I18n.t(" : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' cannot use the '+signatureClasses' keyword. It will be ignored."), true
 				);
 			return false;
 		} else {
@@ -426,7 +426,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				super.logWriter
-					.println(I18n.t("\tMatched as included for possible method parameter changes \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+					.println(I18n.t("\tMatched as included for possible method parameter changes \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -490,11 +490,11 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tEXcluding from possible ")
 							+ this.modeLowerCase
-							+ " method \""
+							+ I18n.t(" method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ ExcludeStatementManager.getFormattedClassSignature(methodNode.getMethodOwner(), this.workspace, false)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -508,7 +508,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose()) {
 				super.logWriter
-					.println(I18n.t("\tMatched as excluded from possible method parameter changes \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+					.println(I18n.t("\tMatched as excluded from possible method parameter changes \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 	}
@@ -549,9 +549,9 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 							+ this.modeLowerCase
 							+ " \""
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(displayOwnerClass)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -589,13 +589,13 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tEXcluding from possible ")
 								+ this.modeLowerCase
-								+ " method \""
+								+ I18n.t(" method \"")
 								+ ExcludeStatementManager.getFormattedMethodSignature(excludedMethod, false, this.workspace)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ ExcludeStatementManager.getFormattedClassSignature(excludedMethod.getMethodOwner(), this.workspace, false)
-								+ "\" because method \""
+								+ I18n.t("\" because method \"")
 								+ ExcludeStatementManager.getFormattedMethodSignature(linkedMethod, false, this.workspace)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ ExcludeStatementManager.getFormattedClassSignature(linkedMethod.getMethodOwner(), this.workspace, false)
 								+ I18n.t("\" has been excluded")
 						);
@@ -625,9 +625,9 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 							+ this.modeLowerCase
 							+ " \""
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(displayOwnerClass)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -733,7 +733,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 
 			Collections.sort(distinctDefaultParameters);
 			if (super.scriptContext.isVerbose() && distinctDefaultParameters.size() > 0) {
-				super.logWriter.println(I18n.t("\tDefault method parameter ") + (this.isObfuscationMode ? "obfuscation" : "changes") + " exclusion parameters:");
+				super.logWriter.println(I18n.t("\tDefault method parameter ") + (this.isObfuscationMode ? "obfuscation" : "changes") + I18n.t(" exclusion parameters:"));
 
 				for (int defaultDisplayIndex = distinctDefaultParameters.size() - 1; defaultDisplayIndex >= 0; defaultDisplayIndex--) {
 					super.logWriter.println("\t\t\"" + distinctDefaultParameters.get(defaultDisplayIndex) + "\"");
@@ -755,9 +755,9 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 			super.scriptContext
 				.logWarningInternal(
 					this.modeDisplayName
-						+ " : Parameter '"
+						+ I18n.t(" : Parameter '")
 						+ filterParameter
-						+ "' in '"
+						+ I18n.t("' in '")
 						+ statementName
 						+ I18n.t("' cannot match higher levels (e.g. containing class or package). The higher level specification will be ignored."),
 					true
@@ -815,7 +815,7 @@ public class ParameterChangerExcludes extends InclusionExclusionManager {
 					+ Options.lineSeparator
 					+ I18n.t("Will use the internal default method parameter ")
 					+ (this.isObfuscationMode ? "obfuscation" : "changes")
-					+ " statement and ignore \""
+					+ I18n.t(" statement and ignore \"")
 					+ defaultExclusionsPath
 					+ "\"."
 			);

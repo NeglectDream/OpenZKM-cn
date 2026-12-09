@@ -376,15 +376,15 @@ public abstract class AbstractMethodNameGenerator {
 									+ pendingChange.getOldSignature()
 									+ "'->'"
 									+ pendingChange.getNewSignature()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ ((ClassHierarchyNode)pendingChange.getClassNode()).getName()
 									+ "' : '"
 									+ ((MethodNode)pendingChange.getMethodNode()).toDeclarationWithParamNames()
 									+ "' : '"
 									+ (relatedMethodKeyRef.isNull() ? "null" : relatedMethodKeyRef.get().toHumanReadableString())
-									+ "' : Related to '"
+									+ I18n.t("' : Related to '")
 									+ methodNode.getDisplayName()
-									+ "' in '"
+									+ I18n.t("' in '")
 									+ methodNode.getSourceName()
 									+ "'"
 							}

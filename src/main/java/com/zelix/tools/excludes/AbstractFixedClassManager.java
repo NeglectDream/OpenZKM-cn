@@ -28,7 +28,7 @@ public abstract class AbstractFixedClassManager extends AbstractClassExcludeMana
 		this.fixedClasses.add(classNode);
 		boolean classRemoved = this.removeProcessableClass(classNode, classNode);
 		if (super.scriptContext.isVerbose()) {
-			super.logWriter.println("\tMatching class \"" + this.formatClassForDisplay(classNode) + I18n.t("\" as fixed because of \"") + reason + "\"");
+			super.logWriter.println(I18n.t("\tMatching class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" as fixed because of \"") + reason + "\"");
 		}
 
 		return classRemoved;

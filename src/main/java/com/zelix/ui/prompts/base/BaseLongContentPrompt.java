@@ -10,7 +10,7 @@ import javax.swing.JLabel;
 import javax.swing.JTextArea;
 
 public abstract class BaseLongContentPrompt extends BasePrompt {
-	public static final String truncationNotice = BasePrompt.separator + BasePrompt.separator + I18n.t("Only the first ") + 512000 + " bytes shown";
+	public static final String truncationNotice = BasePrompt.separator + BasePrompt.separator + I18n.t("Only the first ") + 512000 + I18n.t(" bytes shown");
 	protected BufferedReader contentReader;
 	protected PowerLayout layout;
 	protected JTextArea contentArea;

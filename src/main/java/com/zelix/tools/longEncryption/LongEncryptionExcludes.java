@@ -42,7 +42,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 					.logWarning(
 						I18n.t("Cannot UNexclude initialization value of field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(field, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(ownerClass)
 							+ I18n.t("\" because class is excluded from all Long encryption.")
 					);
@@ -56,7 +56,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 							.println(
 								I18n.t("\tUNEXCLUDING initialization value of field \"")
 									+ ExcludeStatementManager.formatFieldForDisplay(field, this)
-									+ "\" in class \""
+									+ I18n.t("\" in class \"")
 									+ this.formatClassForDisplay(ownerClass)
 									+ I18n.t("\" from Long Constant Encryption because of \"")
 									+ reason
@@ -83,7 +83,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tExcluding from Long Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from Long Constant Encryption class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -260,7 +260,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 		Object removedClass = super.excludedClasses.remove(classNode);
 		if (removedClass != null) {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tUNEXCLUDING from Long Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from Long Constant Encryption class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 
 			super.processableClasses.put(classNode, classNode);
@@ -272,7 +272,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 				.println(
 					I18n.t("\tUNEXCLUDING from Long Constant Encryption initialization values of all fields of class \"")
 						+ this.formatClassForDisplay(classNode)
-						+ "\" because of \""
+						+ I18n.t("\" because of \"")
 						+ reason
 						+ "\""
 				);
@@ -293,7 +293,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 				.println(
 					I18n.t("\tUNEXCLUDING from Long Constant Encryption all long constants referenced by methods of class \"")
 						+ this.formatClassForDisplay(classNode)
-						+ "\" because of \""
+						+ I18n.t("\" because of \"")
 						+ reason
 						+ "\""
 				);
@@ -320,7 +320,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tExcluding all Long constants in method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(method, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(displayOwnerClass)
 							+ I18n.t("\" from Long Constant Encryption because of \"")
 							+ reason
@@ -342,7 +342,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tExcluding initialization value of field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(field, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(displayOwnerClass)
 								+ I18n.t("\" from Long Constant Encryption because of \"")
 								+ reason
@@ -369,7 +369,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 				.logWarning(
 					I18n.t("Cannot UNexclude Long constants in method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(method, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ this.formatClassForDisplay(ownerClass)
 						+ I18n.t("\" because class is excluded from all Long Constant Encryption.")
 				);
@@ -383,7 +383,7 @@ public class LongEncryptionExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tUNEXCLUDING all Long constants in method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(method, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(ownerClass)
 								+ I18n.t("\" from Long Constant Encryption because of \"")
 								+ reason

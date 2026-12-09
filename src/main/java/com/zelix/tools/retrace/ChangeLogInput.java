@@ -218,7 +218,7 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 					String thisOldClassName = this.newToOldClassNameMap.get(newClassName);
 					if (!thisOldClassName.equals(otherOldClassName)) {
 						errorWriter.println(
-							I18n.t("ERROR: Class name '") + newClassName + I18n.t("' mapping clash while merging with '") + other.logFileName + "'. '" + thisOldClassName + "' and '" + otherOldClassName + I18n.t("' both map to '") + newClassName + "'."
+							I18n.t("ERROR: Class name '") + newClassName + I18n.t("' mapping clash while merging with '") + other.logFileName + "'. '" + thisOldClassName + I18n.t("' and '") + otherOldClassName + I18n.t("' both map to '") + newClassName + "'."
 						);
 					}
 				} else {
@@ -241,9 +241,9 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 								+ other.logFileName
 								+ "'. '"
 								+ oldClassName
-								+ "' maps to '"
+								+ I18n.t("' maps to '")
 								+ otherSourceName
-								+ "' and '"
+								+ I18n.t("' and '")
 								+ otherSourceName
 								+ "'."
 						);
@@ -261,7 +261,7 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 						+ (this.methodKeysHaveReturnType ? I18n.t("have return types") : I18n.t("have no return types"))
 						+ I18n.t(" which is inconsistent with change log \"")
 						+ other.logFileName
-						+ "\" whose methods "
+						+ I18n.t("\" whose methods ")
 						+ (other.methodKeysHaveReturnType ? I18n.t("have return types") : I18n.t("have no return types"))
 						+ I18n.t(". All method entries in change logs being merged must have return types or no method entries can have return types.")
 				);
@@ -273,7 +273,7 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 						+ (this.hasParameterChangeData() ? I18n.t("have new method parameter data") : I18n.t("have no new method parameter data"))
 						+ I18n.t(" which is inconsistent with change log \"")
 						+ other.logFileName
-						+ "\" whose methods "
+						+ I18n.t("\" whose methods ")
 						+ (other.hasParameterChangeData() ? I18n.t("have new method parameter data") : I18n.t("have no new method parameter data"))
 						+ I18n.t(". All method entries in change logs being merged must have new method parameter data or no method entries can have new method parameter data.")
 				);
@@ -313,9 +313,9 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 													errorWriter.println(
 														I18n.t("ERROR: Method name clash name while merging with '")
 															+ other.logFileName
-															+ "'. Both '"
+															+ I18n.t("'. Both '")
 															+ thisOldMethodName
-															+ "' and '"
+															+ I18n.t("' and '")
 															+ otherOldMethodName
 															+ I18n.t("' map to new method name '")
 															+ otherReturnType
@@ -323,7 +323,7 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 															+ newMethodName
 															+ "("
 															+ parameterList
-															+ ")' in class '"
+															+ I18n.t(")' in class '")
 															+ methodClassName
 															+ "'."
 													);
@@ -332,15 +332,15 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 												errorWriter.println(
 													I18n.t("ERROR: Method name clash name while merging with '")
 														+ other.logFileName
-														+ "'. Both '"
+														+ I18n.t("'. Both '")
 														+ thisOldMethodName
-														+ "' and '"
+														+ I18n.t("' and '")
 														+ otherOldMethodName
 														+ I18n.t("' map to new method name '")
 														+ newMethodName
 														+ "("
 														+ parameterList
-														+ ")' in class '"
+														+ I18n.t(")' in class '")
 														+ methodClassName
 														+ "'."
 												);
@@ -353,9 +353,9 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 											+ methodClassName
 											+ I18n.t("' while merging with '")
 											+ other.logFileName
-											+ "'.  Class '"
+											+ I18n.t("'.  Class '")
 											+ methodClassName
-											+ "' in '"
+											+ I18n.t("' in '")
 											+ this.logFileName
 											+ I18n.t("' does not have a new method name '")
 											+ newMethodName
@@ -371,9 +371,9 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 									+ methodClassName
 									+ I18n.t("' while merging with '")
 									+ other.logFileName
-									+ "'.  Class '"
+									+ I18n.t("'.  Class '")
 									+ methodClassName
-									+ "' in '"
+									+ I18n.t("' in '")
 									+ this.logFileName
 									+ I18n.t("' does not have a new method name '")
 									+ newMethodName
@@ -425,7 +425,7 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 										+ lineNumberClassName
 										+ I18n.t("' while merging with '")
 										+ other.logFileName
-										+ "'. Line number "
+										+ I18n.t("'. Line number ")
 										+ newLineNumber
 										+ I18n.t(" is mapped to by ")
 										+ otherOldLineNumber
@@ -439,9 +439,9 @@ public class ChangeLogInput extends AbstractChangeLogContext {
 									+ lineNumberClassName
 									+ I18n.t("' while merging with '")
 									+ other.logFileName
-									+ "'. Line number "
+									+ I18n.t("'. Line number ")
 									+ newLineNumber
-									+ " does not appear in '"
+									+ I18n.t(" does not appear in '")
 									+ this.logFileName
 									+ "'."
 							);

@@ -291,7 +291,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			return this.checkInheritanceHierarchy(className, target, targetHasWildcard, annotationSpecifier);
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider.getClassNode(className, I18n.t("reporting corrupt inheritance hierarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (B)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (B)"), stackOverflowError);
 		}
 	}
 
@@ -677,7 +677,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 									+ methodStringNode.getValueAsString()
 									+ I18n.t("' to reflect method '")
 									+ method.getOriginalNameWithParams()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ method.getBinaryName()
 									+ I18n.t("' which has been renamed to '")
 									+ method.getNameDisplay()
@@ -966,7 +966,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			return this.isInterfaceImplementing(className, target, targetHasWildcard);
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider.getClassNode(className, I18n.t("reporting corrupt inheritance heirarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (B)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (B)"), stackOverflowError);
 		}
 	}
 
@@ -978,7 +978,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider
 				.getClassNode(GlobalUtils.getMappedOrDefault(target, this.classNameToInternalNameMap), I18n.t("reporting corrupt inheritance heirarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (D)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (D)"), stackOverflowError);
 		}
 	}
 
@@ -1636,7 +1636,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider
 				.getClassNode(GlobalUtils.getMappedOrDefault(className, this.classNameToInternalNameMap), I18n.t("reporting corrupt inheritance hierarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (C) '") + className + "'", stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (C) '") + className + "'", stackOverflowError);
 		}
 	}
 
@@ -1648,7 +1648,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 		} catch (FileException ignored) {
 			DebugUtils.assertTrue(
 				false,
-				new String[]{I18n.t("Could not find java/lang/Object") + (this.classpathManager != null ? " in '" + this.classpathManager.getRawClasspath() + "'" : "") + "."}
+				new String[]{I18n.t("Could not find java/lang/Object") + (this.classpathManager != null ? I18n.t(" in '") + this.classpathManager.getRawClasspath() + "'" : "") + "."}
 			);
 		}
 	}
@@ -2097,7 +2097,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 				new String[]{
 					I18n.t("Class '")
 						+ classNode.getInternalName()
-						+ "' already exists. : "
+						+ I18n.t("' already exists. : ")
 						+ classNode.getClassType()
 						+ " : "
 						+ (existingClassNode == null ? "null" : existingClassNode.getClassType() + " : " + existingClassNode.getSourceName())
@@ -2126,7 +2126,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			return this.checkInterfaceHierarchyWildcardWithSnapshot(className, target, wildcardPattern, annotationSpecifier);
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider.getClassNode(className, I18n.t("reporting corrupt inheritance heirarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (D)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (D)"), stackOverflowError);
 		}
 	}
 
@@ -2484,7 +2484,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			logger.info(I18n.t("ERROR:"), classpathError.getMessage());
 			this.errorMessage = classpathError.getMessage();
 			if (classLoadingStatus != null) {
-				classLoadingStatus.setStatus(false, "'" + classpathError.getClassName() + "' not found");
+				classLoadingStatus.setStatus(false, "'" + classpathError.getClassName() + I18n.t("' not found"));
 			}
 		} catch (MissingMemberException missingComponentError) {
 			logger.info(I18n.t("ERROR:"), missingComponentError.getMessage());
@@ -2574,7 +2574,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 							+ I18n.t("' has no associated JAR file '")
 							+ jarUrl
 							+ "'"
-							+ (jarSize > -1L && archivesForJarUrl != null && archivesForJarUrl.size() > 0 ? " with length " + jarSize : "")
+							+ (jarSize > -1L && archivesForJarUrl != null && archivesForJarUrl.size() > 0 ? I18n.t(" with length ") + jarSize : "")
 							+ I18n.t(". Cannot automatically update JAR size in JAD file.")
 					);
 				}
@@ -2710,7 +2710,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			}
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider.getClassNode(internalName, I18n.t("reporting corrupt inheritance hierarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (C)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt hierarchy (C)"), stackOverflowError);
 		}
 	}
 
@@ -2769,7 +2769,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 				new String[]{
 					I18n.t("Duplicate method in class '")
 						+ classNode.getBinaryName()
-						+ "' opened from "
+						+ I18n.t("' opened from ")
 						+ classNode.getRawSourcePath()
 						+ " - "
 						+ methodSignature
@@ -2794,7 +2794,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			return this.checkClassInstanceOfWithSnapshot(className, target, targetIsWildcard);
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode classNode = this.classProvider.getClassNode(className, I18n.t("reporting corrupt inheritance hierarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (A)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (A)"), stackOverflowError);
 		}
 	}
 
@@ -2872,11 +2872,11 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 						errorPrintWriter.println(
 							I18n.t("ERROR: Modules '")
 								+ previousModule.getSourcePath()
-								+ "' and '"
+								+ I18n.t("' and '")
 								+ checkedModule.getSourcePath()
 								+ I18n.t("' both have the same multi-release version '")
 								+ moduleVersionPair.getValue()
-								+ "'. Class '"
+								+ I18n.t("'. Class '")
 								+ previousModule.getSourcePath()
 								+ I18n.t("'. The muti-release version will be ignored. (D)")
 						);
@@ -3025,11 +3025,11 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 						errorPrintWriter.println(
 							I18n.t("ERROR: Classes '")
 								+ previousClass.getSourcePath()
-								+ "' and '"
+								+ I18n.t("' and '")
 								+ checkedClass.getSourcePath()
 								+ I18n.t("' both have the same multi-release version '")
 								+ classVersionPair.getValue()
-								+ "'. Class '"
+								+ I18n.t("'. Class '")
 								+ previousClass.getSourcePath()
 								+ I18n.t("'. The muti-release version will be ignored. (A)")
 						);
@@ -3140,7 +3140,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 
 			for (ClassNode classWithVersions : new TreeSet<>(acceptedVersionsByClass.keySet())) {
 				List<KeyValuePair<ClassNode, Integer>> versionsForClass = acceptedVersionsByClass.get(classWithVersions);
-				verbosePrintWriter.println("\tClass '" + classWithVersions.getSourcePath() + "' has version" + (versionsForClass.size() > 0 ? "s" : ""));
+				verbosePrintWriter.println(I18n.t("\tClass '") + classWithVersions.getSourcePath() + "' has version" + (versionsForClass.size() > 0 ? "s" : ""));
 				ClassVersionComparator versionComparator = new ClassVersionComparator(this);
 				Collections.sort(versionsForClass, versionComparator);
 
@@ -3367,7 +3367,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			return this.checkInterfaceHierarchyWildcard(className, target, targetIsWildcard, annotationSpecifier);
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode corruptHierarchyClassNode = this.classProvider.getClassNode(className, I18n.t("reporting corrupt inheritance heirarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + corruptHierarchyClassNode.getSourcePath() + I18n.t(" has corrupt hierarchy (B)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + corruptHierarchyClassNode.getSourcePath() + I18n.t(" has corrupt hierarchy (B)"), stackOverflowError);
 		}
 	}
 
@@ -3394,9 +3394,9 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			if (previousOriginalPath != null || remappedPath.equals(originalPath) && originalPathByRemappedPath.containsKey(remappedPath)) {
 				logger.fatal(
 					I18n.t("File path clash"),
-					"Files '"
+					I18n.t("Files '")
 						+ (previousOriginalPath == null ? originalPathByRemappedPath.get(remappedPath) : previousOriginalPath)
-						+ "' and '"
+						+ I18n.t("' and '")
 						+ originalPath
 						+ I18n.t("' both mapped to '")
 						+ remappedPath
@@ -3417,7 +3417,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			return this.checkSuperclassHierarchyOriginals(className, target, targetIsWildcard, annotationSpecifier);
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode corruptHierarchyClassNode = this.classProvider.getClassNode(className, I18n.t("reporting corrupt inheritance hierarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + corruptHierarchyClassNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (C)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + corruptHierarchyClassNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (C)"), stackOverflowError);
 		}
 	}
 
@@ -3570,7 +3570,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 			}
 		} catch (StackOverflowError stackOverflowError) {
 			AbstractClassNode corruptHierarchyClassNode = this.classProvider.getClassNode(internalName, I18n.t("reporting corrupt inheritance hierarchy"));
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + corruptHierarchyClassNode.getSourcePath() + I18n.t(" has corrupt hierarchy (C)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + corruptHierarchyClassNode.getSourcePath() + I18n.t(" has corrupt hierarchy (C)"), stackOverflowError);
 		}
 	}
 
@@ -3643,7 +3643,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 								ClasspathResource existingModuleSource = duplicateModule.getPrimaryClassSource();
 								if (resource.isFileSystemResource() && existingModuleSource.isFileSystemResource()) {
 									throw new ClassParseFailedException(
-										I18n.t("Module '") + moduleNode.getModuleName() + I18n.t("' found more than once. File ") + existingModuleSource.getResourceName() + " used. File " + resource.getResourceName() + " ignored."
+										I18n.t("Module '") + moduleNode.getModuleName() + I18n.t("' found more than once. File ") + existingModuleSource.getResourceName() + I18n.t(" used. File ") + resource.getResourceName() + " ignored."
 									);
 								}
 
@@ -3652,9 +3652,9 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 									throw new ClassParseFailedException(
 										I18n.t("Multiple versions of module '")
 											+ moduleNode.getModuleName()
-											+ "' detected. File "
+											+ I18n.t("' detected. File ")
 											+ existingModuleSource.getFullPath()
-											+ " used. File "
+											+ I18n.t(" used. File ")
 											+ resource.getFullPath()
 											+ " ignored."
 									);
@@ -3688,7 +3688,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 											+ GlobalUtils.internalToBinaryName(internalName)
 											+ I18n.t(" found more than once. File ")
 											+ existingClassSource.getResourceName()
-											+ " used. File "
+											+ I18n.t(" used. File ")
 											+ resource.getResourceName()
 											+ " ignored."
 									);
@@ -3699,9 +3699,9 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 									throw new ClassParseFailedException(
 										I18n.t("Multiple versions of class ")
 											+ GlobalUtils.internalToBinaryName(internalName)
-											+ " detected. File "
+											+ I18n.t(" detected. File ")
 											+ existingClassSource.getFullPath()
-											+ " used. File "
+											+ I18n.t(" used. File ")
 											+ resource.getFullPath()
 											+ " ignored."
 									);
@@ -3716,7 +3716,7 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 				} catch (OutOfMemoryError ignoredOutOfMemoryRetry) {
 					retryCount++;
 					runtime.gc();
-					this.status.set(I18n.t("Waiting for garbage collection. Retry ") + retryCount + ". " + (runtime.totalMemory() - runtime.freeMemory()) + "bytes used.");
+					this.status.set(I18n.t("Waiting for garbage collection. Retry ") + retryCount + ". " + (runtime.totalMemory() - runtime.freeMemory()) + I18n.t("bytes used."));
 					retryDelayMillis *= retryCount;
 
 					try {
@@ -3880,62 +3880,62 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 						errorMessageBuilder.append(
 							I18n.t("The one String '")
 								+ linkedClassName
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ ownerClassName
 								+ I18n.t("' is used to access two different ")
 								+ existingSuffixType
 								+ I18n.t("s which will be given different names. The ")
 								+ existingSuffixType
-								+ " name '"
+								+ I18n.t(" name '")
 								+ linkedClassName
 								+ I18n.t("' must be excluded from obfuscation in the class '")
 								+ existingSuffixClassName
-								+ "' in file '"
+								+ I18n.t("' in file '")
 								+ existingSuffixSourcePath
-								+ "'. (a)"
+								+ I18n.t("'. (a)")
 						);
 					} else {
 						errorMessageBuilder.append(
 							I18n.t("The one String '")
 								+ linkedClassName
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ ownerClassName
 								+ I18n.t("' is used to access a ")
 								+ existingSuffixType
-								+ " and a "
+								+ I18n.t(" and a ")
 								+ newSuffixType
 								+ I18n.t(" which will be given different names. The ")
 								+ existingSuffixType
 								+ " and "
 								+ newSuffixType
-								+ " names '"
+								+ I18n.t(" names '")
 								+ linkedClassName
 								+ I18n.t("' must be excluded from obfuscation in class '")
 								+ existingSuffixClassName
-								+ "' in file '"
+								+ I18n.t("' in file '")
 								+ existingSuffixSourcePath
-								+ "'. (b)"
+								+ I18n.t("'. (b)")
 						);
 					}
 				} else if (existingSuffixType.equals(newSuffixType)) {
 					errorMessageBuilder.append(
 						I18n.t("The one String '")
 							+ linkedClassName
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ ownerClassName
 							+ I18n.t("' is used to access two different ")
 							+ existingSuffixType
 							+ I18n.t("s which will be given different names. The ")
 							+ existingSuffixType
-							+ " name '"
+							+ I18n.t(" name '")
 							+ linkedClassName
 							+ I18n.t("' must be excluded from obfuscation in the classes '")
 							+ existingSuffixClassName
-							+ "' and '"
+							+ I18n.t("' and '")
 							+ newSuffixClassName
-							+ "' in files '"
+							+ I18n.t("' in files '")
 							+ existingSuffixSourcePath
-							+ "' and '"
+							+ I18n.t("' and '")
 							+ newSuffixSourcePath
 							+ "'. (c)"
 					);
@@ -3943,23 +3943,23 @@ public class Workspace extends ChangeTrackingNotifier implements AbstractWorkspa
 					errorMessageBuilder.append(
 						I18n.t("The one String '")
 							+ linkedClassName
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ ownerClassName
 							+ I18n.t("' is used to access a ")
 							+ existingSuffixType
-							+ " and a "
+							+ I18n.t(" and a ")
 							+ newSuffixType
 							+ I18n.t(" which will be given different names. The ")
 							+ existingSuffixType
 							+ I18n.t(" name in class '")
 							+ existingSuffixClassName
-							+ "' and "
+							+ I18n.t("' and ")
 							+ newSuffixType
 							+ I18n.t(" name in class '")
 							+ newSuffixClassName
 							+ I18n.t("' must be excluded from obfuscation.  Files names are '")
 							+ existingSuffixSourcePath
-							+ "' and '"
+							+ I18n.t("' and '")
 							+ newSuffixSourcePath
 							+ "'. (d)"
 					);

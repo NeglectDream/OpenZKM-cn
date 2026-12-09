@@ -78,7 +78,7 @@ public interface ChangeLogsTokenList {
 		"\"MethodParameterChangeClasses:\"",
 		"\"\\\"\"",
 		"\"\\\"\"",
-		"<token of kind 74>",
+		I18n.t("<token of kind 74>"),
 		"<INTEGER_LITERAL>",
 		"<ALPHANUMERIC_LITERAL>",
 		"<NAME>"

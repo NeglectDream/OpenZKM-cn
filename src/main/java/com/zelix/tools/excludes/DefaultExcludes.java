@@ -222,7 +222,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 		} catch (FileNotFoundException ignored) {
 			defaultExcludeReader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			fallbackUsed = true;
-			scriptContext.logRaw(I18n.t("Using internal default exclusions. File '") + defaultExcludePath + "' not found", true);
+			scriptContext.logRaw(I18n.t("Using internal default exclusions. File '") + defaultExcludePath + I18n.t("' not found"), true);
 		} catch (IOException ioException) {
 			defaultExcludeReader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			fallbackUsed = true;
@@ -469,7 +469,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				.logWarning(
 					I18n.t("UNEXCLUDING field \"")
 						+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ ExcludeStatementManager.formatClassForDisplay(fieldNode.getOwnerClass(), this.workspace)
 						+ I18n.t("\" for name obfuscation because \"")
 						+ reason
@@ -487,7 +487,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					.println(
 						"\tUnexcluding field \""
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ ExcludeStatementManager.formatClassForDisplay(fieldNode.getOwnerClass(), this.workspace)
 							+ I18n.t("\" for name obfuscation because of \"")
 							+ reason
@@ -823,11 +823,11 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						.println(
 							"\tExcluding method \""
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ ExcludeStatementManager.formatClassForDisplay(methodNode.getMethodOwner(), this.workspace)
 								+ I18n.t("\" from name obfuscation because method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(otherMethodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ ExcludeStatementManager.formatClassForDisplay(otherMethodNode.getMethodOwner(), this.workspace)
 								+ I18n.t("\" has been excluded (A)")
 						);
@@ -861,7 +861,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 				.logWarning(
 					I18n.t("Method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ ExcludeStatementManager.formatClassForDisplay(methodNode.getMethodOwner(), this.workspace)
 						+ I18n.t("\" matched to more than one prefix : \"")
 						+ namePrefix
@@ -918,7 +918,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						.println(
 							"\tMethod \""
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ ExcludeStatementManager.formatClassForDisplay(ownerClass, this.workspace)
 								+ I18n.t("\" will be renamed to match field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(matchedField, this)
@@ -975,7 +975,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					.println(
 						"\tMethod \""
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ ExcludeStatementManager.formatClassForDisplay(ownerClass, this.workspace)
 							+ I18n.t("\" will be renamed with the prefix \"")
 							+ namePrefix
@@ -1181,7 +1181,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						.logWarning(
 							I18n.t("Prefix exclusion of method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(prefixMethod, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ binaryClassName
 								+ I18n.t("\" may not be effective because method appears in input change log \"")
 								+ changeLogContext.getLogFileName()
@@ -1240,7 +1240,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					.println(
 						"\tExcluding field \""
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(fieldNode.getOwnerClass())
 							+ I18n.t("\" from name obfuscation because of \"")
 							+ reason
@@ -1270,7 +1270,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						.println(
 							"\tExcluding method \""
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(methodNode.getMethodOwner())
 								+ I18n.t("\" from name obfuscation because of \"")
 								+ reason
@@ -1488,7 +1488,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 						.println(
 							"\tUnexcluding method \""
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(methodNode.getMethodOwner())
 								+ I18n.t("\" for name obfuscation because of \"")
 								+ reason
@@ -1545,7 +1545,7 @@ public class DefaultExcludes extends ModuleExcludesManager {
 					.logWarning(
 						I18n.t("UNEXCLUDING method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodNode.getMethodOwner())
 							+ I18n.t("\" for name obfuscation because \"")
 							+ reason

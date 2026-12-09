@@ -240,7 +240,7 @@ public abstract class ClassRenamer {
 			String superClassInternalName = superClassNode.getInternalName();
 			if (this.classNodesByInternalName.get(superClassInternalName) == null) {
 				throw new ProcessingException(
-					I18n.t("Missing outer class : ") + GlobalUtils.internalToBinaryName(superClassInternalName) + "' for '" + GlobalUtils.internalToBinaryName(className) + "'"
+					I18n.t("Missing outer class : ") + GlobalUtils.internalToBinaryName(superClassInternalName) + I18n.t("' for '") + GlobalUtils.internalToBinaryName(className) + "'"
 				);
 			}
 

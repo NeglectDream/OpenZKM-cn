@@ -157,15 +157,15 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 
 			return I18n.t("Class '")
 				+ openedClass.getBinaryName()
-				+ "' in file '"
+				+ I18n.t("' in file '")
 				+ openedClass.getSourcePath()
 				+ I18n.t("' has been opened and is ")
 				+ relationVerb
-				+ " by class '"
+				+ I18n.t(" by class '")
 				+ unopenedClass.getBinaryName()
-				+ "' in file '"
+				+ I18n.t("' in file '")
 				+ unopenedClass.getSourcePath()
-				+ "'. Class '"
+				+ I18n.t("'. Class '")
 				+ unopenedClass.getBinaryName()
 				+ I18n.t("' is used by the opened classes but it has not been opened.  Either '")
 				+ openedClass.getBinaryName()
@@ -474,7 +474,7 @@ public class ClassHierarchyNode implements ChangeListener, Comparable<ClassHiera
 
 		classNameRemap.put(this.internalName, newClassName);
 		String previousInternalName = internalNameRemap.put(newClassName, this.internalName);
-		DebugUtils.assertNull(previousInternalName, I18n.t("Duplicate new class name. Both '") + this.internalName + "' and '" + previousInternalName + "' mapped to '" + newClassName + "'");
+		DebugUtils.assertNull(previousInternalName, I18n.t("Duplicate new class name. Both '") + this.internalName + I18n.t("' and '") + previousInternalName + I18n.t("' mapped to '") + newClassName + "'");
 		newClassNames.add(newClassName);
 		if (!this.getClassNode().isFromFilesystem()) {
 			nonFilesystemPackageNames.add(newClassName.toLowerCase());

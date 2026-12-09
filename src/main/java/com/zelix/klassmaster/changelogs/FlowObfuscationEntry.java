@@ -54,7 +54,7 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 				this.remappedClassName = originalClassName;
 			}
 		} else {
-			errorMessage.set(I18n.t("Class '") + originalClassName + "' appears in a '" + lineType + I18n.t("' line but it is not present in the main body of the change log."));
+			errorMessage.set(I18n.t("Class '") + originalClassName + I18n.t("' appears in a '") + lineType + I18n.t("' line but it is not present in the main body of the change log."));
 		}
 
 		if (originalFieldName != null) {
@@ -78,9 +78,9 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 							+ originalSetterName
 							+ '('
 							+ this.humanReadableFieldType
-							+ ")' in class '"
+							+ I18n.t(")' in class '")
 							+ originalClassName
-							+ "' appears in a '"
+							+ I18n.t("' appears in a '")
 							+ lineType
 							+ I18n.t("' line but it is not present in the main body of the change log. (1)")
 					);
@@ -100,9 +100,9 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 							+ this.humanReadableFieldType
 							+ " "
 							+ originalGetterName
-							+ "()' in class '"
+							+ I18n.t("()' in class '")
 							+ originalClassName
-							+ "' appears in a '"
+							+ I18n.t("' appears in a '")
 							+ lineType
 							+ I18n.t("' line but it is not present in the main body of the change log. (2)")
 					);
@@ -121,9 +121,9 @@ public class FlowObfuscationEntry implements Comparable<FlowObfuscationEntry> {
 							+ this.humanReadableFieldType
 							+ " "
 							+ originalBooleanGetterName
-							+ "()' in class '"
+							+ I18n.t("()' in class '")
 							+ originalClassName
-							+ "' appears in a '"
+							+ I18n.t("' appears in a '")
 							+ lineType
 							+ I18n.t("' line but it is not present in the main body of the change log. (3)")
 					);

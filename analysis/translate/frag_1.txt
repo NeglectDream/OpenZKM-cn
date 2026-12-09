@@ -1,0 +1,140 @@
+ (A) 
+ (D)
+ (F) : length=
+ : Invalid attribute : 
+ Using \"
+ by class '
+ classpath or class file selections.
+ exclusion parameters:
+ followed by '
+ in class 
+ in method '
+ method \"
+ no corresponding 
+ statement and ignore \"
+' (2). (new=
+' (4). (original=
+' (6a)
+' (A)'. See '
+' (D)
+' : class '
+' accesses a 
+' and 
+' as expected.
+' attribute in 
+' but '
+' changed to '
+' contains a '
+' detected. File 
+' from 
+' has type '
+' in 
+' in file 
+' in method '
+' is a directory
+' mapped to '
+' not found. (A)
+' not found. (E)
+' or '
+' replacing '
+' specified by '
+' statement.
+' tag
+' will replace '
+' would clash (B)
+'. (B)
+'. (F)
+'. (J)
+'. (d)
+'. Line number 
+'. Unbalanced '\"' characters.
+(IJ)J
+),
+											cpEntries,
+											inheritance,
+											workspace,
+											1
+										),
+									cpEntries
+								),
+							cpEntries,
+							cpManager
+						)
+), cpEntries, inheritance, workspace, 10
+		)
+,
+							bootstrapInstructions,
+							7,
+							9,
+							1,
+							bootstrapLocalVariables,
+							new TryCatchBlockInfo[0],
+							I18n.t(
+,
+			instructions,
+			4,
+			5,
+			1,
+			localVariableTable,
+			tryCatchBlocks,
+			I18n.t(
+, column 
+, encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], I18n.t(
+, instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, I18n.t(
+. Both '
+<DIGIT>
+<INTEGER_LITERAL>
+<WILDCARD_TYPE>
+AutoReflectionClass:
+Files '
+MemberClass: '
+NOTE: 
+Package \"
+Property '
+Two '
+\" (A)
+\" and not \"
+\" because method \"
+\" changed to -\"
+\" for class \"
+\" in \"
+\" not found. : \"
+\"-adaptclassstrings\"
+\"-addconfigurationdebugging\"
+\"-assumenoexternalreturnvalues\"
+\"-classobfuscationdictionary\"
+\"-dontpreverify\"
+\"-dontskipnonpubliclibraryclassmembers\"
+\"-flattenpackagehierarchy\"
+\"-keep\"
+\"-keepclassmembernames\"
+\"-keepkotlinmetadata\"
+\"-libraryjars\"
+\"-obfuscationdictionary\"
+\"-overloadaggressively\"
+\"-printseeds\"
+\"-skipnonpubliclibraryclasses\"
+\"-zipalign\"
+\"<fields>\"
+\"AutoReflectionClass:\"
+\"LineNumbersOf:\"
+\"MethodsOf:\"
+\"Package:\"
+\"Source:\"
+\"\\r\"
+\"aggressive\"
+\"and\"
+\"bridge\"
+\"exclude\"
+\"final\"
+\"includedescriptorclasses\"
+\"normal\"
+\"public\"
+\"synthetic\"
+\tAdding '
+\tClass '
+\tXML file '
+after : \"
+file '
+other classes
+while inside a 

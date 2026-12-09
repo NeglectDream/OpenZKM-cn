@@ -318,11 +318,11 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 							.println(
 								I18n.t("Overriding Exception Obfuscation setting in method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(this, true, classHierarchy)
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ ExcludeStatementManager.getFormattedClassSignature(this.getMethodOwner(), classHierarchy, true)
 									+ "' : '"
 									+ exceptionObfuscationConfigName
-									+ "' changed to '"
+									+ I18n.t("' changed to '")
 									+ exceptionObfuscationSetting
 									+ "'"
 							);
@@ -388,7 +388,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 						scriptContext.logMessage(
 							I18n.t("Generic signature information removed from method '")
 								+ this.getSignature()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ this.getMethodOwner().getClassName()
 								+ I18n.t("' because its parameter list has been changed or obfuscated.")
 						);
@@ -698,13 +698,13 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 								changeLogContext.logWarning(
 									I18n.t("Method '")
 										+ this.getSignature()
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ this.getClassNameBinary()
 										+ I18n.t("' could not be changed to '")
 										+ newMethodKey
 										+ I18n.t("' because of existing method '")
 										+ referencingMethod.getSignature()
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ referencingMethod.getClassNameBinary()
 										+ I18n.t("'. You may need to distribute this application as a whole. (C)")
 								);
@@ -721,13 +721,13 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 										changeLogContext.logWarning(
 											I18n.t("Method '")
 												+ this.getSignature()
-												+ "' in class '"
+												+ I18n.t("' in class '")
 												+ this.getClassNameBinary()
 												+ I18n.t("' could not be changed to '")
 												+ newMethodKey
 												+ I18n.t("' because of existing method '")
 												+ referencingMethod.getSignature()
-												+ "' in class '"
+												+ I18n.t("' in class '")
 												+ referencingMethod.getClassNameBinary()
 												+ "'"
 												+ (!referencingMethod.isNameChanged() && !referencingMethod.isDescriptorChanged() ? "" : I18n.t(" which which has been changed to '") + referencingMethod.getMethodSignature() + "'")
@@ -744,13 +744,13 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 								changeLogContext.logWarning(
 									I18n.t("Method '")
 										+ this.getSignature()
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ this.getClassNameBinary()
 										+ I18n.t("' could not be changed to '")
 										+ newMethodKey
 										+ I18n.t("' because of symbolic references to method '")
 										+ referencingMethod.getSignature()
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ this.getClassNameBinary()
 										+ I18n.t("' that appear in '")
 										+ referencingClass.getClassNameBinary()
@@ -1019,7 +1019,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 								changeLogContext.logWarning(
 									I18n.t("Method '")
 										+ this.toDeclarationStringSimple(false)
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ ownerClassDisplay
 										+ I18n.t("' could not be parameter obfuscated as specified. You may need to distribute this application as a whole. (F)")
 								);
@@ -1055,7 +1055,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 								changeLogContext.logWarning(
 									I18n.t("Method '")
 										+ this.toDeclarationStringSimple(false)
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ declaringClassDisplay
 										+ I18n.t("' could not be renamed to '")
 										+ newMethodName
@@ -1063,7 +1063,7 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 										+ existingMethodClassDisplay
 										+ "."
 										+ originalMethodName
-										+ "' appear as '"
+										+ I18n.t("' appear as '")
 										+ referencingClassDisplay
 										+ "."
 										+ newMethodName
@@ -1165,11 +1165,11 @@ public class MethodNode extends AbstractMethodNode implements ClassMappingChange
 									+ (isParameterChanging ? I18n.t("Method Parameter Changing's ") : "")
 									+ I18n.t("Flow Obfuscation setting in method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(this, true, classHierarchy)
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ ExcludeStatementManager.getFormattedClassSignature(this.getMethodOwner(), classHierarchy, true)
 									+ "' : '"
 									+ previousFlowConfigName
-									+ "' changed to '"
+									+ I18n.t("' changed to '")
 									+ flowObfuscationSetting
 									+ "'"
 							);

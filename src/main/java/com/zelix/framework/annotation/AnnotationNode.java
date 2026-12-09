@@ -56,7 +56,7 @@ public class AnnotationNode extends StructureNode implements SimpleReferenceList
 			}
 		} else {
 			this.valid = false;
-			this.errorMsg = I18n.t("Invalid type index : ") + typeIndex + (typeWriter != null ? " : tag=" + typeWriter.getTypeTag() + " : \"" + typeWriter.toDisplayString() + "\"" : "");
+			this.errorMsg = I18n.t("Invalid type index : ") + typeIndex + (typeWriter != null ? I18n.t(" : tag=") + typeWriter.getTypeTag() + " : \"" + typeWriter.toDisplayString() + "\"" : "");
 		}
 	}
 

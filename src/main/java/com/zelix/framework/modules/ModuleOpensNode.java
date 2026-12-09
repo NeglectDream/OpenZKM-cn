@@ -30,7 +30,7 @@ public class ModuleOpensNode extends StructureNode {
 			);
 		} else if (!(constantPoolEntry instanceof PackageNameWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + packageIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AA)")
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + packageIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AA)")
 			);
 		} else {
 			this.packageName = (PackageNameWriter)constantPoolEntry;
@@ -49,7 +49,7 @@ public class ModuleOpensNode extends StructureNode {
 
 				if (!(constantPoolEntry instanceof ModuleNameWriter)) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AC)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleNameIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AC)")
 					);
 				}
 

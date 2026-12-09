@@ -78,7 +78,7 @@ public class Trim {
 			new CopyablePrompt(
 				this.gui,
 				I18n.t("Classpath Error"),
-				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found.")
 			);
 		} catch (FileException fileException) {
 			new CopyablePrompt(this.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");

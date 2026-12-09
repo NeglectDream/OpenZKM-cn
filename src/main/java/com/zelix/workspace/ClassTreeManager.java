@@ -47,7 +47,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 				AbstractClassNode superclassNode = ClassHierarchyNode.getClassNodeByInternalName(superclassName);
 				if (superclassNode != null) {
 					if (superclassNode.isInterface()) {
-						errorMessage.set(I18n.t("Class '") + currentClass.getSourcePath() + "' extends '" + superclassNode.getSourcePath() + "' but '" + superclassNode.getSimpleNameInternal() + I18n.t("' is now an interface."));
+						errorMessage.set(I18n.t("Class '") + currentClass.getSourcePath() + I18n.t("' extends '") + superclassNode.getSourcePath() + I18n.t("' but '") + superclassNode.getSimpleNameInternal() + I18n.t("' is now an interface."));
 						return false;
 					}
 
@@ -76,7 +76,7 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 				if (interfaceNode != null) {
 					if (!interfaceNode.isInterface()) {
 						errorMessage.set(
-							I18n.t("Class '") + currentClass.getSourcePath() + "' implements '" + interfaceNode.getSourcePath() + "' but '" + interfaceNode.getSimpleNameInternal() + I18n.t("' is no longer an interface.")
+							I18n.t("Class '") + currentClass.getSourcePath() + I18n.t("' implements '") + interfaceNode.getSourcePath() + I18n.t("' but '") + interfaceNode.getSimpleNameInternal() + I18n.t("' is no longer an interface.")
 						);
 						return false;
 					}
@@ -338,9 +338,9 @@ public class ClassTreeManager extends ChangeTrackingNotifier {
 	private String buildNotOpenedMessage(AbstractClassNode openedSuperclass, String relation, AbstractClassNode notOpenedClass, AbstractClassNode openedSubclass) {
 		return I18n.t("Class '")
 			+ openedSuperclass.getSourcePath()
-			+ "' is "
+			+ I18n.t("' is ")
 			+ relation
-			+ " by '"
+			+ I18n.t(" by '")
 			+ notOpenedClass.getSourcePath()
 			+ I18n.t("' which has not been opened inside ")
 			+ CopyrightConstants.NAME

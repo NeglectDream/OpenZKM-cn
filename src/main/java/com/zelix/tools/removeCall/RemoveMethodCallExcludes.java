@@ -64,7 +64,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 				StringBuilder messageBuffer = new StringBuilder();
 				messageBuffer.append(I18n.t("\tMatched for remove method calls exclusion method \""));
 				messageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(methodNode, this));
-				messageBuffer.append("\" in class \"");
+				messageBuffer.append(I18n.t("\" in class \""));
 				messageBuffer.append(this.formatClassForDisplay(methodNode.getClassNode()));
 				messageBuffer.append(I18n.t("\" referenced from any methods because of \""));
 				messageBuffer.append(reason);
@@ -87,11 +87,11 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 					StringBuilder callSiteMessageBuffer = new StringBuilder();
 					callSiteMessageBuffer.append(I18n.t("\tMatched for remove method calls exclusion method \""));
 					callSiteMessageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(methodNode, this));
-					callSiteMessageBuffer.append("\" in class \"");
+					callSiteMessageBuffer.append(I18n.t("\" in class \""));
 					callSiteMessageBuffer.append(this.formatClassForDisplay(methodNode.getClassNode()));
 					callSiteMessageBuffer.append("\" contained in \"");
 					callSiteMessageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(callSite.getMethodNode(), this));
-					callSiteMessageBuffer.append("\" in class \"");
+					callSiteMessageBuffer.append(I18n.t("\" in class \""));
 					callSiteMessageBuffer.append(this.formatClassForDisplay(callSite.getClassNode()));
 					callSiteMessageBuffer.append("\"");
 					callSiteMessageBuffer.append(" because of \"");
@@ -109,7 +109,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 				.logWarningInternal(
 					I18n.t("Remove Method Calls : Parameter '")
 						+ filterParameter
-						+ "' in '"
+						+ I18n.t("' in '")
 						+ statementName
 						+ I18n.t("' has a 'containedIn' clause which matches higher levels. The higher level specification will be ignored."),
 					true
@@ -121,7 +121,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 				.logWarningInternal(
 					I18n.t("Remove Method Calls : Parameter '")
 						+ filterParameter
-						+ "' in '"
+						+ I18n.t("' in '")
 						+ statementName
 						+ I18n.t("' cannot match higher levels (e.g. containing class or package). The higher level specification will be ignored."),
 					true
@@ -238,12 +238,12 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 			StringBuilder messageBuffer = new StringBuilder();
 			messageBuffer.append(I18n.t("\tMatched for remove method calls inclusion method \""));
 			messageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(methodNode, this));
-			messageBuffer.append("\" in class \"");
+			messageBuffer.append(I18n.t("\" in class \""));
 			messageBuffer.append(this.formatClassForDisplay(methodNode.getClassNode()));
 			if (callSite != null) {
 				messageBuffer.append("\" contained in \"");
 				messageBuffer.append(ExcludeStatementManager.formatMethodForDisplay(callSite.getMethodNode(), this));
-				messageBuffer.append("\" in class \"");
+				messageBuffer.append(I18n.t("\" in class \""));
 				messageBuffer.append(this.formatClassForDisplay(callSite.getClassNode()));
 				messageBuffer.append("\"");
 			} else {
@@ -262,27 +262,27 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 		if (!filterParameter.isMethodTarget()) {
 			super.scriptContext
 				.logWarningInternal(
-					I18n.t("Remove Method Calls : Parameter '") + filterParameter + "' in '" + statementName + I18n.t("' statement is not a method exclusion parameter. It will be ignored."), true
+					I18n.t("Remove Method Calls : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' statement is not a method exclusion parameter. It will be ignored."), true
 				);
 			valid = false;
 		}
 
 		if (filterParameter.isClassTarget() && filterParameter.isLinkClass()) {
 			super.scriptContext
-				.logWarningInternal(I18n.t("Remove Method Calls : Parameter '") + filterParameter + "' in '" + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true);
+				.logWarningInternal(I18n.t("Remove Method Calls : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			valid = false;
 		}
 
 		if (filterParameter.isMethodTarget() && filterParameter.hasLinkMethodNamePattern()) {
 			super.scriptContext
-				.logWarningInternal(I18n.t("Remove Method Calls : Parameter '") + filterParameter + "' in '" + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true);
+				.logWarningInternal(I18n.t("Remove Method Calls : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' statement cannot use the '<link>' syntax. It will be ignored."), true);
 			valid = false;
 		}
 
 		if (filterParameter.isMethodTarget() && filterParameter.hasIncludeSignatureClasses()) {
 			super.scriptContext
 				.logWarningInternal(
-					I18n.t("Remove Method Calls : Parameter '") + filterParameter + "' in '" + statementName + I18n.t("' cannot use the '+signatureClasses' keyword. It will be ignored."), true
+					I18n.t("Remove Method Calls : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' cannot use the '+signatureClasses' keyword. It will be ignored."), true
 				);
 			valid = false;
 		}
@@ -292,7 +292,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 				.logWarningInternal(
 					I18n.t("Remove Method Calls : Parameter '")
 						+ filterParameter
-						+ "' in '"
+						+ I18n.t("' in '")
 						+ statementName
 						+ I18n.t("' has a 'containedIn' clause which does not contain a method specification parameter. It will be ignored."),
 					true
@@ -303,7 +303,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 		if (filterParameter.isContainedInMethodTarget() && filterParameter.isContainedInLinkMethod()) {
 			super.scriptContext
 				.logWarningInternal(
-					I18n.t("Remove Method Calls : Parameter '") + filterParameter + "' in '" + statementName + I18n.t("' has a 'containedIn' clause which uses the '<link>' syntax. It will be ignored."), true
+					I18n.t("Remove Method Calls : Parameter '") + filterParameter + I18n.t("' in '") + statementName + I18n.t("' has a 'containedIn' clause which uses the '<link>' syntax. It will be ignored."), true
 				);
 			valid = false;
 		}
@@ -313,7 +313,7 @@ public class RemoveMethodCallExcludes extends AbstractReferenceExcludeManager {
 				.logWarningInternal(
 					I18n.t("Remove Method Calls : Parameter '")
 						+ filterParameter
-						+ "' in '"
+						+ I18n.t("' in '")
 						+ statementName
 						+ I18n.t("' has a 'containedIn' clause which uses the '+signatureClasses' keyword. It will be ignored."),
 					true

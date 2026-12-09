@@ -134,7 +134,7 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 					&& superClassNode.isWorkspaceClass()
 					&& !excludes.isClassExcluded(superClassNode.getClassNodeIfWorkspace())
 					&& (changeLogContext == null || !changeLogContext.hasOldClass(superClassNode.getInternalName()))) {
-					String superClassExclusionReason = I18n.t("Inner class format retained and inner class '") + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + "' is excluded. (1)";
+					String superClassExclusionReason = I18n.t("Inner class format retained and inner class '") + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + I18n.t("' is excluded. (1)");
 					excludes.excludeClassWithReason(superClassNode.getClassNodeIfWorkspace(), superClassExclusionReason, true);
 					classQueue.push(superClassNode);
 				}
@@ -145,7 +145,7 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 					&& superClassLink != superClassNode
 					&& !excludes.isClassExcluded(superClassLink.getClassNodeIfWorkspace())
 					&& (changeLogContext == null || !changeLogContext.hasOldClass(superClassLink.getInternalName()))) {
-					String superClassLinkExclusionReason = I18n.t("Inner class format retained and inner class '") + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + "' is excluded. (2)";
+					String superClassLinkExclusionReason = I18n.t("Inner class format retained and inner class '") + GlobalUtils.internalToBinaryName(innerClassNode.getInternalName()) + I18n.t("' is excluded. (2)");
 					excludes.excludeClassWithReason(superClassLink.getClassNodeIfWorkspace(), superClassLinkExclusionReason, true);
 					classQueue.push(superClassLink);
 				}
@@ -326,10 +326,10 @@ public abstract class AbstractObfuscator extends LicenseCheckConstant {
 			boolean aggressiveOverloading = ChangeLogContext.hasAggressiveOverloading(changeLogFile);
 			if (aggressiveOverloading != aggressiveMethodRenaming) {
 				String warningMessage = I18n.t("Aggressive method overloading ")
-					+ (aggressiveMethodRenaming ? "is" : "is not")
+					+ (aggressiveMethodRenaming ? "is" : I18n.t("is not"))
 					+ I18n.t(" set but change log '")
 					+ changeLogFile.getAbsolutePath()
-					+ "' was created "
+					+ I18n.t("' was created ")
 					+ (aggressiveOverloading ? "with" : "without")
 					+ I18n.t(" aggressive method overloading. This can result in name clashes.");
 				scriptContext.logWarning(warningMessage);

@@ -179,7 +179,7 @@ public class InvokeDynamicCallWriter extends BaseDynamicCallWriter implements St
 
 					String lookupMessage = I18n.t("looking for method '")
 						+ candidateMethodSignature.getSignature(null)
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ GlobalUtils.internalToBinaryName(returnTypeInternalName)
 						+ I18n.t("' which is referenced in class '")
 						+ this.getOwnerRawSourcePath()

@@ -28,7 +28,7 @@ public class ModuleProvidesNode extends StructureNode implements ReferenceUpdate
 		} else if (!(constantPoolEntry instanceof ClassInfoWriter)) {
 			throw new ClassParseFailedException(
 				parent.getClassNode().getRawSourcePath()
-					+ " : Invalid attribute : "
+					+ I18n.t(" : Invalid attribute : ")
 					+ interfaceIndex
 					+ " : '"
 					+ constantPoolEntry.getClass().getName()
@@ -51,7 +51,7 @@ public class ModuleProvidesNode extends StructureNode implements ReferenceUpdate
 
 				if (!(constantPoolEntry instanceof ClassInfoWriter)) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + implementationIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AI)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + implementationIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AI)")
 					);
 				}
 

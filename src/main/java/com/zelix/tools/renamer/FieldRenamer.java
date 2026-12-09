@@ -157,7 +157,7 @@ public class FieldRenamer {
 				superclassName = superclassNode.getSuperclassName();
 			}
 		} catch (StackOverflowError stackOverflowError) {
-			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + " : Class " + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (D)"), stackOverflowError);
+			throw new ZKMUnexpectedException(stackOverflowError.getMessage() + I18n.t(" : Class ") + classNode.getSourcePath() + I18n.t(" has corrupt inheritance hierarchy (D)"), stackOverflowError);
 		}
 
 		return superclasses;

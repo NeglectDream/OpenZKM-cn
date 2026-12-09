@@ -77,7 +77,7 @@ public class WebXmlHandler extends AbstractFrameworkXmlHandler {
 		if (tagName == null) {
 			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (6a)");
 		} else {
-			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+			String referenceReason = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 			if (tagName.equals("servlet-class")
 				|| tagName.equals("exception-type")
 				|| tagName.equals("res-type")

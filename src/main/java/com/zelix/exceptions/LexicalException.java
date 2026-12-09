@@ -40,16 +40,16 @@ public class LexicalException extends Error implements ZKMScriptTokenList {
 		}
 
 		return CopyrightConstants.NAME + " encountered "
-			+ (eofSeen ? "unexpected <EOF> " : "\"" + escapeString(String.valueOf((char)curChar)) + "\" (ascii " + curChar + "),")
+			+ (eofSeen ? I18n.t("unexpected <EOF> ") : "\"" + escapeString(String.valueOf((char)curChar)) + I18n.t("\" (ascii ") + curChar + "),")
 			+ lineSeparator
-			+ "\tat line "
+			+ I18n.t("\tat line ")
 			+ errorLine
-			+ ", column "
+			+ I18n.t(", column ")
 			+ errorColumn
-			+ (eofSeen ? "" : lineSeparator + "\tafter : \"" + escapeString(errorAfter) + "\"")
+			+ (eofSeen ? "" : lineSeparator + I18n.t("\tafter : \"") + escapeString(errorAfter) + "\"")
 			+ lineSeparator
 			+ I18n.t("LEXICAL ERROR ")
-			+ (lexStateDescription == null ? "" : "while inside a " + lexStateDescription + ".")
+			+ (lexStateDescription == null ? "" : I18n.t("while inside a ") + lexStateDescription + ".")
 			+ (detailMessage == null ? "" : " " + detailMessage);
 	}
 

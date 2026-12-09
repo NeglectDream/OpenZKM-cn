@@ -60,7 +60,7 @@ public class ModuleAttribute extends AbstractAttributeNode implements SimpleRefe
 			if (!(moduleNameEntry instanceof ModuleNameWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + I18n.t("' : File is probably corrupt (K)")
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + I18n.t("' : File is probably corrupt (K)")
 				);
 			}
 
@@ -79,7 +79,7 @@ public class ModuleAttribute extends AbstractAttributeNode implements SimpleRefe
 				if (!(moduleVersionEntry instanceof UTFStringWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + I18n.t("' : File is probably corrupt (M)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + I18n.t("' : File is probably corrupt (M)")
 					);
 				}
 
@@ -139,7 +139,7 @@ public class ModuleAttribute extends AbstractAttributeNode implements SimpleRefe
 				if (!(serviceInterfaceEntry instanceof ClassInfoWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + serviceInterfaceRefIndex + " : '" + serviceInterfaceEntry.getClass().getName() + I18n.t("' : File is probably corrupt (O)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + serviceInterfaceRefIndex + " : '" + serviceInterfaceEntry.getClass().getName() + I18n.t("' : File is probably corrupt (O)")
 					);
 				}
 

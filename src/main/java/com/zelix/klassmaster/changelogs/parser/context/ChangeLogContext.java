@@ -470,7 +470,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ methodName
 									+ "("
 									+ methodKey.getParameterDescriptor()
-									+ ")\" in class \""
+									+ I18n.t(")\" in class \"")
 									+ className
 									+ "\" "
 									+ (this.methodKeysHaveReturnType ? I18n.t("has no return type") : I18n.t("has a return type"))
@@ -508,7 +508,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 
 		String previousOldClassName = this.newToOldClassNameMap.put(newClassName, oldClassName);
 		if (previousOldClassName != null) {
-			this.logSpecialError("Classes \"" + previousOldClassName + "\" and \"" + oldClassName + I18n.t("\" are both mapped to \"") + newClassName + "\"");
+			this.logSpecialError(I18n.t("Classes \"") + previousOldClassName + I18n.t("\" and \"") + oldClassName + I18n.t("\" are both mapped to \"") + newClassName + "\"");
 		}
 	}
 
@@ -533,13 +533,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 		FieldSignature previousFieldSignature = this.processedFieldMappingsReverse.put(className, newFieldSignature, fieldSignature);
 		if (previousFieldSignature != null) {
 			this.logSpecialError(
-				"Fields \""
+				I18n.t("Fields \"")
 					+ previousFieldSignature.toRemappedString(classNameMappings)
-					+ "\" and \""
+					+ I18n.t("\" and \"")
 					+ fieldSignature.toRemappedString(classNameMappings)
 					+ I18n.t("\" are both mapped to \"")
 					+ newFieldSignature.toRemappedString(classNameMappings)
-					+ "\" in class \""
+					+ I18n.t("\" in class \"")
 					+ classNameInLog
 					+ "\""
 			);
@@ -603,15 +603,15 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 		String remappedParameters = methodSignature.getRemappedParameters(classNameMappings);
 		if (previousMethodSignature != null) {
 			this.logSpecialError(
-				"Methods '"
+				I18n.t("Methods '")
 					+ previousMethodSignature.getName()
 					+ remappedParameters
-					+ "' and '"
+					+ I18n.t("' and '")
 					+ methodSignature.getName()
 					+ remappedParameters
 					+ I18n.t("' are both mapped to the same name '")
 					+ newMethodSignature.getName()
-					+ "' in class '"
+					+ I18n.t("' in class '")
 					+ classNameInLog
 					+ "'"
 			);
@@ -622,13 +622,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 			MethodSignature previousExtraParameterSignature = oldToNewMethodSignatures.put(className, extraParameterSignature, methodSignature);
 			if (previousExtraParameterSignature != null) {
 				this.logSpecialError(
-					"Methods '"
+					I18n.t("Methods '")
 						+ previousExtraParameterSignature.getSignature(classNameMappings)
-						+ "' and '"
+						+ I18n.t("' and '")
 						+ methodSignature.getSignature(classNameMappings)
 						+ I18n.t("' are both mapped to '")
 						+ newMethodSignature.toFullString()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ classNameInLog
 						+ "'"
 				);
@@ -704,7 +704,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						if (expectedNewPackageName != null) {
 							if (!newPackageName.equals(expectedNewPackageName)) {
 								this.logSpecialError(
-									I18n.t("Class \"") + oldClassName + I18n.t("\" is remapped to \"") + newClassName + "\" but package '" + oldPackageName + I18n.t("\" should be remapped to \"") + expectedNewPackageName + "\" (1)"
+									I18n.t("Class \"") + oldClassName + I18n.t("\" is remapped to \"") + newClassName + I18n.t("\" but package '") + oldPackageName + I18n.t("\" should be remapped to \"") + expectedNewPackageName + "\" (1)"
 								);
 							}
 						} else {
@@ -725,7 +725,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						}
 					} else if (expectedNewPackageName != null) {
 						if (!newPackageName.equals(expectedNewPackageName)) {
-							this.logSpecialError(I18n.t("Class \"") + oldClassName + I18n.t("\" is remapped to \"") + newClassName + "\" but package '" + oldPackageName + I18n.t("\" should be remapped to \"") + expectedNewPackageName + "\" (2)");
+							this.logSpecialError(I18n.t("Class \"") + oldClassName + I18n.t("\" is remapped to \"") + newClassName + I18n.t("\" but package '") + oldPackageName + I18n.t("\" should be remapped to \"") + expectedNewPackageName + "\" (2)");
 						}
 					} else {
 						this.logSpecialError(I18n.t("Class \"") + oldClassName + I18n.t("\" is remapped to \"") + newClassName + I18n.t("\" but there is no corresponding packge level remapping."));
@@ -758,7 +758,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					this.logSpecialError(
 						I18n.t("Class \"")
 							+ oldClassName
-							+ "\" and package \""
+							+ I18n.t("\" and package \"")
 							+ oldPackageNames.get(0)
 							+ I18n.t("\" are both remapped to \"")
 							+ newClassName
@@ -1011,13 +1011,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									this.logError(
 										I18n.t("Field '")
 											+ thisEntry.getOriginalFieldName()
-											+ "' in class '"
+											+ I18n.t("' in class '")
 											+ originalClassName
-											+ "' has type '"
+											+ I18n.t("' has type '")
 											+ TypeWriter.descriptorToHumanReadable(thisEntry.getOriginalFieldDescriptor())
 											+ I18n.t("' in this log but type '")
 											+ TypeWriter.descriptorToHumanReadable(otherEntry.getOriginalFieldDescriptor())
-											+ "' in '"
+											+ I18n.t("' in '")
 											+ other.logFileName
 											+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (2)")
 									);
@@ -1029,13 +1029,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 														+ thisEntry.getOriginalSetterName()
 														+ '('
 														+ thisEntry.getHumanReadableFieldType()
-														+ ")' in class '"
+														+ I18n.t(")' in class '")
 														+ originalClassName
 														+ I18n.t("' in this log is inconsistent with method '")
 														+ otherEntry.getOriginalSetterName()
 														+ '('
 														+ otherEntry.getHumanReadableFieldType()
-														+ ")' in '"
+														+ I18n.t(")' in '")
 														+ other.logFileName
 														+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 												);
@@ -1047,13 +1047,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 														+ thisEntry.getHumanReadableFieldType()
 														+ " "
 														+ thisEntry.getOriginalGetterName()
-														+ "()' in class '"
+														+ I18n.t("()' in class '")
 														+ originalClassName
 														+ I18n.t("' in this log is inconsistent with method '")
 														+ otherEntry.getHumanReadableFieldType()
 														+ " "
 														+ otherEntry.getOriginalGetterName()
-														+ "()' in '"
+														+ I18n.t("()' in '")
 														+ other.logFileName
 														+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 												);
@@ -1065,13 +1065,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 														+ thisEntry.getHumanReadableFieldType()
 														+ " "
 														+ thisEntry.getOriginalBooleanGetterName()
-														+ "()' in class '"
+														+ I18n.t("()' in class '")
 														+ originalClassName
 														+ I18n.t("' in this log is inconsistent with method '")
 														+ otherEntry.getHumanReadableFieldType()
 														+ " "
 														+ otherEntry.getOriginalBooleanGetterName()
-														+ "()' in '"
+														+ I18n.t("()' in '")
 														+ other.logFileName
 														+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 												);
@@ -1081,7 +1081,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 												this.logError(
 													I18n.t("Field '")
 														+ thisEntry.getOriginalFieldName()
-														+ "' in class '"
+														+ I18n.t("' in class '")
 														+ originalClassName
 														+ I18n.t("' in this log is inconsistent in nature with the equivalent field in '")
 														+ other.logFileName
@@ -1153,7 +1153,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ method.getAccessFlagsString()
 									+ " "
 									+ method.getOriginalNameWithParams()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ method.getClassNameBinary()
 									+ I18n.t("' could not have its parameter list changed to '")
 									+ changedMethodSignature.toHumanReadableString()
@@ -1169,7 +1169,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								+ method.getAccessFlagsString()
 								+ " "
 								+ method.getOriginalNameWithParams()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ method.getClassNameBinary()
 								+ I18n.t("' appears in the change log as not having its parameter list changed but it has not been excluded from parameter list changing. The method may have its parameter list changed because the change log is specified as loose. (A)")
 						);
@@ -1195,7 +1195,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						+ eligibleMethod.getAccessFlagsString()
 						+ " "
 						+ eligibleMethod.getOriginalNameWithParams()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ eligibleMethod.getClassNameBinary()
 						+ I18n.t("' appears in the change log as not having its parameter list changed but it has not been excluded from parameter list changing. The method may have its parameter list changed because the change log is specified as loose. (B)")
 				);
@@ -1357,7 +1357,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						updatedOldToNewClassNameMap.put(oldClassName, remappedClassName);
 						String clashingClassName = updatedNewToOldClassNameMap.put(remappedClassName, oldClassName);
 						if (clashingClassName != null) {
-							this.logFatalError(I18n.t("Class name clash after package and class exclusions.  Both '") + oldClassName + "' and '" + clashingClassName + I18n.t("' are renamed to '") + remappedClassName + "'.");
+							this.logFatalError(I18n.t("Class name clash after package and class exclusions.  Both '") + oldClassName + I18n.t("' and '") + clashingClassName + I18n.t("' are renamed to '") + remappedClassName + "'.");
 						}
 					} else {
 						String adjustedClassName;
@@ -1371,7 +1371,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						updatedOldToNewClassNameMap.put(oldClassName, adjustedClassName);
 						String duplicateClassName = updatedNewToOldClassNameMap.put(adjustedClassName, oldClassName);
 						if (duplicateClassName != null) {
-							this.logFatalError(I18n.t("Class name clash after class exclusions.  Both '") + oldClassName + "' and '" + duplicateClassName + I18n.t("' are renamed to '") + adjustedClassName + "'.");
+							this.logFatalError(I18n.t("Class name clash after class exclusions.  Both '") + oldClassName + I18n.t("' and '") + duplicateClassName + I18n.t("' are renamed to '") + adjustedClassName + "'.");
 						}
 					}
 				}
@@ -1445,7 +1445,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 				MethodSignature correspondingSignature = buildChangedMethodSignature(correspondingMethod, extraParameters);
 				String existingMappingWarning = I18n.t("Method '")
 					+ method.getOriginalNameWithParams()
-					+ " in class '"
+					+ I18n.t(" in class '")
 					+ method.getClassNameBinary()
 					+ I18n.t("' is specified to have no parameter list change but the corresponding method in class '")
 					+ correspondingMethod.getClassNameBinary()
@@ -1463,7 +1463,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 				MethodSignature changedMethodSignature = buildChangedMethodSignature(method, extraParameters);
 				String missingMappingWarning = I18n.t("Method '")
 					+ method.getOriginalNameWithParams()
-					+ " in class '"
+					+ I18n.t(" in class '")
 					+ method.getClassNameBinary()
 					+ I18n.t("' is mapped to new parameter list '")
 					+ changedMethodSignature.toFullString()
@@ -1480,7 +1480,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 				MethodSignature correspondingMethodSignature = buildChangedMethodSignature(correspondingMethod, extraParameters);
 				String mismatchWarning = I18n.t("Method '")
 					+ method.getOriginalNameWithParams()
-					+ " in class '"
+					+ I18n.t(" in class '")
 					+ method.getClassNameBinary()
 					+ I18n.t("' is mapped to parameter list '")
 					+ methodSignature.toFullString()
@@ -1571,7 +1571,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						+ method.getAccessFlagsString()
 						+ " "
 						+ method.getSignature()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ method.getClassNameBinary()
 						+ I18n.t("' could not be changed to '")
 						+ remappedSignature
@@ -1587,7 +1587,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						+ method.getAccessFlagsString()
 						+ " "
 						+ method.getSignature()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ method.getClassNameBinary()
 						+ I18n.t("' could not be changed to '")
 						+ duplicateRemappedSignature
@@ -1646,7 +1646,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						this.logWarning(
 							I18n.t("Field '")
 								+ oldSignature.getName()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ mappedClassName
 								+ I18n.t("' could not be renamed to '")
 								+ newSignature.getName()
@@ -1660,7 +1660,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ mappedClassName
 									+ I18n.t("' after field exclusions.  Both '")
 									+ oldSignature.getName()
-									+ "' and '"
+									+ I18n.t("' and '")
 									+ clashingSignature.getName()
 									+ I18n.t("' are renamed to '")
 									+ retainedSignature.getName()
@@ -1676,7 +1676,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ mappedClassName
 									+ I18n.t("' after field exclusions.  Both '")
 									+ oldSignature.getName()
-									+ "' and '"
+									+ I18n.t("' and '")
 									+ duplicateSignature.getName()
 									+ I18n.t("' are renamed to '")
 									+ newSignature.getName()
@@ -1693,7 +1693,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								+ mappedClassName
 								+ I18n.t("' after field exclusions.  Both '")
 								+ oldSignature.getName()
-								+ "' and '"
+								+ I18n.t("' and '")
 								+ conflictingSignature.getName()
 								+ I18n.t("' are renamed to '")
 								+ newSignature.getName()
@@ -1743,7 +1743,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 
 			String warningMessage = I18n.t("Method '")
 				+ methodSignature.getSignature(classNameMappings)
-				+ " in class '"
+				+ I18n.t(" in class '")
 				+ mappedClassName
 				+ I18n.t("' is mapped to new name '")
 				+ newMethodSignature.getName()
@@ -1994,7 +1994,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					+ (this.methodKeysHaveReturnType ? I18n.t("have return types") : I18n.t("have no return types"))
 					+ I18n.t(" which is inconsistent with change log \"")
 					+ other.logFileName
-					+ "\" whose methods "
+					+ I18n.t("\" whose methods ")
 					+ (other.methodKeysHaveReturnType ? I18n.t("have return types") : I18n.t("have no return types"))
 					+ I18n.t(". All method entries in change logs being merged must have return types or no method entries can have return types.")
 			);
@@ -2004,7 +2004,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					+ (this.hasParameterChangeData() ? I18n.t("have new method parameter data") : I18n.t("have no new method parameter data"))
 					+ I18n.t(" which is inconsistent with change log \"")
 					+ other.logFileName
-					+ "\" whose methods "
+					+ I18n.t("\" whose methods ")
 					+ (other.hasParameterChangeData() ? I18n.t("have new method parameter data") : I18n.t("have no new method parameter data"))
 					+ I18n.t(". All method entries in change logs being merged must have new method parameter data or no method entries can have new method parameter data.")
 			);
@@ -2027,7 +2027,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						if (otherMethodMappings.size() > 1) {
 							if (other.methodKeysHaveReturnType) {
 								this.logSpecialError(
-									I18n.t("More than one method \"") + returnDescriptor + " " + methodName + "(" + parameterDescriptor + I18n.t(")\" appears in class \"") + className + "\" in log \"" + other.logFileName + "\"."
+									I18n.t("More than one method \"") + returnDescriptor + " " + methodName + "(" + parameterDescriptor + I18n.t(")\" appears in class \"") + className + I18n.t("\" in log \"") + other.logFileName + "\"."
 								);
 							} else {
 								this.logSpecialError(
@@ -2037,7 +2037,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 										+ parameterDescriptor
 										+ I18n.t(")\" appears in class \"")
 										+ className
-										+ "\" in log \""
+										+ I18n.t("\" in log \"")
 										+ other.logFileName
 										+ I18n.t("\" but there are no method return types to allow the mappings to be distinguished.")
 								);
@@ -2099,15 +2099,15 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 															+ other.logFileName
 															+ "\". Change log '"
 															+ this.getLogFileName()
-															+ "' says "
+															+ I18n.t("' says ")
 															+ (existingMethodMapping.isParameterObfuscated() ? "" : "not ")
 															+ I18n.t("parameter obfuscated but '")
 															+ other.logFileName
-															+ "' says "
+															+ I18n.t("' says ")
 															+ (otherMethodMapping.isParameterObfuscated() ? "" : "not ")
 															+ I18n.t("parameter obfuscated. Will be treated as ")
 															+ (existingMethodMapping.isParameterObfuscated() ? "" : "not ")
-															+ "parameter obfuscated."
+															+ I18n.t("parameter obfuscated.")
 													);
 												}
 											} else {
@@ -2123,7 +2123,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 														+ other.logFileName
 														+ I18n.t("\". Will be mapped to \"")
 														+ existingMethodMapping.getNewMethodSignature()
-														+ "\" and not \""
+														+ I18n.t("\" and not \"")
 														+ otherMethodMapping.getNewMethodSignature()
 														+ "\""
 														+ (existingMethodMapping.isParameterObfuscated() ? I18n.t(" and will be parameter obfuscated.") : ".")
@@ -2148,11 +2148,11 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 		if (this.rawFieldMappings != null && this.fieldKeysHaveType != other.fieldKeysHaveType) {
 			this.logSpecialError(
 				I18n.t("Change log fields ")
-					+ (this.fieldKeysHaveType ? "have types" : I18n.t("have no types"))
+					+ (this.fieldKeysHaveType ? I18n.t("have types") : I18n.t("have no types"))
 					+ I18n.t(" which is inconsistent with change log \"")
 					+ other.logFileName
-					+ "\" whose fields "
-					+ (other.fieldKeysHaveType ? "have types" : I18n.t("have no types"))
+					+ I18n.t("\" whose fields ")
+					+ (other.fieldKeysHaveType ? I18n.t("have types") : I18n.t("have no types"))
 					+ I18n.t(". All field entries in change logs being merged must have types or no field entries can have types.")
 			);
 		} else {
@@ -2173,14 +2173,14 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						List<String> otherFieldNameMappings = otherClassFieldMappings.get(fieldKey);
 						if (otherFieldNameMappings.size() > 1) {
 							if (other.fieldKeysHaveType) {
-								this.logSpecialError(I18n.t("More than one field \"") + fieldDescriptor + " " + fieldName + I18n.t("\" appears in class \"") + className + "\" in log \"" + other.logFileName + "\".");
+								this.logSpecialError(I18n.t("More than one field \"") + fieldDescriptor + " " + fieldName + I18n.t("\" appears in class \"") + className + I18n.t("\" in log \"") + other.logFileName + "\".");
 							} else {
 								this.logSpecialError(
 									I18n.t("More than one field with the name \"")
 										+ fieldName
 										+ I18n.t("\" appears in class \"")
 										+ className
-										+ "\" in log \""
+										+ I18n.t("\" in log \"")
 										+ other.logFileName
 										+ I18n.t("\" but there are no field types to allow the mappings to be distinguished.")
 								);
@@ -2203,14 +2203,14 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 													+ other.logFileName
 													+ I18n.t("\". Will be mapped to \"")
 													+ existingFieldName
-													+ "\" and not \""
+													+ I18n.t("\" and not \"")
 													+ otherFieldName
 													+ "\""
 											);
 										}
 									} else if (existingFieldNameMappings.size() > 1) {
 										if (this.fieldKeysHaveType) {
-											this.logSpecialError(I18n.t("More than one field \"") + fieldDescriptor + " " + fieldName + I18n.t("\" appears in class \"") + className + "\" in log.");
+											this.logSpecialError(I18n.t("More than one field \"") + fieldDescriptor + " " + fieldName + I18n.t("\" appears in class \"") + className + I18n.t("\" in log."));
 										} else {
 											this.logSpecialError(
 												I18n.t("More than one field with the name \"")
@@ -2267,7 +2267,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							this.logWarning(
 								I18n.t("Method '")
 									+ oldSignature.getSignature(classNameMappings)
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ newClassName
 									+ I18n.t("' could not be renamed to '")
 									+ newSignature.getName()
@@ -2281,7 +2281,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 										+ newClassName
 										+ I18n.t("' after method exclusions with a loose input change log.  Both '")
 										+ oldSignature.getSignature(classNameMappings)
-										+ "' and '"
+										+ I18n.t("' and '")
 										+ previousExcludedSignature.getSignature(classNameMappings)
 										+ I18n.t("' are renamed to '")
 										+ unrenamedSignature.getSignature(classNameMappings)
@@ -2297,7 +2297,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 										+ newClassName
 										+ I18n.t("' after method exclusions with a loose input change log.  Both '")
 										+ oldSignature.getSignature(classNameMappings)
-										+ "' and '"
+										+ I18n.t("' and '")
 										+ previousUnrenamedSignature.getSignature(classNameMappings)
 										+ I18n.t("' are renamed to '")
 										+ newSignature.getSignature(classNameMappings)
@@ -2314,7 +2314,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ newClassName
 									+ I18n.t("' after method exclusions with a loose input change log.  Both '")
 									+ oldSignature.getSignature(classNameMappings)
-									+ "' and '"
+									+ I18n.t("' and '")
 									+ previousRetainedSignature.getSignature(classNameMappings)
 									+ I18n.t("' are renamed to '")
 									+ newSignature.getSignature(classNameMappings)
@@ -2370,7 +2370,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					int newFieldNameCount = newFieldNameList.size();
 					if (this.fieldKeysHaveType) {
 						if (newFieldNameCount > 1) {
-							this.logFatalError(I18n.t("Field \"") + logFieldDescriptor + " " + fieldName + "\" in class \"" + oldClassName + I18n.t("\" appears more than once in log."));
+							this.logFatalError(I18n.t("Field \"") + logFieldDescriptor + " " + fieldName + I18n.t("\" in class \"") + oldClassName + I18n.t("\" appears more than once in log."));
 						}
 
 						String loggedNewFieldName = newFieldNameList.get(0);
@@ -2388,7 +2388,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								this.logWarning(
 									I18n.t("Contains field '")
 										+ oldFieldSignature.toRemappedString(newToOldClassNameMappings)
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ oldClassName
 										+ I18n.t("' but there is no corresponding field in ")
 										+ classNode.getRawSourcePath()
@@ -2400,7 +2400,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							this.addProcessedFieldMapping(oldClassName, newClassName, oldFieldSignature, newFieldSignature, newToOldClassNameMappings);
 						}
 					} else if (newFieldNameCount > 1) {
-						this.logSpecialError(I18n.t("There are ") + newFieldNameCount + I18n.t(" field entries named \"") + fieldName + "\" for class \"" + oldClassName + I18n.t("\" but no field types are present in log."));
+						this.logSpecialError(I18n.t("There are ") + newFieldNameCount + I18n.t(" field entries named \"") + fieldName + I18n.t("\" for class \"") + oldClassName + I18n.t("\" but no field types are present in log."));
 					} else {
 						String newFieldName = newFieldNameList.get(0);
 						if (!fromWorkspace && fieldReferences != null) {
@@ -2431,11 +2431,11 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								this.addProcessedFieldMapping(oldClassName, newClassName, existingFieldSignature, renamedFieldSignature, newToOldClassNameMappings);
 							} else {
 								this.logSpecialError(
-									I18n.t("There are ") + ((Object[])foundFields).length + " fields named \"" + fieldName + "\" in class \"" + oldClassName + I18n.t("\" but no field types are present in log.")
+									I18n.t("There are ") + ((Object[])foundFields).length + I18n.t(" fields named \"") + fieldName + I18n.t("\" in class \"") + oldClassName + I18n.t("\" but no field types are present in log.")
 								);
 							}
 						} else if (!classNode.isWorkspaceNode()) {
-							this.logWarning(I18n.t("Contains field '") + fieldName + "' in class '" + oldClassName + I18n.t("' but there is no corresponding field in ") + classNode.getRawSourcePath() + " (2).");
+							this.logWarning(I18n.t("Contains field '") + fieldName + I18n.t("' in class '") + oldClassName + I18n.t("' but there is no corresponding field in ") + classNode.getRawSourcePath() + " (2).");
 						}
 					}
 				}
@@ -2498,7 +2498,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							decodedClassName = fieldKey.getName();
 							decodedFieldDescriptor = MethodSignature.fromHumanReadableType(fieldKey.getDescriptor());
 							if (decodedFieldDescriptor == null) {
-								this.logSpecialError(I18n.t("Corrupt Data: '") + elementHash + "' for " + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (C)");
+								this.logSpecialError(I18n.t("Corrupt Data: '") + elementHash + I18n.t("' for ") + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (C)");
 								corruptData = true;
 								break;
 							}
@@ -2522,7 +2522,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 				} else if (i == 0) {
 					String firstDataElement = data.get(i);
 					if ((firstDataElement.charAt(0) < '1' || firstDataElement.charAt(0) > '5') && "MQoSAkmVrHyDwxKuhLPOURetTIFYqWnpbzfjEsXcZlNCdvgJGBia".indexOf(firstDataElement.charAt(0)) == -1) {
-						this.logSpecialError(I18n.t("Corrupt Data: '") + firstDataElement + "' for " + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (A)");
+						this.logSpecialError(I18n.t("Corrupt Data: '") + firstDataElement + I18n.t("' for ") + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (A)");
 						corruptData = true;
 						break;
 					}
@@ -2530,14 +2530,14 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					try {
 						decodedClassName = AbstractChangeLogContext.decodeName(firstDataElement, newInternalClassName);
 					} catch (NumberFormatException ignoredNameDecode) {
-						this.logSpecialError(I18n.t("Corrupt Data: '") + firstDataElement + "' for " + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (B)");
+						this.logSpecialError(I18n.t("Corrupt Data: '") + firstDataElement + I18n.t("' for ") + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (B)");
 						corruptData = true;
 						break;
 					}
 
 					decodedFieldDescriptor = decodeFieldDescriptor(firstDataElement, this.flowObfuscationEntryList, className);
 					if (decodedFieldDescriptor == null) {
-						this.logSpecialError(I18n.t("Corrupt Data: '") + firstDataElement + "' for " + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (C)");
+						this.logSpecialError(I18n.t("Corrupt Data: '") + firstDataElement + I18n.t("' for ") + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (C)");
 						corruptData = true;
 						break;
 					}
@@ -2548,7 +2548,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 						try {
 							decodedMemberName = AbstractChangeLogContext.decodeNameInternal(dataElement.substring(1), newInternalClassName);
 						} catch (NumberFormatException ignoredMemberNameDecode) {
-							this.logSpecialError(I18n.t("Corrupt Data: '") + dataElement + "' for " + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (D)");
+							this.logSpecialError(I18n.t("Corrupt Data: '") + dataElement + I18n.t("' for ") + entryType + packageSuffix + " '" + GlobalUtils.internalToBinaryName(className) + "' (D)");
 							corruptData = true;
 							break;
 						}
@@ -2673,7 +2673,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								this.logWarning(
 									I18n.t("Contains method '")
 										+ oldMethodSignature.toSignatureString(newToOldClassNameMappings)
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ oldClassName
 										+ I18n.t("' but there is no corresponding method in ")
 										+ ((AbstractClassNode)classNode).getRawSourcePath()
@@ -2686,9 +2686,9 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ methodName
 									+ "("
 									+ parameterDescriptor
-									+ ")\" in class \""
+									+ I18n.t(")\" in class \"")
 									+ oldClassName
-									+ "\" appears "
+									+ I18n.t("\" appears ")
 									+ mappingCount
 									+ I18n.t(" times but there are no method return types to distinguish them.")
 							);
@@ -2706,11 +2706,11 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 										+ methodName
 										+ "("
 										+ parameterDescriptor
-										+ ")\" in class \""
+										+ I18n.t(")\" in class \"")
 										+ oldClassName
 										+ I18n.t("\" are mapped to the different new method names \"")
 										+ expectedNewName
-										+ "\" and \""
+										+ I18n.t("\" and \"")
 										+ candidateMappingInfo.getNewName()
 										+ "\""
 								);
@@ -2730,7 +2730,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								this.logWarning(
 									I18n.t("Contains method '")
 										+ parameterKey.getSignature(newToOldClassNameMappings)
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ oldClassName
 										+ I18n.t("' but there is no corresponding method in ")
 										+ ((AbstractClassNode)classNode).getRawSourcePath()
@@ -2806,7 +2806,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							this.logFatalError(
 								I18n.t("Method '")
 									+ methodNode.getDisplayName()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ oldClassName
 									+ I18n.t("' is specified as having its parameters obfuscated but not having its name changed. This not supported. Has the change log been edited?")
 							);
@@ -2853,9 +2853,9 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					this.memberClassEntries.put(className, memberClassEntryPair);
 				}
 			} catch (NumberFormatException ignored) {
-				this.logSpecialError(I18n.t("Corrupt Data:  '") + encodedData + "' for MemberClass: '" + className + "' => '" + newClassName + "' (D)");
+				this.logSpecialError(I18n.t("Corrupt Data:  '") + encodedData + I18n.t("' for MemberClass: '") + className + "' => '" + newClassName + "' (D)");
 			} catch (IndexOutOfBoundsException ignored2) {
-				this.logSpecialError(I18n.t("Corrupt Data:  '") + encodedData + "' for MemberClass: '" + className + "' => '" + newClassName + "' (E)");
+				this.logSpecialError(I18n.t("Corrupt Data:  '") + encodedData + I18n.t("' for MemberClass: '") + className + "' => '" + newClassName + "' (E)");
 			}
 		} else {
 			this.logSpecialError("MemberClass: '" + className + I18n.t("' does not exist in the main body of the change log"));
@@ -2902,13 +2902,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							this.logError(
 								I18n.t("Field '")
 									+ matchedEntry.getOriginalFieldName()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ originalClassName
-									+ "' has type '"
+									+ I18n.t("' has type '")
 									+ TypeWriter.descriptorToHumanReadable(matchedEntry.getOriginalFieldDescriptor())
 									+ I18n.t("' in this log but type '")
 									+ TypeWriter.descriptorToHumanReadable(entry.getOriginalFieldDescriptor())
-									+ "' in '"
+									+ I18n.t("' in '")
 									+ other.logFileName
 									+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 							);
@@ -2922,13 +2922,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 											+ matchedEntry.getOriginalSetterName()
 											+ '('
 											+ matchedEntry.getHumanReadableFieldType()
-											+ ")' in class '"
+											+ I18n.t(")' in class '")
 											+ originalClassName
 											+ I18n.t("' in this log is inconsistent with method '")
 											+ entry.getOriginalSetterName()
 											+ '('
 											+ entry.getHumanReadableFieldType()
-											+ ")' in '"
+											+ I18n.t(")' in '")
 											+ other.logFileName
 											+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 									);
@@ -2940,13 +2940,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 											+ matchedEntry.getHumanReadableFieldType()
 											+ " "
 											+ matchedEntry.getOriginalGetterName()
-											+ "()' in class '"
+											+ I18n.t("()' in class '")
 											+ originalClassName
 											+ I18n.t("' in this log is inconsistent with method '")
 											+ entry.getHumanReadableFieldType()
 											+ " "
 											+ entry.getOriginalGetterName()
-											+ "()' in '"
+											+ I18n.t("()' in '")
 											+ other.logFileName
 											+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 									);
@@ -2958,13 +2958,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 											+ matchedEntry.getHumanReadableFieldType()
 											+ " "
 											+ matchedEntry.getOriginalBooleanGetterName()
-											+ "()' in class '"
+											+ I18n.t("()' in class '")
 											+ originalClassName
 											+ I18n.t("' in this log is inconsistent with method '")
 											+ entry.getHumanReadableFieldType()
 											+ " "
 											+ entry.getOriginalBooleanGetterName()
-											+ "()' in '"
+											+ I18n.t("()' in '")
 											+ other.logFileName
 											+ I18n.t("'. Logs could not be fully merged. You must distribute this application as a whole. (1)")
 									);
@@ -2974,7 +2974,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									this.logError(
 										I18n.t("Field '")
 											+ matchedEntry.getOriginalFieldName()
-											+ "' in class '"
+											+ I18n.t("' in class '")
 											+ originalClassName
 											+ I18n.t("' in this log is inconsistent in nature with the equivalent field in '")
 											+ other.logFileName
@@ -3180,7 +3180,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							+ other.logFileName
 							+ I18n.t("\". Will be mapped to \"")
 							+ existingNewPackageName
-							+ "\" and not \""
+							+ I18n.t("\" and not \"")
 							+ otherNewPackageName
 							+ "\""
 					);
@@ -3204,7 +3204,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ other.logFileName
 									+ I18n.t("\". Will be mapped to \"")
 									+ parentNewPackageName
-									+ "\" and not \""
+									+ I18n.t("\" and not \"")
 									+ newPackageName
 									+ "\""
 							);
@@ -3230,7 +3230,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ other.logFileName
 									+ I18n.t("\". Will be mapped to \"")
 									+ mappedPackageName
-									+ "\" and not \""
+									+ I18n.t("\" and not \"")
 									+ newPackageName
 									+ "\""
 							);
@@ -3325,10 +3325,10 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 							this.logSpecialError(
 								I18n.t("Field \"")
 									+ fieldName
-									+ "\" in class \""
+									+ I18n.t("\" in class \"")
 									+ className
 									+ "\" "
-									+ (this.fieldKeysHaveType ? I18n.t("has no type.") : "has a type")
+									+ (this.fieldKeysHaveType ? I18n.t("has no type.") : I18n.t("has a type"))
 									+ I18n.t(" which is inconsistent with the previous field entries. All field entries must have types or no field entries can have types.")
 							);
 						}
@@ -3423,7 +3423,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 								+ method.getAccessFlagsString()
 								+ " "
 								+ method.getOriginalNameWithParams()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ method.getClassNameBinary()
 								+ I18n.t("' could not have its parameter list obfuscated because it has been directly or indirectly excluded from Method Parameter Obfuscation and the input change log is specified as loose. Its parameter list will not be obfuscated. (A)")
 						);
@@ -3535,7 +3535,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ other.logFileName
 									+ I18n.t("\". Will be mapped to \"")
 									+ existingNewClassName
-									+ "\" and not \""
+									+ I18n.t("\" and not \"")
 									+ otherNewClassName
 									+ "\""
 							);
@@ -3553,7 +3553,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									+ other.logFileName
 									+ I18n.t("\". Cannot also map \"")
 									+ oldClassName
-									+ "\" to \""
+									+ I18n.t("\" to \"")
 									+ newClassName
 									+ "\""
 							);
@@ -3613,9 +3613,9 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									this.logSpecialError(
 										I18n.t("Clashing \"AutoReflectionClass:\" values. \"")
 											+ this.autoReflectionClassName
-											+ "\" clashes with \""
+											+ I18n.t("\" clashes with \"")
 											+ other.autoReflectionClassName
-											+ "\" in '"
+											+ I18n.t("\" in '")
 											+ other.getLogFileName()
 											+ "'."
 									);
@@ -3639,9 +3639,9 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 												+ reflectionModule
 												+ "'. \""
 												+ existingReflectionClassName
-												+ "\" clashes with \""
+												+ I18n.t("\" clashes with \"")
 												+ reflectionClassName
-												+ "\" in '"
+												+ I18n.t("\" in '")
 												+ other.getLogFileName()
 												+ "'."
 										);
@@ -3656,9 +3656,9 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 									this.logSpecialError(
 										I18n.t("Clashing \"ObfuscateReferencesClass:\" values. \"")
 											+ this.obfuscateReferencesClassName
-											+ "\" clashes with \""
+											+ I18n.t("\" clashes with \"")
 											+ other.obfuscateReferencesClassName
-											+ "\" in '"
+											+ I18n.t("\" in '")
 											+ other.getLogFileName()
 											+ "'."
 									);
@@ -3682,9 +3682,9 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 												+ referencesModule
 												+ "'. \""
 												+ existingReferencesClassName
-												+ "\" clashes with \""
+												+ I18n.t("\" clashes with \"")
 												+ referencesClassName
-												+ "\" in '"
+												+ I18n.t("\" in '")
 												+ other.getLogFileName()
 												+ "'."
 										);
@@ -3704,13 +3704,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 											+ (String)this.parameterChangerDataClasses.getSecond()
 											+ ", "
 											+ (String)this.parameterChangerDataClasses.getThird()
-											+ "}\" clash with \"{"
+											+ I18n.t("}\" clash with \"{")
 											+ (String)otherParameterChangeTriplet.getFirst()
 											+ ", "
 											+ (String)otherParameterChangeTriplet.getSecond()
 											+ ", "
 											+ (String)otherParameterChangeTriplet.getThird()
-											+ "}\" in '"
+											+ I18n.t("}\" in '")
 											+ other.getLogFileName()
 											+ "'."
 									);
@@ -3738,13 +3738,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 												+ (String)existingParameterChangeTriplet.getSecond()
 												+ ", "
 												+ (String)existingParameterChangeTriplet.getThird()
-												+ "}\" clash with \"{"
+												+ I18n.t("}\" clash with \"{")
 												+ (String)parameterChangeTriplet.getFirst()
 												+ ", "
 												+ (String)parameterChangeTriplet.getSecond()
 												+ ", "
 												+ (String)parameterChangeTriplet.getThird()
-												+ "}\" in '"
+												+ I18n.t("}\" in '")
 												+ other.getLogFileName()
 												+ "'."
 										);
@@ -3870,7 +3870,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 
 		String previousNewPackageName = this.oldToNewPackageNameMap.put(oldPackageName, newPackageName);
 		if (previousNewPackageName != null && !previousNewPackageName.equals(newPackageName)) {
-			this.logSpecialError("Package \"" + oldPackageName + I18n.t("\" is mapped to \"") + previousNewPackageName + "\" and \"" + newPackageName + "\"");
+			this.logSpecialError(I18n.t("Package \"") + oldPackageName + I18n.t("\" is mapped to \"") + previousNewPackageName + I18n.t("\" and \"") + newPackageName + "\"");
 		}
 
 		StringTokenizer packageNameTokenizer = new StringTokenizer(oldPackageName, ".");
@@ -3890,7 +3890,7 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 			String ancestorPackageName = packagePrefixBuffer.toString();
 			if (!this.oldToNewPackageNameMap.containsKey(ancestorPackageName)) {
 				if (verifyParentPackages) {
-					this.logSpecialError("Package \"" + oldPackageName + I18n.t("\" is not preceded by a mapping for \"") + ancestorPackageName + "\"");
+					this.logSpecialError(I18n.t("Package \"") + oldPackageName + I18n.t("\" is not preceded by a mapping for \"") + ancestorPackageName + "\"");
 				} else {
 					this.oldToNewPackageNameMap.put(ancestorPackageName, ancestorPackageName);
 					this.newToOldPackageNameMap.put(ancestorPackageName, ancestorPackageName, ancestorPackageName);
@@ -3942,13 +3942,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					this.logSpecialError(
 						I18n.t("Mapping clash while merging with \"")
 							+ otherLogFileName
-							+ "\". Class name \""
+							+ I18n.t("\". Class name \"")
 							+ previousOldClassName
 							+ "\"  \""
 							+ newClassName
 							+ I18n.t("\". Cannot also map \"")
 							+ oldClassName
-							+ "\" to \""
+							+ I18n.t("\" to \"")
 							+ newClassName
 							+ "\" (1)"
 					);
@@ -3969,13 +3969,13 @@ public class ChangeLogContext extends AbstractChangeLogContext {
 					this.logSpecialError(
 						I18n.t("Mapping clash while merging with \"")
 							+ otherLogFileName
-							+ "\". Class name \""
+							+ I18n.t("\". Class name \"")
 							+ previousQualifiedOldClassName
 							+ I18n.t("\" already mapped to \"")
 							+ newQualifiedClassName
 							+ I18n.t("\". Cannot also map \"")
 							+ oldClassName
-							+ "\" to \""
+							+ I18n.t("\" to \"")
 							+ newQualifiedClassName
 							+ "\" (2)"
 					);

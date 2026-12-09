@@ -39,7 +39,7 @@ public class ModuleHashesAttribute extends AbstractAttributeNode implements Simp
 			if (!(algorithmNameWriter instanceof UTFStringWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + algorithmNameIndex + " : '" + algorithmNameWriter.getClass().getName() + I18n.t("' : File is probably corrupt (W)")
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + algorithmNameIndex + " : '" + algorithmNameWriter.getClass().getName() + I18n.t("' : File is probably corrupt (W)")
 				);
 			}
 

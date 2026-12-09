@@ -886,10 +886,10 @@ public class FileUtils {
 
 		Vector<String> resultPaths = new Vector<>();
 		if (!searchDirectory.exists()) {
-			errMessageRef.set("Directory '" + searchDirectory.getAbsolutePath() + I18n.t("' does not exist."));
+			errMessageRef.set(I18n.t("Directory '") + searchDirectory.getAbsolutePath() + I18n.t("' does not exist."));
 			return resultPaths;
 		} else if (!searchDirectory.isDirectory()) {
-			errMessageRef.set("Path '" + searchDirectory.getAbsolutePath() + I18n.t("' is not a directory."));
+			errMessageRef.set(I18n.t("Path '") + searchDirectory.getAbsolutePath() + I18n.t("' is not a directory."));
 			return resultPaths;
 		} else {
 			File[] files = searchDirectory.listFiles();

@@ -1,0 +1,144 @@
+ (B)
+ (C) 
+ :  Invalid tag '
+ : Parameter '
+ See \"
+ by '
+ class \"
+ dependent on '
+ entry at 
+ file '
+ in '
+ in class '
+ is invalid (1)
+ must not be null
+ renamed to '
+ to '
+ with length 
+' (3). (original=
+' (5a)
+' (A)
+' (B) : 
+' (E)
+' : java.home='
+' already exists
+' appear as '
+' at 
+' because : \"
+' by '
+' clause as a 
+' contents.
+' for 
+' for MemberClass: '
+' implements '
+' in class '
+' in manifest
+' is 
+' is present.
+' not found
+' not found. (C)
+' of class '
+' rather than '
+' says 
+' specified in '
+' statement. (5)
+' tag '
+' without a matching '
+'.  Class '
+'. (D)
+'. (H)
+'. (b)
+'. Clash with '
+'. String '
+'d.
+(IJ)I
+)' in '
+),
+							cpEntries,
+							inheritance,
+							workspace,
+							11
+						)
+),
+			cpEntries,
+			inheritance,
+			workspace,
+			10
+		)
+)\" in class \"
+,
+									indyBootstrapInsns,
+									7,
+									9,
+									1,
+									indyBootstrapLocals,
+									new TryCatchBlockInfo[0],
+									I18n.t(
+,
+							callSiteSetupInstructions,
+							7,
+							10,
+							1,
+							callSiteSetupLocalVariables,
+							new TryCatchBlockInfo[0],
+							I18n.t(
+, instructions, 4, 3, 1, localVariableTable, tryCatchBlocks, I18n.t(
+, new=
+.  Encountered: 
+. Both 
+//Using '
+<EOF>
+<LETTER>
+<WILDCARD_NAME>
+<token of kind 74>
+Fields \"
+Licensee:                                            
+ProGuard '
+TraceBackClass:
+ZKM Script
+\" and \"
+\" appears after \"
+\" changed to +\"
+\" converted to \"
+\" in '
+\" in log.
+\" whose methods 
+\"-adaptresourcefilenames\"
+\"-applymapping\"
+\"-assumenosideeffects\"
+\"-dontcompress\"
+\"-dontoptimize\"
+\"-dontskipnonpubliclibraryclasses\"
+\"-dump\"
+\"-ignorewarnings\"
+\"-keepattributes\"
+\"-keepclassmembers\"
+\"-keepnames\"
+\"-mergeinterfacesaggressively\"
+\"-optimizations\"
+\"-printconfiguration\"
+\"-renamesourcefileattribute\"
+\"-verbose\"
+\". Change log '
+\"<init>\"
+\"Class:\"
+\"ForwardClass:\"
+\"MethodParameterChangeClasses:\"
+\"SignatureNotChanged:\"
+\"\\f\"
+\"\\t\"
+\"allowobfuscation\"
+\"annotation\"
+\"enum\"
+\"false\"
+\"includecode\"
+\"module-info\"
+\"package-info\"
+\"strictfp\"
+\"true\"
+\tChanging class '
+\tMatching class \"
+class '
+have types
+unexpected <EOF> 
+}\" in '

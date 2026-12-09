@@ -57,7 +57,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tExcluding all Integer constants in method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(method, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodOwner)
 							+ I18n.t("\" from Integer Constant Encryption because of \"")
 							+ reason
@@ -79,7 +79,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tExcluding initialization value of field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(field, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(fieldOwner)
 								+ I18n.t("\" from Integer Constant Encryption because of \"")
 								+ reason
@@ -213,7 +213,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		if (removedProcessableClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tExcluding from Integer Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from Integer Constant Encryption class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -250,7 +250,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 					.logWarning(
 						I18n.t("Cannot UNexclude initialization value of field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(field, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(fieldOwner)
 							+ I18n.t("\" because class is excluded from all Integer encryption.")
 					);
@@ -264,7 +264,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 							.println(
 								I18n.t("\tUNEXCLUDING initialization value of field \"")
 									+ ExcludeStatementManager.formatFieldForDisplay(field, this)
-									+ "\" in class \""
+									+ I18n.t("\" in class \"")
 									+ this.formatClassForDisplay(fieldOwner)
 									+ I18n.t("\" from Integer Constant Encryption because of \"")
 									+ reason
@@ -281,7 +281,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 		Object removedExcludedClass = super.excludedClasses.remove(classNode);
 		if (removedExcludedClass != null) {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tUNEXCLUDING from Integer Constant Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from Integer Constant Encryption class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 
 			super.processableClasses.put(classNode, classNode);
@@ -293,7 +293,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 				.println(
 					I18n.t("\tUNEXCLUDING from Integer Constant Encryption initialization values of all fields of class \"")
 						+ this.formatClassForDisplay(classNode)
-						+ "\" because of \""
+						+ I18n.t("\" because of \"")
 						+ reason
 						+ "\""
 				);
@@ -314,7 +314,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 				.println(
 					I18n.t("\tUNEXCLUDING from Integer Constant Encryption all Integer constants referenced by methods of class \"")
 						+ this.formatClassForDisplay(classNode)
-						+ "\" because of \""
+						+ I18n.t("\" because of \"")
 						+ reason
 						+ "\""
 				);
@@ -372,7 +372,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 				.logWarning(
 					I18n.t("Cannot UNexclude Integer constants in method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(method, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ this.formatClassForDisplay(methodOwner)
 						+ I18n.t("\" because class is excluded from all Integer Constant Encryption.")
 				);
@@ -386,7 +386,7 @@ public class IntegerEncryptionExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tUNEXCLUDING all Integer constants in method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(method, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(methodOwner)
 								+ I18n.t("\" from Integer Constant Encryption because of \"")
 								+ reason

@@ -44,7 +44,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 					.logWarning(
 						I18n.t("Cannot UNexclude initialization String of field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(ownerClass)
 							+ I18n.t("\" because class is excluded from all String encryption.")
 					);
@@ -58,7 +58,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 							.println(
 								I18n.t("\tUNEXCLUDING initialization String of field \"")
 									+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-									+ "\" in class \""
+									+ I18n.t("\" in class \"")
 									+ this.formatClassForDisplay(ownerClass)
 									+ I18n.t("\" from String Encryption because of \"")
 									+ reason
@@ -108,7 +108,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tExcluding from String Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tExcluding from String Encryption class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -140,7 +140,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		Object removedClass = super.excludedClasses.remove(classNode);
 		if (removedClass != null) {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tUNEXCLUDING from String Encryption class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from String Encryption class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 
 			super.processableClasses.put(classNode, classNode);
@@ -152,7 +152,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 				.println(
 					I18n.t("\tUNEXCLUDING from String Encryption initialization Strings of all fields of class \"")
 						+ this.formatClassForDisplay(classNode)
-						+ "\" because of \""
+						+ I18n.t("\" because of \"")
 						+ reason
 						+ "\""
 				);
@@ -171,7 +171,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 		if (removedClass == null && removedExcludedMethods != null && super.scriptContext.isVerbose() && super.logWriter != null) {
 			super.logWriter
 				.println(
-					I18n.t("\tUNEXCLUDING from String Encryption all Strings referenced by methods of class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\""
+					I18n.t("\tUNEXCLUDING from String Encryption all Strings referenced by methods of class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\""
 				);
 		}
 
@@ -205,7 +205,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tExcluding all String constants in method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(ownerClass)
 							+ I18n.t("\" from String Encryption because of \"")
 							+ reason
@@ -345,7 +345,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tExcluding initialization String of field \"")
 								+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(ownerClass)
 								+ I18n.t("\" from String Encryption because of \"")
 								+ reason
@@ -363,7 +363,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 				.logWarning(
 					I18n.t("Cannot UNexclude String constants in method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ this.formatClassForDisplay(ownerClass)
 						+ I18n.t("\" because class is excluded from all String encryption.")
 				);
@@ -377,7 +377,7 @@ public class StringEncryptionExcludes extends InclusionExclusionManager {
 						.println(
 							I18n.t("\tUNEXCLUDING all String constants in method \"")
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(ownerClass)
 								+ I18n.t("\" from String Encryption because of \"")
 								+ reason

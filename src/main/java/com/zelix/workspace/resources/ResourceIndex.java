@@ -73,7 +73,7 @@ public class ResourceIndex {
 					try {
 						entryContent = XmlParser.readZipEntry(zipFile, zipEntry, entryEncoding, entrySkipBytes, entryBomLength, entryByteOrder);
 					} catch (IOException entryReadException) {
-						logger.error(I18n.t("ERROR:"), I18n.t("Could not get contents of  '") + zipEntry.getName() + "' in '" + archiveFilePath + "' : " + archiveNode.getDisplayPath() + " : " + entryReadException.getMessage());
+						logger.error(I18n.t("ERROR:"), I18n.t("Could not get contents of  '") + zipEntry.getName() + I18n.t("' in '") + archiveFilePath + "' : " + archiveNode.getDisplayPath() + " : " + entryReadException.getMessage());
 						continue;
 					}
 

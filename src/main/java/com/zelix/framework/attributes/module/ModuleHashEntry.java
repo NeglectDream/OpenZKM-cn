@@ -26,7 +26,7 @@ public class ModuleHashEntry extends StructureNode {
 			);
 		} else if (!(moduleNameConstant instanceof ModuleNameWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameConstant.getClass().getName() + I18n.t("' : File is probably corrupt (U)")
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleNameIndex + " : '" + moduleNameConstant.getClass().getName() + I18n.t("' : File is probably corrupt (U)")
 			);
 		} else {
 			this.moduleNameWriter = (ModuleNameWriter)moduleNameConstant;

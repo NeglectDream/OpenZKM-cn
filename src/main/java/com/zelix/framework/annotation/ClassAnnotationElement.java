@@ -36,7 +36,7 @@ public class ClassAnnotationElement extends AnnotationElementNode {
 			utf8References.put(this.valueUtf, this);
 		} else {
 			this.setValid(false);
-			this.setErrorMessage(I18n.t("Invalid component string class index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component string class index : ") + constantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 		}
 	}
 

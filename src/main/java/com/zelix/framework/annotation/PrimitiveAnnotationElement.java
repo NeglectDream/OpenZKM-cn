@@ -31,7 +31,7 @@ public class PrimitiveAnnotationElement extends AnnotationElementNode {
 			this.valueNode = (IntegerNode)constantEntry;
 		} else {
 			this.setValid(false);
-			this.setErrorMessage(I18n.t("Invalid component constant index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component constant index : ") + constantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 		}
 	}
 

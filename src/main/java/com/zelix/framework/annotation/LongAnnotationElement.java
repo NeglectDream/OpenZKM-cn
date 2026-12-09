@@ -31,7 +31,7 @@ public class LongAnnotationElement extends AnnotationElementNode {
 			this.valueNode = (LongNode)constantEntry;
 		} else {
 			this.setValid(false);
-			this.setErrorMessage(I18n.t("Invalid component long constant index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component long constant index : ") + constantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 		}
 	}
 

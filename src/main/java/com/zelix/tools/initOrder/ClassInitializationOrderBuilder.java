@@ -35,7 +35,7 @@ public class ClassInitializationOrderBuilder {
 							context.logWarning(
 								I18n.t("Class name '")
 									+ GlobalUtils.internalToBinaryName(referenceClassName)
-									+ "' appears in a '"
+									+ I18n.t("' appears in a '")
 									+ ClassInitializationOrderStatement.COMMAND_NAME
 									+ I18n.t("' statement but it has not been opened for obfuscation. It will be ignored.")
 							);
@@ -44,9 +44,9 @@ public class ClassInitializationOrderBuilder {
 									+ GlobalUtils.internalToBinaryName(referenceClassName)
 									+ I18n.t("' not opened. It was specified as initialized after class '")
 									+ memberClassNode.getClassNameBinary()
-									+ " in a '"
+									+ I18n.t(" in a '")
 									+ ClassInitializationOrderStatement.COMMAND_NAME
-									+ "' statement. (5)"
+									+ I18n.t("' statement. (5)")
 							);
 						}
 					}
@@ -55,10 +55,10 @@ public class ClassInitializationOrderBuilder {
 						I18n.t("Class '")
 							+ GlobalUtils.internalToBinaryName(memberClassName)
 							+ I18n.t("' not opened. It was specified as initialized before ")
-							+ (((Set<?>)contextAdjacencyEntry.getValue()).size() == 1 ? "another class" : "other classes")
-							+ " in a '"
+							+ (((Set<?>)contextAdjacencyEntry.getValue()).size() == 1 ? I18n.t("another class") : I18n.t("other classes"))
+							+ I18n.t(" in a '")
 							+ ClassInitializationOrderStatement.COMMAND_NAME
-							+ "' statement. (6)"
+							+ I18n.t("' statement. (6)")
 					);
 				}
 			}
@@ -90,7 +90,7 @@ public class ClassInitializationOrderBuilder {
 				ClassNode startClassNode = referenceGraphAdjacencyEntry.getKey();
 				HashSet<ClassNode> visitedClasses = GlobalUtils.newHashSet();
 				if (this.hasReferenceLoop(startClassNode, this.referenceGraph.getReferences(startClassNode), visitedClasses)) {
-					context.logSpecialError(I18n.t("Loop inside of '") + ClassInitializationOrderStatement.COMMAND_NAME + "' statement : '" + startClassNode.getSourcePath() + "'");
+					context.logSpecialError(I18n.t("Loop inside of '") + ClassInitializationOrderStatement.COMMAND_NAME + I18n.t("' statement : '") + startClassNode.getSourcePath() + "'");
 				}
 			}
 		}

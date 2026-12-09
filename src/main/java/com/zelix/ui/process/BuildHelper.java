@@ -154,7 +154,7 @@ public class BuildHelper extends ScriptWriterContext {
 			new CopyablePrompt(
 				super.gui,
 				I18n.t("Classpath Error"),
-				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found.")
 			);
 		} catch (FileException fileException) {
 			new CopyablePrompt(super.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");
@@ -242,7 +242,7 @@ public class BuildHelper extends ScriptWriterContext {
 			new CopyablePrompt(
 				super.gui,
 				I18n.t("Classpath Error"),
-				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+				I18n.t("Error while determining classes with main methods : Class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found.")
 			);
 		} catch (FileException fileException) {
 			new CopyablePrompt(super.gui, I18n.t("File Error"), I18n.t("Error while determining classes with main methods : '") + fileException.getMessage() + "'");
@@ -488,7 +488,7 @@ public class BuildHelper extends ScriptWriterContext {
 						+ errorDetailSuffix
 						+ I18n.t(" Cannot proceed to next step. Please adjust your ")
 						+ CopyrightConstants.NAME
-						+ " classpath or class file selections."
+						+ I18n.t(" classpath or class file selections.")
 				);
 				BuildHelper.promptOpenClasses(this.buildHelper, this.buildHelper.selectedResources);
 			}

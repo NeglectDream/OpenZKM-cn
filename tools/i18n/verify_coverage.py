@@ -7,19 +7,21 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from wrap_i18n import scan_literals  # noqa: E402
 from build_messages import java_unescape  # noqa: E402
+from check_key_fragments import load  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录
 SRC = os.path.join(BASE, "src", "main", "java")
-KEYS = os.path.join(BASE, "analysis", "translated_keys.json")
+PROPS = os.path.join(BASE, "src", "main", "resources", "com", "zelix", "i18n",
+                     "messages_zh_CN.properties")
 
 WRAPPED = re.compile(r'I18n\s*\.\s*t\s*\(\s*"((?:[^"\\]|\\.)*)"')
 
 
 def main():
-    with open(KEYS, encoding="utf-8") as f:
-        table = set(json.load(f))
+    # 直接读 properties：translated_keys.json 是 build_messages 的副产物，
+    # 增量合并片段翻译后不会更新它，用它校验会误报未翻译。
+    table = set(load(PROPS).keys())
 
     wrapped = {}
     for root, _, files in os.walk(SRC):

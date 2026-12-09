@@ -46,11 +46,11 @@ public class EnumAnnotationElement extends AnnotationElementNode {
 				utf8References.put(this.valueNameUtf, this);
 			} else {
 				this.setValid(false);
-				this.setErrorMessage(I18n.t("Invalid component enum value constant index : ") + valueConstantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+				this.setErrorMessage(I18n.t("Invalid component enum value constant index : ") + valueConstantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 			}
 		} else {
 			this.setValid(false);
-			this.setErrorMessage(I18n.t("Invalid component enum name constant index : ") + typeConstantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component enum name constant index : ") + typeConstantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 		}
 	}
 
@@ -74,7 +74,7 @@ public class EnumAnnotationElement extends AnnotationElementNode {
 						+ TypeWriter.descriptorToHumanReadable(this.typeUtf.getValue())
 						+ " "
 						+ this.valueNameUtf.getValue()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ this.enumClassNode.getSourcePath()
 						+ I18n.t("'. Please check the classpath and reopen your classes (C).")
 				);

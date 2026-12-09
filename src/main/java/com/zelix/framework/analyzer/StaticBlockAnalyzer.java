@@ -163,7 +163,7 @@ public class StaticBlockAnalyzer {
 					writer.println(
 						I18n.t("\tExcluding from flow obfuscation method \"")
 							+ calledWorkspaceMethod.toDeclarationStringSimple(false).trim()
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ calledWorkspaceMethod.getBinaryName()
 							+ "\" "
 							+ (callers.size() == 1 ? I18n.t("because it is called by the class initializer in ") : I18n.t("because it is called by class initializers in "))

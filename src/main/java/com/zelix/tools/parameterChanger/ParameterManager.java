@@ -168,11 +168,11 @@ public class ParameterManager extends LicenseCheckConstants2 {
 							.logWarning(
 								I18n.t("Could not change parameter list in method '")
 									+ method.getOriginalNameWithParams()
-									+ "' to '"
+									+ I18n.t("' to '")
 									+ changedSignature.toFullString()
-									+ " in interface '"
+									+ I18n.t(" in interface '")
 									+ method.getClassNameBinary()
-									+ "' because of '"
+									+ I18n.t("' because of '")
 									+ reason
 									+ "'."
 							);
@@ -206,7 +206,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 						changeLogContext.logWarning(
 							I18n.t("Method '")
 								+ changedMethod.getSignature()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ changedMethod.getClassNameBinary()
 								+ I18n.t("' could not be changed to '")
 								+ changedSignature
@@ -335,7 +335,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 							.logWarning(
 								I18n.t("Method '")
 									+ methodNode.getSignature()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ classNode.getClassNameBinary()
 									+ I18n.t("' could not have its parameter list changed to '")
 									+ changedSignature.toFullString()
@@ -346,7 +346,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 							.logSpecialError(
 								I18n.t("Method '")
 									+ methodNode.getSignature()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ classNode.getClassNameBinary()
 									+ I18n.t("' could not have its parameter list changed to '")
 									+ changedSignature.toFullString()
@@ -373,7 +373,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 						.logWarning(
 							I18n.t("Method '")
 								+ methodNode.getSignature()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ classNode.getClassNameBinary()
 								+ I18n.t("' could not have its parameter list changed to '")
 								+ changedSignature.toFullString()
@@ -386,7 +386,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 						.logSpecialError(
 							I18n.t("Method '")
 								+ methodNode.getSignature()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ classNode.getClassNameBinary()
 								+ I18n.t("' could not have its parameter list changed to '")
 								+ changedSignature.toFullString()
@@ -745,7 +745,7 @@ public class ParameterManager extends LicenseCheckConstants2 {
 								.logWarning(
 									I18n.t("Method '")
 										+ methodNode.getOriginalNameWithParams()
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ methodNode.getClassNameBinary()
 										+ I18n.t("' could not have its parameter list changed to '")
 										+ changedSignature.toFullString()

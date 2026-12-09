@@ -169,11 +169,11 @@ public class FieldNode extends AbstractFieldNode {
 				new String[]{
 					I18n.t("Duplicate field name in class ")
 						+ GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(internalClassName, mappedClassNames))
-						+ ". Both "
+						+ I18n.t(". Both ")
 						+ oldSignature.getName()
 						+ " and "
 						+ previousOldSignature.getName()
-						+ " renamed to '"
+						+ I18n.t(" renamed to '")
 						+ newSignature.getName()
 						+ "'."
 				}

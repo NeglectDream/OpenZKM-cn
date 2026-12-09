@@ -112,25 +112,25 @@ public class ProguardConfigUtils {
 					PrintWriter errorLogWriter = null;
 
 					try {
-						errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '" + logThrowable.getMessage() + "' (B)";
+						errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + I18n.t(" format : '") + logThrowable.getMessage() + "' (B)";
 						errorLogWriter = new PrintWriter(new FileWriter(errorLogFile));
 						errorLogWriter.println(errorText);
 						errorLogWriter.println(errorMessage);
 						errorMessage = errorMessage
 							+ DebugUtils.LINE_SEPARATOR
-							+ "See '"
+							+ I18n.t("See '")
 							+ errorLogFile.getAbsolutePath()
 							+ I18n.t("' for more detail. Any error message line numbers will refer to the content appearing two lines after the 'Expanded and preprocessed ProGuard style input' line.");
 						errorLogWriter.flush();
 					} catch (IOException ignoredLogWrite) {
-						errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '" + logThrowable.getMessage() + "' (C)";
+						errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + I18n.t(" format : '") + logThrowable.getMessage() + "' (C)";
 					} finally {
 						if (errorLogWriter != null) {
 							errorLogWriter.close();
 						}
 					}
 				} else {
-					errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '" + throwable.getMessage() + "' (D)";
+					errorMessage = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + I18n.t(" format : '") + throwable.getMessage() + "' (D)";
 				}
 
 				errorText = errorMessage;
@@ -204,7 +204,7 @@ public class ProguardConfigUtils {
 	private static ProguardScriptTranslator buildScriptTranslator(File inputFile, PrintWriter logWriter, AtomicReference<Reader> readerRef, Properties userProperties) throws IOException {
 		OrderedMap<File, String> fileContents = new OrderedMap<>();
 		logWriter.println("");
-		logWriter.println(I18n.t("Temporary input file '") + inputFile.getAbsolutePath() + "' contents.");
+		logWriter.println(I18n.t("Temporary input file '") + inputFile.getAbsolutePath() + I18n.t("' contents."));
 		logWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
 		logWriter.println(FileUtils.readToString(inputFile));
 		logWriter.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
@@ -336,9 +336,9 @@ public class ProguardConfigUtils {
 		} catch (DebugAssertFailedException debugAssertFailure) {
 			throw debugAssertFailure;
 		} catch (Throwable translationException) {
-			String translationError = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + " format : '"
+			String translationError = I18n.t("ERROR: Error while translating input from ProGuard to ") + CopyrightConstants.NAME + I18n.t(" format : '")
 				+ (translationException.getMessage() != null ? translationException.getMessage() : translationException)
-				+ "' (A)'. See '"
+				+ I18n.t("' (A)'. See '")
 				+ logFileName
 				+ I18n.t("' for more detail.");
 			if (!shouldExitOnError) {
@@ -413,7 +413,7 @@ public class ProguardConfigUtils {
 		try {
 			if (includeStack.search(includeFile) > -1) {
 				throw new ProguardConfigSyntaxException(
-					I18n.t("Recursive '-include' of file '") + includeFile.getAbsolutePath() + "' in file '" + includeStack.peek().getAbsolutePath() + "'"
+					I18n.t("Recursive '-include' of file '") + includeFile.getAbsolutePath() + I18n.t("' in file '") + includeStack.peek().getAbsolutePath() + "'"
 				);
 			}
 
@@ -426,7 +426,7 @@ public class ProguardConfigUtils {
 					I18n.t("File error while processing '-include' of file '")
 						+ includeFile.getAbsolutePath()
 						+ "'"
-						+ (includeStack.size() > 1 ? " in file '" + includeStack.peek(1).getAbsolutePath() + "'" : "")
+						+ (includeStack.size() > 1 ? I18n.t(" in file '") + includeStack.peek(1).getAbsolutePath() + "'" : "")
 						+ " : '"
 						+ fileOpenException.getMessage()
 						+ "'"
@@ -488,7 +488,7 @@ public class ProguardConfigUtils {
 		}
 
 		System.err.println(message);
-		System.err.println("See '" + logFileName + I18n.t("' for more detail."));
+		System.err.println(I18n.t("See '") + logFileName + I18n.t("' for more detail."));
 		System.exit(1);
 	}
 

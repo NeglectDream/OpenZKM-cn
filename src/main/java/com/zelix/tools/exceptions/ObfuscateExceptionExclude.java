@@ -172,7 +172,7 @@ public class ObfuscateExceptionExclude extends InclusionExclusionManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println(I18n.t("\tUNEXCLUDING from exception obfuscation class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tUNEXCLUDING from exception obfuscation class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -215,9 +215,9 @@ public class ObfuscateExceptionExclude extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tUNEXCLUDING from exception obfuscation method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodOwner)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -230,7 +230,7 @@ public class ObfuscateExceptionExclude extends InclusionExclusionManager {
 		if (removedProcessableClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				String exclusionMessage = this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"";
+				String exclusionMessage = this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"";
 				super.logWriter.println(I18n.t("\tExcluding from exception obfuscation class \"") + exclusionMessage);
 				if (alsoExcludeExceptions || Options.ZKM_TREAT_EXCEPTION_OBFUSCATION_AS_FLOW_OBFUSCATION) {
 					super.logWriter.println(I18n.t("\tExcluding from exception obfuscation class \"") + exclusionMessage);
@@ -258,9 +258,9 @@ public class ObfuscateExceptionExclude extends InclusionExclusionManager {
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
 				ClassNode methodOwner = methodNode.getMethodOwner();
 				String exclusionMessage = ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-					+ "\" in class \""
+					+ I18n.t("\" in class \"")
 					+ this.formatClassForDisplay(methodOwner)
-					+ "\" because of \""
+					+ I18n.t("\" because of \"")
 					+ reason
 					+ "\"";
 				super.logWriter.println(I18n.t("\tExcluding from exception obfuscation method \"") + exclusionMessage);

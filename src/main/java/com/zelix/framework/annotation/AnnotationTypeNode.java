@@ -73,7 +73,7 @@ public class AnnotationTypeNode extends StructureNode implements SimpleReference
 				}
 			} else {
 				this.valid = false;
-				this.errorMessage = I18n.t("Invalid type index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() + " : \"" + constantEntry.toDisplayString() + "\"" : "");
+				this.errorMessage = I18n.t("Invalid type index : ") + constantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() + " : \"" + constantEntry.toDisplayString() + "\"" : "");
 			}
 		}
 	}

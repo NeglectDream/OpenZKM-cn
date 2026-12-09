@@ -227,7 +227,7 @@ public class PowerLayout implements LayoutManager2 {
 	public ComponentConstraint getConstraint(String componentName) {
 		Component component = this.componentsByName.get(componentName);
 		if (component == null) {
-			this.fatalError("Component '" + componentName + I18n.t("' has not been added to the container."));
+			this.fatalError(I18n.t("Component '") + componentName + I18n.t("' has not been added to the container."));
 		}
 
 		return this.constraintsByComponent.get(component);
@@ -245,7 +245,7 @@ public class PowerLayout implements LayoutManager2 {
 			this.defaultRightPad = padValue;
 		} else {
 			if (!property.equals("defaultBottomPad")) {
-				return "Property '" + property + I18n.t("' is not valid for the 'container' object.");
+				return I18n.t("Property '") + property + I18n.t("' is not valid for the 'container' object.");
 			}
 
 			this.defaultBottomPad = padValue;
@@ -427,7 +427,7 @@ public class PowerLayout implements LayoutManager2 {
 				this.sizeExpressions[2] = new StylesExpression(this, value);
 			} else {
 				if (!property.equals("minHeight")) {
-					return "Property '" + property + I18n.t("' is not valid for the 'layout' object.");
+					return I18n.t("Property '") + property + I18n.t("' is not valid for the 'layout' object.");
 				}
 
 				this.sizeExpressions[3] = new StylesExpression(this, value);
@@ -444,7 +444,7 @@ public class PowerLayout implements LayoutManager2 {
 			this.minWidth = sizeValue;
 		} else {
 			if (!property.equals("minHeight")) {
-				return "Property '" + property + I18n.t("' is not valid for the 'layout' object.");
+				return I18n.t("Property '") + property + I18n.t("' is not valid for the 'layout' object.");
 			}
 
 			this.minHeight = sizeValue;

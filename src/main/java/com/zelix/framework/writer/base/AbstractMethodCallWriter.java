@@ -514,7 +514,7 @@ public abstract class AbstractMethodCallWriter extends MemberTypeWriter {
 
 			String lookupMessage = I18n.t("looking for method '")
 				+ methodSignature.toSignatureString(null)
-				+ "' in class '"
+				+ I18n.t("' in class '")
 				+ GlobalUtils.internalToBinaryName(ownerName)
 				+ I18n.t("' which is referenced in class '")
 				+ this.getOwnerRawSourcePath()
@@ -651,7 +651,7 @@ public abstract class AbstractMethodCallWriter extends MemberTypeWriter {
 					throw new MissingMemberException(
 						I18n.t("Could not find method '")
 							+ methodSignature.toFullHumanReadableString()
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ ownerClassNode.getSourcePath()
 							+ "' ("
 							+ ownerClassNode.getBinaryName()
@@ -666,7 +666,7 @@ public abstract class AbstractMethodCallWriter extends MemberTypeWriter {
 						.logMessageInternal(
 							I18n.t("Method '")
 								+ methodSignature.toFullHumanReadableString()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ ownerClassNode.getBinaryName()
 								+ I18n.t("' could not be found but it has been specified as able to be ignored. : '")
 								+ searchedClassNameRef.get()

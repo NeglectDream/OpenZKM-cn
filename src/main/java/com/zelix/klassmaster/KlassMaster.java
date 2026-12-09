@@ -550,10 +550,10 @@ public class KlassMaster extends CopyrightConstants {
 
 		if (Options.ZKM_USE_PARALLEL) {
 			if (Options.threadCount >= 2) {
-				writer.println(I18n.t("Parallel processing active. ") + Options.threadCount + " processors available.");
+				writer.println(I18n.t("Parallel processing active. ") + Options.threadCount + I18n.t(" processors available."));
 				writer.println();
 			} else {
-				writer.println("Only " + Options.threadCount + " processors available.");
+				writer.println("Only " + Options.threadCount + I18n.t(" processors available."));
 				writer.println();
 			}
 		}
@@ -612,7 +612,7 @@ public class KlassMaster extends CopyrightConstants {
 	private boolean parseProguardCommands(String[] args, AtomicReference<String> reasonRef) {
 		for (String arg : args) {
 			if (ProguardCommandsConstants.PROGUARD_CLI_OPTION_SET.contains(arg)) {
-				reasonRef.set(I18n.t("the command line option '") + arg + "' is present.");
+				reasonRef.set(I18n.t("the command line option '") + arg + I18n.t("' is present."));
 				return true;
 			}
 		}
@@ -629,7 +629,7 @@ public class KlassMaster extends CopyrightConstants {
 					File argFile = new File(args[argIndex]);
 					String fileContent = FileUtils.readToString(argFile, FileUtils.DEFAULT_ENCODING);
 					if (this.containsProguardCommand("-injars", fileContent)) {
-						reasonRef.set("file '" + argFile.getAbsolutePath() + I18n.t("' contains ProGuard command '-injars'"));
+						reasonRef.set(I18n.t("file '") + argFile.getAbsolutePath() + I18n.t("' contains ProGuard command '-injars'"));
 						if (args[argIndex].charAt(0) != '@') {
 							if (!atPrefixed) {
 								System.out
@@ -997,10 +997,10 @@ public class KlassMaster extends CopyrightConstants {
 
 		if (Options.ZKM_USE_PARALLEL) {
 			if (Options.threadCount >= 2) {
-				out.println(I18n.t("Parallel processing active. ") + Options.threadCount + " processors available.");
+				out.println(I18n.t("Parallel processing active. ") + Options.threadCount + I18n.t(" processors available."));
 				out.println();
 			} else {
-				out.println("Only " + Options.threadCount + " processors available.");
+				out.println("Only " + Options.threadCount + I18n.t(" processors available."));
 				out.println();
 			}
 		}
@@ -1010,9 +1010,9 @@ public class KlassMaster extends CopyrightConstants {
 		this.printLicenseInfo(out);
 		if (initSuccess) {
 			if (!jrtFsRef.isNull()) {
-				out.println(GlobalUtils.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (A)"));
+				out.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Using \"") + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (A)"));
 			} else if (!legacyBootCpRef.isNull()) {
-				out.println(GlobalUtils.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (B)"));
+				out.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Using \"") + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (B)"));
 			}
 		}
 
@@ -1103,9 +1103,9 @@ public class KlassMaster extends CopyrightConstants {
 
 		if (initializedBootClasspath) {
 			if (!jrtFsRef.isNull()) {
-				writer.println(GlobalUtils.getTimestampPrefix() + " Using \"" + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (C)"));
+				writer.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Using \"") + jrtFsRef.get() + I18n.t("\" as path to java.lang.Object (C)"));
 			} else if (!legacyBootCpRef.isNull()) {
-				writer.println(GlobalUtils.getTimestampPrefix() + " Using \"" + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (D)"));
+				writer.println(GlobalUtils.getTimestampPrefix() + I18n.t(" Using \"") + legacyBootCpRef.get() + I18n.t("\" as path to java.lang.Object (D)"));
 			}
 		}
 
@@ -1177,7 +1177,7 @@ public class KlassMaster extends CopyrightConstants {
 
 		String message = GlobalUtils.getTimestampPrefix() + I18n.t(" Terminating normally.");
 		message = message + scriptContext.getIndentationSuffix();
-		System.out.println(message + " See \"" + logFile + I18n.t("\" for more detail."));
+		System.out.println(message + I18n.t(" See \"") + logFile + I18n.t("\" for more detail."));
 		writer.println(message);
 		return workspace;
 	}
@@ -1212,7 +1212,7 @@ public class KlassMaster extends CopyrightConstants {
 					}
 				}
 			} else {
-				writer.println(I18n.t("//Using internal default script. '") + scriptFile.getAbsolutePath() + "' not found");
+				writer.println(I18n.t("//Using internal default script. '") + scriptFile.getAbsolutePath() + I18n.t("' not found"));
 				writer.println(DEFAULT_MIDLET_SCRIPT);
 			}
 		} finally {

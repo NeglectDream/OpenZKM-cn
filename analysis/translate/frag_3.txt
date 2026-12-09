@@ -1,0 +1,138 @@
+ (B) : length=
+ (D) : length=
+ :  parameter 
+ : tag=
+ and a 
+ bytes shown
+ clause '
+ detected. File 
+ fields named \"
+ format : '
+ in file '
+ is invalid (2)
+ name '
+ processors available.
+ used. File 
+' (1). (new=
+' (3a)
+' (5). (original=
+' (A) : 
+' (C)
+' (G)
+' <clinit> : 
+' already exists. : 
+' appears in a '
+' at line 
+' because of '
+' character : '
+' contains the '
+' extends '
+' for possible 
+' ignored in '
+' in class 
+' in files '
+' into '
+' is excluded. (2)
+' not found.
+' not found. (D)
+' opened from 
+' renamed to '
+' specified as a
+' statement : '
+' suffix.
+' to '
+' would clash
+' written to '
+'. (C)
+'. (G)
+'. (a)
+'. Both '
+'. Only 
+'container.
+()' in class '
+)' in class '
+),
+							cpEntries,
+							inheritance,
+							workspace,
+							12
+						)
+), cpEntries, inheritance, workspace, 1
+							),
+						cpEntries
+					)
+,
+											callSiteBootstrapInsns,
+											7,
+											5,
+											1,
+											callSiteBootstrapLocals,
+											callSiteTryCatch,
+											I18n.t(
+,
+			instructions,
+			4,
+			4,
+			1,
+			localVariableTable,
+			tryCatchBlocks,
+			I18n.t(
+, base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], I18n.t(
+, instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(
+. '**' not supported.
+<ALPHANUMERIC_LITERAL>
+<INTEGER>
+<PART_LETTER>
+<token of kind 10>
+Component '
+ForwardClass:
+MethodParameterChangeClasses:
+Path '
+Reading '
+Type '
+\" (B)
+\" and package \"
+\" but package '
+\" clashing with \"
+\" ignored.
+\" in class \"
+\" to \"
+\"-adaptkotlinmetadata\"
+\"-allowaccessmodification\"
+\"-assumenoexternalsideeffects\"
+\"-basedirectory\"
+\"-dontobfuscate\"
+\"-dontshrink\"
+\"-dontusemixedcaseclassnames\"
+\"-if\"
+\"-include\"
+\"-keepclasseswithmembernames\"
+\"-keepdirectories\"
+\"-keepparameternames\"
+\"-optimizationpasses\"
+\"-packageobfuscationdictionary\"
+\"-repackageclasses\"
+\"-useuniqueclassmembernames\"
+\". Class name \"
+\"<methods>\"
+\"Data:\"
+\"Manufactured:\"
+\"Module:\"
+\"ObfuscateReferencesClass:\"
+\"TraceBackClass:\"
+\"\\ufeff\"
+\"allowoptimization\"
+\"class\"
+\"execute\"
+\"heavy\"
+\"interface\"
+\"native\"
+\"private\"
+\"static\"
+\"transient\"
+\tChanging classpath
+\tat line 
+bytes used.
+has a type
+reference in '
+}\" clash with \"{

@@ -332,7 +332,7 @@ public class MethodAnalyzer {
 
 		String analysisDescription = I18n.t("analyzing the control flow of method '")
 			+ instructionListNode.getMethodNode().getOriginalNameWithParams()
-			+ "' in class '"
+			+ I18n.t("' in class '")
 			+ instructionListNode.getRawSourcePath()
 			+ "' : '"
 			+ instructionListNode.getInternalName()
@@ -1239,7 +1239,7 @@ public class MethodAnalyzer {
 					this.traceStackSources(analysisContext, analyzingNode, instructionIndex, objectStackIndex);
 					analysisContext.swapCurrentReferences(accumulatedReferences);
 					if (targetObjectReferences.size() == 0) {
-						accumulatedReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Unknown object for '") + methodCallWriter.getValueAsString() + "' call"));
+						accumulatedReferences.add(new ErrorReference(methodCallInstruction, I18n.t("Unknown object for '") + methodCallWriter.getValueAsString() + I18n.t("' call")));
 					} else {
 						for (Reference objectReference : targetObjectReferences) {
 							if (objectReference instanceof MethodParameterReference) {

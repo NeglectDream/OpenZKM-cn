@@ -1,0 +1,140 @@
+ (A) 	 (A) 
+ (D)	 (D)
+ (F) : length=	 (F) : 长度=
+ : Invalid attribute : 	 : 无效的属性 : 
+ Using \"	 使用 \"
+ by class '	，由类 '
+ classpath or class file selections.	 类路径或类文件选择。
+ exclusion parameters:	 排除参数：
+ followed by '	，后接 '
+ in class 	，位于类 
+ in method '	，位于方法 '
+ method \"	 方法 \"
+ no corresponding 	 没有对应的 
+ statement and ignore \"	 语句，并忽略 \"
+' (2). (new=	' (2). (new=
+' (4). (original=	' (4). (original=
+' (6a)	' (6a)
+' (A)'. See '	' (A)'。参见 '
+' (D)	' (D)
+' : class '	' : 类 '
+' accesses a 	' 访问了 
+' and 	' 和 
+' as expected.	'，这与预期不符。
+' attribute in 	' 属性，位于 
+' but '	'，但 '
+' changed to '	' 更改为 '
+' contains a '	' 包含一个 '
+' detected. File 	' 已检测到。文件 
+' from 	'，从 
+' has type '	'，其类型为 '
+' in 	'，位于 
+' in file 	'，位于文件 
+' in method '	'，位于方法 '
+' is a directory	' 是一个目录
+' mapped to '	' 映射到 '
+' not found. (A)	' 未找到。(A)
+' not found. (E)	' 未找到。(E)
+' or '	' 或 '
+' replacing '	' 替换了 '
+' specified by '	'，由 '
+' statement.	' 语句。
+' tag	' 标签
+' will replace '	' 将替换 '
+' would clash (B)	' 会冲突 (B)
+'. (B)	'. (B)
+'. (F)	'. (F)
+'. (J)	'. (J)
+'. (d)	'. (d)
+'. Line number 	'。行号 
+'. Unbalanced '\"' characters.	'。'\"' 字符不成对。
+(IJ)J	(IJ)J
+),	),
+											cpEntries,												cpEntries,
+											inheritance,												inheritance,
+											workspace,												workspace,
+											1												1
+										),											),
+									cpEntries										cpEntries
+								),									),
+							cpEntries,								cpEntries,
+							cpManager								cpManager
+						)							)
+), cpEntries, inheritance, workspace, 10	), cpEntries, inheritance, workspace, 10
+		)			)
+,	,
+							bootstrapInstructions,								bootstrapInstructions,
+							7,								7,
+							9,								9,
+							1,								1,
+							bootstrapLocalVariables,								bootstrapLocalVariables,
+							new TryCatchBlockInfo[0],								new TryCatchBlockInfo[0],
+							I18n.t(								I18n.t(
+,	,
+			instructions,				instructions,
+			4,				4,
+			5,				5,
+			1,				1,
+			localVariableTable,				localVariableTable,
+			tryCatchBlocks,				tryCatchBlocks,
+			I18n.t(				I18n.t(
+, column 	，列 
+, encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], I18n.t(	, encoderInsns, 6, 1, 1, encoderLocals, new TryCatchBlockInfo[0], I18n.t(
+, instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 4, 5, 1, localVariableTable, tryCatchBlocks, I18n.t(
+. Both '	。两者 '
+<DIGIT>	<DIGIT>
+<INTEGER_LITERAL>	<INTEGER_LITERAL>
+<WILDCARD_TYPE>	<WILDCARD_TYPE>
+AutoReflectionClass:	AutoReflectionClass:
+Files '	文件 '
+MemberClass: '	MemberClass: '
+NOTE: 	注意：
+Package \"	包 \"
+Property '	属性 '
+Two '	两个 '
+\" (A)	\" (A)
+\" and not \"	\"，而不是 \"
+\" because method \"	\"，因为方法 \"
+\" changed to -\"	\" 更改为 -\"
+\" for class \"	\"，所属类为 \"
+\" in \"	\"，位于 \"
+\" not found. : \"	\" 未找到。：\"
+\"-adaptclassstrings\"	\"-adaptclassstrings\"
+\"-addconfigurationdebugging\"	\"-addconfigurationdebugging\"
+\"-assumenoexternalreturnvalues\"	\"-assumenoexternalreturnvalues\"
+\"-classobfuscationdictionary\"	\"-classobfuscationdictionary\"
+\"-dontpreverify\"	\"-dontpreverify\"
+\"-dontskipnonpubliclibraryclassmembers\"	\"-dontskipnonpubliclibraryclassmembers\"
+\"-flattenpackagehierarchy\"	\"-flattenpackagehierarchy\"
+\"-keep\"	\"-keep\"
+\"-keepclassmembernames\"	\"-keepclassmembernames\"
+\"-keepkotlinmetadata\"	\"-keepkotlinmetadata\"
+\"-libraryjars\"	\"-libraryjars\"
+\"-obfuscationdictionary\"	\"-obfuscationdictionary\"
+\"-overloadaggressively\"	\"-overloadaggressively\"
+\"-printseeds\"	\"-printseeds\"
+\"-skipnonpubliclibraryclasses\"	\"-skipnonpubliclibraryclasses\"
+\"-zipalign\"	\"-zipalign\"
+\"<fields>\"	\"<fields>\"
+\"AutoReflectionClass:\"	\"AutoReflectionClass:\"
+\"LineNumbersOf:\"	\"LineNumbersOf:\"
+\"MethodsOf:\"	\"MethodsOf:\"
+\"Package:\"	\"Package:\"
+\"Source:\"	\"Source:\"
+\"\\r\"	\"\\r\"
+\"aggressive\"	\"aggressive\"
+\"and\"	\"and\"
+\"bridge\"	\"bridge\"
+\"exclude\"	\"exclude\"
+\"final\"	\"final\"
+\"includedescriptorclasses\"	\"includedescriptorclasses\"
+\"normal\"	\"normal\"
+\"public\"	\"public\"
+\"synthetic\"	\"synthetic\"
+\tAdding '	\t正在添加 '
+\tClass '	\t类 '
+\tXML file '	\tXML 文件 '
+after : \"	之后为：\"
+file '	文件 '
+other classes	其他类
+while inside a 	，当前处于 

@@ -338,9 +338,9 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 					printWriter.println(
 						I18n.t("\tDeleting unknown attribute '")
 							+ unknownAttribute.getAttributeName()
-							+ "' in '"
+							+ I18n.t("' in '")
 							+ this.getDisplayName()
-							+ "' in class "
+							+ I18n.t("' in class ")
 							+ ExcludeStatementManager.formatClassForDisplay(this.getClassNode(), trimExcludes)
 					);
 					if (scriptContext.isVerbose()) {
@@ -348,9 +348,9 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 							.println(
 								I18n.t("\tDeleting unknown attribute '")
 									+ unknownAttribute.getAttributeName()
-									+ "' in '"
+									+ I18n.t("' in '")
 									+ this.getDisplayName()
-									+ "' in class "
+									+ I18n.t("' in class ")
 									+ ExcludeStatementManager.formatClassForDisplay(this.getClassNode(), trimExcludes)
 							);
 					}
@@ -472,7 +472,7 @@ public abstract class MemberNode extends StructureNode implements SimpleReferenc
 					scriptContext.logWarning(
 						I18n.t("Member '")
 							+ this.getNameDisplay()
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.getBinaryName()
 							+ I18n.t("' contains unknown attribute '")
 							+ unknownAttribute.getAttributeName()

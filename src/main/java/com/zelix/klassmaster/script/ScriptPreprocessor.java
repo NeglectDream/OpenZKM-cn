@@ -91,14 +91,14 @@ public class ScriptPreprocessor {
 	private String processIncludeDirective(String directive, ArrayList<String> includeChain) {
 		int includeIndex = directive.indexOf("include");
 		if (includeIndex == -1) {
-			throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: Missing 'include' within '") + this.directiveStart + directive + this.directiveEnd + "' in file " + this.buildIncludeChainPath(includeChain));
+			throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: Missing 'include' within '") + this.directiveStart + directive + this.directiveEnd + I18n.t("' in file ") + this.buildIncludeChainPath(includeChain));
 		} else if (!this.isBlank(directive.substring(0, includeIndex))) {
 			throw new ProcessingException(
 				I18n.t("PREPROCESSOR ERROR: Invalid 'include' directive '")
 					+ this.directiveStart
 					+ directive
 					+ this.directiveEnd
-					+ "'. String '"
+					+ I18n.t("'. String '")
 					+ directive.substring(0, includeIndex)
 					+ I18n.t("' is extraneous in file ")
 					+ this.buildIncludeChainPath(includeChain)
@@ -116,7 +116,7 @@ public class ScriptPreprocessor {
 									+ this.directiveStart
 									+ directive
 									+ this.directiveEnd
-									+ "'. String '"
+									+ I18n.t("'. String '")
 									+ directive.substring(closeQuoteIndex + 1)
 									+ I18n.t("' is extraneous in file ")
 									+ this.buildIncludeChainPath(includeChain)
@@ -132,13 +132,13 @@ public class ScriptPreprocessor {
 											throw new ProcessingException(
 												I18n.t("PREPROCESSOR ERROR: Could not find either '")
 													+ includeDirFile.getAbsolutePath()
-													+ "' or '"
+													+ I18n.t("' or '")
 													+ userDirFile.getAbsolutePath()
 													+ I18n.t("' as specified in 'include' directive '")
 													+ this.directiveStart
 													+ directive
 													+ this.directiveEnd
-													+ "' in file "
+													+ I18n.t("' in file ")
 													+ this.buildIncludeChainPath(includeChain)
 											);
 										}
@@ -158,7 +158,7 @@ public class ScriptPreprocessor {
 						}
 					} else {
 						throw new ProcessingException(
-							I18n.t("PREPROCESSOR ERROR: Missing closing '\"' in 'include' directive '") + this.directiveStart + directive + this.directiveEnd + "' in file " + this.buildIncludeChainPath(includeChain)
+							I18n.t("PREPROCESSOR ERROR: Missing closing '\"' in 'include' directive '") + this.directiveStart + directive + this.directiveEnd + I18n.t("' in file ") + this.buildIncludeChainPath(includeChain)
 						);
 					}
 				} else {
@@ -167,7 +167,7 @@ public class ScriptPreprocessor {
 							+ this.directiveStart
 							+ directive
 							+ this.directiveEnd
-							+ "'. String '"
+							+ I18n.t("'. String '")
 							+ directive.substring(includeIndex + 7, openQuoteIndex)
 							+ I18n.t("' is extraneous in file ")
 							+ this.buildIncludeChainPath(includeChain)
@@ -175,7 +175,7 @@ public class ScriptPreprocessor {
 				}
 			} else {
 				throw new ProcessingException(
-					I18n.t("PREPROCESSOR ERROR: Missing opening '\"' in 'include' directive '") + this.directiveStart + directive + this.directiveEnd + "' in file " + this.buildIncludeChainPath(includeChain)
+					I18n.t("PREPROCESSOR ERROR: Missing opening '\"' in 'include' directive '") + this.directiveStart + directive + this.directiveEnd + I18n.t("' in file ") + this.buildIncludeChainPath(includeChain)
 				);
 			}
 		}
@@ -268,7 +268,7 @@ public class ScriptPreprocessor {
 				resultBuilder.append(fileContent.substring(searchStart, startMarkerIndex));
 				int endMarkerIndex = fileContent.indexOf(this.directiveEnd, startMarkerIndex);
 				if (endMarkerIndex <= -1) {
-					throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: '") + this.directiveStart + "' without a matching '" + this.directiveEnd + "' in file " + this.buildIncludeChainPath(includeChain));
+					throw new ProcessingException(I18n.t("PREPROCESSOR ERROR: '") + this.directiveStart + I18n.t("' without a matching '") + this.directiveEnd + I18n.t("' in file ") + this.buildIncludeChainPath(includeChain));
 				}
 
 				String includedContent = this.processIncludeDirective(fileContent.substring(startMarkerIndex + this.directiveStart.length(), endMarkerIndex), includeChain);

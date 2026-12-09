@@ -117,7 +117,7 @@ public abstract class AttributesNode extends StructureNode implements SimpleRefe
 			);
 		} else if (!(attributeNameTypeWriter instanceof UTFStringWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + I18n.t("' : File is probably corrupt (B)")
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + I18n.t("' : File is probably corrupt (B)")
 			);
 		} else {
 			String attributeNameValue = ((UTFStringWriter)attributeNameTypeWriter).getValue();
@@ -235,7 +235,7 @@ public abstract class AttributesNode extends StructureNode implements SimpleRefe
 			);
 		} else if (!(attributeNameTypeWriter instanceof UTFStringWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + I18n.t("' : File is probably corrupt (D)")
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + attributeNameIndex + " : '" + attributeNameTypeWriter.getClass().getName() + I18n.t("' : File is probably corrupt (D)")
 			);
 		} else {
 			String attributeNameValue = ((UTFStringWriter)attributeNameTypeWriter).getValue();

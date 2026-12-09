@@ -61,7 +61,7 @@ public class RuntimeInvisibleAnnotationsAttribute extends AbstractAnnotationsAtt
 				String enumValueName = enumElement.getEnumValueName();
 				annotationSet.put(parameterName, ObfuscateConfig.policyNameToConfigName(enumValueName));
 			} else {
-				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " :  Invalid tag '" + (char)annotationElement.getTypeTag() + I18n.t("' in 'com/zelix/annotation/ZKMClassLevel'"));
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + I18n.t(" :  Invalid tag '") + (char)annotationElement.getTypeTag() + I18n.t("' in 'com/zelix/annotation/ZKMClassLevel'"));
 			}
 		}
 	}
@@ -88,11 +88,11 @@ public class RuntimeInvisibleAnnotationsAttribute extends AbstractAnnotationsAtt
 						.println(
 							I18n.t("Removing the processing specification annotation '")
 								+ AbstractClassNode.internalToBinaryName(typeInternalName)
-								+ "' from "
+								+ I18n.t("' from ")
 								+ (
 									parentNode.isClassNode()
-										? " class '" + ((ClassNode)parentNode).getRawSourcePath() + "'"
-										: " method '" + ((MethodNode)parentNode).getSignature() + "' in class '" + ((ClassNode)parentNode.getParent()).getRawSourcePath() + "'"
+										? I18n.t(" class '") + ((ClassNode)parentNode).getRawSourcePath() + "'"
+										: I18n.t(" method '") + ((MethodNode)parentNode).getSignature() + I18n.t("' in class '") + ((ClassNode)parentNode.getParent()).getRawSourcePath() + "'"
 								)
 						);
 				}

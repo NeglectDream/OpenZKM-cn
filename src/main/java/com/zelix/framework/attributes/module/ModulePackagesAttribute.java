@@ -45,7 +45,7 @@ public class ModulePackagesAttribute extends AbstractAttributeNode implements Si
 				if (!(packageNameWriter instanceof PackageNameWriter)) {
 					super.isParsedSuccessfully = false;
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + packageNameIndex + " : '" + packageNameWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AE)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + packageNameIndex + " : '" + packageNameWriter.getClass().getName() + I18n.t("' : File is probably corrupt (AE)")
 					);
 				}
 

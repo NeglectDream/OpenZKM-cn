@@ -108,7 +108,7 @@ public class MemberSpecifier extends AbstractScriptNode implements FieldSpecifie
 			} else if (!this.visibilityModifier.equals(accessFlag)) {
 				this.scriptContext
 					.logWarningInternal(
-						"\"" + accessFlag + "\" appears after \"" + this.visibilityModifier + "\" in \"" + commandName + I18n.t("\" statement at line ") + lineNumber + ". \"" + accessFlag + "\" ignored.", true
+						"\"" + accessFlag + I18n.t("\" appears after \"") + this.visibilityModifier + I18n.t("\" in \"") + commandName + I18n.t("\" statement at line ") + lineNumber + ". \"" + accessFlag + I18n.t("\" ignored."), true
 					);
 				return;
 			}

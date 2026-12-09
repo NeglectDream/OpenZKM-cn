@@ -310,7 +310,7 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 		this.reportCountChanges(scriptContext, initialMessageCount, initialWarningCount, initialErrorCount, "while executing");
 		if (scriptContext.getSpecialErrorCount() > initialSpecialErrorCount) {
 			logger.fatalErrorWithDetails(
-				I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during execution of '") + this.getCommandName() + "' statement.", scriptContext.getSpecialErrorsAsString()
+				I18n.t("FATAL ERROR:"), I18n.t("Serious Errors detected during execution of '") + this.getCommandName() + I18n.t("' statement."), scriptContext.getSpecialErrorsAsString()
 			);
 		}
 	}
@@ -336,17 +336,17 @@ public abstract class ChangeLogFile extends ProcessStepStatement {
 			AtomicReference<String> errorMessageReference = new AtomicReference<>();
 			File tempFile = FileUtils.writeToTempFile(translation, errorMessageReference);
 			if (tempFile != null) {
-				scriptContext.logMessage(I18n.t("Mapping file '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + errorMessageReference.get() + "'");
+				scriptContext.logMessage(I18n.t("Mapping file '") + fileName + I18n.t("' into ") + CopyrightConstants.NAME + I18n.t(" format : '") + errorMessageReference.get() + "'");
 				return tempFile.getAbsolutePath();
 			}
 
-			scriptContext.logSpecialError(I18n.t("Error creating temporary file while translating '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + errorMessageReference.get() + "'");
+			scriptContext.logSpecialError(I18n.t("Error creating temporary file while translating '") + fileName + I18n.t("' into ") + CopyrightConstants.NAME + I18n.t(" format : '") + errorMessageReference.get() + "'");
 			translatedFilePath = fileName;
 		} catch (IOException ioException) {
-			scriptContext.logSpecialError(I18n.t("Error translating '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + ioException.getMessage() + "' (A)");
+			scriptContext.logSpecialError(I18n.t("Error translating '") + fileName + I18n.t("' into ") + CopyrightConstants.NAME + I18n.t(" format : '") + ioException.getMessage() + "' (A)");
 			return fileName;
 		} catch (MappingParserException mappingParserException) {
-			scriptContext.logSpecialError(I18n.t("Error translating '") + fileName + "' into " + CopyrightConstants.NAME + " format : '" + mappingParserException.getMessage() + "' (B)");
+			scriptContext.logSpecialError(I18n.t("Error translating '") + fileName + I18n.t("' into ") + CopyrightConstants.NAME + I18n.t(" format : '") + mappingParserException.getMessage() + "' (B)");
 			return fileName;
 		} finally {
 			try {

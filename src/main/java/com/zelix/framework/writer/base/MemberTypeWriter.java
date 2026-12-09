@@ -178,11 +178,11 @@ public abstract class MemberTypeWriter extends TypeWriter implements IVisitable,
 					String memberType = this.targetMember.isField() ? "field" : "method";
 					String warningMessage = I18n.t("Class '")
 						+ this.getOwnerClassName()
-						+ "' accesses a "
+						+ I18n.t("' accesses a ")
 						+ memberType
 						+ " '"
 						+ this.targetMember.getDisplayName()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ memberClassNode.getClassNameBinary()
 						+ I18n.t("'. However the descriptor of the ")
 						+ memberType

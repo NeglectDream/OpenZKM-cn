@@ -261,7 +261,7 @@ public class MainManifestAttributes extends AbstractManifestSection {
 				String versionText = configurationValue.substring(dashIndex + 1);
 				return versionText.startsWith("1.0");
 			} else {
-				throw new ZKMException(I18n.t("Invalid MicroEdition-Configuration '") + configurationValue + "' in manifest");
+				throw new ZKMException(I18n.t("Invalid MicroEdition-Configuration '") + configurationValue + I18n.t("' in manifest"));
 			}
 		}
 	}

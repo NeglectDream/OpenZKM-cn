@@ -30,7 +30,7 @@ public class DontWarn extends KeepCommand implements ClassPatternConsumer {
 		if (previousCommand != null && previousCommand instanceof If) {
 			If ifCommand = (If)previousCommand;
 			scriptTranslator.logError(
-				"ProGuard '" + ifCommand.getProguardCommandName() + I18n.t("' command at line ") + ifCommand.getLineNumber() + " followed by '" + this.getProguardCommandName() + I18n.t("' rather than a keep command.")
+				"ProGuard '" + ifCommand.getProguardCommandName() + I18n.t("' command at line ") + ifCommand.getLineNumber() + I18n.t(" followed by '") + this.getProguardCommandName() + I18n.t("' rather than a keep command.")
 			);
 		}
 
@@ -44,7 +44,7 @@ public class DontWarn extends KeepCommand implements ClassPatternConsumer {
 			ClassPattern classPattern = classPatternIterator.next();
 			if (classPattern.isNegated()) {
 				scriptTranslator.logWarning(
-					I18n.t("ProGuard negated class specification '!") + classPattern.getPattern() + I18n.t("' is not supported in '") + this.getProguardCommandName() + "' at line " + this.getLineNumber() + "."
+					I18n.t("ProGuard negated class specification '!") + classPattern.getPattern() + I18n.t("' is not supported in '") + this.getProguardCommandName() + I18n.t("' at line ") + this.getLineNumber() + "."
 				);
 				classPatternIterator.remove();
 			} else {

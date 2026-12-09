@@ -31,7 +31,7 @@ public class DoubleAnnotationElement extends AnnotationElementNode {
 			this.valueNode = (DoubleNode)constantEntry;
 		} else {
 			this.setValid(false);
-			this.setErrorMessage(I18n.t("Invalid component double constant index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component double constant index : ") + constantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 		}
 	}
 

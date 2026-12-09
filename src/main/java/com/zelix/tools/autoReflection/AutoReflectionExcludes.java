@@ -45,9 +45,9 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tMatched as NOT accessed by Reflection method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodOwner)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -65,9 +65,9 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tMatched as NOT accessed by Reflection field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(fieldOwner)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -81,7 +81,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && super.logWriter != null) {
-				super.logWriter.println(I18n.t("\tMatched as accessed by Reflection class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tMatched as accessed by Reflection class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -93,7 +93,7 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 		if (super.excludedClasses.remove(classNode) != null) {
 			super.processableClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose()) {
-				super.logWriter.println(I18n.t("\tMatched as NOT accessed by Reflection class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tMatched as NOT accessed by Reflection class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 	}
@@ -108,9 +108,9 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tMatched as accessed by Reflection method \"")
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodOwner)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -159,9 +159,9 @@ public class AutoReflectionExcludes extends InclusionExclusionManager {
 					.println(
 						I18n.t("\tMatched as accessed by Reflection field \"")
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(fieldOwner)
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);

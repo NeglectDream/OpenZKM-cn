@@ -122,17 +122,17 @@ public class ClassResolver implements ChangeListener {
 							throw new ClassResolveException(
 								I18n.t("File '")
 									+ resourceName
-									+ "' in '"
+									+ I18n.t("' in '")
 									+ containerPath
 									+ I18n.t("' contains the class '")
 									+ classNode.getBinaryName()
-									+ "' rather than '"
+									+ I18n.t("' rather than '")
 									+ GlobalUtils.internalToBinaryName(internalName)
-									+ "' as expected."
+									+ I18n.t("' as expected.")
 							);
 						} else {
 							throw new ClassResolveException(
-								I18n.t("File '") + resourceName + I18n.t("' contains the class '") + classNode.getBinaryName() + "' rather than '" + GlobalUtils.internalToBinaryName(internalName) + "' as expected."
+								I18n.t("File '") + resourceName + I18n.t("' contains the class '") + classNode.getBinaryName() + I18n.t("' rather than '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' as expected.")
 							);
 						}
 					} else {

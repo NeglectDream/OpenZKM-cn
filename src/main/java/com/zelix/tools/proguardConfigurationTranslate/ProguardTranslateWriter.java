@@ -48,7 +48,7 @@ public class ProguardTranslateWriter {
 	public void addPackageMapping(String oldPackageName, String newPackageName) {
 		String previousNewPackageName = this.packageMappings.put(oldPackageName, newPackageName);
 		if (previousNewPackageName != null && !previousNewPackageName.equals(newPackageName)) {
-			this.addWarning(I18n.t("Old package name '") + oldPackageName + I18n.t("' is mapped to more than one new package name. : '") + previousNewPackageName + "' and '" + newPackageName + "'");
+			this.addWarning(I18n.t("Old package name '") + oldPackageName + I18n.t("' is mapped to more than one new package name. : '") + previousNewPackageName + I18n.t("' and '") + newPackageName + "'");
 		}
 	}
 
@@ -166,7 +166,7 @@ public class ProguardTranslateWriter {
 		String previousNewClassName = this.classMappings.put(oldClassName, newClassName);
 		if (previousNewClassName != null) {
 			if (!previousNewClassName.equals(newClassName)) {
-				this.addWarning(I18n.t("Old class name '") + oldClassName + I18n.t("' is mapped to more than one new class name. : '") + previousNewClassName + "' and '" + newClassName + "'");
+				this.addWarning(I18n.t("Old class name '") + oldClassName + I18n.t("' is mapped to more than one new class name. : '") + previousNewClassName + I18n.t("' and '") + newClassName + "'");
 			} else {
 				this.addWarning(I18n.t("Class mapping '") + oldClassName + " -> " + newClassName + I18n.t("' appears more than once."));
 			}

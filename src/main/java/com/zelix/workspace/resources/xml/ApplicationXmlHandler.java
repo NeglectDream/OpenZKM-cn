@@ -58,7 +58,7 @@ public class ApplicationXmlHandler extends AbstractFrameworkXmlHandler {
 		if (tagName == null) {
 			throw new XMLParseException(I18n.t("Character data outside of tag : '") + StringUtils.escapeJavaString(characterData) + "' (2a)");
 		} else {
-			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+			String referenceReason = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 			if (!tagName.equals("small-icon") && !tagName.equals("large-icon") && !tagName.equals("java")) {
 				this.processPotentialClassName(characterData, classReferences, referenceReason, tagName, true);
 			}

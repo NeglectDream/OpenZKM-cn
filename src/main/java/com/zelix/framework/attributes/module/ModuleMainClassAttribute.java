@@ -47,7 +47,7 @@ public class ModuleMainClassAttribute extends AbstractAttributeNode implements S
 			if (!(mainClassWriter instanceof ClassInfoWriter)) {
 				super.isParsedSuccessfully = false;
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + mainClassIndex + " : '" + mainClassWriter.getClass().getName() + I18n.t("' : File is probably corrupt (Y)")
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + mainClassIndex + " : '" + mainClassWriter.getClass().getName() + I18n.t("' : File is probably corrupt (Y)")
 				);
 			}
 

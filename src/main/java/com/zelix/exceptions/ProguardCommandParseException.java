@@ -60,7 +60,7 @@ public class ProguardCommandParseException extends RuntimeException {
 			tokenCursor = tokenCursor.next;
 		}
 
-		messageBuffer = messageBuffer + "\" at line " + currentToken.next.beginLine + ", column " + currentToken.next.beginColumn;
+		messageBuffer = messageBuffer + "\" at line " + currentToken.next.beginLine + I18n.t(", column ") + currentToken.next.beginColumn;
 		messageBuffer = messageBuffer + "." + lineSeparator;
 		if (expectedTokenSequences.length == 1) {
 			messageBuffer = messageBuffer + I18n.t("Was expecting:") + lineSeparator + "    ";

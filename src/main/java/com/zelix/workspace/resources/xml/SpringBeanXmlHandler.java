@@ -357,7 +357,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 		if (tagName.equalsIgnoreCase("bean") && parentTagName != null && parentTagName.equalsIgnoreCase("beans")) {
 			boolean abstractBean = false;
 			boolean parentSpecified = false;
-			String referencePrefix = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+			String referencePrefix = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 			String beanClassName = null;
 			AtomicReference<String> classAttributeRef = element.getAttributeValueRef("class");
 			List<String> beanNames = null;
@@ -505,14 +505,14 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 					if (!initMethodRegistered && beanElement.getAttributeValueRef("default-init-method") != null && beanElement.getAttributeValueRef("default-init-method").get() != null) {
 						String defaultInitMethodName = beanElement.getAttributeValueRef("default-init-method").get();
 						MethodSignature defaultInitMethodSignature = new MethodSignature(defaultInitMethodName, "()V");
-						this.registerMethodBySignature(beanClassName, defaultInitMethodSignature, methodReferences, methodAccessorReferences, "reference in '" + super.fullResourcePath + I18n.t("' by 'bean' tag default-init-method='") + defaultInitMethodName + "'");
+						this.registerMethodBySignature(beanClassName, defaultInitMethodSignature, methodReferences, methodAccessorReferences, I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'bean' tag default-init-method='") + defaultInitMethodName + "'");
 						initMethodRegistered = true;
 					}
 
 					if (!destroyMethodRegistered && beanElement.getAttributeValueRef("default-destroy-method") != null && beanElement.getAttributeValueRef("default-destroy-method").get() != null) {
 						String defaultDestroyMethodName = beanElement.getAttributeValueRef("default-destroy-method").get();
 						MethodSignature defaultDestroyMethodSignature = new MethodSignature(defaultDestroyMethodName, "()V");
-						this.registerMethodBySignature(beanClassName, defaultDestroyMethodSignature, methodReferences, methodAccessorReferences, "reference in '" + super.fullResourcePath + I18n.t("' by 'bean' tag default-destroy-method='") + defaultDestroyMethodName + "'");
+						this.registerMethodBySignature(beanClassName, defaultDestroyMethodSignature, methodReferences, methodAccessorReferences, I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'bean' tag default-destroy-method='") + defaultDestroyMethodName + "'");
 						destroyMethodRegistered = true;
 					}
 
@@ -520,7 +520,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 					if (!initMethodRegistered && abstractBeansElement.getAttributeValueRef("default-init-method") != null && abstractBeansElement.getAttributeValueRef("default-init-method").get() != null) {
 						String beansDefaultInitMethodName = abstractBeansElement.getAttributeValueRef("default-init-method").get();
 						MethodSignature beansDefaultInitMethodSignature = new MethodSignature(beansDefaultInitMethodName, "()V");
-						this.registerMethodBySignature(beanClassName, beansDefaultInitMethodSignature, methodReferences, methodAccessorReferences, "reference in '" + super.fullResourcePath + I18n.t("' by 'beans' tag default-init-method='") + beansDefaultInitMethodName + "'");
+						this.registerMethodBySignature(beanClassName, beansDefaultInitMethodSignature, methodReferences, methodAccessorReferences, I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'beans' tag default-init-method='") + beansDefaultInitMethodName + "'");
 						if (workspaceClassNode != null) {
 							super.fileAdaptor.addDefaultMethodClass(super.fullResourcePath, "beans", "default-init-method", workspaceClassNode);
 						}
@@ -531,7 +531,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 					if (!destroyMethodRegistered && abstractBeansElement.getAttributeValueRef("default-destroy-method") != null && abstractBeansElement.getAttributeValueRef("default-destroy-method").get() != null) {
 						String beansDefaultDestroyMethodName = abstractBeansElement.getAttributeValueRef("default-destroy-method").get();
 						MethodSignature beansDefaultDestroyMethodSignature = new MethodSignature(beansDefaultDestroyMethodName, "()V");
-						this.registerMethodBySignature(beanClassName, beansDefaultDestroyMethodSignature, methodReferences, methodAccessorReferences, "reference in '" + super.fullResourcePath + I18n.t("' by 'beans' tag default-destroy-method='") + beansDefaultDestroyMethodName + "'");
+						this.registerMethodBySignature(beanClassName, beansDefaultDestroyMethodSignature, methodReferences, methodAccessorReferences, I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'beans' tag default-destroy-method='") + beansDefaultDestroyMethodName + "'");
 						if (workspaceClassNode != null) {
 							super.fileAdaptor.addDefaultMethodClass(super.fullResourcePath, "beans", "default-destroy-method", workspaceClassNode);
 						}
@@ -543,7 +543,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 						AtomicReference<String> propertyNameRef = propertyElement.getAttributeValueRef("name");
 						if (propertyNameRef != null) {
 							String abstractPropertyName = propertyNameRef.get();
-							String abstractPropertyReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'name' attribute (B)");
+							String abstractPropertyReferenceDescription = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag 'name' attribute (B)");
 							if (workspaceClassNode != null) {
 								this.registerPropertyAccessors(workspaceClassNode, abstractPropertyName, methodReferences, methodAccessorReferences, abstractPropertyReferenceDescription);
 							}
@@ -561,7 +561,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 			if (!initMethodRegistered && enclosingBeansElement.getAttributeValueRef("default-init-method") != null && enclosingBeansElement.getAttributeValueRef("default-init-method").get() != null) {
 				String enclosingDefaultInitMethodName = enclosingBeansElement.getAttributeValueRef("default-init-method").get();
 				MethodSignature enclosingDefaultInitMethodSignature = new MethodSignature(enclosingDefaultInitMethodName, "()V");
-				this.registerMethodBySignature(beanClassName, enclosingDefaultInitMethodSignature, methodReferences, methodAccessorReferences, "reference in '" + super.fullResourcePath + I18n.t("' by 'beans' tag default-init-method='") + enclosingDefaultInitMethodName + "'");
+				this.registerMethodBySignature(beanClassName, enclosingDefaultInitMethodSignature, methodReferences, methodAccessorReferences, I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'beans' tag default-init-method='") + enclosingDefaultInitMethodName + "'");
 				if (workspaceClassNode != null) {
 					super.fileAdaptor.addDefaultMethodClass(super.fullResourcePath, "beans", "default-init-method", workspaceClassNode);
 				}
@@ -570,7 +570,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 			if (!destroyMethodRegistered && enclosingBeansElement.getAttributeValueRef("default-destroy-method") != null && enclosingBeansElement.getAttributeValueRef("default-destroy-method").get() != null) {
 				String enclosingDefaultDestroyMethodName = enclosingBeansElement.getAttributeValueRef("default-destroy-method").get();
 				MethodSignature enclosingDefaultDestroyMethodSignature = new MethodSignature(enclosingDefaultDestroyMethodName, "()V");
-				this.registerMethodBySignature(beanClassName, enclosingDefaultDestroyMethodSignature, methodReferences, methodAccessorReferences, "reference in '" + super.fullResourcePath + I18n.t("' by 'beans' tag default-destroy-method='") + enclosingDefaultDestroyMethodName + "'");
+				this.registerMethodBySignature(beanClassName, enclosingDefaultDestroyMethodSignature, methodReferences, methodAccessorReferences, I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'beans' tag default-destroy-method='") + enclosingDefaultDestroyMethodName + "'");
 				if (workspaceClassNode != null) {
 					super.fileAdaptor.addDefaultMethodClass(super.fullResourcePath, "beans", "default-destroy-method", workspaceClassNode);
 				}
@@ -589,7 +589,7 @@ public class SpringBeanXmlHandler extends ImportCapableXmlHandler {
 			AtomicReference<String> nameAttributeRef = element.getAttributeValueRef("name");
 			if (nameAttributeRef != null) {
 				String propertyName = nameAttributeRef.get();
-				String propertyReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'name' attribute (A)");
+				String propertyReferenceDescription = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag 'name' attribute (A)");
 				String enclosingBeanClassName = this.findBeanClassName();
 				if (enclosingBeanClassName != null) {
 					ClassNode beanClassNode = this.getWorkspaceClassNode(enclosingBeanClassName);

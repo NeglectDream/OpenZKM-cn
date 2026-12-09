@@ -21,13 +21,13 @@ public class ZKMProGuardTranslate {
 		if (!configFile.exists() || configFile.isDirectory()) {
 			System.out.println(I18n.t("File '") + configFile.getAbsolutePath() + I18n.t("' doesn't exist or is a directory"));
 		} else if (outputFile.isDirectory()) {
-			System.out.println(I18n.t("File '") + outputFile.getAbsolutePath() + "' is a directory");
+			System.out.println(I18n.t("File '") + outputFile.getAbsolutePath() + I18n.t("' is a directory"));
 		} else {
 			String translatedConfig = ProguardConfigUtils.translateProGuardConfig(FileUtils.readToString(configFile), new Properties());
 			AtomicReference<String> errorMessage = new AtomicReference<>();
 			FileUtils.writeStringToFile(translatedConfig, outputFile, errorMessage);
 			if (errorMessage.isNull()) {
-				System.out.println(I18n.t("Translated contents of '") + configFile.getAbsolutePath() + "' written to '" + outputFile.getAbsolutePath() + "'");
+				System.out.println(I18n.t("Translated contents of '") + configFile.getAbsolutePath() + I18n.t("' written to '") + outputFile.getAbsolutePath() + "'");
 			} else {
 				System.out.println("ERROR: '" + errorMessage.get() + "'");
 			}

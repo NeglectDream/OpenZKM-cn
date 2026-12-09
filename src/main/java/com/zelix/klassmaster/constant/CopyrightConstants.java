@@ -17,7 +17,7 @@ public class CopyrightConstants {
 		"None                                               ",
 		I18n.t("License Type:                                        "),
 		I18n.t("Bug demonstration only                                               "),
-		"Licensee:                                            ",
+		I18n.t("Licensee:                                            "),
 		I18n.t("No license - Bug demonstration purposes only.                                                "),
 		"                                                     ",
 		"                                               ",

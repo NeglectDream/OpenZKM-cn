@@ -236,7 +236,7 @@ public abstract class BaseEditPanel extends BasePanel implements EditPanel, Reso
 					this.gui,
 					I18n.t("Opened classes not useable"),
 					I18n.t("Opened classes not useable for the reason shown below."),
-					this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
+					this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + I18n.t(" classpath or class file selections.")
 				);
 				return;
 			}
@@ -273,7 +273,7 @@ public abstract class BaseEditPanel extends BasePanel implements EditPanel, Reso
 					this.gui,
 					I18n.t("Opened classes not useable"),
 					I18n.t("Opened classes not useable for the reason shown below."),
-					this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
+					this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + I18n.t(" classpath or class file selections.")
 				);
 				return;
 			}

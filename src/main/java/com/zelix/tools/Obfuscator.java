@@ -834,7 +834,7 @@ public class Obfuscator extends AbstractObfuscator {
 									scriptContext.logMessage(
 										I18n.t("String Encryption : Strings in method '")
 											+ stringTargetMethodToCheck.getSignature()
-											+ "' in class '"
+											+ I18n.t("' in class '")
 											+ stringTargetMethodToCheck.getClassNameBinary()
 											+ I18n.t("' will not be encrypted because the method is called by the static initializer of a super class.")
 									);
@@ -878,7 +878,7 @@ public class Obfuscator extends AbstractObfuscator {
 									scriptContext.logMessage(
 										I18n.t("Integer Constant Encryption : Values in method '")
 											+ integerTargetMethodToCheck.getSignature()
-											+ "' in class '"
+											+ I18n.t("' in class '")
 											+ integerTargetMethodToCheck.getClassNameBinary()
 											+ I18n.t("' will not be encrypted because the method is called by the static initializer of a super class. (A)")
 									);
@@ -925,7 +925,7 @@ public class Obfuscator extends AbstractObfuscator {
 									scriptContext.logMessage(
 										I18n.t("Integer Constant Encryption : Values in method '")
 											+ longTargetMethodToCheck.getSignature()
-											+ "' in class '"
+											+ I18n.t("' in class '")
 											+ longTargetMethodToCheck.getClassNameBinary()
 											+ I18n.t("' will not be encrypted because the method is called by the static initializer of a super class. (A)")
 									);
@@ -1232,14 +1232,14 @@ public class Obfuscator extends AbstractObfuscator {
 								scriptContext.getWriter().println(
 									I18n.t("\tEXcluded from Method Parameter Obfuscation \"")
 										+ ExcludeStatementManager.getFormattedMethodSignature(parameterChangeMethod, false, null)
-										+ "\" in class \""
+										+ I18n.t("\" in class \"")
 										+ ExcludeStatementManager.getFormattedClassSignature(parameterChangeMethod.getMethodOwner(), null, false)
 										+ I18n.t("\" because of the presence of a MethodParameters attribute.")
 										+ (
 											parameterChangeMethod != baseOrSelfMethod
 												? " "
 													+ ExcludeStatementManager.getFormattedMethodSignature(baseOrSelfMethod, false, null)
-													+ "\" in class \""
+													+ I18n.t("\" in class \"")
 													+ ExcludeStatementManager.getFormattedClassSignature(parameterChangeMethod.getMethodOwner(), null, false)
 												: ""
 										)
@@ -1250,7 +1250,7 @@ public class Obfuscator extends AbstractObfuscator {
 							scriptContext.getWriter().println(
 								I18n.t("\tEXcluded from Method Parameter Obfuscation \"")
 									+ ExcludeStatementManager.getFormattedMethodSignature(parameterChangeMethod, false, null)
-									+ "\" in class \""
+									+ I18n.t("\" in class \"")
 									+ ExcludeStatementManager.getFormattedClassSignature(parameterChangeMethod.getMethodOwner(), null, false)
 									+ I18n.t("\" because its name or the name of its containing class have been obfuscated.")
 							);
@@ -1602,7 +1602,7 @@ public class Obfuscator extends AbstractObfuscator {
 
 								parameterInstructionNode.obfuscateMethodParams(parameterObfuscationValue, methodsNeedingClassSeedXor.contains(ownerMethod) ? staticInitializerKey : null, parameterPattern, instructionBlockEntry.getValue(), parameterChangeConstantPoolEntries, random);
 								if (scriptContext.isVerbose()) {
-									writer.println(I18n.t("\tObfuscated flow using new method parameters in method '") + ownerMethod.getOriginalNameWithParams() + "' in class '" + ownerMethod.getClassNameBinary());
+									writer.println(I18n.t("\tObfuscated flow using new method parameters in method '") + ownerMethod.getOriginalNameWithParams() + I18n.t("' in class '") + ownerMethod.getClassNameBinary());
 								}
 							}
 						}
@@ -2260,9 +2260,9 @@ public class Obfuscator extends AbstractObfuscator {
 						scriptContext.logWarning(
 							I18n.t("Cannot scramble line numbers for multi-release versions.  Line numbers for version '")
 								+ innerClass.getInnerClassOrdinal()
-								+ "' of class '"
+								+ I18n.t("' of class '")
 								+ classNode.getClassNameBinary()
-								+ "' deleted."
+								+ I18n.t("' deleted.")
 						);
 					}
 				}
@@ -2300,7 +2300,7 @@ public class Obfuscator extends AbstractObfuscator {
 							if (Options.validateNameListIdentifiers) {
 								if (!Character.isJavaIdentifierStart(line.charAt(0))) {
 									scriptContext.logWarning(
-										I18n.t("Line '") + rawLine + "' in file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter is not a valid Java identifier and will not be used. (A)")
+										I18n.t("Line '") + rawLine + I18n.t("' in file '") + overrideNamesFile.getAbsolutePath() + I18n.t("' specified by '") + parameterName + I18n.t("' parameter is not a valid Java identifier and will not be used. (A)")
 									);
 									continue;
 								}
@@ -2308,7 +2308,7 @@ public class Obfuscator extends AbstractObfuscator {
 							for (int charIndex = 0; charIndex < line.length(); charIndex++) {
 								if (Character.isWhitespace(line.charAt(charIndex))) {
 									scriptContext.logWarning(
-										I18n.t("Line '") + rawLine + "' in file '" + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter contains white space at ") + charIndex
+										I18n.t("Line '") + rawLine + I18n.t("' in file '") + overrideNamesFile.getAbsolutePath() + I18n.t("' specified by '") + parameterName + I18n.t("' parameter contains white space at ") + charIndex
 											+ I18n.t(". If you have specified a change log that needs to be parsable then it may cause unexpected problems.")
 									);
 								}
@@ -2318,9 +2318,9 @@ public class Obfuscator extends AbstractObfuscator {
 						}
 					}
 				} catch (FileNotFoundException fileNotFoundException) {
-					scriptContext.logFatalError(I18n.t("Could not read file '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter : '" + fileNotFoundException.getMessage() + "'.");
+					scriptContext.logFatalError(I18n.t("Could not read file '") + overrideNamesFile.getAbsolutePath() + I18n.t("' specified by '") + parameterName + I18n.t("' parameter : '") + fileNotFoundException.getMessage() + "'.");
 				} catch (IOException ioException) {
-					scriptContext.logFatalError(I18n.t("Error reading file '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + "' parameter : '" + ioException.getMessage() + "'.");
+					scriptContext.logFatalError(I18n.t("Error reading file '") + overrideNamesFile.getAbsolutePath() + I18n.t("' specified by '") + parameterName + I18n.t("' parameter : '") + ioException.getMessage() + "'.");
 				} finally {
 					if (reader != null) {
 						try {
@@ -2333,9 +2333,9 @@ public class Obfuscator extends AbstractObfuscator {
 				return new ArrayList<>(overrideNames);
 			}
 
-			scriptContext.logFatalError(I18n.t("File '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter is a directory."));
+			scriptContext.logFatalError(I18n.t("File '") + overrideNamesFile.getAbsolutePath() + I18n.t("' specified by '") + parameterName + I18n.t("' parameter is a directory."));
 		} else {
-			scriptContext.logFatalError(I18n.t("File '") + overrideNamesFile.getAbsolutePath() + "' specified by '" + parameterName + I18n.t("' parameter does not exist."));
+			scriptContext.logFatalError(I18n.t("File '") + overrideNamesFile.getAbsolutePath() + I18n.t("' specified by '") + parameterName + I18n.t("' parameter does not exist."));
 		}
 
 		return null;
@@ -3726,7 +3726,7 @@ public class Obfuscator extends AbstractObfuscator {
 			String hashAlgorithm = preJava14ClassFound ? "SHA-1" : "SHA-512";
 			if (autoReflectionHash != null && autoReflectionHash.length() > 0) {
 				if (super.enableVerbose) {
-					writer.println(I18n.t("\tAuto Reflection Handling hash algorithm changed from '") + hashAlgorithm + "' to '" + autoReflectionHash + "' as specified.");
+					writer.println(I18n.t("\tAuto Reflection Handling hash algorithm changed from '") + hashAlgorithm + I18n.t("' to '") + autoReflectionHash + I18n.t("' as specified."));
 				}
 
 				hashAlgorithm = autoReflectionHash;

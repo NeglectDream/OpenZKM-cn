@@ -43,7 +43,7 @@ public abstract class AbstractParameterAnnotationsAttributeNode extends Abstract
 		try {
 			if (this.length < 1) {
 				super.isParsedSuccessfully = false;
-				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + " (B) : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + attributeLabel + I18n.t(" (B) : length=") + this.length);
 				super.rawData = attributeBytes;
 			} else {
 				int parameterCount = attributeBuffer.readUnsignedByte();
@@ -177,9 +177,9 @@ public abstract class AbstractParameterAnnotationsAttributeNode extends Abstract
 						retainedAnnotations.add(annotation);
 						String retentionMessage = I18n.t("Retaining element in '")
 							+ this.getAttributeName()
-							+ "' attribute in "
-							+ (this.isOwnedByClass() ? "" : "'" + this.getName() + "' in ")
-							+ "class '"
+							+ I18n.t("' attribute in ")
+							+ (this.isOwnedByClass() ? "" : "'" + this.getName() + I18n.t("' in "))
+							+ I18n.t("class '")
 							+ this.getSourcePath()
 							+ I18n.t("' because of annotation attribute exclusion for class '")
 							+ typeClass.getSourceName()

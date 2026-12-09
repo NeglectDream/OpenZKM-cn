@@ -51,7 +51,7 @@ public class SerializedClassManager extends AbstractFixedClassManager {
 			} catch (ClasspathException classpathException) {
 				super.scriptContext
 					.logWarning(
-						I18n.t("Error while setting existing serialized classes exclusions : class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + "' not found."
+						I18n.t("Error while setting existing serialized classes exclusions : class '") + GlobalUtils.internalToBinaryName(classpathException.getClassName()) + I18n.t("' not found.")
 					);
 			} catch (FileException fileException) {
 				super.scriptContext.logWarning(I18n.t("Error while setting existing serialized classes exclusions : ") + fileException.getMessage());

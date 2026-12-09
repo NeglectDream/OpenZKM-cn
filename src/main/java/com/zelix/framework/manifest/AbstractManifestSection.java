@@ -160,7 +160,7 @@ public abstract class AbstractManifestSection {
 				+ TempFileManager.resolveTempPathInString(sourcePath)
 				+ "' : '"
 				+ attributeValue
-				+ (remappedValue.length() > 0 ? "' to '" + remappedValue + "'" : I18n.t("'. Attribute now empty."));
+				+ (remappedValue.length() > 0 ? I18n.t("' to '") + remappedValue + "'" : I18n.t("'. Attribute now empty."));
 			logger.warn(I18n.t("WARNING:"), warningMessage);
 		}
 
@@ -329,7 +329,7 @@ public abstract class AbstractManifestSection {
 			} else if (attributeName.equals("Name")) {
 				throw new ZKMException(I18n.t("Two 'Name' headers in the one manifest section.  Header '") + attributeLine + I18n.t("' must be preceded by a blank line."));
 			} else {
-				throw new ZKMException("Two '" + attributeName + I18n.t("' headers in the one manifest section: '") + attributeLine + "'");
+				throw new ZKMException(I18n.t("Two '") + attributeName + I18n.t("' headers in the one manifest section: '") + attributeLine + "'");
 			}
 		} else {
 			throw new ZKMException(I18n.t("Invalid Manifest attribute '") + attributeLine + "' - " + GlobalUtils.toBracedHexList(attributeLine.getBytes()));

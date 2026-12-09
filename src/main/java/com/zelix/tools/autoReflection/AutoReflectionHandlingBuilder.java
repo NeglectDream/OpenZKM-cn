@@ -564,7 +564,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 						+ MethodSignature.formatRemappedType(signatureEntry.getKey().getDescriptor(), internalToBinaryNameMap)
 						+ " "
 						+ signatureEntry.getKey().getName()
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ GlobalUtils.internalToBinaryName(mappedFieldClassName)
 						+ "'"
 				);
@@ -579,7 +579,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 					I18n.t("\tIncluded AutoReflection mapping for method '")
 						+ methodSignatureEntry.getKey().getName()
 						+ MethodSignature.formatRemappedParameters(methodSignatureEntry.getKey().getFullDescriptor(), internalToBinaryNameMap)
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ GlobalUtils.internalToBinaryName(mappedMethodClassName)
 						+ "'"
 				);
@@ -645,7 +645,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 						+ GlobalUtils.internalToBinaryName(originalClassName)
 						+ "'=>'"
 						+ GlobalUtils.internalToBinaryName(renamedClassName)
-						+ "'. Only "
+						+ I18n.t("'. Only ")
 						+ originalSimpleName.length()
 						+ I18n.t(" characters have to be guessed in class name. If class is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (A)")
 				);
@@ -773,7 +773,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 						+ originalSignature.toRemappedString(inverseClassMappings)
 						+ "'=>'"
 						+ renamedSignature.toRemappedString(inverseClassMappings)
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ GlobalUtils.internalToBinaryName(mappedClassName)
 						+ I18n.t("'. Given that the prefix '")
 						+ matchedPrefix
@@ -791,9 +791,9 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 					+ originalSignature.toRemappedString(inverseClassMappings)
 					+ "'=>'"
 					+ renamedSignature.toRemappedString(inverseClassMappings)
-					+ "' in class '"
+					+ I18n.t("' in class '")
 					+ GlobalUtils.internalToBinaryName(mappedClassNameNoPrefix)
-					+ "'. Only "
+					+ I18n.t("'. Only ")
 					+ fieldNameLength
 					+ I18n.t(" characters have to be guessed in field name. If field is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)")
 			);
@@ -1147,7 +1147,7 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 						+ originalSignature.getSignature(inverseClassMappings)
 						+ "'=>'"
 						+ renamedSignature.getSignature(inverseClassMappings)
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ GlobalUtils.internalToBinaryName(mappedClassName)
 						+ I18n.t("'. Given that the prefix '")
 						+ matchedPrefix
@@ -1165,9 +1165,9 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 					+ originalSignature.getSignature(inverseClassMappings)
 					+ "'=>'"
 					+ renamedSignature.getSignature(inverseClassMappings)
-					+ "' in class '"
+					+ I18n.t("' in class '")
 					+ GlobalUtils.internalToBinaryName(mappedClassNameNoPrefix)
-					+ "'. Only "
+					+ I18n.t("'. Only ")
 					+ methodNameLength
 					+ I18n.t(" characters have to be guessed in method name. If method is not actually accessed via Reflection then use ZKM Script 'accessedByReflection' statement to specify only those classes, methods and fields that are accessed by Reflection. (B)")
 			);
@@ -1303,9 +1303,9 @@ public class AutoReflectionHandlingBuilder implements AuxiliaryClassGenerator {
 				+ entryType.toString().toLowerCase()
 				+ I18n.t(" is accessed by reflection in '")
 				+ reflectionInvocation.getSourcePath()
-				+ "' but "
+				+ I18n.t("' but ")
 				+ statementDescription
-				+ " no corresponding "
+				+ I18n.t(" no corresponding ")
 				+ entryType.toString().toLowerCase()
 				+ I18n.t(" as accessed by Reflection.")
 		);

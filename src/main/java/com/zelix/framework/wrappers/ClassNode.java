@@ -203,7 +203,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					logWriter.println(
 						I18n.t("ERROR: Method '")
 							+ this.methods[methodIndex].getSignature()
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.methods[methodIndex].getSourcePath()
 							+ I18n.t("' has its ACC_VARARGS flag set yet it has no parameters. This could result in unpredictable behaviour so clearing ACC_VARARGS flag.")
 					);
@@ -236,7 +236,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 
 			try {
 				int extraByte = dataBuffer.readUnsignedByte();
-				throw new ClassParseFailedException(I18n.t("Extra byte at the end of class file ") + extraByte + " in '" + classpathResource.getFullPath() + I18n.t("' : File is probably corrupt (AZ)"));
+				throw new ClassParseFailedException(I18n.t("Extra byte at the end of class file ") + extraByte + I18n.t(" in '") + classpathResource.getFullPath() + I18n.t("' : File is probably corrupt (AZ)"));
 			} catch (EOFException ignored) {
 			} catch (IOException ignored2) {
 			}
@@ -811,14 +811,14 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 		if (!this.isPublic()) {
 			this.setPublic();
 			if (scriptContext.isVerbose()) {
-				writer.println("\tChanging class '" + this.getClassNameBinary() + I18n.t("' to be public."));
+				writer.println(I18n.t("\tChanging class '") + this.getClassNameBinary() + I18n.t("' to be public."));
 			}
 		}
 
 		if (this.isFinal()) {
 			this.setFinal(false);
 			if (scriptContext.isVerbose()) {
-				writer.println("\tChanging class '" + this.getClassNameBinary() + I18n.t("' to not be final."));
+				writer.println(I18n.t("\tChanging class '") + this.getClassNameBinary() + I18n.t("' to not be final."));
 			}
 		}
 	}
@@ -979,11 +979,11 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					UnknownAttribute unknownAttribute = (UnknownAttribute)this.attributes[attributeIndex];
 					if (scriptContext.isVerbose()) {
 						writer.println(
-							I18n.t("\tDeleting unknown attribute '") + unknownAttribute.getAttributeName() + "' in class " + AbstractClassNode.internalToBinaryName(this.getInternalName())
+							I18n.t("\tDeleting unknown attribute '") + unknownAttribute.getAttributeName() + I18n.t("' in class ") + AbstractClassNode.internalToBinaryName(this.getInternalName())
 						);
 					}
 
-					printWriter.println(I18n.t("Deleting unknown attribute '") + unknownAttribute.getAttributeName() + "' in class " + AbstractClassNode.internalToBinaryName(this.getInternalName()));
+					printWriter.println(I18n.t("Deleting unknown attribute '") + unknownAttribute.getAttributeName() + I18n.t("' in class ") + AbstractClassNode.internalToBinaryName(this.getInternalName()));
 				} else {
 					retainedAttributes.add(this.attributes[attributeIndex]);
 				}
@@ -1084,7 +1084,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 									+ ExcludeStatementManager.getFormattedClassSignature(this, classHierarchy, true)
 									+ "' : '"
 									+ currentConfigName
-									+ "' changed to '"
+									+ I18n.t("' changed to '")
 									+ annotationConfigName
 									+ "'"
 							);
@@ -1116,7 +1116,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					scriptContext.logMessage(
 						I18n.t("Couldn't fully process method '")
 							+ this.methods[methodIndex].getDisplayNameWithParams(null)
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.getRawSourcePath()
 							+ "' : "
 							+ analyzerException.getMessage()
@@ -1125,7 +1125,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					throw new ProcessingException(
 						I18n.t("Method '")
 							+ this.methods[methodIndex].getDisplayNameWithParams(null)
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.getSourcePath()
 							+ I18n.t("' appears to be invalid (5) : '")
 							+ invalidBytecodeException.getMessage()
@@ -1216,7 +1216,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 				throw new ProcessingException(
 					I18n.t("Method '")
 						+ this.methods[i].getDisplayNameWithParams(null)
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ this.getSourcePath()
 						+ I18n.t("' appears to be invalid (7) : '")
 						+ invalidBytecodeException.getMessage()
@@ -1442,7 +1442,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					throw new ProcessingException(
 						I18n.t("Method '")
 							+ this.methods[methodIndex].getDisplayNameWithParams(null)
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.getSourcePath()
 							+ I18n.t("' appears to be invalid (1) : '")
 							+ invalidBytecodeException.getMessage()
@@ -1456,7 +1456,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 						I18n.t("Possible invalid class '") + this.getRawSourcePath() + "'",
 						I18n.t("Unexpected error while analyzing method '")
 							+ this.methods[methodIndex].getDisplayNameWithParams(null)
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.getBinaryName()
 							+ "' ("
 							+ this.getRawSourcePath()
@@ -1923,7 +1923,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 									+ ExcludeStatementManager.getFormattedClassSignature(this, classHierarchy, true)
 									+ "' : '"
 									+ oldFlowConfigName
-									+ "' changed to '"
+									+ I18n.t("' changed to '")
 									+ newFlowConfigName
 									+ "'"
 							);
@@ -2327,7 +2327,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 									+ (referencedMemberContext.isField() ? "field" : "method")
 									+ " '"
 									+ memberSignature
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ referencedMemberContext.getOwnerClassSourcePath()
 									+ "'"
 							);
@@ -2559,7 +2559,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 				throw new ProcessingException(
 					I18n.t("Method '")
 						+ this.methods[i].getDisplayNameWithParams(null)
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ this.getSourcePath()
 						+ I18n.t("' appears to be invalid (6) : '")
 						+ invalidBytecodeException.getMessage()
@@ -2677,7 +2677,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 									+ ExcludeStatementManager.getFormattedClassSignature(this, classHierarchy, true)
 									+ "' : '"
 									+ previousFlowConfigName
-									+ "' changed to '"
+									+ I18n.t("' changed to '")
 									+ flowConfigName
 									+ "'"
 							);
@@ -2703,7 +2703,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 								writer.println(
 									I18n.t("\tObfuscated flow in method '")
 										+ ExcludeStatementManager.getFormattedMethodSignature(method, false, classHierarchy)
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ ExcludeStatementManager.getFormattedClassSignature(this, classHierarchy, false)
 										+ "'"
 										+ (prefixWithSpace ? ' ' : "")
@@ -2714,7 +2714,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 							scriptContext.logMessage(
 								I18n.t("Couldn't obfuscate flow in method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(method, false, classHierarchy)
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ ExcludeStatementManager.getFormattedClassSignature(this, classHierarchy, false)
 									+ "' : "
 									+ methodAnalyzerException.getMessage()
@@ -2723,7 +2723,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 							scriptContext.logWarning(
 								I18n.t("Method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(method, false, classHierarchy)
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ ExcludeStatementManager.getFormattedClassSignature(this, classHierarchy, false)
 									+ I18n.t("' could not be flow obfuscated because class '")
 									+ classpathException.getClassName()
@@ -2733,7 +2733,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 							throw new ProcessingException(
 								I18n.t("Method '")
 									+ ExcludeStatementManager.getFormattedMethodSignature(method, false, classHierarchy)
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ this.getSourcePath()
 									+ I18n.t("' appears to be invalid (4) : '")
 									+ invalidBytecodeException.getMessage()
@@ -2958,7 +2958,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 
 					if (multipleConstants && valueReferences.length > 65535) {
 						throw new ProcessingException(
-							I18n.t("Long Constant Encryption can handle a maximumum of 65535 Longs. Number of Longs in class '") + this.getRawSourcePath() + "' is " + valueReferences.length + "."
+							I18n.t("Long Constant Encryption can handle a maximumum of 65535 Longs. Number of Longs in class '") + this.getRawSourcePath() + I18n.t("' is ") + valueReferences.length + "."
 						);
 					}
 
@@ -3208,7 +3208,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 		int totalReferenceCount = idsByType.size() + memberIds.size();
 		if (idsByType.size() + memberIds.size() > 262144) {
 			throw new ProcessingException(
-				I18n.t("Reference Obfuscation : Too many references specified : ") + (idsByType.size() + memberIds.size()) + " > " + 262144 + " in class '" + this.getSourcePath() + "'"
+				I18n.t("Reference Obfuscation : Too many references specified : ") + (idsByType.size() + memberIds.size()) + " > " + 262144 + I18n.t(" in class '") + this.getSourcePath() + "'"
 			);
 		} else {
 			MethodNode clinitMethod = workspace.getMethodBySignature(this, MethodSignature.STATIC_INITIALIZER);
@@ -3691,7 +3691,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 								changeLogContext.logWarning(
 									I18n.t("Field '")
 										+ fieldName
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ thisBinaryName
 										+ I18n.t("' could not be renamed to '")
 										+ newFieldName
@@ -3699,11 +3699,11 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 										+ ownerBinaryName
 										+ "."
 										+ symbolicRefFieldName
-										+ "' appear as '"
+										+ I18n.t("' appear as '")
 										+ symbolicRefBinaryName
 										+ "."
 										+ symbolicRefFieldName
-										+ "' and '"
+										+ I18n.t("' and '")
 										+ ownerBinaryName
 										+ "."
 										+ symbolicRefFieldName
@@ -3741,7 +3741,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 									changeLogContext.logWarning(
 										I18n.t("Field '")
 											+ fieldName
-											+ "' in class '"
+											+ I18n.t("' in class '")
 											+ thisBinaryNameForMaskCheck
 											+ I18n.t("' could not be renamed to '")
 											+ newFieldName
@@ -4188,7 +4188,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 						throw new ProcessingException(
 							I18n.t("Integer Constant Encryption can handle a maximumum of 65535 Integers. Number of Integers in class '")
 								+ this.getRawSourcePath()
-								+ "' is "
+								+ I18n.t("' is ")
 								+ integerReferences.length
 								+ "."
 						);
@@ -5300,7 +5300,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					throw new ProcessingException(
 						I18n.t("String Encryption 'enhanced' setting can handle a maximumum of 65535 Strings. Number of Strings in class '")
 							+ this.getRawSourcePath()
-							+ "' is "
+							+ I18n.t("' is ")
 							+ stringReferences.length
 							+ "."
 					);
@@ -5715,7 +5715,7 @@ public class ClassNode extends AbstractClassNode implements ChangeListener, Refe
 					method.obfuscateControlFlow(instructionNodes, excludedNodes, condition, condition2, memberObfuscationRefs, typeWriters, this.constantPoolManager, instructionBlocks, methodAnalyzerCache, workspace, typeResolver, classProvider, random);
 				} catch (InvalidBytecodeException invalidBytecodeException) {
 					throw new ProcessingException(
-						I18n.t("Method '") + this.methods[i].getOriginalNameWithParams() + "' in class '" + this.getSourcePath() + I18n.t("' appears to be invalid (8) : '") + invalidBytecodeException.getMessage() + "'"
+						I18n.t("Method '") + this.methods[i].getOriginalNameWithParams() + I18n.t("' in class '") + this.getSourcePath() + I18n.t("' appears to be invalid (8) : '") + invalidBytecodeException.getMessage() + "'"
 					);
 				}
 			}

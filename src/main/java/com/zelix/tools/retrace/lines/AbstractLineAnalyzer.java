@@ -268,7 +268,7 @@ public abstract class AbstractLineAnalyzer {
 					Integer oldLineNumber = changeLogInput.getOldLineNumber(oldClassName, newLineNumber);
 					if (oldLineNumber == null) {
 						throw new StacktraceAnalysisException(
-							I18n.t("Line number '") + newLineNumber + "' in '" + entry.getLine() + I18n.t("' could not be matched. Change log does not correspond to obfuscated bytecode.")
+							I18n.t("Line number '") + newLineNumber + I18n.t("' in '") + entry.getLine() + I18n.t("' could not be matched. Change log does not correspond to obfuscated bytecode.")
 						);
 					}
 

@@ -31,7 +31,7 @@ public class FloatAnnotationElement extends AnnotationElementNode {
 			this.valueNode = (FloatNode)constantEntry;
 		} else {
 			this.setValid(false);
-			this.setErrorMessage(I18n.t("Invalid component float constant index : ") + constantIndex + (constantEntry != null ? " : tag=" + constantEntry.getTypeTag() : ""));
+			this.setErrorMessage(I18n.t("Invalid component float constant index : ") + constantIndex + (constantEntry != null ? I18n.t(" : tag=") + constantEntry.getTypeTag() : ""));
 		}
 	}
 

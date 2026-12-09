@@ -142,7 +142,7 @@ public class ClassRepository {
 		} else {
 			StringBuilder contextBuffer = new StringBuilder();
 			if (context != null) {
-				contextBuffer.append(" while ");
+				contextBuffer.append(I18n.t(" while "));
 				contextBuffer.append(context);
 				if (version != null) {
 					contextBuffer.append(I18n.t(" (multi-release version "));
@@ -195,7 +195,7 @@ public class ClassRepository {
 				} else if (throwIfNotFound) {
 					throw new ClasspathException(
 						internalName,
-						I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + "' not found" + contextBuffer + I18n.t(". Check the classpath option and reopen classes. (1a)")
+						I18n.t("Class '") + GlobalUtils.internalToBinaryName(internalName) + I18n.t("' not found") + contextBuffer + I18n.t(". Check the classpath option and reopen classes. (1a)")
 					);
 				} else {
 					return null;
@@ -231,13 +231,13 @@ public class ClassRepository {
 									internalName,
 									I18n.t("File '")
 										+ resourceName
-										+ "' in '"
+										+ I18n.t("' in '")
 										+ containerPath
 										+ I18n.t("' contains the class '")
 										+ classNode.getBinaryName()
-										+ "' rather than '"
+										+ I18n.t("' rather than '")
 										+ GlobalUtils.internalToBinaryName(internalName)
-										+ "' as expected."
+										+ I18n.t("' as expected.")
 								);
 							} else {
 								throw new FileException(
@@ -246,9 +246,9 @@ public class ClassRepository {
 										+ resourceName
 										+ I18n.t("' contains the class '")
 										+ classNode.getBinaryName()
-										+ "' rather than '"
+										+ I18n.t("' rather than '")
 										+ GlobalUtils.internalToBinaryName(internalName)
-										+ "' as expected."
+										+ I18n.t("' as expected.")
 								);
 							}
 						} else {

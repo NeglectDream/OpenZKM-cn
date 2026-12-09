@@ -69,7 +69,7 @@ public class BootstrapMethodsAttribute extends AbstractAttributeNode {
 			} else {
 				super.isParsedSuccessfully = false;
 				super.rawData = rawAttributeBytes;
-				printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + " : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getSourcePath() + " : " + this.getAttributeName() + I18n.t(" : length=") + this.length);
 			}
 		} catch (IOException ioException) {
 			super.isParsedSuccessfully = false;

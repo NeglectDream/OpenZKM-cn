@@ -44,7 +44,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 		if (!directory.exists()) {
 			if (!directory.mkdirs()) {
 				scriptContext.logFatalError(
-					I18n.t("Could not create directory \"") + directory.getAbsolutePath() + "\" in \"" + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + "."
+					I18n.t("Could not create directory \"") + directory.getAbsolutePath() + I18n.t("\" in \"") + this.getCommandName() + I18n.t("\" statement at line ") + this.getLineNumber() + "."
 				);
 			} else if (scriptContext.isVerbose()) {
 				writer.println("\tCreated directory " + directory.getAbsolutePath() + "\"");
@@ -142,7 +142,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousArchiveOutputFile != null) {
 						outputFilesByArchiveNode.put(archiveNodesByFileName.get(argumentFileName), previousArchiveOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + I18n.t("' ignored.")
 						);
 					}
 
@@ -162,7 +162,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousJadOutputFile != null) {
 						outputFilesByJadFile.put(jadFilesByFileName.get(argumentFileName), previousJadOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + I18n.t("' ignored.")
 						);
 					}
 
@@ -182,7 +182,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousXmlOutputFile != null) {
 						outputFilesByXmlResource.put(xmlResourcesByFileName.get(argumentFileName), previousXmlOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + I18n.t("' ignored.")
 						);
 					}
 
@@ -202,7 +202,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousYamlOutputFile != null) {
 						outputFilesByYamlResource.put(yamlResourcesByFileName.get(argumentFileName), previousYamlOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + I18n.t("' ignored.")
 						);
 					}
 
@@ -222,7 +222,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 					if (previousPropertiesOutputFile != null) {
 						outputFilesByPropertiesResource.put(propertiesResourcesByFileName.get(argumentFileName), previousPropertiesOutputFile);
 						scriptContext.logWarning(
-							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + "' ignored."
+							"'" + argumentFileName + I18n.t("' appears more than once in '") + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + " : '" + savePathArgument + I18n.t("' ignored.")
 						);
 					}
 
@@ -240,7 +240,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 				} else if (baseOutputFile == null) {
 					baseOutputFile = outputFile;
 				} else if (FileUtils.isArchiveExtensionLenient(outputFile.getName())) {
-					scriptContext.logWarning(" '" + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + I18n.t(" specifies a redundant path : '") + savePathArgument + "' ignored.");
+					scriptContext.logWarning(" '" + this.getCommandName() + I18n.t("' statement at line ") + this.getLineNumber() + I18n.t(" specifies a redundant path : '") + savePathArgument + I18n.t("' ignored."));
 				} else {
 					scriptContext.logWarning(
 						" '"
@@ -249,7 +249,7 @@ public abstract class OutputStatement extends OutputStatementBase {
 							+ this.getLineNumber()
 							+ I18n.t(" specifies more than one base save directory or archive : '")
 							+ savePathArgument
-							+ "' ignored."
+							+ I18n.t("' ignored.")
 					);
 				}
 			}

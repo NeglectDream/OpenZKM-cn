@@ -62,11 +62,11 @@ public class TokenMgrError extends Error {
 	protected static String formatLexicalErrorMessage(boolean eofSeen, int lexState, int errorLine, int errorColumn, String errorAfter, int curChar) {
 		return I18n.t("Lexical error at line ")
 			+ errorLine
-			+ ", column "
+			+ I18n.t(", column ")
 			+ errorColumn
-			+ ".  Encountered: "
+			+ I18n.t(".  Encountered: ")
 			+ (eofSeen ? "<EOF> " : "\"" + escapeString(String.valueOf((char)curChar)) + "\" (" + curChar + "), ")
-			+ "after : \""
+			+ I18n.t("after : \"")
 			+ escapeString(errorAfter)
 			+ "\"";
 	}

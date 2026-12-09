@@ -432,7 +432,7 @@ public class InjectedClassManager {
 						+ configuredPackageName
 						+ I18n.t("' but input change log '")
 						+ changeLogContext.getLogFileName()
-						+ "' contains a '"
+						+ I18n.t("' contains a '")
 						+ changelogClauseName
 						+ I18n.t("' clause specifying package name '")
 						+ GlobalUtils.internalToBinaryName(internalPackageName)
@@ -448,7 +448,7 @@ public class InjectedClassManager {
 						+ configuredClassName
 						+ I18n.t("' appears in the change log '")
 						+ changelogClauseName
-						+ "' clause as a "
+						+ I18n.t("' clause as a ")
 						+ featureName
 						+ I18n.t(" lookup class but it is not in a suitable package. Another name will be used. You must distribute this application as a whole. : {")
 						+ packageNamesText
@@ -521,7 +521,7 @@ public class InjectedClassManager {
 			textBuffer.append(((ClassNode)triplet.getFirst()).getBinaryName());
 			textBuffer.append("', '");
 			textBuffer.append(((ClassNode)triplet.getSecond()).getBinaryName());
-			textBuffer.append("' and '");
+			textBuffer.append(I18n.t("' and '"));
 			textBuffer.append(((ClassNode)triplet.getThird()).getBinaryName());
 			textBuffer.append('\'');
 			List<ArchiveNode> archives = archivesByTriplet.get(triplet);
@@ -582,7 +582,7 @@ public class InjectedClassManager {
 			if (mappedPackageName != null) {
 				selectedPackageName = mappedPackageName;
 			} else {
-				scriptContext.logWarning(I18n.t("Package '") + configuredPackageName + "' specified in '" + packageParameterName + I18n.t("' parameter but the package does not exist.  Another package will be used."));
+				scriptContext.logWarning(I18n.t("Package '") + configuredPackageName + I18n.t("' specified in '") + packageParameterName + I18n.t("' parameter but the package does not exist.  Another package will be used."));
 			}
 		}
 
@@ -612,7 +612,7 @@ public class InjectedClassManager {
 									moduleDataClassName = archiveToDataClassNameMap.get(referencedModule);
 									DebugUtils.assertTrue(
 										modulePackageGraph.getReferences(moduleNode).contains(AbstractClassNode.getPackageName(moduleDataClassName)),
-										new String[]{I18n.t("No common package names : '") + moduleNode.getModuleName() + "' and '" + referencedModule.getModuleName() + "'"}
+										new String[]{I18n.t("No common package names : '") + moduleNode.getModuleName() + I18n.t("' and '") + referencedModule.getModuleName() + "'"}
 									);
 									break;
 								}

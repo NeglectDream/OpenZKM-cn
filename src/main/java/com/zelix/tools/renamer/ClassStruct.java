@@ -112,7 +112,7 @@ public class ClassStruct {
 										+ GlobalUtils.internalToBinaryName(newClassName)
 										+ I18n.t("\" but this will result in a clash with excluded")
 										+ newClassMarker
-										+ " class \""
+										+ I18n.t(" class \"")
 										+ GlobalUtils.internalToBinaryName(candidateClassName)
 										+ I18n.t("\" that will be also be renamed to \"")
 										+ GlobalUtils.internalToBinaryName(newClassName)

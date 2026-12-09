@@ -29,7 +29,7 @@ public class KeepPackageNames extends KeepCommand {
 				}
 
 				if (separatorIndex > -1) {
-					scriptTranslator.logWarning(I18n.t("Package name in ProGuard '") + this.getProguardCommandName() + I18n.t("' command must not contain '") + packageName.charAt(separatorIndex) + "' character : '" + packageName + "'");
+					scriptTranslator.logWarning(I18n.t("Package name in ProGuard '") + this.getProguardCommandName() + I18n.t("' command must not contain '") + packageName.charAt(separatorIndex) + I18n.t("' character : '") + packageName + "'");
 				} else {
 					if (packageName.charAt(0) == '!') {
 						packageName = packageName.substring(1);

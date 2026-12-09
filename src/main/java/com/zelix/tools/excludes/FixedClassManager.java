@@ -177,14 +177,14 @@ public class FixedClassManager extends AbstractFixedClassManager {
 			for (ClassNode changedClass : changedClasses.keySet()) {
 				if (!this.changeReasons.containsKey(changedClass)) {
 					String changeDescription = renamed ? I18n.t("given a new name") : I18n.t("given changed parameters");
-					this.changeReasons.put(changedClass, I18n.t("Method '") + method.getDisplayName() + "' in class '" + method.getBinaryName() + "' " + changeDescription + I18n.t(" by the input change log '") + changeLogName + "'");
+					this.changeReasons.put(changedClass, I18n.t("Method '") + method.getDisplayName() + I18n.t("' in class '") + method.getBinaryName() + "' " + changeDescription + I18n.t(" by the input change log '") + changeLogName + "'");
 					super.scriptContext
 						.logWarning(
 							I18n.t("Class '")
 								+ changedClass.getBinaryName()
 								+ I18n.t("' was specified as 'fixed' but it has had to be changed because method '")
 								+ method.getDisplayName()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ method.getBinaryName()
 								+ "' "
 								+ changeDescription
@@ -299,14 +299,14 @@ public class FixedClassManager extends AbstractFixedClassManager {
 		if (changedClasses != null) {
 			for (ClassNode changedClass : changedClasses.keySet()) {
 				if (!this.changeReasons.containsKey(changedClass)) {
-					this.changeReasons.put(changedClass, I18n.t("Field '") + field.getDisplayName() + "' in class '" + field.getBinaryName() + I18n.t("' given a new name by the input change log '") + changeLogName + "'");
+					this.changeReasons.put(changedClass, I18n.t("Field '") + field.getDisplayName() + I18n.t("' in class '") + field.getBinaryName() + I18n.t("' given a new name by the input change log '") + changeLogName + "'");
 					super.scriptContext
 						.logWarning(
 							I18n.t("Class '")
 								+ changedClass.getBinaryName()
 								+ I18n.t("' was specified as 'fixed' but it has had to be changed because field '")
 								+ field.getDisplayName()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ field.getBinaryName()
 								+ I18n.t("' given a new name by the input change log '")
 								+ changeLogName

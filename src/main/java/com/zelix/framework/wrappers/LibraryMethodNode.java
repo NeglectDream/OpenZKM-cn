@@ -107,7 +107,7 @@ public class LibraryMethodNode extends AbstractMethodNode {
 						this.attributes[this.libraryCodeAttrIndex] = codeAttribute;
 					} catch (IOException ioException) {
 						throw new ProcessingException(
-							I18n.t("Error reading method '") + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
+							I18n.t("Error reading method '") + this.getDisplayName() + I18n.t("' in file '") + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
 						);
 					}
 				} else {
@@ -139,7 +139,7 @@ public class LibraryMethodNode extends AbstractMethodNode {
 					codeAttribute = new CodeAttribute((RawCodeAttribute)this.attributes[this.libraryCodeAttrIndex]);
 				} catch (IOException ioException) {
 					throw new ProcessingException(
-						I18n.t("Error reading method '") + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
+						I18n.t("Error reading method '") + this.getDisplayName() + I18n.t("' in file '") + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
 					);
 				}
 
@@ -168,7 +168,7 @@ public class LibraryMethodNode extends AbstractMethodNode {
 					this.attributes[this.libraryCodeAttrIndex] = codeAttribute;
 				} catch (IOException ioException) {
 					throw new ProcessingException(
-						I18n.t("Error reading method '") + this.getDisplayName() + "' in file '" + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
+						I18n.t("Error reading method '") + this.getDisplayName() + I18n.t("' in file '") + this.getRawSourcePath() + "' : " + ioException.getMessage(), ioException
 					);
 				}
 			} else {

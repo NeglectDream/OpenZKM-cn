@@ -188,7 +188,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 									);
 							}
 						} else if (factoryBeanReference != null) {
-							String referenceReason = "reference in '" + super.fullResourcePath + I18n.t("' by 'factory-method' attribute in '") + tagName + "' tag";
+							String referenceReason = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by 'factory-method' attribute in '") + tagName + I18n.t("' tag");
 							this.deferredMethodNameReferences
 								.put(existingMethodName, new DeferredAttributeReference(factoryBeanReference, beanAttributeValueRef, referenceReason));
 						}
@@ -280,7 +280,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 		String tagName = element.getName();
 		String parentTagName = this.getTagNameFromStack(1);
 		if (tagName.equalsIgnoreCase("bean")) {
-			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+			String referenceReason = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 			String binaryClassName = null;
 			ClassNode classNode = null;
 			AtomicReference<String> classNameRef = element.getAttributeValueRef("class");
@@ -335,7 +335,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 				}
 			}
 		} else if (tagName.equalsIgnoreCase("registration-listener")) {
-			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+			String referenceReason = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 			AtomicReference<String> refAttribute = element.getAttributeValueRef("ref");
 			if (refAttribute != null) {
 				String beanReference = refAttribute.get();
@@ -381,7 +381,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 				}
 			}
 		} else if (tagName.equalsIgnoreCase("reference-listener")) {
-			String referenceReason = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+			String referenceReason = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 			AtomicReference<String> refAttribute = element.getAttributeValueRef("ref");
 			if (refAttribute != null) {
 				String beanReference = refAttribute.get();
@@ -414,14 +414,14 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 			AtomicReference<String> interfaceValueRef = element.getAttributeValueRef("interface");
 			if (interfaceValueRef != null) {
 				String interfaceName = interfaceValueRef.get();
-				String interfaceReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + "' tag";
+				String interfaceReferenceDescription = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag");
 				this.findAndRegisterClassName(interfaceName, classReferences, interfaceReferenceDescription + " 'class' attribute");
 			}
 		} else if (tagName.equalsIgnoreCase("property") && parentTagName != null && parentTagName.equalsIgnoreCase("bean")) {
 			AtomicReference<String> nameAttributeRef = element.getAttributeValueRef("name");
 			if (nameAttributeRef != null) {
 				String propertyName = nameAttributeRef.get();
-				String propertyReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'name' attribute");
+				String propertyReferenceDescription = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag 'name' attribute");
 				String enclosingBeanClassName = this.findEnclosingBeanClassName();
 				if (enclosingBeanClassName != null) {
 					ClassNode enclosingBeanClassNode = this.getWorkspaceClassNode(enclosingBeanClassName);
@@ -431,7 +431,7 @@ public class BlueprintXmlHandler extends BeanPropertyXmlHandler {
 				}
 			}
 		} else if (tagName.equalsIgnoreCase("argument")) {
-			String argumentReferenceDescription = "reference in '" + super.fullResourcePath + "' by '" + tagName + I18n.t("' tag 'argument' attribute");
+			String argumentReferenceDescription = I18n.t("reference in '") + super.fullResourcePath + I18n.t("' by '") + tagName + I18n.t("' tag 'argument' attribute");
 			String enclosingBeanClassName = this.findEnclosingBeanClassName();
 			if (enclosingBeanClassName != null) {
 				ClassNode enclosingBeanClassNode = this.getWorkspaceClassNode(enclosingBeanClassName);

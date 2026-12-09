@@ -163,7 +163,7 @@ public abstract class AbstractStackMapFrame extends AbstractStackMapEntry {
 		} else if (frameType >= 252 && frameType <= 254) {
 			frame = new AppendFrame(frameType, stackMapAttribute, buf, elementsByOffset, classReferences, printWriter, previousOffset, primitiveTypeCache, objectTypeCache);
 		} else {
-			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid StackMapTable frame type '") + frameType + "' in '" + stackMapAttribute.getParentName() + "'"});
+			DebugUtils.assertTrue(false, new String[]{I18n.t("Invalid StackMapTable frame type '") + frameType + I18n.t("' in '") + stackMapAttribute.getParentName() + "'"});
 		}
 
 		return frame;

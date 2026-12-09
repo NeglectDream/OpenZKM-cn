@@ -500,7 +500,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		} catch (FileNotFoundException ignored) {
 			reader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			usingInternalDefaults = true;
-			scriptContext.logRaw(I18n.t("Using internal default trim exclusions. File '") + defaultExcludePath + "' not found", true);
+			scriptContext.logRaw(I18n.t("Using internal default trim exclusions. File '") + defaultExcludePath + I18n.t("' not found"), true);
 		} catch (IOException ioError) {
 			reader = new BufferedReader(new StringReader(DEFAULT_FALLBACK_EXCLUDES));
 			usingInternalDefaults = true;
@@ -570,7 +570,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 
 		boolean newlyExcluded = this.excludedAnnotationTypes.add(classNode);
 		if (newlyExcluded && super.scriptContext.isVerbose() && reason != null && super.logWriter != null) {
-			super.logWriter.println(I18n.t("\tMatching for annotation attribute exclusion class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+			super.logWriter.println(I18n.t("\tMatching for annotation attribute exclusion class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 		}
 
 		return newlyExcluded;
@@ -677,9 +677,9 @@ public class TrimExcludes extends InclusionExclusionManager {
 					.println(
 						"\tMatching field \""
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(fieldNode.getOwnerClass())
-							+ "\" because of \""
+							+ I18n.t("\" because of \"")
 							+ reason
 							+ "\""
 					);
@@ -771,7 +771,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 					.println(
 						"\tUnmatching field \""
 							+ ExcludeStatementManager.formatFieldForDisplay(fieldNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(fieldNode.getOwnerClass())
 							+ I18n.t("\" for trim because of \"")
 							+ reason
@@ -792,7 +792,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 		if (removedClass != null) {
 			super.excludedClasses.put(classNode, classNode);
 			if (super.scriptContext.isVerbose() && reason != null && super.logWriter != null) {
-				super.logWriter.println("\tMatching class \"" + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+				super.logWriter.println(I18n.t("\tMatching class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 			}
 		}
 
@@ -1118,9 +1118,9 @@ public class TrimExcludes extends InclusionExclusionManager {
 					.println(
 						"\tMatching method \""
 							+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ this.formatClassForDisplay(methodNode.getMethodOwner())
-							+ (reason != null && reason.length() > 0 ? "\" because of \"" + reason + "\"" : "\"")
+							+ (reason != null && reason.length() > 0 ? I18n.t("\" because of \"") + reason + "\"" : "\"")
 					);
 			}
 		}
@@ -1250,7 +1250,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 
 		boolean newlyIncluded = this.excludedAnnotationTypes.remove(classNode);
 		if (newlyIncluded && super.scriptContext.isVerbose() && reason != null && super.logWriter != null) {
-			super.logWriter.println(I18n.t("\tUnmatching for annotation attribute exclusion class \"") + this.formatClassForDisplay(classNode) + "\" because of \"" + reason + "\"");
+			super.logWriter.println(I18n.t("\tUnmatching for annotation attribute exclusion class \"") + this.formatClassForDisplay(classNode) + I18n.t("\" because of \"") + reason + "\"");
 		}
 
 		return newlyIncluded;
@@ -1481,7 +1481,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 						.println(
 							"\tUnmatching method \""
 								+ ExcludeStatementManager.formatMethodForDisplay(methodNode, this)
-								+ "\" in class \""
+								+ I18n.t("\" in class \"")
 								+ this.formatClassForDisplay(methodNode.getMethodOwner())
 								+ I18n.t("\" for trim because of \"")
 								+ reason
@@ -1511,7 +1511,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 			}
 
 			if (printWriter != null) {
-				printWriter.println(trimVerb + " class \"" + ExcludeStatementManager.getFormattedClassSignature(classNode, classHierarchy, false) + "\"" + classVersionSuffix);
+				printWriter.println(trimVerb + I18n.t(" class \"") + ExcludeStatementManager.getFormattedClassSignature(classNode, classHierarchy, false) + "\"" + classVersionSuffix);
 			}
 		}
 
@@ -1561,7 +1561,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 					.println(
 						"\tTrimmed field \""
 							+ ExcludeStatementManager.formatFieldForDisplay(trimmedField, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ ExcludeStatementManager.getFormattedClassSignature(trimmedFieldOwner, classHierarchy, false)
 							+ "\""
 							+ fieldVersionSuffix
@@ -1573,7 +1573,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 					trimVerb
 						+ " field \""
 						+ ExcludeStatementManager.formatFieldForDisplay(trimmedField, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ ExcludeStatementManager.getFormattedClassSignature(trimmedFieldOwner, classHierarchy, false)
 						+ "\""
 						+ fieldVersionSuffix
@@ -1604,7 +1604,7 @@ public class TrimExcludes extends InclusionExclusionManager {
 					.println(
 						"\tTrimmed method \""
 							+ ExcludeStatementManager.formatMethodForDisplay(trimmedMethod, this)
-							+ "\" in class \""
+							+ I18n.t("\" in class \"")
 							+ ExcludeStatementManager.getFormattedClassSignature(trimmedMethodOwner, classHierarchy, false)
 							+ "\""
 							+ methodVersionSuffix
@@ -1614,9 +1614,9 @@ public class TrimExcludes extends InclusionExclusionManager {
 			if (printWriter != null) {
 				printWriter.println(
 					trimVerb
-						+ " method \""
+						+ I18n.t(" method \"")
 						+ ExcludeStatementManager.formatMethodForDisplay(trimmedMethod, this)
-						+ "\" in class \""
+						+ I18n.t("\" in class \"")
 						+ ExcludeStatementManager.getFormattedClassSignature(trimmedMethodOwner, classHierarchy, false)
 						+ "\""
 						+ methodVersionSuffix

@@ -391,9 +391,9 @@ public class PackageManager extends PackageNode {
 							logContext.logWarning(
 								I18n.t("Cannot collapse package '")
 									+ GlobalUtils.internalToBinaryName(collapsiblePackage)
-									+ "' into '"
+									+ I18n.t("' into '")
 									+ GlobalUtils.internalToBinaryName(targetName)
-									+ "' because : \""
+									+ I18n.t("' because : \"")
 									+ newPackageNameRef.get()
 									+ "\""
 							);
@@ -415,9 +415,9 @@ public class PackageManager extends PackageNode {
 						logContext.logWarning(
 							I18n.t("Cannot collapse package '")
 								+ GlobalUtils.internalToBinaryName(collapsiblePackage)
-								+ "' into '"
+								+ I18n.t("' into '")
 								+ GlobalUtils.internalToBinaryName(targetName)
-								+ "' because : \""
+								+ I18n.t("' because : \"")
 								+ newPackageNameRef.get()
 								+ "\""
 						);
@@ -478,7 +478,7 @@ public class PackageManager extends PackageNode {
 
 				if (!excludes.isPackageExcluded(oldPackageName) && excludes.isClassNameExcluded(newPackageName)) {
 					changeLog.logFatalError(
-						"Package \""
+						I18n.t("Package \"")
 							+ GlobalUtils.internalToBinaryName(oldPackageName)
 							+ I18n.t("\" is mapped to \"")
 							+ GlobalUtils.internalToBinaryName(newPackageName)
@@ -520,13 +520,13 @@ public class PackageManager extends PackageNode {
 							if (previousTarget != null) {
 								reservedPaths.put(fullTargetPath, previousTarget);
 								changeLog.logFatalError(
-									"Package \""
+									I18n.t("Package \"")
 										+ GlobalUtils.internalToBinaryName(mappedPackageName)
 										+ I18n.t("\" is mapped to \"")
 										+ GlobalUtils.internalToBinaryName(mappedTarget)
 										+ I18n.t("\" but this would result in \"")
 										+ previousTarget
-										+ "\" clashing with \""
+										+ I18n.t("\" clashing with \"")
 										+ existingTarget
 										+ "\""
 								);
@@ -621,7 +621,7 @@ public class PackageManager extends PackageNode {
 				ClassNode previousMappedClass = classesBySimpleName.put(newSimpleName, classNode);
 				if (previousMappedClass != null && previousMappedClass != classNode) {
 					classesBySimpleName.put(newSimpleName, previousMappedClass);
-					errorMessage.set(I18n.t("Unqualified class names for classes '") + previousMappedClass.getBinaryName() + "' and '" + classNode.getBinaryName() + "' would clash (A)");
+					errorMessage.set(I18n.t("Unqualified class names for classes '") + previousMappedClass.getBinaryName() + I18n.t("' and '") + classNode.getBinaryName() + I18n.t("' would clash (A)"));
 					clashDetected = true;
 					break;
 				}
@@ -632,7 +632,7 @@ public class PackageManager extends PackageNode {
 				ClassNode previousExcludedClass = classesBySimpleName.put(classNode.getSimpleNameInternal(), classNode);
 				if (previousExcludedClass != null && previousExcludedClass != classNode) {
 					classesBySimpleName.put(simpleName, previousExcludedClass);
-					errorMessage.set(I18n.t("Unqualified class names for classes '") + previousExcludedClass.getBinaryName() + "' and '" + classNode.getBinaryName() + "' would clash (B)");
+					errorMessage.set(I18n.t("Unqualified class names for classes '") + previousExcludedClass.getBinaryName() + I18n.t("' and '") + classNode.getBinaryName() + I18n.t("' would clash (B)"));
 					clashDetected = true;
 					break;
 				}
@@ -665,7 +665,7 @@ public class PackageManager extends PackageNode {
 			String previousTarget = resourcePaths.put(path, target);
 			if (previousTarget != null && !previousTarget.equals(target)) {
 				clashDetected = true;
-				errorMessage.set(I18n.t("Non-class files '") + previousTarget + "' and '" + target + "' would clash");
+				errorMessage.set(I18n.t("Non-class files '") + previousTarget + I18n.t("' and '") + target + I18n.t("' would clash"));
 				resourcePaths.put(path, previousTarget);
 
 				for (int i = 0; i < addedPaths.size(); i++) {

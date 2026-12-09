@@ -1,0 +1,138 @@
+ (B) : length=	 (B) : 长度=
+ (D) : length=	 (D) : 长度=
+ :  parameter 	 :  参数 
+ : tag=	 : 标签=
+ and a 	 和一个 
+ bytes shown	 字节已显示
+ clause '	 子句 '
+ detected. File 	 已被检测到。文件 
+ fields named \"	 个字段名为 \"
+ format : '	 格式 : '
+ in file '	，文件 '
+ is invalid (2)	 无效 (2)
+ name '	 名称 '
+ processors available.	 个处理器可用。
+ used. File 	 已使用。文件 
+' (1). (new=	' (1)。(new=
+' (3a)	' (3a)
+' (5). (original=	' (5)。(original=
+' (A) : 	' (A) : 
+' (C)	' (C)
+' (G)	' (G)
+' <clinit> : 	' <clinit> : 
+' already exists. : 	' 已存在。 : 
+' appears in a '	' 出现在一个 '
+' at line 	'，位于行 
+' because of '	'，因为 '
+' character : '	' 字符 : '
+' contains the '	' 包含 '
+' extends '	' 继承自 '
+' for possible 	'，以查找可能的 
+' ignored in '	' 被忽略，位于 '
+' in class 	'，位于类 
+' in files '	'，位于文件 '
+' into '	' 到 '
+' is excluded. (2)	' 已被排除。 (2)
+' not found.	' 未找到。
+' not found. (D)	' 未找到。 (D)
+' opened from 	'，打开自 
+' renamed to '	' 重命名为 '
+' specified as a	' 被指定为
+' statement : '	' 语句 : '
+' suffix.	' 后缀。
+' to '	' 改为 '
+' would clash	' 将会冲突
+' written to '	' 写入到 '
+'. (C)	'。(C)
+'. (G)	'。(G)
+'. (a)	'。(a)
+'. Both '	'。两者 '
+'. Only 	'。仅 
+'container.	'container.
+()' in class '	()'，位于类 '
+)' in class '	)'，位于类 '
+),	),
+							cpEntries,								cpEntries,
+							inheritance,								inheritance,
+							workspace,								workspace,
+							12								12
+						)							)
+), cpEntries, inheritance, workspace, 1	), cpEntries, inheritance, workspace, 1
+							),								),
+						cpEntries							cpEntries
+					)						)
+,	,
+											callSiteBootstrapInsns,												callSiteBootstrapInsns,
+											7,												7,
+											5,												5,
+											1,												1,
+											callSiteBootstrapLocals,												callSiteBootstrapLocals,
+											callSiteTryCatch,												callSiteTryCatch,
+											I18n.t(												I18n.t(
+,	,
+			instructions,				instructions,
+			4,				4,
+			4,				4,
+			1,				1,
+			localVariableTable,				localVariableTable,
+			tryCatchBlocks,				tryCatchBlocks,
+			I18n.t(				I18n.t(
+, base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], I18n.t(	, base64DecodeInsns, 5, 7, 1, base64DecodeLocals, new TryCatchBlockInfo[0], I18n.t(
+, instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 4, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(
+. '**' not supported.	. '**' 不受支持。
+<ALPHANUMERIC_LITERAL>	<ALPHANUMERIC_LITERAL>
+<INTEGER>	<INTEGER>
+<PART_LETTER>	<PART_LETTER>
+<token of kind 10>	<token of kind 10>
+Component '	组件 '
+ForwardClass:	ForwardClass:
+MethodParameterChangeClasses:	MethodParameterChangeClasses:
+Path '	路径 '
+Reading '	正在读取 '
+Type '	类型 '
+\" (B)	\" (B)
+\" and package \"	\" 和包 \"
+\" but package '	\"，但包 '
+\" clashing with \"	\" 与 \" 冲突
+\" ignored.	\" 被忽略。
+\" in class \"	\"，位于类 \"
+\" to \"	\" 为 \"
+\"-adaptkotlinmetadata\"	\"-adaptkotlinmetadata\"
+\"-allowaccessmodification\"	\"-allowaccessmodification\"
+\"-assumenoexternalsideeffects\"	\"-assumenoexternalsideeffects\"
+\"-basedirectory\"	\"-basedirectory\"
+\"-dontobfuscate\"	\"-dontobfuscate\"
+\"-dontshrink\"	\"-dontshrink\"
+\"-dontusemixedcaseclassnames\"	\"-dontusemixedcaseclassnames\"
+\"-if\"	\"-if\"
+\"-include\"	\"-include\"
+\"-keepclasseswithmembernames\"	\"-keepclasseswithmembernames\"
+\"-keepdirectories\"	\"-keepdirectories\"
+\"-keepparameternames\"	\"-keepparameternames\"
+\"-optimizationpasses\"	\"-optimizationpasses\"
+\"-packageobfuscationdictionary\"	\"-packageobfuscationdictionary\"
+\"-repackageclasses\"	\"-repackageclasses\"
+\"-useuniqueclassmembernames\"	\"-useuniqueclassmembernames\"
+\". Class name \"	\"。类名 \"
+\"<methods>\"	\"<methods>\"
+\"Data:\"	\"Data:\"
+\"Manufactured:\"	\"Manufactured:\"
+\"Module:\"	\"Module:\"
+\"ObfuscateReferencesClass:\"	\"ObfuscateReferencesClass:\"
+\"TraceBackClass:\"	\"TraceBackClass:\"
+\"\\ufeff\"	\"\\ufeff\"
+\"allowoptimization\"	\"allowoptimization\"
+\"class\"	\"class\"
+\"execute\"	\"execute\"
+\"heavy\"	\"heavy\"
+\"interface\"	\"interface\"
+\"native\"	\"native\"
+\"private\"	\"private\"
+\"static\"	\"static\"
+\"transient\"	\"transient\"
+\tChanging classpath	\t正在更改类路径
+\tat line 	\t位于行 
+bytes used.	字节已使用。
+has a type	有类型
+reference in '	引用，位于 '
+}\" clash with \"{	}\" 发生冲突，与 \"{

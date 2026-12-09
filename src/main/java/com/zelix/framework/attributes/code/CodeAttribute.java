@@ -423,9 +423,9 @@ public class CodeAttribute extends AttributesNode {
 					scriptWriter.println(
 						I18n.t("\tDeleting unknown attribute '")
 							+ unknownAttribute.getAttributeName()
-							+ "' in method '"
+							+ I18n.t("' in method '")
 							+ this.getMethodDisplayName()
-							+ "' in class "
+							+ I18n.t("' in class ")
 							+ GlobalUtils.internalToBinaryName(this.getInternalName())
 					);
 				}
@@ -433,9 +433,9 @@ public class CodeAttribute extends AttributesNode {
 				printWriter.println(
 					I18n.t("Deleting unknown attribute '")
 						+ unknownAttribute.getAttributeName()
-						+ "' in method '"
+						+ I18n.t("' in method '")
 						+ this.getMethodDisplayName()
-						+ "' in class "
+						+ I18n.t("' in class ")
 						+ GlobalUtils.internalToBinaryName(this.getInternalName())
 				);
 			} else if (this.attributes[attributeIndex] instanceof AnnotationContainer && trimConfig.deleteAnnotationAttributes) {
@@ -882,7 +882,7 @@ public class CodeAttribute extends AttributesNode {
 			new StringBuilder();
 			if (exceptionObfuscation && scriptContext.isVerbose()) {
 				scriptContext.getWriter()
-					.println(I18n.t("\tException obfuscated method '") + ((MethodNode)this.getParent()).getSignature() + "' in class '" + this.getClassNameBinary() + "'");
+					.println(I18n.t("\tException obfuscated method '") + ((MethodNode)this.getParent()).getSignature() + I18n.t("' in class '") + this.getClassNameBinary() + "'");
 			}
 		}
 	}
@@ -1311,7 +1311,7 @@ public class CodeAttribute extends AttributesNode {
 					scriptContext.logWarning(
 						I18n.t("Method '")
 							+ this.getMethodDisplayName()
-							+ "' in class '"
+							+ I18n.t("' in class '")
 							+ this.getBinaryName()
 							+ I18n.t("' contains unknown attribute '")
 							+ unknownAttribute.getAttributeName()

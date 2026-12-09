@@ -41,7 +41,7 @@ public class LibraryFieldNode extends AbstractFieldNode {
 
 			if (!(constantPoolEntry instanceof UTFStringWriter)) {
 				throw new ClassParseFailedException(
-					parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + nameIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (I)")
+					parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + nameIndex + " : '" + constantPoolEntry.getClass().getName() + I18n.t("' : File is probably corrupt (I)")
 				);
 			}
 

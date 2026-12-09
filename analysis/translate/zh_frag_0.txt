@@ -1,0 +1,141 @@
+ (A)	 (A)
+ (C)	 (C)
+ (E) 	 (E) 
+ : Class 	 : 类 
+ : length=	 : 长度=
+ because \"	 因为 \"
+ class '	 类 '
+ could not be found.	 无法找到。
+ does not appear in '	 未出现在 '
+ file name.	 文件名。
+ in a '	 在某个 '
+ in interface '	 在接口 '
+ method '	 方法 '
+ names '	 名称 '
+ specification. \"+\" ignored.	 规范中。 \"+\" 已忽略。
+ while analysing '	 当时正在分析 '
+' (2a)	' (2a)
+' (4a)	' (4a)
+' (7a)	' (7a)
+' (B)	' (B)
+' (C) : 	' (C) : 
+' : Related to '	'：与 '
+' accesses it	' 访问了它
+' and '	' 与 '
+' as specified.	'，与规范一致。
+' because '	'，因为 '
+' but 	'，但是 
+' call	' 调用
+' command : '	' 命令：'
+' deleted.	' 已删除。
+' for '	' 用于 '
+' from '	' 来自 '
+' ignored.	' 已忽略。
+' in '	'，位于 '
+' in file '	'，位于文件 '
+' into 	' 转换为 
+' is excluded. (1)	' 已被排除。 (1)
+' maps to '	' 映射到 '
+' not found. (B)	' 未找到。 (B)
+' not found. (G)	' 未找到。 (G)
+' parameter : '	' 参数：'
+' saved to '	' 已保存到 '
+' specifies class '	' 指定了类 '
+' statement. (6)	' 语句。 (6)
+' was created 	' 在创建时 
+' would clash (A)	' 将会冲突 (A)
+'. (A)	'. (A)
+'. (E)	'. (E)
+'. (I)	'. (I)
+'. (c)	'. (c)
+'. Class '	'。类 '
+'. Renaming to '	'。正在重命名为 '
+()' in '	()'，位于 '
+) : 'Flow Obfuscation'	)：'Flow Obfuscation'
+),	),
+									cpEntries,										cpEntries,
+									inheritance,										inheritance,
+									workspace,										workspace,
+									1										1
+								),									),
+							cpEntries								cpEntries
+						)							)
+), cpEntries, inheritance, workspace, 1),	), cpEntries, inheritance, workspace, 1),
+						cpEntries							cpEntries
+					)						)
+,	,
+							bootstrapInstructions,								bootstrapInstructions,
+							7,								7,
+							5,								5,
+							1,								1,
+							bootstrapLocalVariables,								bootstrapLocalVariables,
+							bootstrapTryCatchBlocks,								bootstrapTryCatchBlocks,
+							I18n.t(								I18n.t(
+,	,
+							callSiteInstructions,								callSiteInstructions,
+							7,								7,
+							5,								5,
+							1,								1,
+							callSiteLocalVariables,								callSiteLocalVariables,
+							callSiteTryCatchBlocks,								callSiteTryCatchBlocks,
+							I18n.t(								I18n.t(
+, desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, I18n.t(	, desDecryptorInsns, 6, 10, 1, desDecryptorLocals, desDecryptorTryCatch, I18n.t(
+, instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(	, instructions, 5, 4, 1, localVariableTable, tryCatchBlocks, I18n.t(
+//Appending '	//正在附加 '
+<EOF> 	<EOF> 
+<NAME>	<NAME>
+<SINGLE_LINE_COMMENT>	<SINGLE_LINE_COMMENT>
+Classes \"	类 \"
+Directory '	文件夹 '
+Invalid '	无效的 '
+Methods '	方法 '
+ObfuscateReferencesClass:	ObfuscateReferencesClass:
+See '	请参阅 '
+Value '	值 '
+\" (ascii 	\" (ASCII 
+\" appears 	\" 出现了 
+\" because of \"	\"，原因在于 \"
+\" clashes with \"	\" 与 \" 冲突
+\" for possible 	\"，以便找出可能的 
+\" in log \"	\"，位于日志 \"
+\" whose fields 	\" 的字段 
+\"-adaptresourcefilecontents\"	\"-adaptresourcefilecontents\"
+\"-android\"	\"-android\"
+\"-assumenoescapingparameters\"	\"-assumenoescapingparameters\"
+\"-assumevalues\"	\"-assumevalues\"
+\"-dontnote\"	\"-dontnote\"
+\"-dontprocesskotlinmetadata\"	\"-dontprocesskotlinmetadata\"
+\"-dontwarn\"	\"-dontwarn\"
+\"-forceprocessing\"	\"-forceprocessing\"
+\"-injars\"	\"-injars\"
+\"-keepclasseswithmembers\"	\"-keepclasseswithmembers\"
+\"-keepcode\"	\"-keepcode\"
+\"-keeppackagenames\"	\"-keeppackagenames\"
+\"-microedition\"	\"-microedition\"
+\"-outjars\"	\"-outjars\"
+\"-printmapping\"	\"-printmapping\"
+\"-printusage\"	\"-printusage\"
+\"-target\"	\"-target\"
+\"-whyareyoukeeping\"	\"-whyareyoukeeping\"
+\"<clinit>\"	\"<clinit>\"
+\"@interface\"	\"@interface\"
+\"FieldsOf:\"	\"FieldsOf:\"
+\"MemberClass:\"	\"MemberClass:\"
+\"NameNotChanged\"	\"NameNotChanged\"
+\"SignatureNotChanged\"	\"SignatureNotChanged\"
+\"\\n\"	\"\\n\"
+\"abstract\"	\"abstract\"
+\"allowshrinking\"	\"allowshrinking\"
+\"enhanced\"	\"enhanced\"
+\"extends\"	\"extends\"
+\"implements\"	\"implements\"
+\"light\"	\"light\"
+\"none\"	\"none\"
+\"protected\"	\"protected\"
+\"synchronized\"	\"synchronized\"
+\"volatile\"	\"volatile\"
+\tFile '		文件 '
+\tafter : \"		之后 : \"
+another class	另一个类
+is not	不是
+parameter obfuscated.	参数已混淆。

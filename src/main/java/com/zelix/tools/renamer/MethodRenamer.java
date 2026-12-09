@@ -173,11 +173,11 @@ public class MethodRenamer {
 				new String[]{
 					I18n.t("Duplicate method name in class ")
 						+ GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(classInternalName, this.classNameMappings))
-						+ ". Both '"
+						+ I18n.t(". Both '")
 						+ originalSignature.toSignatureString(this.classNameMappings)
-						+ "' and '"
+						+ I18n.t("' and '")
 						+ previousOriginalSignature.toSignatureString(this.classNameMappings)
-						+ "' renamed to '"
+						+ I18n.t("' renamed to '")
 						+ renamedSignature.getName()
 						+ "'."
 				}
@@ -417,11 +417,11 @@ public class MethodRenamer {
 					.logWarning(
 						I18n.t("Could not rename method '")
 							+ signature.getSignature(this.classNameMappings)
-							+ "' to '"
+							+ I18n.t("' to '")
 							+ flaggedMethodSignature.getName()
-							+ " in interface '"
+							+ I18n.t(" in interface '")
 							+ GlobalUtils.internalToBinaryName(GlobalUtils.getMappedOrDefault(interfaceInternalName, this.classNameMappings))
-							+ "' because of '"
+							+ I18n.t("' because of '")
 							+ reason
 							+ "'."
 					);
@@ -467,7 +467,7 @@ public class MethodRenamer {
 							.logWarning(
 								I18n.t("Method '")
 									+ methodNode.getSignature()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ classNode.getClassNameBinary()
 									+ I18n.t("' could not be renamed to '")
 									+ newSignature.getName()
@@ -479,7 +479,7 @@ public class MethodRenamer {
 							.logSpecialError(
 								I18n.t("Method '")
 									+ methodNode.getSignature()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ classNode.getClassNameBinary()
 									+ I18n.t("' could not be renamed to '")
 									+ newSignature.getName()
@@ -503,7 +503,7 @@ public class MethodRenamer {
 						.logWarning(
 							I18n.t("Method '")
 								+ methodNode.getSignature()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ classNode.getClassNameBinary()
 								+ I18n.t("' could not be renamed to '")
 								+ newSignature.getName()
@@ -517,7 +517,7 @@ public class MethodRenamer {
 						.logSpecialError(
 							I18n.t("Method '")
 								+ methodNode.getSignature()
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ classNode.getClassNameBinary()
 								+ I18n.t("' could not be renamed to '")
 								+ newSignature.getName()
@@ -570,7 +570,7 @@ public class MethodRenamer {
 						.logWarning(
 							I18n.t("Method '")
 								+ originalSignature.getSignature(this.classNameMappings)
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ GlobalUtils.internalToBinaryName(mappedClassName)
 								+ I18n.t("' could not be renamed to '")
 								+ flaggedMethodSignature.getName()

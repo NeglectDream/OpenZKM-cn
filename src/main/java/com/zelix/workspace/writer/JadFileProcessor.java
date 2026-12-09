@@ -183,7 +183,7 @@ public class JadFileProcessor {
 			}
 
 			if (this.attributes.containsKey(attributeName)) {
-				throw new ZKMException("Two '" + attributeName + I18n.t("' headers in the JAD: '") + attributeLine + "'");
+				throw new ZKMException(I18n.t("Two '") + attributeName + I18n.t("' headers in the JAD: '") + attributeLine + "'");
 			} else {
 				String attributeValue = attributeLine.substring(separatorIndex + 1).trim();
 				this.attributes.put(attributeName, attributeValue);

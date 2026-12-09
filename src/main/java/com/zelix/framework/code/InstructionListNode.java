@@ -110,9 +110,9 @@ public class InstructionListNode extends StructureNode {
 					+ '\uffff'
 					+ " in "
 					+ this.getParentString()
-					+ " in file '"
+					+ I18n.t(" in file '")
 					+ this.getRawSourcePath()
-					+ "' (1). (new="
+					+ I18n.t("' (1). (new=")
 					+ this.getByteCodeLength()
 					+ ") : '"
 					+ operationName
@@ -499,9 +499,9 @@ public class InstructionListNode extends StructureNode {
 							AbstractInsnNode previousInstruction = this.instructions.get(instructionIndex - 1);
 							throw new ProcessingException(
 								offendingElement.getMnemonics()
-									+ " in method '"
+									+ I18n.t(" in method '")
 									+ this.getMethodNode().getDisplayName()
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ this.getRawSourcePath()
 									+ I18n.t("' points into middle of an instruction : ")
 									+ previousInstruction.getOpcodeMnemonics()
@@ -1325,13 +1325,13 @@ public class InstructionListNode extends StructureNode {
 				throw new ProcessingException(
 					I18n.t("Flow Obfuscation : Bytecode length greater than 65535 in ")
 						+ this.getParentString()
-						+ " in file '"
+						+ I18n.t(" in file '")
 						+ this.getRawSourcePath()
-						+ "' (3). (original="
+						+ I18n.t("' (3). (original=")
 						+ originalBytecodeLength
 						+ ", new="
 						+ this.getByteCodeLength()
-						+ ") : 'Flow Obfuscation'"
+						+ I18n.t(") : 'Flow Obfuscation'")
 				);
 			}
 		}
@@ -1819,7 +1819,7 @@ public class InstructionListNode extends StructureNode {
 								I18n.t("\tRemoving call to method '")
 									+ targetMethod.getSignature()
 									+ (targetMethod.isNameChanged() ? " (" + targetMethod.getDisplayName() + ')' : "")
-									+ "' in class '"
+									+ I18n.t("' in class '")
 									+ targetMethod.getRawSourcePath()
 									+ I18n.t("' from within method '")
 									+ enclosingMethod.getSignature()
@@ -1915,7 +1915,7 @@ public class InstructionListNode extends StructureNode {
 							I18n.t("\tRemoving call to method '")
 								+ removedMethod.getSignature()
 								+ (removedMethod.isNameChanged() ? " (" + removedMethod.getDisplayName() + ')' : "")
-								+ "' in class '"
+								+ I18n.t("' in class '")
 								+ removedMethod.getRawSourcePath()
 								+ I18n.t("' from within method '")
 								+ methodNode.getSignature()
@@ -1932,7 +1932,7 @@ public class InstructionListNode extends StructureNode {
 					I18n.t("\tNOT removing call to method '")
 						+ notRemovedMethod.getSignature()
 						+ (notRemovedMethod.isNameChanged() ? " (" + notRemovedMethod.getDisplayName() + ')' : "")
-						+ "' in class '"
+						+ I18n.t("' in class '")
 						+ notRemovedMethod.getRawSourcePath()
 						+ I18n.t("' from within method '")
 						+ methodNode.getSignature()
@@ -2192,7 +2192,7 @@ public class InstructionListNode extends StructureNode {
 	) {
 		String analysisContext = I18n.t("analyzing the control flow of method '")
 			+ this.getMethodNode().toDeclarationWithParamNames()
-			+ "' in class "
+			+ I18n.t("' in class ")
 			+ this.getRawSourcePath()
 			+ "' : '"
 			+ this.getInternalName()
@@ -3397,7 +3397,7 @@ public class InstructionListNode extends StructureNode {
 
 		if (verbose) {
 			scriptContext.logMessage(
-				I18n.t("Removed ") + deadInstructionIndexes.length + I18n.t(" dead instructions from the method '") + this.getMethodNode().getDisplayName() + "' in class '" + this.getSourcePath() + "'"
+				I18n.t("Removed ") + deadInstructionIndexes.length + I18n.t(" dead instructions from the method '") + this.getMethodNode().getDisplayName() + I18n.t("' in class '") + this.getSourcePath() + "'"
 			);
 		}
 
@@ -3890,7 +3890,7 @@ public class InstructionListNode extends StructureNode {
 							+ '\uffff'
 							+ " in "
 							+ this.getParentString()
-							+ " in file '"
+							+ I18n.t(" in file '")
 							+ this.getRawSourcePath()
 							+ "' (4). (original="
 							+ originalByteCodeLength
@@ -3960,7 +3960,7 @@ public class InstructionListNode extends StructureNode {
 										+ new MethodSignature(pattern.getMethodSignature()).toString()
 										+ I18n.t("' call in method '")
 										+ invocation.getMethodLocation()
-										+ "' in class '"
+										+ I18n.t("' in class '")
 										+ invocation.getSourcePath()
 										+ "'"
 								);
@@ -4327,9 +4327,9 @@ public class InstructionListNode extends StructureNode {
 					+ '\uffff'
 					+ " in "
 					+ this.getParentString()
-					+ " in file '"
+					+ I18n.t(" in file '")
 					+ this.getRawSourcePath()
-					+ "' (5). (original="
+					+ I18n.t("' (5). (original=")
 					+ originalByteCodeLength
 					+ ", new="
 					+ this.getByteCodeLength()
@@ -4580,7 +4580,7 @@ public class InstructionListNode extends StructureNode {
 					+ '\uffff'
 					+ " in "
 					+ this.getParentString()
-					+ " in file '"
+					+ I18n.t(" in file '")
 					+ this.getRawSourcePath()
 					+ "' (2). (new="
 					+ this.getByteCodeLength()
@@ -6894,7 +6894,7 @@ public class InstructionListNode extends StructureNode {
 			DebugUtils.assertTrue(
 				extraParameter.getParameterIndex() <= newParameterTypes.size(),
 				new String[]{
-					I18n.t("Inconsistent parameters in method '") + lambdaTargetMethod.getSignature() + "' in class '" + lambdaTargetMethod.getSourcePath() + "' : " + extraParameter.getParameterIndex() + " : " + newParameterTypes.size()
+					I18n.t("Inconsistent parameters in method '") + lambdaTargetMethod.getSignature() + I18n.t("' in class '") + lambdaTargetMethod.getSourcePath() + "' : " + extraParameter.getParameterIndex() + " : " + newParameterTypes.size()
 				}
 			);
 			newParameterTypes.add(extraParameter.getParameterIndex(), String.valueOf(extraParameter.getTypeChar()));

@@ -62,7 +62,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public boolean isReferencedBy(K member, V reference) {
 		Integer index = this.referrerIndexMap.get(reference);
 		if (index == null) {
-			throw new IllegalArgumentException("Value '" + reference + I18n.t("' doesn't exist in value array (C)"));
+			throw new IllegalArgumentException(I18n.t("Value '") + reference + I18n.t("' doesn't exist in value array (C)"));
 		} else {
 			BitSet bitSet = this.memberBitSetMap.get(member);
 			return bitSet == null ? false : bitSet.get(index);
@@ -145,7 +145,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public boolean removeReference(K member, V reference) {
 		Integer index = this.referrerIndexMap.get(reference);
 		if (index == null) {
-			throw new IllegalArgumentException("Value '" + reference + I18n.t("' doesn't exist in value array (B)"));
+			throw new IllegalArgumentException(I18n.t("Value '") + reference + I18n.t("' doesn't exist in value array (B)"));
 		} else {
 			BitSet bitSet = this.memberBitSetMap.get(member);
 			if (bitSet == null) {
@@ -214,7 +214,7 @@ public class BitSetReferenceGraph<K, V> implements IReferenceGraph<K, V> {
 	public boolean addReference(K member, V reference) {
 		Integer index = this.referrerIndexMap.get(reference);
 		if (index == null) {
-			throw new IllegalArgumentException("Value '" + reference + I18n.t("' doesn't exist in value array (A)"));
+			throw new IllegalArgumentException(I18n.t("Value '") + reference + I18n.t("' doesn't exist in value array (A)"));
 		} else {
 			BitSet bitSet = this.memberBitSetMap.get(member);
 			if (bitSet == null) {

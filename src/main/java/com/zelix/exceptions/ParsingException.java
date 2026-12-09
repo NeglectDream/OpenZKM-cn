@@ -205,9 +205,9 @@ public class ParsingException extends RuntimeException implements ZKMScriptToken
 				+ "\" "
 				+ this.lineSeparator
 				+ (afterText != null && afterText.length() > 0 ? "\tafter \"" + afterText + "\"" + this.lineSeparator : "")
-				+ "\tat line "
+				+ I18n.t("\tat line ")
 				+ this.currentToken.next.beginLine
-				+ ", column "
+				+ I18n.t(", column ")
 				+ this.currentToken.next.beginColumn
 				+ "."
 				+ this.lineSeparator;

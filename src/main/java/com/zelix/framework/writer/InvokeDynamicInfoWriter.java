@@ -52,7 +52,7 @@ public class InvokeDynamicInfoWriter extends BaseDynamicInfoWriter {
 					+ TypeWriter.getConstantPoolTagName(nameAndTypeEntry.getTypeTag())
 					+ " : "
 					+ TypeWriter.getConstantPoolTagName(this.getTypeTag())
-					+ " entry at "
+					+ I18n.t(" entry at ")
 					+ this.getTag();
 				throw new ClassParseFailedException(invalidIndexMessage);
 			} else {

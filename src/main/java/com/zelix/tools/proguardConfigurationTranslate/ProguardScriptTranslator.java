@@ -313,7 +313,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 
 	private void appendUntranslatedStatement(String statementName, String statementText, StringBuilder builder) {
 		builder.append(Options.lineSeparator);
-		builder.append("//Using '" + statementName + I18n.t("' statement found in '") + this.sourceFileName + "'");
+		builder.append(I18n.t("//Using '") + statementName + I18n.t("' statement found in '") + this.sourceFileName + "'");
 		builder.append(Options.lineSeparator);
 		builder.append(statementText);
 		builder.append(Options.lineSeparator);
@@ -346,7 +346,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 		while (quoteIndex > -1) {
 			int closingQuoteIndex = this.classpath.indexOf(34, quoteIndex + 1);
 			if (closingQuoteIndex <= -1) {
-				this.logMessage(I18n.t("Error in using 'classpath' statement found in '") + this.sourceFileName + "'. Unbalanced '\"' characters.");
+				this.logMessage(I18n.t("Error in using 'classpath' statement found in '") + this.sourceFileName + I18n.t("'. Unbalanced '\"' characters."));
 				break;
 			}
 
@@ -365,7 +365,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPrintSeeds(String fileName) {
 		fileName = fileName.trim();
 		if (this.printSeedsFile != null && !this.printSeedsFile.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-printseeds'. '") + fileName + "' replacing '" + this.printSeedsFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-printseeds'. '") + fileName + I18n.t("' replacing '") + this.printSeedsFile + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -430,7 +430,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 			}
 		}
 
-		this.logMessage(I18n.t("Will examine contents of file '") + fileName + "' for possible " + commandNamesBuffer.toString() + " statements.");
+		this.logMessage(I18n.t("Will examine contents of file '") + fileName + I18n.t("' for possible ") + commandNamesBuffer.toString() + " statements.");
 
 		for (String commandName : ZKMCommands.commandNames) {
 			String statementText = this.extractStatement(commandName, contents);
@@ -519,7 +519,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPrintUsage(String fileName) {
 		fileName = fileName.trim();
 		if (this.printUsageFile != null && !this.printUsageFile.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-printusage'. '") + fileName + "' replacing '" + this.printUsageFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-printusage'. '") + fileName + I18n.t("' replacing '") + this.printUsageFile + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -564,7 +564,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setObfuscationDictionary(String fileName) {
 		fileName = fileName.trim();
 		if (this.obfuscationDictionary != null && !this.obfuscationDictionary.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-classobfuscationdictionary'. '") + fileName + "' replacing '" + this.obfuscationDictionary + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-classobfuscationdictionary'. '") + fileName + I18n.t("' replacing '") + this.obfuscationDictionary + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -583,7 +583,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPrintMapping(String fileName) {
 		fileName = fileName.trim();
 		if (this.printMappingFile != null && !this.printMappingFile.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-printmapping'. '") + fileName + "' replacing '" + this.printMappingFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-printmapping'. '") + fileName + I18n.t("' replacing '") + this.printMappingFile + "'.");
 		}
 
 		this.printMappingFile = fileName;
@@ -906,7 +906,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 
 	private void parseAndAppendStatement(String statementName, String statementText, OrderedSet<String> values, StringBuilder builder) {
 		builder.append(Options.lineSeparator);
-		builder.append("//Appending '" + statementName + I18n.t("' statement found in '") + this.sourceFileName + "'");
+		builder.append(I18n.t("//Appending '") + statementName + I18n.t("' statement found in '") + this.sourceFileName + "'");
 		builder.append(Options.lineSeparator);
 		StringTokenizer tokenizer = new StringTokenizer(statementText);
 		if (tokenizer.hasMoreTokens() && tokenizer.nextToken().equals(statementName)) {
@@ -954,7 +954,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setPackageNameDictionary(String fileName) {
 		fileName = fileName.trim();
 		if (this.packageNameDictionary != null && !this.packageNameDictionary.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-packageobfuscationdictionary'. '") + fileName + "' replacing '" + this.packageNameDictionary + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-packageobfuscationdictionary'. '") + fileName + I18n.t("' replacing '") + this.packageNameDictionary + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -965,7 +965,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setClassNameDictionary(String fileName) {
 		fileName = fileName.trim();
 		if (this.classNameDictionary != null && !this.classNameDictionary.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-classobfuscationdictionary'. '") + fileName + "' replacing '" + this.classNameDictionary + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-classobfuscationdictionary'. '") + fileName + I18n.t("' replacing '") + this.classNameDictionary + "'.");
 		}
 
 		if (fileName != null && fileName.length() > 0) {
@@ -1074,7 +1074,7 @@ public class ProguardScriptTranslator extends AbstractScriptLogger {
 	public void setApplyMapping(String fileName) {
 		fileName = fileName.trim();
 		if (this.applyMappingFile != null && !this.applyMappingFile.equals(fileName)) {
-			this.logWarning(I18n.t("More than one value for ProGuard '-applymapping'. '") + fileName + "' replacing '" + this.applyMappingFile + "'.");
+			this.logWarning(I18n.t("More than one value for ProGuard '-applymapping'. '") + fileName + I18n.t("' replacing '") + this.applyMappingFile + "'.");
 		}
 
 		this.applyMappingFile = fileName;

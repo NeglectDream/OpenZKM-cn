@@ -30,7 +30,7 @@ public class ModuleRequiresNode extends StructureNode implements SimpleReference
 			);
 		} else if (!(moduleNameEntry instanceof ModuleNameWriter)) {
 			throw new ClassParseFailedException(
-				parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AK)")
+				parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleNameIndex + " : '" + moduleNameEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AK)")
 			);
 		} else {
 			this.moduleName = (ModuleNameWriter)moduleNameEntry;
@@ -46,7 +46,7 @@ public class ModuleRequiresNode extends StructureNode implements SimpleReference
 
 				if (!(moduleVersionEntry instanceof UTFStringWriter)) {
 					throw new ClassParseFailedException(
-						parent.getClassNode().getRawSourcePath() + " : Invalid attribute : " + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AM)")
+						parent.getClassNode().getRawSourcePath() + I18n.t(" : Invalid attribute : ") + moduleVersionIndex + " : '" + moduleVersionEntry.getClass().getName() + I18n.t("' : File is probably corrupt (AM)")
 					);
 				}
 

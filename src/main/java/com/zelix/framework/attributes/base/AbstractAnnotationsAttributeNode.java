@@ -53,7 +53,7 @@ public abstract class AbstractAnnotationsAttributeNode extends AbstractOwnedAttr
 			} else {
 				super.isParsedSuccessfully = false;
 				super.rawData = attributeBytes;
-				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + logAttributeName + " (D) : length=" + this.length);
+				printWriter.println(I18n.t("ERROR: ") + this.getRawSourcePath() + " : " + logAttributeName + I18n.t(" (D) : length=") + this.length);
 			}
 		} catch (IOException ioException) {
 			super.isParsedSuccessfully = false;
@@ -130,9 +130,9 @@ public abstract class AbstractAnnotationsAttributeNode extends AbstractOwnedAttr
 					nothingRetained = false;
 					String message = I18n.t("Retaining element in '")
 						+ this.getAttributeName()
-						+ "' attribute in "
-						+ (this.isOwnedByClass() ? "" : "'" + this.getName() + "' in ")
-						+ "class '"
+						+ I18n.t("' attribute in ")
+						+ (this.isOwnedByClass() ? "" : "'" + this.getName() + I18n.t("' in "))
+						+ I18n.t("class '")
 						+ this.getSourcePath()
 						+ I18n.t("' because of annotation attribute exclusion for class '")
 						+ typeClass.getSourceName()

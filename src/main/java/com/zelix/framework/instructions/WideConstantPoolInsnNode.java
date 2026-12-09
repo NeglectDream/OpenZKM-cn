@@ -328,13 +328,13 @@ public class WideConstantPoolInsnNode
 								+ actualParameterType.getDescriptor()
 								+ I18n.t(" not assignment compatible with ")
 								+ expectedParameterType.getDescriptor()
-								+ " :  parameter "
+								+ I18n.t(" :  parameter ")
 								+ parameterIndex
 								+ " calling "
 								+ methodCallWriter.toDisplayString()
-								+ " in class "
+								+ I18n.t(" in class ")
 								+ methodCallWriter.getOwnerRawSourcePath()
-								+ " while "
+								+ I18n.t(" while ")
 								+ debugContext
 						);
 					}
@@ -345,7 +345,7 @@ public class WideConstantPoolInsnNode
 
 		int newStackSize = stackSize - parameterCount - (hasReceiver ? 1 : 0) + returnSize;
 		if (newStackSize - returnSize < 0) {
-			throw new InvalidBytecodeException(I18n.t("Stack underflow : ") + newStackSize + " in class " + methodCallWriter.getOwnerRawSourcePath() + " while " + debugContext);
+			throw new InvalidBytecodeException(I18n.t("Stack underflow : ") + newStackSize + I18n.t(" in class ") + methodCallWriter.getOwnerRawSourcePath() + I18n.t(" while ") + debugContext);
 		} else {
 			StackFrameType[] newOperandStack = StackFrameType.createEmptyFrame(newStackSize);
 			System.arraycopy(operandStack, 0, newOperandStack, 0, newStackSize - returnSize);
@@ -762,11 +762,11 @@ public class WideConstantPoolInsnNode
 									+ actualParameterType.getDescriptor()
 									+ I18n.t(" not assignment compatible with ")
 									+ expectedParameterType.getDescriptor()
-									+ " :  parameter "
+									+ I18n.t(" :  parameter ")
 									+ parameterIndex
 									+ " calling "
 									+ nameAndTypeWriter.toDisplayString()
-									+ " while "
+									+ I18n.t(" while ")
 									+ debugContext
 							);
 						}
@@ -777,7 +777,7 @@ public class WideConstantPoolInsnNode
 
 			int newStackSize = stackSize - parameterCount + returnSize;
 			if (newStackSize - returnSize < 0) {
-				throw new InvalidBytecodeException(I18n.t("Stack underflow in dynamic method invocation : ") + newStackSize + " while " + debugContext);
+				throw new InvalidBytecodeException(I18n.t("Stack underflow in dynamic method invocation : ") + newStackSize + I18n.t(" while ") + debugContext);
 			} else {
 				StackFrameType[] newOperandStack = StackFrameType.createEmptyFrame(newStackSize);
 				System.arraycopy(operandStack, 0, newOperandStack, 0, newStackSize - returnSize);

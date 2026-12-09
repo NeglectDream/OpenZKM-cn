@@ -233,7 +233,7 @@ public class FxmlHandler extends BeanPropertyXmlHandler {
 					}
 				}
 			} else if (localTagName.equals("script")) {
-				this.renameCallback.logWarning(I18n.t("WARNING:"), I18n.t("FXML file '") + super.fullResourcePath + "' contains the '" + tagName + I18n.t("' tag. Its contents will not be changed."));
+				this.renameCallback.logWarning(I18n.t("WARNING:"), I18n.t("FXML file '") + super.fullResourcePath + I18n.t("' contains the '") + tagName + I18n.t("' tag. Its contents will not be changed."));
 			} else if (localTagName.equals("include")) {
 			}
 		} else if (firstDotIndex > 0 && lastDotIndex < tagName.length() - 1) {

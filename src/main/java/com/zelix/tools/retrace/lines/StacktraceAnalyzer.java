@@ -120,7 +120,7 @@ public class StacktraceAnalyzer {
 
 			outputBuffer.append(translatedStacktraces[0]);
 		} else {
-			outputBuffer.append("NOTE: " + translatedStacktraces.length + I18n.t(" translated stack traces are possible."));
+			outputBuffer.append(I18n.t("NOTE: ") + translatedStacktraces.length + I18n.t(" translated stack traces are possible."));
 			outputBuffer.append(Options.lineSeparator);
 			outputBuffer.append(Options.lineSeparator);
 

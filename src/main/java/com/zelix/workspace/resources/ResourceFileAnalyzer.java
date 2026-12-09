@@ -142,9 +142,9 @@ public class ResourceFileAnalyzer {
 							XmlHandler xmlHandler = AbstractFrameworkXmlHandler.createHandler(FileUtils.getResolvedZipEntryPath(zipFile, zipEntry), xmlContent, this.fileAdaptor, this.workspace, this.classProvider, this.logger);
 							new XmlParserRunner(zipFile, zipEntry, bomBytesToSkip, bomLength, byteOrder, encoding.get(), this.workspace, xmlHandler, classReferences, fieldReferences, methodReferences, methodReferencesByResource);
 						} catch (ZKMException invalidXmlException) {
-							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid XML file '") + entryName + "' in '" + relativePath + "' : " + invalidXmlException.getMessage());
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Invalid XML file '") + entryName + I18n.t("' in '") + relativePath + "' : " + invalidXmlException.getMessage());
 						} catch (IOException xmlIOException) {
-							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing '") + entryName + "' in '" + relativePath + "' : " + xmlIOException);
+							this.logger.error(I18n.t("FILE ERROR:"), I18n.t("Error reading or writing '") + entryName + I18n.t("' in '") + relativePath + "' : " + xmlIOException);
 						}
 					} else if (!zipEntry.isDirectory() && FileUtils.isYamlFile(entryName)) {
 						String yamlEntryPath = FileUtils.getZipEntryPath(zipFile, zipEntry);

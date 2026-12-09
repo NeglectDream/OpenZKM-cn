@@ -495,7 +495,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				this,
 				I18n.t("Opened classes not useable"),
 				I18n.t("Opened classes not useable for the reason shown below."),
-				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
+				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + I18n.t(" classpath or class file selections.")
 			);
 			this.setDisable(false);
 		} else {
@@ -750,7 +750,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				this,
 				I18n.t("Opened classes not useable"),
 				I18n.t("Opened classes not useable for the reason shown below."),
-				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
+				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + I18n.t(" classpath or class file selections.")
 			);
 		} else if (this.workspace.isClasspathChanged()) {
 			new CopyablePrompt(this, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (G)"));
@@ -875,7 +875,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 				this,
 				I18n.t("Opened classes not useable"),
 				I18n.t("Opened classes not useable for the reason shown below."),
-				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + " classpath or class file selections."
+				this.workspace.getError() + I18n.t(" : Please adjust your ") + CopyrightConstants.NAME + I18n.t(" classpath or class file selections.")
 			);
 		} else if (this.workspace.isClasspathChanged()) {
 			new CopyablePrompt(this, I18n.t("Classpath changed"), I18n.t("Classpath has been changed but the classes have not been reopened. You must reopen the classes. (H)"));
@@ -1110,7 +1110,7 @@ public class GUI extends BaseFrame implements ReferenceChangeListener, ResourceC
 
 	public static class CodeViewerListener implements ChangeListener, ResourceChangedListener {
 		public final String lineSeparator = Options.lineSeparator;
-		public final String truncationNotice = this.lineSeparator + this.lineSeparator + I18n.t("Only the first ") + 512000 + " bytes shown";
+		public final String truncationNotice = this.lineSeparator + this.lineSeparator + I18n.t("Only the first ") + 512000 + I18n.t(" bytes shown");
 		public ObservableReference codeViewStatus;
 		public JTextArea codeView;
 		public PlatformAdaptiveScrollPanel codeViewPanel;
