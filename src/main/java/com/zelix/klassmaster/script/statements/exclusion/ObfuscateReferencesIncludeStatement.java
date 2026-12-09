@@ -36,7 +36,7 @@ public class ObfuscateReferencesIncludeStatement extends DetailedExclusionStatem
 
 				textBuffer.append(ruleText.toString());
 				if (ruleIndex < ruleCount - 1) {
-					textBuffer.append(I18n.t(" and") + Options.lineSeparator);
+					textBuffer.append(" and").append(Options.lineSeparator);
 				} else {
 					textBuffer.append(";" + Options.lineSeparator);
 				}

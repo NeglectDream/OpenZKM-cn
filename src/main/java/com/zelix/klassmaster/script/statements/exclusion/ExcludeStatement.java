@@ -50,7 +50,7 @@ public class ExcludeStatement extends ExclusionInclusionStatement {
 
 				textBuffer.append(ruleText);
 				if (ruleIndex < ruleCount - 1) {
-					textBuffer.append(I18n.t(" and") + Options.lineSeparator);
+					textBuffer.append(" and").append(Options.lineSeparator);
 				} else {
 					textBuffer.append(";" + Options.lineSeparator);
 				}
